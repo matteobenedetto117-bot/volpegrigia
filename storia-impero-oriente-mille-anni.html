@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché l'impero romano d'Occidente cadde nel 476 ma quello d'Oriente sopravvisse altri mille anni?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #c0392b;
+    --accent-light: #f9e3e0;
+    --accent-mid: #e74c3c;
+    --est: #16708a;
+    --est-light: #e0eef3;
+    --muted: #7f8c8d;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --max: 640px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5.4vw, 40px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+  .box-testo.est { background: var(--est-light); border-left-color: var(--est); }
+
+  /* ── APPLET 1 · MAPPA DEI FRONTI ── */
+  .mappa-wrap { background: #f7f4ee; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+  .mappa-svg { display: block; width: 100%; height: auto; }
+  .fr-seg { cursor: pointer; }
+  .fr-hit { stroke: transparent; stroke-width: 22; fill: none; }
+  .fr-linea { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-width 0.15s, opacity 0.15s; opacity: 0.55; pointer-events: none; }
+  .fr-seg.attivo .fr-linea { stroke-width: 8.5; opacity: 1; }
+  .fr-etich { font-family: 'Source Sans 3', sans-serif; font-size: 11.5px; font-weight: 600; pointer-events: none; }
+  .fr-seg .fr-etich { pointer-events: auto; }
+  .fr-seg:hover .fr-linea { opacity: 1; }
+
+  .conteggio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .conteggio-cella { border: 1.5px solid var(--border); border-radius: 4px; padding: 10px 12px; background: #faf8f4; }
+  .conteggio-cella .ct-lab { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .conteggio-cella .ct-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; line-height: 1.1; }
+  .conteggio-cella .ct-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .conteggio-cella.occ { border-color: var(--accent); }
+  .conteggio-cella.occ .ct-num { color: var(--accent); }
+  .conteggio-cella.ori { border-color: var(--est); }
+  .conteggio-cella.ori .ct-num { color: var(--est); }
+
+  /* ── APPLET 2 · REGISTRO DEL CRONISTA ── */
+  .reg-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .reg-col h5 { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .reg-col.ori h5 { color: var(--est); }
+  .reg-col.occ h5 { color: var(--accent); }
+  .reg-btn {
+    display: block; width: 100%; text-align: left;
+    font-family: 'Source Sans 3', sans-serif; font-size: 13.5px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec;
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: 7px 10px; margin-bottom: 6px; cursor: pointer; transition: all 0.15s;
+  }
+  .reg-btn .reg-anno { font-weight: 400; opacity: 0.8; }
+  .reg-col.ori .reg-btn.attivo { background: var(--est); border-color: var(--est); color: #fff; }
+  .reg-col.occ .reg-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .reg-lat { font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; line-height: 1.5; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
+  .reg-lat b { font-style: normal; font-weight: 700; color: var(--accent); background: #f9e3e0; padding: 0 3px; border-radius: 2px; }
+  .reg-lat.ori b { color: var(--est); background: var(--est-light); }
+  .reg-esito { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .reg-esito.violenta { color: var(--accent); }
+  .reg-esito.naturale { color: var(--est); }
+
+  /* ── APPLET 3 · REGISTRO CONTABILE ── */
+  .crisi { border: 1px solid var(--border); border-radius: 6px; padding: 13px 14px; margin-bottom: 10px; background: #faf8f4; }
+  .crisi-tit { font-family: 'Playfair Display', serif; font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
+  .crisi-dom { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .crisi-scelte { display: flex; gap: 8px; flex-wrap: wrap; }
+  .crisi-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #fff;
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .crisi-btn.scelto { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .crisi-esito { font-size: 13.5px; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: none; }
+  .crisi-esito.visibile { display: block; }
+  .crisi-esito .cifra { font-weight: 700; color: var(--accent); }
+  .crisi-esito .storico { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--muted); border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+
+  .libro { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; background: #fff; border: 1.5px solid var(--accent); border-radius: 6px; padding: 14px 16px; margin: 14px 0 0; }
+  .libro-tot { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; }
+  .libro-lab { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .libro-barra { grid-column: 1 / -1; margin-top: 10px; }
+  .libro-riga { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .libro-track { background: #f3f1ec; border-radius: 3px; height: 13px; overflow: hidden; }
+  .libro-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+  /* ── APPLET 4 · SEZIONE DELLE MURA ── */
+  .mura-wrap { background: #eef1f4; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+  .mura-svg { display: block; width: 100%; height: auto; }
+  .mura-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .mura-btn {
+    flex: 1; min-width: 140px;
+    font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec;
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .mura-btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mura-btn:disabled { opacity: 0.4; cursor: default; }
+  .mura-quota { font-family: 'Source Sans 3', sans-serif; font-size: 10.5px; font-weight: 600; fill: #5d6b73; }
+  .mura-nome { font-family: 'Source Sans 3', sans-serif; font-size: 11.5px; font-weight: 600; fill: #34495e; }
+
+  /* ── APPLET 5 · ESPLORATORE DI DATE ── */
+  .date-lista { display: grid; gap: 8px; margin-bottom: 18px; }
+  .date-btn {
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec;
+    border: 1.5px solid var(--border); border-radius: 4px;
+    padding: 10px 14px; cursor: pointer; transition: all 0.15s;
+  }
+  .date-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .perc-riga { display: grid; gap: 5px; margin-bottom: 14px; }
+  .perc-label { display: flex; justify-content: space-between; font-size: 13px; gap: 10px; }
+  .perc-label strong { color: var(--text); }
+  .perc-label span { color: var(--accent); font-weight: 700; text-align: right; }
+  .perc-track { background: #f3f1ec; border-radius: 3px; height: 16px; overflow: hidden; }
+  .perc-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .conteggio { grid-template-columns: 1fr; }
+    .reg-colonne { grid-template-columns: 1fr; }
+    .crisi-btn { min-width: 100%; }
+    .mura-btn { min-width: 100%; }
+    .libro-riga { grid-template-columns: 96px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="index.html" class="home-link">← Tutte le pillole</a>
+    <div class="tag">#Storia</div>
+    <h1>Perché l'impero romano d'Occidente cadde nel 476 ma quello d'Oriente sopravvisse altri mille anni?</h1>
+    <div class="risposta-box">
+      <p>Perché non erano due metà simmetriche: l'Oriente aveva un fronte terrestre in meno da presidiare, le province fiscalmente più solide e una capitale che nessun esercito espugnò per mille anni, mentre l'Occidente perse l'Africa nel 439 e finì con imperatori nominati e deposti dai propri generali. E il 476 stesso è una data costruita a posteriori: a scriverla come «la fine» fu un cronista di Costantinopoli, quasi sessant'anni dopo.</p>
+    </div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: novembre 2026</div>
+  </header>
+
+  <div class="testo">
+    <p>Quando Teodosio I muore il 17 gennaio 395 e l'impero passa ai suoi due figli, nessuno sta spezzando in due una civiltà: si divide un'amministrazione, come era già accaduto più volte. Solo che le due amministrazioni ereditano problemi di difficoltà molto diversa — e la differenza si vede prima di tutto sulla carta geografica.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-numero">01</div>
+      <div class="applet-titolo">Due imperi, un numero diverso di fronti</div>
+      <div class="applet-istruzione">Clicca una frontiera sulla mappa: vedi a quale metà toccava presidiarla e chi premeva dall'altra parte.</div>
+    </div>
+    <div class="conteggio">
+      <div class="conteggio-cella occ">
+        <div class="ct-lab">Occidente</div>
+        <div class="ct-num">4</div>
+        <div class="ct-sub">fronti terrestri aperti insieme, su circa 2.000.000 km² di territorio nel 395</div>
+      </div>
+      <div class="conteggio-cella ori">
+        <div class="ct-lab">Oriente</div>
+        <div class="ct-num">2</div>
+        <div class="ct-sub">fronti terrestri, di cui uno verso un solo Stato organizzato con cui si poteva trattare</div>
+      </div>
+    </div>
+    <div class="mappa-wrap">
+      <svg class="mappa-svg" id="mappaSvg" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="340" fill="#efe9de"></rect>
+        <path d="M86 158 Q200 140 320 152 Q440 164 528 156 L524 232 Q400 252 280 244 Q170 238 92 224 Z" fill="#cfdfe6"></path>
+        <rect x="48" y="16" width="54" height="34" rx="11" fill="#e5ddcf"></rect>
+        <line x1="322" y1="6" x2="310" y2="334" stroke="#1c1c2e" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.38"></line>
+        <text x="330" y="18" class="fr-etich" fill="#1c1c2e" opacity="0.5">linea della divisione del 395</text>
+        <text x="168" y="326" class="fr-etich" fill="#a2937b" style="font-size:13px;letter-spacing:0.1em">OCCIDENTE</text>
+        <text x="438" y="326" class="fr-etich" fill="#a2937b" style="font-size:13px;letter-spacing:0.1em">ORIENTE</text>
+
+        <g class="fr-seg attivo" data-i="0">
+          <path class="fr-hit" d="M42 60 L108 60"></path>
+          <path class="fr-linea" d="M42 60 L108 60" stroke="#c0392b"></path>
+          <text x="114" y="40" class="fr-etich" fill="#c0392b">Britannia</text>
+        </g>
+        <g class="fr-seg" data-i="1">
+          <path class="fr-hit" d="M160 134 L156 70"></path>
+          <path class="fr-linea" d="M160 134 L156 70" stroke="#c0392b"></path>
+          <text x="148" y="110" class="fr-etich" fill="#c0392b" text-anchor="end">Reno</text>
+        </g>
+        <g class="fr-seg" data-i="2">
+          <path class="fr-hit" d="M170 66 Q236 76 298 94"></path>
+          <path class="fr-linea" d="M170 66 Q236 76 298 94" stroke="#c0392b"></path>
+          <text x="196" y="46" class="fr-etich" fill="#c0392b">Danubio superiore</text>
+        </g>
+        <g class="fr-seg" data-i="3">
+          <path class="fr-hit" d="M342 96 Q398 84 456 98"></path>
+          <path class="fr-linea" d="M342 96 Q398 84 456 98" stroke="#16708a"></path>
+          <text x="350" y="70" class="fr-etich" fill="#16708a">Basso Danubio</text>
+        </g>
+        <g class="fr-seg" data-i="4">
+          <path class="fr-hit" d="M556 158 Q568 200 556 248"></path>
+          <path class="fr-linea" d="M556 158 Q568 200 556 248" stroke="#16708a"></path>
+          <text x="548" y="152" class="fr-etich" fill="#16708a" text-anchor="end">Eufrate</text>
+        </g>
+        <g class="fr-seg" data-i="5">
+          <path class="fr-hit" d="M118 292 Q212 302 306 294"></path>
+          <path class="fr-linea" d="M118 292 Q212 302 306 294" stroke="#c0392b"></path>
+          <text x="118" y="282" class="fr-etich" fill="#c0392b">Africa</text>
+        </g>
+        <circle cx="470" cy="142" r="5" fill="#16708a"></circle>
+        <text x="462" y="146" class="fr-etich" fill="#16708a" text-anchor="end">Costantinopoli</text>
+        <circle cx="206" cy="140" r="4.5" fill="#c0392b"></circle>
+        <text x="198" y="144" class="fr-etich" fill="#c0392b" text-anchor="end">Roma</text>
+      </svg>
+    </div>
+    <div class="box-testo" id="frTesto"></div>
+    <div class="applet-fonte">
+      Schema non in scala: le linee indicano quali settori di frontiera ricadevano a ciascuna delle due amministrazioni dopo il 395, non i confini esatti. Superficie dell'Occidente nel 395 (2.000.000 km²) e passaggio del Reno del 406 dalla voce <em>Western Roman Empire</em>, Wikipedia in inglese. Per il peso del fronte persiano: Peter Heather, <em>Empire and development: the fall of the Roman west</em>, History &amp; Policy (policy paper), dove si legge che «much more important to imperial collapse than any internal developments was the rise of Persia to superpower status in the third century AD».
+    </div>
+  </div>
+
+  <div class="testo">
+    <p>La prima differenza, però, non è geografica ma politica: in Occidente a comandare non sono più gli imperatori. Stilicone, metà romano metà barbaro, viene fatto uccidere da Onorio nel 408; Ezio viene ammazzato a corte dalle mani di Valentiniano III in persona; e Ricimero, svevo, fece e disfece quattro imperatori senza poter salire lui sul trono per la propria origine barbarica. In Oriente, nello stesso periodo, nessun generale depone nessun imperatore.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-numero">02</div>
+      <div class="applet-titolo">Il registro di Marcellino: come finivano gli imperatori</div>
+      <div class="applet-istruzione">Clicca un nome e leggi il latino con cui lo stesso cronista registrò la sua morte — il verbo è evidenziato.</div>
+    </div>
+    <div class="reg-colonne">
+      <div class="reg-col ori" id="colOri">
+        <h5>Oriente · 395-476</h5>
+      </div>
+      <div class="reg-col occ" id="colOcc">
+        <h5>Occidente · 395-476</h5>
+      </div>
+    </div>
+    <div class="reg-esito" id="regEsito"></div>
+    <div class="reg-lat" id="regLat"></div>
+    <div class="box-testo" id="regTrad"></div>
+    <div class="applet-fonte">
+      Testo latino trascritto dal <em>Chronicon</em> di Marcellino Conte (Marcellinus Comes), illirico di nascita e funzionario alla corte di Costantinopoli, morto intorno al 534: la sua cronaca copre gli anni 379-534 e un continuatore anonimo la porta al 566. Edizione online: <em>Marcellinus Comes</em>, The Latin Library (annate 408-474 e 475-476). Conteggio dei regni: in Oriente sei imperatori fra 395 e 476 (Arcadio, Teodosio II, Marciano, Leone I, Leone II, Zenone), tutti morti per malattia o vecchiaia, più la sola usurpazione di Basilisco — 9 gennaio 475 ad agosto 476 — poi rientrata; in Occidente undici imperatori riconosciuti, di cui otto deposti o uccisi e tre morti in carica. Le traduzioni italiane sono nostre.
+    </div>
+  </div>
+
+  <div class="testo">
+    <p>La seconda differenza è il bilancio. Il 19 ottobre 439 — «X kalendas Nouembris», annota Marcellino, cioè il 23 ottobre secondo il suo computo — i Vandali di Genserico prendono Cartagine, e l'Occidente perde in un colpo la provincia che secondo Giuseppe Flavio sfamava Roma per otto mesi l'anno. Cinque anni dopo lo Stato ammette per iscritto di non farcela: il 14 luglio 444 una legge cancella l'esenzione dei burocrati dalla tassa di reclutamento, arriva un'imposta sulle vendite intorno al 4%, e i senatori di rango illustre devono pagare di tasca propria il mantenimento di tre soldati a testa.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-numero">03</div>
+      <div class="applet-titolo">Il prezzo della pace, in libbre d'oro</div>
+      <div class="applet-istruzione">Decidi tu per l'imperatore d'Oriente in tre crisi: paga o combatti. Il libro mastro in fondo tiene il conto.</div>
+    </div>
+    <div id="crisiLista"></div>
+    <div class="libro">
+      <div class="libro-tot" id="libroTot">0</div>
+      <div class="libro-lab">libbre romane d'oro uscite dal tesoro di Costantinopoli con le scelte che hai fatto</div>
+      <div class="libro-barra" id="libroBarra"></div>
+    </div>
+    <div class="applet-fonte">
+      Cifre: trattato di Margus (435), tributo annuo raddoppiato da 350 a 700 libbre romane d'oro — voce <em>Treaty of Margus</em>, Wikipedia in inglese, che cita E. A. Thompson, <em>The Huns</em> (1999), p. 136; accordo del 443 negoziato da Anatolio, 6.000 libbre una volta sola e tributo annuo triplicato a 2.100 libbre, più 12 solidi di riscatto per prigioniero — voce <em>Attila</em>, Wikipedia in inglese. Spedizione del 468: «1.300 centenaria d'oro», cioè 130.000 libbre romane, in Procopio, <em>De bello Vandalico</em> III.6.2; Candido Isauro (frammento 2, trad. C. D. Gordon, <em>The Age of Attila</em>, p. 121) dà 65.000 d'oro e 700.000 d'argento, Giovanni Lido 64.000 e 700.000; flotta di 1.113 navi secondo Cedreno, circa 30.000 soldati e 50.000 uomini in tutto secondo Peter Heather, <em>The Fall of the Roman Empire</em> (2006), p. 400. I totali cumulati per anni di tributo sono un nostro calcolo sulle cifre citate, non dati delle fonti.
+    </div>
+  </div>
+
+  <div class="testo">
+    <p>La terza differenza è un muro. Le mura di Teodosio II vengono completate nel 413 secondo una legge del <em>Codice Teodosiano</em>, ma un'iscrizione trovata nel 1993 dice che il lavoro durò nove anni: il cantiere era dunque già aperto verso il 404-405. Il terremoto del 6 novembre 447 ne abbatte larghi tratti e 57 torri mentre Attila è nei Balcani; i cantieri, con 16.000 uomini forniti dalle fazioni del circo — Azzurri e Verdi — rimettono tutto in piedi in sessanta giorni secondo i cronisti e tre iscrizioni trovate sul posto, «intra tres menses» secondo Marcellino, che sul posto c'era.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-numero">04</div>
+      <div class="applet-titolo">Avanzare verso Costantinopoli, in sezione</div>
+      <div class="applet-istruzione">Premi «Avanza» e prova ad arrivare in città: a ogni passo vedi cosa c'è davanti e quanto misura.</div>
+    </div>
+    <div class="mura-controls">
+      <button class="mura-btn primario" id="btnAvanza" onclick="avanzaMura()">Avanza</button>
+      <button class="mura-btn" id="btnReset" onclick="resetMura()">Torna all'accampamento</button>
+    </div>
+    <div class="mura-wrap">
+      <svg class="mura-svg" id="muraSvg" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="260" fill="#eef1f4"></rect>
+        <rect x="0" y="212" width="600" height="48" fill="#d8cfc0"></rect>
+
+        <!-- fossato -->
+        <path d="M118 212 L132 246 L218 246 L232 212 Z" fill="#9fc0cf"></path>
+        <rect x="232" y="186" width="7" height="26" fill="#b9ab93"></rect>
+
+        <!-- muro esterno -->
+        <rect x="290" y="130" width="16" height="82" fill="#bdae95"></rect>
+        <rect x="286" y="96" width="24" height="36" fill="#a89878"></rect>
+
+        <!-- terrazza -->
+        <rect x="306" y="206" width="78" height="6" fill="#c7bda9"></rect>
+
+        <!-- muro interno -->
+        <rect x="384" y="86" width="34" height="126" fill="#a79578"></rect>
+        <rect x="378" y="38" width="46" height="50" fill="#8d7c5f"></rect>
+
+        <!-- città -->
+        <rect x="432" y="168" width="26" height="44" fill="#cbc3b2"></rect>
+        <rect x="466" y="148" width="34" height="64" fill="#d4ccbb"></rect>
+        <circle cx="530" cy="156" r="24" fill="#c9bfa9"></circle>
+        <rect x="506" y="156" width="48" height="56" fill="#d4ccbb"></rect>
+
+        <!-- nomi degli elementi -->
+        <text x="124" y="258" class="mura-nome">fossato</text>
+        <text x="232" y="258" class="mura-nome">muro esterno</text>
+        <text x="340" y="258" class="mura-nome">muro interno</text>
+        <text x="458" y="258" class="mura-nome">Costantinopoli</text>
+
+        <!-- quote -->
+        <text x="124" y="236" class="mura-quota" fill="#2c5663">largo &gt;20 m, fondo 10 m</text>
+        <text x="284" y="150" class="mura-quota" text-anchor="end">alto 8,5-9 m</text>
+        <text x="378" y="118" class="mura-quota" text-anchor="end">alto 12 m</text>
+        <text x="282" y="88" class="mura-quota" text-anchor="end">torri 12-14 m</text>
+        <text x="374" y="30" class="mura-quota" text-anchor="end">torri 15-20 m</text>
+
+        <!-- assedianti -->
+        <g id="assediante">
+          <circle cx="40" cy="190" r="10" fill="#c0392b"></circle>
+          <rect x="35" y="200" width="10" height="18" fill="#c0392b"></rect>
+          <line x1="54" y1="168" x2="54" y2="218" stroke="#7b2b20" stroke-width="3.5"></line>
+        </g>
+        <g id="bandiera" opacity="0">
+          <line x1="40" y1="140" x2="40" y2="182" stroke="#7b2b20" stroke-width="2.5"></line>
+          <path d="M40 140 L72 149 L40 158 Z" fill="#c0392b"></path>
+        </g>
+      </svg>
+    </div>
+    <div class="box-testo" id="muraTesto"></div>
+    <div class="applet-fonte">
+      Misure dalla voce <em>Theodosian Walls</em> / <em>Walls of Constantinople</em>, Wikipedia in inglese: muro interno spesso 4,5-6 m e alto 12 m con 96 torri alte 15-20 m e larghe 10-12 m, distanti fra 21 e 77 m (per la maggior parte 40-60 m); muro esterno spesso 2 m alla base e alto 8,5-9 m, con torri alte 12-14 m e larghe 4 m, distanti 48-78 m; fossato a circa 20 m dal muro esterno, largo oltre 20 m e profondo fino a 10 m, con un muretto merlato di 1,5 m sul lato interno. Le pagine citano come fonti S. Turnbull, <em>The Walls of Constantinople AD 324-1453</em> (Osprey) e Cyril Mango. Il disegno è schematico e non in scala.
+    </div>
+  </div>
+
+  <div class="testo">
+    <p>Resta il punto più scomodo: nel 476 a Costantinopoli non pensarono di aver visto cadere un impero. Il senato di Roma mandò un'ambasceria a Zenone — Malco di Filadelfia la racconta nel frammento 10 — per dire che l'Occidente non aveva più bisogno di un imperatore suo, perché «un solo monarca bastava a governare il mondo»; Odoacre si fece chiamare re degli Eruli in Italia, non re d'Italia, e riconobbe esplicitamente la sovranità di Zenone. Giulio Nepote, l'imperatore legittimo, era vivo in Dalmazia e lo restò fino al 9 maggio 480; Romolo Augustolo ottenne una villa in Campania e morì prima del 488.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-numero">05</div>
+      <div class="applet-titolo">Quando è caduto, allora?</div>
+      <div class="applet-istruzione">Seleziona una data candidata: vedi la tesi che la sostiene e quanto i contemporanei la registrarono come «la fine».</div>
+    </div>
+    <div class="date-lista">
+      <button class="date-btn attivo" data-d="0" onclick="mostraData(0)">406 · Il passaggio del Reno</button>
+      <button class="date-btn" data-d="1" onclick="mostraData(1)">410 · Il sacco di Roma di Alarico</button>
+      <button class="date-btn" data-d="2" onclick="mostraData(2)">439 · La caduta di Cartagine</button>
+      <button class="date-btn" data-d="3" onclick="mostraData(3)">455 · Il sacco vandalico di Roma</button>
+      <button class="date-btn" data-d="4" onclick="mostraData(4)">476 · Odoacre depone Romolo Augustolo</button>
+      <button class="date-btn" data-d="5" onclick="mostraData(5)">480 · L'uccisione di Giulio Nepote</button>
+    </div>
+    <div class="perc-riga">
+      <div class="perc-label"><strong>Quanto i contemporanei la registrarono come «la fine»</strong><span id="percVal">Quasi nulla</span></div>
+      <div class="perc-track"><div class="perc-fill" id="percBar" style="width:15%"></div></div>
+    </div>
+    <div class="box-testo" id="dateTesto"></div>
+    <div class="applet-fonte">
+      Elenco delle date alternative dalla voce <em>Fall of the Western Roman Empire</em>, Wikipedia in inglese, che indica fra i «key dates» la crisi del III secolo, il passaggio del Reno del 406 (o 405), il sacco di Roma del 410, il 476 — «as one convenient marker for the end, 476 has been used since Gibbon» — e la morte di Giulio Nepote nel 480. Citazioni: Edward Gibbon, <em>The History of the Decline and Fall of the Roman Empire</em>, cap. XXXVIII, «instead of inquiring why the Roman empire was destroyed, we should rather be surprised that it had subsisted so long»; sul rifiuto di Henri Pirenne di far coincidere la fine dell'impero d'Occidente con la fine della carica imperiale in Italia, stessa voce. La barra è una valutazione redazionale basata su un solo criterio — se una fonte coeva o quasi coeva presenta l'evento come la fine di un impero — non un dato misurato.
+    </div>
+  </div>
+
+  <div class="testo">
+    <p>La frase che ha fatto del 476 una data fu scritta da Marcellino Conte, illirico, funzionario a Costantinopoli, quasi sessant'anni dopo: «Hesperium Romanae gentis imperium ... cum hoc Augustulo periit». Scrivendo da lontano sbagliò due cose: chiamò Odoacre «rex Gothorum», che non era, e gli fece prendere Roma, mentre aveva preso Ravenna. Poi ci mise il sigillo Gibbon, con il suo «helpless Augustulus»: da allora il 476 sta nei manuali — ma l'impero che in quell'anno non finì durò ancora 977 anni, fino al 29 maggio 1453.</p>
+  </div>
+
+  <div class="frase-finale">
+    <p>L'Oriente non sopravvisse perché fosse più romano: sopravvisse perché aveva un fronte in meno, una dispensa in più e un muro che nessuna artiglieria sfondò in mille anni. Nel 1999 un terremoto fece crollare i tratti restaurati di quelle mura: sotto, la muratura di Teodosio era intatta.</p>
+  </div>
+
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li>Marcellino Conte (Marcellinus Comes), <em>Chronicon</em> (annate 408, 439, 447, 450, 455, 457, 474, 475, 476), redatto a Costantinopoli entro il 534 ca. — testo latino in The Latin Library, <a href="https://thelatinlibrary.com/marcellinus1.html">marcellinus1</a> e <a href="https://www.thelatinlibrary.com/marcellinus2.html">marcellinus2</a></li>
+      <li>Procopio di Cesarea, <em>De bello Vandalico</em> (<em>Guerre</em>, libro III), III.6.2 per le 1.300 centenaria d'oro della spedizione del 468; ed. H. B. Dewing, vol. II, p. 55</li>
+      <li>Candido Isauro, frammento 2, e Malco di Filadelfia, frammento 10, nella traduzione di C. D. Gordon, <em>The Age of Attila: Fifth-Century Byzantium and the Barbarians</em>, University of Michigan Press, 1960, pp. 121 e 127-129</li>
+      <li>Peter Heather, <em>The Fall of the Roman Empire: A New History of Rome and the Barbarians</em>, Oxford University Press, 2006 (pp. 400 e 406 per la spedizione del 468 e il tesoro svuotato)</li>
+      <li>Peter Heather, <em>Empire and development: the fall of the Roman west</em>, policy paper, History &amp; Policy — <a href="https://historyandpolicy.org/policy-papers/papers/empire-and-development-the-fall-of-the-roman-west/">historyandpolicy.org</a></li>
+      <li>Gerard Friell e Stephen Williams, <em>The Rome that Did Not Fall: The Survival of the East in the Fifth Century</em>, Routledge, Londra-New York 1999, recensito da Patrick Rogers in <em>Bryn Mawr Classical Review</em> 2000.01.07 — <a href="https://bmcr.brynmawr.edu/2000/2000.01.07/">bmcr.brynmawr.edu</a></li>
+      <li>E. A. Thompson, <em>The Huns</em>, Blackwell, 1999 (ed. rivista da P. Heather), p. 136, per il tributo del trattato di Margus</li>
+      <li>Edward Gibbon, <em>The History of the Decline and Fall of the Roman Empire</em>, 1776-1789, cap. XXXVIII</li>
+      <li>Stephen Turnbull, <em>The Walls of Constantinople AD 324-1453</em>, Osprey, 2004, e Cyril Mango per le misure e la cronologia delle mura (citati nelle voci enciclopediche usate)</li>
+      <li>Voci <em>Theodosian Walls</em>, <em>Walls of Constantinople</em>, <em>Fall of the Western Roman Empire</em>, <em>Deposition of Romulus Augustus</em>, <em>Odoacer</em>, <em>Zeno (emperor)</em>, <em>Leo I (emperor)</em>, <em>Treaty of Margus</em>, <em>Attila</em>, <em>Battle of Cape Bon (468)</em>, <em>Vandal Kingdom</em>, <em>Valentinian III</em>, <em>Western Roman Empire</em>, Wikipedia in inglese (consultate nell'ottobre-novembre 2026)</li>
+      <li>Geoffrey Rickman, <em>The Corn Supply of Ancient Rome</em>, Clarendon Press, 1980, p. 264, per la notizia di Giuseppe Flavio sugli otto mesi di grano africano</li>
+      <li>Girolamo, <em>Epistola</em> 127 (a Principia), 412 ca., per «capitur Urbs, quae totum cepit orbem»; Agostino d'Ippona, <em>De civitate Dei</em>, iniziato nel 413 come risposta al sacco del 410</li>
+      <li>Per il crollo dei tratti restaurati e la tenuta della muratura originale nei terremoti del 1999: voce <em>Walls of Constantinople</em>, Wikipedia in inglese</li>
+      <li>J. R. Martindale, <em>The Prosopography of the Later Roman Empire</em>, vol. II (395-527), Cambridge University Press, 1980, per date di regno e identificazioni dei personaggi</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+/* ── APPLET 01 · FRONTI ── */
+var fronti = [
+  { nome: 'Britannia', meta: 'occ',
+    txt: "Isola, quindi fronte senza fine: nessun fiume da presidiare, solo coste e il muro nel nord. È la prima provincia che l'Occidente lascia andare, di fatto abbandonata dall'impero entro il 410 — e con essa spariscono le guarnigioni che erano già state richiamate per difendere l'Italia." },
+  { nome: 'Il Reno', meta: 'occ',
+    txt: "Il fronte che cede tutto in una notte: nel 406 Vandali, Alani e Svevi passano il Reno e dilagano in Gallia e in Spagna. Non è un'incursione da respingere, è un trasferimento di popoli: secondo Peter Heather Visigoti e Vandali sono «amalgamations of three separate immigrant groups of 10,000 plus warriors», mentre i gruppi germanici dei secoli precedenti «could field no more than a few thousand warriors at most»." },
+  { nome: 'Danubio superiore e medio', meta: 'occ',
+    txt: "Il secondo fronte settentrionale dell'Occidente, da tenere contemporaneamente al Reno con lo stesso esercito. E con un vincolo che oggi si fa fatica a immaginare: ordini e truppe viaggiavano, calcola Heather, a circa 45 chilometri al giorno. Decidere a Ravenna e agire sul Danubio voleva dire settimane." },
+  { nome: 'Il basso Danubio', meta: 'ori',
+    txt: "L'unico vero fronte terrestre aperto dell'Oriente, e quello su cui si abbatte Attila: nel 447 Marcellino scrive di una guerra «ingens bellum et priore maius» che rase al suolo città e castelli, e di Arnegisclo, magister militiae, ucciso combattendo sul fiume Utus. Attila arrivò fino alle Termopili — «usque ad Thermopolim infestus aduenit» — ma non vide mai le mura di Costantinopoli." },
+  { nome: "L'Eufrate", meta: 'ori',
+    txt: "Il fronte più temibile sulla carta e il più gestibile in pratica: di là c'è la Persia sasanide, cioè un impero con una corte, degli ambasciatori e dei trattati. Con i popoli che premevano sul Reno non si poteva negoziare un confine, perché cercavano terra da abitare; con la Persia si poteva — e per gran parte del V secolo si fece." },
+  { nome: "L'Africa", meta: 'occ',
+    txt: "Per un secolo il fronte più tranquillo dell'Occidente: richiedeva «only a small percentage of the Roman Empire's military forces» e in cambio riempiva granai e casse. Dal 429 diventa il più costoso, quando circa 80.000 Vandali e Alani — la cifra è di Procopio, <em>Guerre</em> 3.5.18-19 — passano dalla Spagna e cominciano a prendersi le province una per una." }
+];
+
+function mostraFronte(i) {
+  var segs = document.querySelectorAll('.fr-seg');
+  for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('attivo', k === i);
+  var box = document.getElementById('frTesto');
+  box.className = 'box-testo' + (fronti[i].meta === 'ori' ? ' est' : '');
+  box.innerHTML = '<strong>' + fronti[i].nome + '</strong> — ' + (fronti[i].meta === 'ori' ? 'a carico dell’Oriente. ' : 'a carico dell’Occidente. ') + fronti[i].txt;
+}
+
+(function () {
+  var segs = document.querySelectorAll('.fr-seg');
+  for (var i = 0; i < segs.length; i++) {
+    segs[i].onclick = (function (k) { return function () { mostraFronte(k); }; })(i);
+  }
+  mostraFronte(0);
+})();
+
+/* ── APPLET 02 · REGISTRO DI MARCELLINO ── */
+var registro = [
+  { meta: 'ori', nome: 'Arcadio', anno: '408', esito: 'naturale',
+    lat: 'Arcadius imperator <b>uitae finem fecit</b>; regnauit post obitum patris sui Theodosii annos tredecim.',
+    trad: "«L'imperatore Arcadio pose fine alla sua vita: regnò tredici anni dopo la morte di suo padre Teodosio.» Tredici anni di regno, chiusi da una formula che il cronista riserva a chi muore nel proprio letto." },
+  { meta: 'ori', nome: 'Teodosio II', anno: '450', esito: 'naturale',
+    lat: 'Theodosius imperator <b>uiuendi finem fecit</b>; regnauit post mortem Arcadii patris sui annos XLII. Loco eius Marcianus imperium adeptus est.',
+    trad: "«L'imperatore Teodosio pose fine al vivere: regnò quarantadue anni dopo la morte di suo padre Arcadio. Al suo posto Marciano ottenne l'impero.» Quarantadue anni sul trono — più di quanto durarono tutti gli ultimi dieci imperatori d'Occidente messi insieme — e una successione in una riga, senza un esercito di mezzo." },
+  { meta: 'ori', nome: 'Marciano', anno: '457', esito: 'naturale',
+    lat: 'Marcianus imperator bonis principibus conparandus <b>uitae spiritum amisit</b>; imperauit annos sex menses sex.',
+    trad: "«L'imperatore Marciano, da annoverare fra i buoni principi, perse il soffio della vita: regnò sei anni e sei mesi.» Marciano era arrivato al trono sposando Pulcheria, sorella maggiore di Teodosio II: in Oriente la continuità dinastica si costruiva con un matrimonio, non con un colpo di mano." },
+  { meta: 'ori', nome: 'Leone I', anno: '474', esito: 'naturale',
+    lat: 'Leo senior imperator Leone iuniore a se iam Caesare constituto <b>morbo periit</b>, ... annis decem et septem mensibus sex.',
+    trad: "«L'imperatore Leone il vecchio, dopo aver già nominato cesare Leone il giovane, morì di malattia, ... diciassette anni e sei mesi.» Le fonti precisano la malattia: dissenteria, il 18 gennaio 474, a 73 anni. Suo nipote settenne gli succede e nomina a sua volta Zenone: due passaggi di potere in pochi mesi, zero spargimenti di sangue." },
+  { meta: 'occ', nome: 'Stilicone (reggente)', anno: '408', esito: 'violenta',
+    lat: '... qui cum eodem Eucherio dolo suo detecto <b>occisus est</b>.',
+    trad: "«... il quale, scoperto il suo inganno, fu ucciso insieme al medesimo Eucherio.» Non era imperatore: era il generale che teneva in piedi l'Occidente. Onorio lo fa eliminare nel 408 con il figlio, convinto da Olimpio che cospirasse contro di lui — e da quel momento il posto di chi comanda davvero è vacante, e se lo prendono i generali uno dopo l'altro." },
+  { meta: 'occ', nome: 'Valentiniano III', anno: '455', esito: 'violenta',
+    lat: 'Valentinianus princeps dolo Maximi patricii, cuius etiam fraude Aetius perierat, in campo Martio per Optilam et Thraustilam Aetii satellites iam percusso Heraclio spadone <b>truncatus est</b>.',
+    trad: "«Il principe Valentiniano, per l'inganno del patrizio Massimo — per la cui frode era anche morto Ezio — fu fatto a pezzi nel Campo Marzio da Optila e Thraustila, scudieri di Ezio, dopo che era già stato colpito l'eunuco Eraclio.» Il 16 marzo 455: l'imperatore che l'anno prima aveva ucciso di persona il proprio generale viene ammazzato dagli uomini di quel generale." },
+  { meta: 'occ', nome: 'Petronio Massimo', anno: '455', esito: 'violenta',
+    lat: 'Idem Maximus inuasit imperium tertioque tyrannidis suae mense <b>membratim Romae a Romanis discerptus est</b>.',
+    trad: "«Il medesimo Massimo usurpò l'impero e nel terzo mese della sua tirannide fu fatto a pezzi membro a membro, a Roma, dai Romani.» Settantasette giorni di regno, chiusi da una folla mentre fuggiva dai Vandali di Genserico che stavano entrando in città." },
+  { meta: 'occ', nome: 'Glicerio', anno: '474', esito: 'violenta',
+    lat: 'Glycerius Caesar Romae imperium tenens a Nepote ... <b>imperio expulsus</b> in portu urbis Romae ex Caesare episcopus ordinatus est et obiit.',
+    trad: "«Glicerio cesare, che teneva l'impero a Roma, cacciato dall'impero da Nepote ... nel porto di Roma fu da cesare ordinato vescovo, e morì.» Finisce vescovo di Salona: in Occidente anche l'esito mite di un regno è una deposizione." },
+  { meta: 'occ', nome: 'Romolo Augustolo', anno: '476', esito: 'violenta',
+    lat: 'Odoacer rex Gothorum Romam obtinuit; Orestem Odoacer illico <b>trucidavit</b>; Augustulum filium Orestis Odoacer in Lucullano Campaniae castello exsilii poena <b>damnavit</b>.',
+    trad: "«Odoacre re dei Goti ottenne Roma; Odoacre trucidò sul posto Oreste; Odoacre condannò alla pena dell'esilio nel castello Lucullano in Campania Augustolo, figlio di Oreste.» Qui Marcellino sbaglia due volte: Odoacre non era goto, e non prese Roma ma Ravenna, il 4 settembre 476. È la riga da cui nasce una data." }
+];
+
+function costruisciRegistro() {
+  for (var i = 0; i < registro.length; i++) {
+    var col = document.getElementById(registro[i].meta === 'ori' ? 'colOri' : 'colOcc');
+    var b = document.createElement('button');
+    b.className = 'reg-btn';
+    b.setAttribute('data-reg', i);
+    b.innerHTML = registro[i].nome + ' <span class="reg-anno">· ' + registro[i].anno + '</span>';
+    b.onclick = (function (k) { return function () { mostraRegistro(k); }; })(i);
+    col.appendChild(b);
+  }
+  mostraRegistro(1);
+}
+
+function mostraRegistro(i) {
+  var btns = document.querySelectorAll('.reg-btn');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].classList.toggle('attivo', parseInt(btns[k].getAttribute('data-reg'), 10) === i);
+  }
+  var r = registro[i];
+  var es = document.getElementById('regEsito');
+  es.className = 'reg-esito ' + r.esito;
+  es.textContent = (r.meta === 'ori' ? 'Oriente · ' : 'Occidente · ') + r.anno + ' · ' +
+    (r.esito === 'naturale' ? 'morte per malattia o vecchiaia' : 'morte violenta o deposizione');
+  var lat = document.getElementById('regLat');
+  lat.className = 'reg-lat' + (r.meta === 'ori' ? ' ori' : '');
+  lat.innerHTML = '«' + r.lat + '»';
+  var trad = document.getElementById('regTrad');
+  trad.className = 'box-testo' + (r.meta === 'ori' ? ' est' : '');
+  trad.innerHTML = r.trad;
+}
+
+costruisciRegistro();
+
+/* ── APPLET 03 · PREZZO DELLA PACE ── */
+var crisi = [
+  { tit: '435 · Il trattato di Margus',
+    dom: 'Gli Unni sono sul basso Danubio e chiedono il raddoppio del tributo. Il console Flavio Plinta è pronto a firmare.',
+    a: { lab: 'Paga il tributo', costo: 5600,
+         txt: "Il tributo annuo passa da 350 a 700 libbre d'oro, in più Costantinopoli si impegna a restituire i fuggitivi, ad aprire i mercati ai commercianti unni e a pagare 8 solidi di riscatto per ogni prigioniero romano. Dal 435 al 442 fanno <span class=\"cifra\">5.600 libbre</span>: circa quanto una sola grande chiesa di marmo." },
+    b: { lab: 'Rifiuta e combatti', costo: 0,
+         txt: "È quello che l'Oriente finirà per fare comunque, perché il tributo non compra la pace a lungo: pochi anni dopo Attila invade i Balcani e nel 443 Teodosio II deve ricomprare la pace a condizioni molto peggiori. Il tributo, qui, non serve a evitare la guerra: serve a scegliere quando combatterla." } ,
+    storico: 'a' },
+  { tit: "443 · Il conto dopo l'invasione",
+    dom: "Attila ha devastato i Balcani. Teodosio II manda a trattare Anatolio, magister militum per Orientem.",
+    a: { lab: "Accetta le condizioni", costo: 27000,
+         txt: "Una penale di 6.000 libbre d'oro in un colpo solo, tributo annuo triplicato a 2.100 libbre, riscatto per prigioniero portato a 12 solidi. Dal 443 al 452 il conto arriva a <span class=\"cifra\">27.000 libbre</span>. È carissimo, e funziona: Attila gira verso Occidente." },
+    b: { lab: 'Resisti sul Danubio', costo: 0,
+         txt: "Nel 447 Attila torna comunque, con una guerra che Marcellino definisce «ingens bellum et priore maius», e arriva fino alle Termopili. A fermare le trattative penserà Marciano, che da imperatore smette di pagare: Attila progetta di tornare su Costantinopoli, ma muore nei primi mesi del 453." },
+    storico: 'a' },
+  { tit: '468 · La flotta contro i Vandali',
+    dom: "Leone I vuole riprendere l'Africa e rimettere in piedi l'Occidente. Si arma la più grande spedizione del secolo.",
+    a: { lab: 'Manda la flotta', costo: 130000,
+         txt: "1.113 navi secondo Cedreno, circa 30.000 soldati e 50.000 uomini in tutto secondo Heather, e un costo di 1.300 centenaria — <span class=\"cifra\">130.000 libbre d'oro</span>. A Capo Bon i brulotti vandali bruciano la flotta: oltre cento navi affondate, circa diecimila morti. «The treasuries of the Eastern Roman Empire were now empty», scrive Heather." },
+    b: { lab: "Lascia l'Africa ai Vandali", costo: 0,
+         txt: "È il risultato che si ottenne comunque, ma senza spendere nulla. L'Africa resterà vandala fino al 533-534, quando la riprenderà Belisario per conto di Giustiniano: a quel punto l'impero d'Occidente, sulla carta, non esiste da mezzo secolo." },
+    storico: 'a' }
+];
+var scelte = [null, null, null];
+
+function costruisciCrisi() {
+  var cont = document.getElementById('crisiLista');
+  for (var i = 0; i < crisi.length; i++) {
+    var d = document.createElement('div');
+    d.className = 'crisi';
+    d.innerHTML =
+      '<div class="crisi-tit">' + crisi[i].tit + '</div>' +
+      '<div class="crisi-dom">' + crisi[i].dom + '</div>' +
+      '<div class="crisi-scelte">' +
+        '<button class="crisi-btn" data-c="' + i + '" data-s="a">' + crisi[i].a.lab + '</button>' +
+        '<button class="crisi-btn" data-c="' + i + '" data-s="b">' + crisi[i].b.lab + '</button>' +
+      '</div>' +
+      '<div class="crisi-esito" id="esito' + i + '"></div>';
+    cont.appendChild(d);
+  }
+  var btns = document.querySelectorAll('.crisi-btn');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].onclick = (function (b) {
+      return function () { scegli(parseInt(b.getAttribute('data-c'), 10), b.getAttribute('data-s')); };
+    })(btns[k]);
+  }
+  aggiornaLibro();
+}
+
+function scegli(i, s) {
+  scelte[i] = s;
+  var btns = document.querySelectorAll('.crisi-btn[data-c="' + i + '"]');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].classList.toggle('scelto', btns[k].getAttribute('data-s') === s);
+  }
+  var e = document.getElementById('esito' + i);
+  e.className = 'crisi-esito visibile';
+  e.innerHTML = crisi[i][s].txt + (crisi[i].storico === s ? '<span class="storico">scelta storica</span>' : '<span class="storico">non è andata così</span>');
+  aggiornaLibro();
+}
+
+function aggiornaLibro() {
+  var tot = 0, fatte = 0;
+  for (var i = 0; i < 3; i++) {
+    if (scelte[i]) { tot += crisi[i][scelte[i]].costo; fatte++; }
+  }
+  document.getElementById('libroTot').textContent = tot.toLocaleString('it-IT');
+  var barre = [
+    { lab: 'Tributo 435-442', val: 5600 },
+    { lab: 'Tributo 443-452', val: 27000 },
+    { lab: 'Flotta del 468', val: 130000 }
+  ];
+  var html = '';
+  for (var b = 0; b < barre.length; b++) {
+    var attivo = scelte[b] === 'a';
+    html += '<div class="libro-riga"><span>' + barre[b].lab + '</span>' +
+      '<div class="libro-track"><div class="libro-fill" style="width:' +
+      (attivo ? (barre[b].val / 130000 * 100) : 0) + '%;background:' + (attivo ? '#c0392b' : '#e8e4de') + '"></div></div></div>';
+  }
+  if (fatte === 3) {
+    html += '<div class="libro-riga" style="grid-template-columns:1fr;margin-top:8px;color:#1c1c2e;font-size:13.5px;line-height:1.6">' +
+      "I diciotto anni di tributo ad Attila, sommati, costarono circa 32.600 libbre d'oro: un quarto della sola flotta affondata a Capo Bon nel 468 (nostro calcolo sulle cifre delle fonti). L'Oriente svuotò il tesoro in una notte e durò altri 985 anni, perché Egitto, Siria e Asia Minore continuavano a versare le imposte. L'Occidente perse l'Africa nel 439 e non si riprese mai: quella base fiscale non tornò." +
+      '</div>';
+  }
+  document.getElementById('libroBarra').innerHTML = html;
+}
+
+costruisciCrisi();
+
+/* ── APPLET 04 · SEZIONE DELLE MURA ── */
+var tappeMura = [
+  { x: 40, txt: "<strong>L'accampamento.</strong> Sei davanti alla linea di mura che Teodosio II fece costruire circa due chilometri a ovest del vecchio muro di Costantino, completata nel 413 secondo una legge del <em>Codice Teodosiano</em>. Davanti a te ci sono tre ostacoli in fila, non uno. Premi «Avanza»." },
+  { x: 160, txt: "<strong>Il fossato.</strong> Largo oltre 20 metri e profondo fino a 10, a una ventina di metri dal primo muro, con un muretto merlato di 1,5 metri sul bordo interno — quindi non basta attraversarlo: bisogna anche uscirne sotto tiro. Sei esposto su un fondo scoperto per l'intera larghezza." },
+  { x: 258, txt: "<strong>Il muro esterno.</strong> Spesso 2 metri alla base e alto 8,5-9, con torri di 12-14 metri distanti fra 48 e 78 metri l'una dall'altra. È sottile per reggere un assedio da solo: serve a tenerti fermo allo scoperto mentre dall'alto ti colpiscono dal secondo muro." },
+  { x: 348, txt: "<strong>La terrazza intermedia.</strong> Ammesso che il primo muro ceda, non si entra in città: si entra in uno spazio chiuso fra due murature, con il muro interno che sovrasta di dodici metri. Né gli Avari e i Persiani nel 626 né gli Arabi nel 674-678 risultano aver aperto questa linea: di nessuno dei due assedi le fonti registrano una breccia nelle mura di terra." },
+  { x: 348, txt: "<strong>Il muro interno.</strong> Spesso 4,5-6 metri e alto 12, con 96 torri alte 15-20 metri e larghe 10-12, distanti per la maggior parte 40-60 metri: ogni tratto di cortina è coperto da due torri. Nel 1453 l'artiglieria ottomana lo bombardò per sette settimane senza mai aprirlo — «at no point ... were the Ottoman artillery able to breach the wall», e già nel 1422 i cannoni avevano fallito." },
+  { x: 348, txt: "<strong>Qui si fermano tutti.</strong> La città cadde due volte in mille anni, e mai per cedimento di queste mura: nel 1204 i Veneziani del doge Enrico Dandolo scalarono le mura marittime alla porta del Petrion, sul Corno d'Oro; nel 1453 l'ingresso avvenne il 29 maggio da una postierla e dalla Quinta Porta Militare, non da una breccia d'artiglieria. Per il resto, dal 413 al 1453, questa sezione tenne." }
+];
+var passoMura = 0;
+
+function disegnaMura() {
+  var t = tappeMura[passoMura];
+  document.getElementById('assediante').setAttribute('transform', 'translate(' + (t.x - 40) + ',0)');
+  document.getElementById('bandiera').setAttribute('opacity', passoMura >= tappeMura.length - 1 ? '1' : '0');
+  document.getElementById('bandiera').setAttribute('transform', 'translate(' + (t.x - 40) + ',0)');
+  document.getElementById('muraTesto').innerHTML = t.txt;
+  document.getElementById('btnAvanza').disabled = passoMura >= tappeMura.length - 1;
+  document.getElementById('btnAvanza').textContent = passoMura >= tappeMura.length - 1 ? 'Non si passa' : 'Avanza';
+}
+
+function avanzaMura() {
+  if (passoMura < tappeMura.length - 1) { passoMura++; disegnaMura(); }
+}
+
+function resetMura() { passoMura = 0; disegnaMura(); }
+
+disegnaMura();
+
+/* ── APPLET 05 · QUANDO È CADUTO ── */
+var date = [
+  { perc: 45, lab: 'Molto, ma come disastro',
+    txt: "Nel 406 Vandali, Alani e Svevi passano il Reno: è l'evento che l'Occidente non riassorbirà mai, perché non sono razziatori ma popoli che cercano terra. I contemporanei lo registrano come una catastrofe militare enorme, non come la fine dell'impero: Roma reagisce, negozia, insedia i nuovi arrivati come federati. Per Peter Heather è però la causa vera — «the external factor ... was the prime mover behind western-imperial collapse»." },
+  { perc: 80, lab: 'Enormemente',
+    txt: "Il sacco di Alarico è lo shock che percorre tutto il Mediterraneo: da Betlemme Girolamo scrive nell'<em>Epistola</em> 127 che «capitur Urbs, quae totum cepit orbem», è presa la città che aveva preso il mondo intero, e Agostino comincia il <em>De civitate Dei</em> per rispondere a chi ne dava la colpa al cristianesimo. Nessuna data è più sentita come «la fine» dai contemporanei. Solo che l'impero non finisce: il titolo imperiale d'Occidente continua per altri sessantasei anni." },
+  { perc: 30, lab: 'Poco sul momento',
+    txt: "Il 439 è la data che conta sul piano materiale, non su quello emotivo: con Cartagine l'Occidente perde la provincia che pagava e sfamava. Cinque anni dopo lo Stato lo scrive nelle sue leggi, ammettendo di non avere entrate sufficienti per le necessità militari. Nessun cronista, però, ne parla come della fine di un impero: Marcellino la liquida in una riga sul mese di ottobre." },
+  { perc: 55, lab: 'Molto, come umiliazione',
+    txt: "Genserico entra a Roma su invito — nelle lettere di Eudossia, vedova di Valentiniano, secondo Marcellino — spoglia la città di ogni cosa e si porta via Eudossia e due figlie. È un secondo sacco, più sistematico del primo, e in quello stesso anno si susseguono tre imperatori. Ma il titolo imperiale continua, e continuerà per altri ventun anni." },
+  { perc: 15, lab: 'Quasi nulla',
+    txt: "Il senato manda a Zenone le insegne imperiali con il messaggio che «un solo monarca bastava a governare il mondo»; Odoacre si fa patrizio e governa l'Italia riconoscendo Zenone, chiamandosi re degli Eruli e non re d'Italia; Giulio Nepote è vivo in Dalmazia e lo resta fino al 480; i consoli continuano a essere nominati. Nel 476 nessuno a Roma o a Costantinopoli scrive che un impero è finito: il 476 è «as one convenient marker for the end ... used since Gibbon»." },
+  { perc: 20, lab: 'Poco, ma è più coerente',
+    txt: "Il 9 maggio 480, ucciso Giulio Nepote in Dalmazia, muore l'ultimo imperatore d'Occidente legittimamente riconosciuto dall'Oriente, e Zenone può dichiararsi unico imperatore. Sul piano giuridico è la data più pulita, ed è per questo che diversi studiosi la preferiscono. Henri Pirenne andava oltre: si rifiutava di far coincidere la fine dell'impero d'Occidente con la fine della carica imperiale in Italia." }
+];
+
+function mostraData(i) {
+  var btns = document.querySelectorAll('.date-btn');
+  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
+  document.getElementById('percBar').style.width = date[i].perc + '%';
+  document.getElementById('percVal').textContent = date[i].lab;
+  document.getElementById('dateTesto').innerHTML = date[i].txt;
+}
+
+mostraData(4);
+</script>
+</body>
+</html>
