@@ -1,4 +1,4 @@
-# Style guide — La volpe grigia
+# Style guide — La Clessidra
 
 > Documento interno. Non va online, non va linkato da nessuna pagina pubblica.
 
@@ -104,11 +104,17 @@ File da mantenere nel repo:
 
 **Home page (`index.html`):** lista di tutte le pillole in ordine cronologico inverso (la più recente in cima), un unico flusso senza sezioni per categoria. Ogni voce mostra: domanda, risposta in 2 righe, categoria (tag colorato), data, tempo di lettura, link al file.
 
+**Ricerca e filtri in home:** la home ha una barra di ricerca e filtri per tematica e per autore, generati in automatico dalle card. Ogni card deve quindi avere gli attributi `data-categoria` (uguale al testo del tag, senza `#`) e `data-autore` (nome dell'autore che firma, vuoto se non firmata). Il filtro per autore compare da solo quando almeno una card ha `data-autore` compilato. Non ci sono sezioni per tematica: un'eventuale divisione futura sarà per tipo di contenuto (articoli, applet, libri).
+
+**Firma:** ogni nuova voce di `articoli.json` ha anche il campo `"autore"`. La pagina `redazione.html` elenca gli autori (fittizi, dichiarati tali): quando nasce un autore, aggiungi la sua scheda `.autore` lì.
+
+**Link alla home:** in ogni pillola il link in alto è `← La Clessidra` (classe `.home-link`).
+
 **Checklist prima di fare commit di una nuova pillola:**
 - Almeno 3 applet (idealmente 4), tutte di tipo diverso e pensate su misura per l'argomento — nessuna sarebbe intercambiabile con un'altra pillola
 - Il testo ha 5-8 paragrafi brevi, ognuno con almeno un fatto/nome/data/citazione concreta, mai riempitivo
 - La sezione "Fonti dei dati" è presente, compilata, con autore/titolo/anno puntuali — se manca un dato reale, non pubblicare l'applet corrispondente
-- `index.html` aggiornato con la nuova card in cima e contatore pillole incrementato
-- `articoli.json` aggiornato con la nuova voce
+- `index.html` aggiornato con la nuova card in cima (con `data-categoria` e `data-autore`) e contatore pillole incrementato
+- `articoli.json` aggiornato con la nuova voce, campo `autore` compreso
 - Nome file coerente con la naming convention e non duplicato
 - Coerenza stilistica verificata con `lingua-al-verde-origine.html` (classi CSS di base riusate, stesso impianto visivo)
