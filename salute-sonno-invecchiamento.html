@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché con l'età dormiamo meno e peggio?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,10 +12,10 @@
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #8e44ad;
-    --accent-light: #f2e7f8;
-    --accent-mid: #a569bd;
-    --muted: #7f8c8d;
+    --accent: #6b2d6f;
+    --accent-light: #eae2eb;
+    --accent-mid: #976c9a;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
@@ -26,7 +26,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -42,7 +42,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -55,7 +55,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -106,7 +106,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -119,7 +119,7 @@
   .btn-eta {
     flex: 1;
     min-width: 96px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
@@ -141,7 +141,7 @@
   .hyp-dettaglio strong { color: var(--accent); }
   .hyp-stat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
   .hyp-stat div { background: #faf8f4; border: 1px solid var(--border); border-radius: 4px; padding: 8px 6px; text-align: center; }
-  .hyp-stat b { display: block; font-family: 'Playfair Display', serif; font-size: 19px; color: var(--accent); line-height: 1.2; }
+  .hyp-stat b { display: block; font-family: 'Newsreader', serif; font-size: 19px; color: var(--accent); line-height: 1.2; }
   .hyp-stat span { font-size: 11px; color: var(--muted); line-height: 1.25; display: block; margin-top: 3px; }
 
   /* ── APPLET 2 · GRAFICO ── */
@@ -153,18 +153,18 @@
   .orb-svg { display: block; width: 100%; height: auto; background: #faf8f4; border-radius: 6px; }
   .orb-dati div { border-bottom: 1px dashed var(--border); padding: 7px 0; font-size: 13px; color: var(--muted); }
   .orb-dati div:last-child { border-bottom: none; }
-  .orb-dati b { display: block; font-family: 'Playfair Display', serif; font-size: 17px; color: var(--accent); }
+  .orb-dati b { display: block; font-family: 'Newsreader', serif; font-size: 17px; color: var(--accent); }
   .orb-legenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 12px; }
   .orb-legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .orb-legenda .l-sonno::before { background: #6c3483; }
-  .orb-legenda .l-mel::before { background: #a569bd; }
+  .orb-legenda .l-mel::before { background: #976c9a; }
   .orb-legenda .l-luce::before { background: #f0c419; }
 
   /* ── APPLET 4 · DUE LETTURE ── */
   .deb-lista { display: grid; gap: 8px; margin-bottom: 18px; }
   .deb-btn {
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 14px;
     font-weight: 600;
     color: var(--muted);
@@ -179,17 +179,17 @@
   .deb-fatto { font-size: 14.5px; line-height: 1.6; background: #faf8f4; border: 1px solid var(--border); border-radius: 4px; padding: 12px 14px; margin-bottom: 12px; }
   .deb-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .deb-col { border-radius: 4px; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; }
-  .deb-col h5 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .deb-col h5 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
   .deb-a { background: #f4f6f6; border-left: 3px solid var(--muted); }
   .deb-a h5 { color: var(--muted); }
   .deb-b { background: var(--accent-light); border-left: 3px solid var(--accent); }
   .deb-b h5 { color: var(--accent); }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -208,13 +208,15 @@
     .deb-colonne { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Salute</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Salute</div>
     <h1>Perché con l'età dormiamo meno e peggio?</h1>
     <div class="risposta-box">
       <p>Perché invecchiano due cose diverse: il cervello che <em>fabbrica</em> il sonno profondo e l'orologio che decide <em>quando</em> dormire. Il sonno a onde lente crolla prestissimo — dal 18,9% della notte tra i 16 e i 25 anni al 3,4% già tra i 36 e i 50 — mentre solo dopo i 50 si aggiungono 28 minuti di veglia notturna per ogni decennio. Il bisogno di dormire, con ogni probabilità, resta: è la capacità di produrre sonno che si consuma.</p>
@@ -352,10 +354,10 @@
 <script>
 /* ══════════ APPLET 01 · IPNOGRAMMI ══════════ */
 var STADI = {
-  W:   { nome: 'Veglia',             y: 0, col: '#c0392b' },
-  REM: { nome: 'Sonno REM',          y: 1, col: '#a569bd' },
+  W:   { nome: 'Veglia',             y: 0, col: '#9b2226' },
+  REM: { nome: 'Sonno REM',          y: 1, col: '#976c9a' },
   N1:  { nome: 'Stadio 1 (torpore)', y: 2, col: '#aeb6bf' },
-  N2:  { nome: 'Stadio 2 (leggero)', y: 3, col: '#7f8c8d' },
+  N2:  { nome: 'Stadio 2 (leggero)', y: 3, col: '#575d66' },
   N3:  { nome: 'Sonno profondo',     y: 4, col: '#6c3483' }
 };
 
@@ -394,7 +396,7 @@ function disegnaNotte(i) {
   for (k = 0; k < chiavi.length; k++) {
     var y = Y0 + STADI[chiavi[k]].y * RIGA;
     html += '<line x1="' + X0 + '" y1="' + y + '" x2="' + X1 + '" y2="' + y + '" stroke="#e8e4de" stroke-width="1"></line>';
-    html += '<text x="' + (X0 - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7f8c8d">' + STADI[chiavi[k]].nome + '</text>';
+    html += '<text x="' + (X0 - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-family="sans-serif" font-size="11" fill="#575d66">' + STADI[chiavi[k]].nome + '</text>';
   }
 
   var cum = 0;
@@ -416,9 +418,9 @@ function disegnaNotte(i) {
   for (k = 0; k <= ore; k++) {
     var xt = X0 + Math.min(k * 60, tot) * scala;
     html += '<line x1="' + xt.toFixed(1) + '" y1="' + (Y0 + 4 * RIGA + 10) + '" x2="' + xt.toFixed(1) + '" y2="' + (Y0 + 4 * RIGA + 16) + '" stroke="#c9c4bc" stroke-width="1"></line>';
-    html += '<text x="' + xt.toFixed(1) + '" y="' + (Y0 + 4 * RIGA + 30) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#7f8c8d">' + oraDa(n.inizio + Math.min(k * 60, tot)) + '</text>';
+    html += '<text x="' + xt.toFixed(1) + '" y="' + (Y0 + 4 * RIGA + 30) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#575d66">' + oraDa(n.inizio + Math.min(k * 60, tot)) + '</text>';
   }
-  html += '<text x="' + X0 + '" y="14" font-family="sans-serif" font-size="11.5" fill="#8e44ad">' + n.eta + ' — a letto dalle ' + oraDa(n.inizio) + ' alle ' + oraDa(n.inizio + tot) + '</text>';
+  html += '<text x="' + X0 + '" y="14" font-family="sans-serif" font-size="11.5" fill="#6b2d6f">' + n.eta + ' — a letto dalle ' + oraDa(n.inizio) + ' alle ' + oraDa(n.inizio + tot) + '</text>';
 
   svg.innerHTML = html;
 
@@ -486,7 +488,7 @@ function mostraMetrica(i) {
       datasets: [{
         label: m.lab,
         data: m.dati,
-        backgroundColor: ['#8e44ad', '#c9a8db'],
+        backgroundColor: ['#6b2d6f', '#c9a8db'],
         borderRadius: 3,
         barPercentage: 0.55
       }]
@@ -499,9 +501,9 @@ function mostraMetrica(i) {
         title: { display: true, text: m.lab, color: '#1c1c2e', font: { size: 13, weight: '600' } }
       },
       scales: {
-        y: { title: { display: true, text: m.asse, color: '#7f8c8d', font: { size: 11 } },
-             grid: { color: '#efece6' }, ticks: { color: '#7f8c8d', font: { size: 11 } } },
-        x: { grid: { display: false }, ticks: { color: '#7f8c8d', font: { size: 11.5 } } }
+        y: { title: { display: true, text: m.asse, color: '#575d66', font: { size: 11 } },
+             grid: { color: '#efece6' }, ticks: { color: '#575d66', font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { color: '#575d66', font: { size: 11.5 } } }
       }
     }
   });
@@ -542,27 +544,27 @@ function mostraOrologio(i) {
   var etichette = [[0, '24'], [360, '06'], [720, '12'], [1080, '18']];
   for (k = 0; k < etichette.length; k++) {
     var pe = puntoOrb(cx, cy, 124, etichette[k][0]);
-    h += '<text x="' + pe[0].toFixed(1) + '" y="' + (pe[1] + 4).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#7f8c8d">' + etichette[k][1] + '</text>';
+    h += '<text x="' + pe[0].toFixed(1) + '" y="' + (pe[1] + 4).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#575d66">' + etichette[k][1] + '</text>';
   }
 
-  h += arcoOrb(cx, cy, 108, d.mel[0], d.mel[1], '#a569bd', 14);
+  h += arcoOrb(cx, cy, 108, d.mel[0], d.mel[1], '#976c9a', 14);
   h += arcoOrb(cx, cy, 86, d.sonno[0], d.sonno[1], '#6c3483', 18);
 
   var pp = puntoOrb(cx, cy, 108, d.picco);
-  h += '<circle cx="' + pp[0].toFixed(1) + '" cy="' + pp[1].toFixed(1) + '" r="6" fill="#fff" stroke="#8e44ad" stroke-width="3"></circle>';
+  h += '<circle cx="' + pp[0].toFixed(1) + '" cy="' + pp[1].toFixed(1) + '" r="6" fill="#fff" stroke="#6b2d6f" stroke-width="3"></circle>';
   var pt = puntoOrb(cx, cy, 132, d.picco);
-  h += '<text x="' + pt[0].toFixed(1) + '" y="' + (pt[1] + 4).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#8e44ad">picco</text>';
+  h += '<text x="' + pt[0].toFixed(1) + '" y="' + (pt[1] + 4).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#6b2d6f">picco</text>';
 
   var ps = puntoOrb(cx, cy, 86, d.sonno[1]);
-  h += '<circle cx="' + ps[0].toFixed(1) + '" cy="' + ps[1].toFixed(1) + '" r="5" fill="#c0392b"></circle>';
+  h += '<circle cx="' + ps[0].toFixed(1) + '" cy="' + ps[1].toFixed(1) + '" r="5" fill="#9b2226"></circle>';
   var pst = puntoOrb(cx, cy, 62, d.sonno[1]);
-  h += '<text x="' + pst[0].toFixed(1) + '" y="' + (pst[1] + 4).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#c0392b">sveglia</text>';
+  h += '<text x="' + pst[0].toFixed(1) + '" y="' + (pst[1] + 4).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#9b2226">sveglia</text>';
 
   h += arcoOrb(cx, cy, 128, 8 * 60, 18 * 60, '#f7e9b0', 9);
   h += arcoOrb(cx, cy, 128, 8 * 60, 8 * 60 + Math.round(600 * d.luce / 100), '#f0c419', 9);
 
   h += '<text x="170" y="166" text-anchor="middle" font-family="Georgia, serif" font-size="21" fill="#1c1c2e">' + d.eta + '</text>';
-  h += '<text x="170" y="188" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#7f8c8d">luce utile alla retina: ' + d.luceLab + '</text>';
+  h += '<text x="170" y="188" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#575d66">luce utile alla retina: ' + d.luceLab + '</text>';
 
   document.getElementById('orbSvg').innerHTML = h;
 

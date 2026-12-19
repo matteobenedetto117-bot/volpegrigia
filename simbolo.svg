@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" aria-label="La Clessidra">
+  <title>La Clessidra</title>
+  <defs><clipPath id="vetro-s"><path d="M22 12 C22 42 45 58 47 70 C45 82 22 98 22 128 H78 C78 98 55 82 53 70 C55 58 78 42 78 12 Z"/></clipPath></defs>
+  <g fill="#16161a">
+    <rect x="6" y="2" width="88" height="10" rx="1.5"/>
+    <rect x="6" y="128" width="88" height="10" rx="1.5"/>
+    <rect x="10" y="12" width="5" height="116"/>
+    <rect x="85" y="12" width="5" height="116"/>
+  </g>
+  <g fill="#a8741a" clip-path="url(#vetro-s)">
+    <rect x="0" y="46" width="100" height="26"/>
+    <path d="M10 128 C26 112 42 104 50 102 C58 104 74 112 90 128 Z"/>
+  </g>
+  <rect x="49.2" y="70" width="1.6" height="33" fill="#a8741a"/>
+  <path d="M22 12 C22 42 45 58 47 70 C45 82 22 98 22 128 H78 C78 98 55 82 53 70 C55 58 78 42 78 12 Z" fill="none" stroke="#16161a" stroke-width="3.2" stroke-linejoin="round"/>
+</svg>

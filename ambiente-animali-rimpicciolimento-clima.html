@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché alcune specie animali si stanno rimpicciolendo per il cambiamento climatico?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #27ae60;
-    --accent-light: #e4f4ea;
-    --accent-mid: #2ecc71;
-    --muted: #7f8c8d;
+    --accent: #3f6b2f;
+    --accent-light: #e4eae2;
+    --accent-mid: #79976d;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -118,7 +118,7 @@
   .cass-tag {
     flex: 1;
     min-width: 62px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -138,9 +138,9 @@
   .cass-misure { display: grid; gap: 8px; align-content: start; }
   .cass-misura { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
   .cass-misura-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .cass-misura-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .cass-misura-val { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; }
   .cass-misura-delta { font-size: 11.5px; font-weight: 600; color: var(--accent); }
-  .cass-misura-delta.su { color: #2980b9; }
+  .cass-misura-delta.su { color: #1f4e79; }
 
   .cass-nota { font-size: 13.5px; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px 14px; margin-top: 14px; line-height: 1.55; }
 
@@ -148,7 +148,7 @@
   .mec-lista { display: grid; gap: 8px; margin-bottom: 18px; }
   .mec-btn {
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 14px;
     font-weight: 600;
     color: var(--muted);
@@ -164,10 +164,10 @@
   .mec-bilancia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .mec-piatto { border-radius: 5px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; }
   .mec-pro { background: var(--accent-light); border-left: 3px solid var(--accent); }
-  .mec-contro { background: #fdeeea; border-left: 3px solid #c0392b; }
+  .mec-contro { background: #fdeeea; border-left: 3px solid #9b2226; }
   .mec-piatto-lab { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
   .mec-pro .mec-piatto-lab { color: var(--accent); }
-  .mec-contro .mec-piatto-lab { color: #c0392b; }
+  .mec-contro .mec-piatto-lab { color: #9b2226; }
 
   .mec-verdetto { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 12px; }
   .mec-verdetto-badge { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 3px; }
@@ -179,7 +179,7 @@
   .ris-btn {
     flex: 1;
     min-width: 72px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
@@ -206,7 +206,7 @@
     gap: 12px;
     align-items: center;
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     background: #f3f1ec;
     border: 1.5px solid var(--border);
     border-radius: 4px;
@@ -215,16 +215,16 @@
     transition: all 0.15s;
   }
   .chi-anello.attivo { background: var(--accent-light); border-color: var(--accent); }
-  .chi-cifra { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 900; color: var(--muted); line-height: 1; text-align: right; }
+  .chi-cifra { font-family: 'Newsreader', serif; font-size: 23px; font-weight: 900; color: var(--muted); line-height: 1; text-align: right; }
   .chi-anello.attivo .chi-cifra { color: var(--accent); }
   .chi-lab { font-size: 13.5px; font-weight: 600; color: var(--text); }
   .chi-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-top: 14px; font-size: 14px; line-height: 1.6; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -243,13 +243,15 @@
     .chi-anello { grid-template-columns: 60px 1fr; gap: 9px; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Ambiente</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Ambiente</div>
     <h1>Perché alcune specie animali si stanno rimpicciolendo per il cambiamento climatico?</h1>
     <div class="risposta-box">
       <p>Perché un corpo piccolo smaltisce calore meglio — ma questa è solo una delle spiegazioni, e forse non la principale. Nei 70.716 uccelli raccolti a Chicago da un unico misuratore fra il 1978 e il 2016 la zampa si è accorciata del 2,4% e l'ala si è allungata dell'1,3%; in acqua il rimpicciolimento corre dieci volte più veloce che sulla terraferma. Però un esperimento del 2025 sulle quaglie mostra che la forma «ottimizzata» quasi non aiuta a disperdere calore: in molti casi gli animali non si stanno adattando, stanno semplicemente crescendo peggio.</p>
@@ -282,10 +284,10 @@
             <line id="zampa1" x1="132" y1="114" x2="132" y2="148" stroke="#8a7047" stroke-width="3.4"></line>
             <line id="zampa2" x1="152" y1="114" x2="152" y2="148" stroke="#8a7047" stroke-width="3.4"></line>
           </g>
-          <line id="calibroSu" x1="104" y1="114" x2="104" y2="114" stroke="#27ae60" stroke-width="2"></line>
-          <line id="calibroGiu" x1="104" y1="148" x2="104" y2="148" stroke="#27ae60" stroke-width="2"></line>
-          <line id="calibroAsta" x1="104" y1="114" x2="104" y2="148" stroke="#27ae60" stroke-width="1.2" stroke-dasharray="3 3"></line>
-          <text id="calibroTxt" x="98" y="134" text-anchor="end" font-family="sans-serif" font-size="10" fill="#27ae60">tarso</text>
+          <line id="calibroSu" x1="104" y1="114" x2="104" y2="114" stroke="#3f6b2f" stroke-width="2"></line>
+          <line id="calibroGiu" x1="104" y1="148" x2="104" y2="148" stroke="#3f6b2f" stroke-width="2"></line>
+          <line id="calibroAsta" x1="104" y1="114" x2="104" y2="148" stroke="#3f6b2f" stroke-width="1.2" stroke-dasharray="3 3"></line>
+          <text id="calibroTxt" x="98" y="134" text-anchor="end" font-family="sans-serif" font-size="10" fill="#3f6b2f">tarso</text>
           <text id="cassEtic" x="20" y="24" font-family="sans-serif" font-size="11" fill="#9b8f7c">cassetto FMNH — Chicago</text>
         </svg>
       </div>
@@ -381,13 +383,13 @@
           <circle cx="48" cy="36" r="2.4" fill="#2c3e50"></circle>
         </g>
         <text x="272" y="42" font-family="sans-serif" font-size="10" fill="#8fa3ad">100%</text>
-        <text x="12" y="70" font-family="sans-serif" font-size="10" fill="#27ae60">dopo il 2010</text>
+        <text x="12" y="70" font-family="sans-serif" font-size="10" fill="#3f6b2f">dopo il 2010</text>
         <g>
-          <path d="M24 86 Q 94 70 214 86 Q 94 100 24 86 Z" fill="#27ae60"></path>
-          <polygon points="214,86 238,75 238,97" fill="#27ae60"></polygon>
+          <path d="M24 86 Q 94 70 214 86 Q 94 100 24 86 Z" fill="#3f6b2f"></path>
+          <polygon points="214,86 238,75 238,97" fill="#3f6b2f"></polygon>
           <circle cx="46" cy="84" r="2.3" fill="#1c3b28"></circle>
         </g>
-        <text x="272" y="90" font-family="sans-serif" font-size="10" fill="#27ae60">−8,0%</text>
+        <text x="272" y="90" font-family="sans-serif" font-size="10" fill="#3f6b2f">−8,0%</text>
       </svg>
     </div>
     <div class="chi-catena" id="chiCatena"></div>
@@ -565,8 +567,8 @@ function disegnaRis() {
   var dati = {
     labels: etichette(gradoAttivo),
     datasets: [
-      { label: 'Specie acquatiche', data: acqua, borderColor: '#2980b9', backgroundColor: 'rgba(41,128,185,0.10)', borderWidth: 2.5, tension: 0.25, pointRadius: 4, fill: true },
-      { label: 'Specie terrestri', data: terra, borderColor: '#27ae60', backgroundColor: 'rgba(39,174,96,0.10)', borderWidth: 2.5, tension: 0.25, pointRadius: 4, fill: true }
+      { label: 'Specie acquatiche', data: acqua, borderColor: '#1f4e79', backgroundColor: 'rgba(41,128,185,0.10)', borderWidth: 2.5, tension: 0.25, pointRadius: 4, fill: true },
+      { label: 'Specie terrestri', data: terra, borderColor: '#3f6b2f', backgroundColor: 'rgba(39,174,96,0.10)', borderWidth: 2.5, tension: 0.25, pointRadius: 4, fill: true }
     ]
   };
   if (risChart) { risChart.data = dati; risChart.update(); }
@@ -577,7 +579,7 @@ function disegnaRis() {
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { font: { family: "'Source Sans 3', sans-serif", size: 12 }, boxWidth: 14 } },
+          legend: { labels: { font: { family: "'IBM Plex Sans', sans-serif", size: 12 }, boxWidth: 14 } },
           tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + it(c.parsed.y, 1) + '% della taglia iniziale'; } } }
         },
         scales: {

@@ -1,0 +1,104 @@
+/* ==========================================================
+   La Clessidra — stile comune degli articoli.
+   Si carica dopo lo <style> interno di ogni pagina e ne
+   sovrascrive l'impianto grafico (carta, tipografia, riquadri).
+   ========================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #17171b;
+  --muted: #5f5f66;
+  --border: #d8d6d0;
+  --card-bg: #f5f4f0;
+  --max: 680px;
+  --carta-scura: #f5f4f0;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'IBM Plex Sans', Arial, sans-serif;
+}
+
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; }
+
+.container { max-width: var(--max); padding-left: 22px; padding-right: 22px; }
+
+/* ── Testatina con il logo ── */
+.home-link {
+  display: flex !important; align-items: center; justify-content: center;
+  width: 100%; padding: 4px 0 14px !important; margin: 0 0 6px !important;
+  border-bottom: 3px double var(--text);
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+.site-name { display: inline-flex !important; align-items: center; }
+.mini-logo { height: 30px; width: auto; display: block; }
+.home-link:hover .mini-logo, .site-name:hover .mini-logo { opacity: 0.75; }
+nav:has(.mini-logo) { border-bottom: 3px double var(--text) !important; align-items: center !important; gap: 12px; }
+nav:has(.mini-logo) > span { white-space: nowrap; }
+
+/* ── Occhiello e titolo ── */
+header, .pill-header { border-bottom: 1px solid var(--text); padding-top: 28px; }
+.tag, .pill-tag, .domanda-label {
+  display: block; border: none !important; padding: 0 !important; background: none !important;
+  font-family: var(--serif) !important; font-variant: small-caps; text-transform: lowercase !important;
+  font-size: 17px !important; font-weight: 600 !important; letter-spacing: 0.06em !important;
+  color: var(--accent) !important; margin-bottom: 10px !important; border-radius: 0 !important;
+}
+h1, .pill-title {
+  font-family: var(--serif) !important; font-weight: 600 !important;
+  font-size: clamp(30px, 6.2vw, 46px) !important; line-height: 1.08 !important;
+  letter-spacing: -0.015em; font-variation-settings: "opsz" 72;
+}
+h2, h3 { font-family: var(--serif); }
+
+/* ── Sommario (la risposta breve) ── */
+.risposta-box, .pill-answer, .risposta {
+  background: none !important; color: var(--text) !important;
+  border: none !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 0 0 18px !important; border-left: 3px solid var(--accent) !important;
+}
+.risposta-box::before {
+  content: "In breve" !important; font-family: var(--serif); font-variant: small-caps; text-transform: lowercase !important;
+  font-size: 15px !important; letter-spacing: 0.06em !important; color: var(--accent); opacity: 1 !important; font-weight: 600 !important;
+}
+.risposta-box p, .pill-answer p, .risposta p, .pill-answer, .risposta {
+  font-family: var(--serif) !important; font-size: 20px !important; line-height: 1.5 !important;
+  font-weight: 400 !important; color: var(--text) !important;
+}
+.meta, .reading-time, .read-time { font-family: var(--sans); font-size: 12.5px !important; color: var(--muted) !important; letter-spacing: 0.02em; }
+
+/* ── Corpo del testo ── */
+.testo p, .text-block p, .corpo p, .text-block, .corpo {
+  font-family: var(--serif) !important; font-size: 19px !important; line-height: 1.68 !important; color: var(--text) !important;
+}
+.testo p + p { margin-top: 0.9em; }
+
+/* ── Riquadri interattivi ── */
+.applet, .applet-tempo {
+  background: var(--carta-scura) !important; border: none !important; border-radius: 0 !important;
+  border-top: 3px solid var(--accent) !important; box-shadow: none !important;
+  padding: 24px 22px 18px !important;
+}
+.applet-numero { font-family: var(--serif); font-variant: small-caps; text-transform: lowercase !important; font-size: 15px !important; letter-spacing: 0.05em !important; }
+.applet-titolo, .applet-title {
+  font-family: var(--serif) !important; font-weight: 600 !important; font-size: 23px !important; line-height: 1.2 !important; color: var(--text) !important;
+}
+.applet-istruzione, .applet-hint { font-family: var(--sans); font-style: normal !important; font-size: 13.5px !important; color: var(--muted) !important; }
+.applet-fonte, .applet-caption, .fonte-mini { font-family: var(--sans); font-size: 12px !important; color: var(--muted) !important; border-top-color: var(--border) !important; }
+.applet button { border-radius: 2px; font-family: var(--sans); }
+
+/* ── Chiusura e fonti ── */
+.frase-finale, .takeaway {
+  border: none !important; border-top: 1px solid var(--text) !important; border-bottom: 1px solid var(--text) !important;
+  background: none !important; border-radius: 0 !important; text-align: center; padding: 26px 8px !important;
+}
+.frase-finale p, .takeaway p, .takeaway { font-family: var(--serif) !important; font-size: 22px !important; font-style: italic; line-height: 1.45 !important; color: var(--text) !important; }
+.frase-finale::after, .takeaway::after {
+  content: ""; display: block; width: 14px; height: 20px; margin: 16px auto 0;
+  background: url("simbolo.svg") center / contain no-repeat;
+}
+.fonti h3, .footer-title {
+  font-family: var(--serif) !important; font-variant: small-caps; text-transform: lowercase !important;
+  font-size: 17px !important; letter-spacing: 0.05em !important; color: var(--text) !important;
+}
+.fonti li { font-size: 13.5px !important; color: var(--muted) !important; }
+.fonti li::before { color: var(--muted) !important; }
+.fonti a, .footer a { color: var(--text) !important; text-decoration-color: var(--border); text-underline-offset: 2px; }
+.fonti a:hover { text-decoration-color: var(--text); }

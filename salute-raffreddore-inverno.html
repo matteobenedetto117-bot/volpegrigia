@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Se il freddo non causa il raffreddore, perché ci si ammala di più d'inverno?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,10 +12,10 @@
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #8e44ad;
-    --accent-light: #f3e8f8;
-    --accent-mid: #a569bd;
-    --muted: #7f8c8d;
+    --accent: #6b2d6f;
+    --accent-light: #eae2eb;
+    --accent-mid: #976c9a;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
@@ -26,7 +26,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -42,7 +42,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -55,7 +55,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -106,7 +106,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -119,7 +119,7 @@
   .naso-btn {
     flex: 1;
     min-width: 74px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -135,14 +135,14 @@
   .naso-svg { display: block; width: 100%; height: auto; }
   .naso-numeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
   .naso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 10px 8px; text-align: center; }
-  .naso-cella .val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.1; display: block; }
+  .naso-cella .val { font-family: 'Newsreader', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.1; display: block; }
   .naso-cella .lab { font-size: 11.5px; color: var(--muted); line-height: 1.3; display: block; margin-top: 4px; }
 
   /* ── APPLET 2 · SALISBURY ── */
   .exp-lista { display: grid; gap: 8px; margin-bottom: 18px; }
   .exp-btn {
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 14px;
     font-weight: 600;
     color: var(--muted);
@@ -156,9 +156,9 @@
   .exp-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
   .exp-esito { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .exp-badge { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; color: #fff; white-space: nowrap; }
-  .exp-badge.no { background: #7f8c8d; }
-  .exp-badge.si { background: #8e44ad; }
-  .exp-badge.forse { background: #a569bd; }
+  .exp-badge.no { background: #575d66; }
+  .exp-badge.si { background: #6b2d6f; }
+  .exp-badge.forse { background: #976c9a; }
   .exp-quando { font-size: 13px; color: var(--muted); }
 
   /* ── APPLET 3 · STANZA RISCALDATA ── */
@@ -178,10 +178,10 @@
   .curva-numeri { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -200,13 +200,15 @@
     .stanza-riga label, .curva-riga label { min-width: 100%; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Salute</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Salute</div>
     <h1>Se il freddo non causa il raffreddore, perché ci si ammala di più d'inverno?</h1>
     <div class="risposta-box">
       <p>Perché il freddo non fabbrica il virus, ma smonta le difese proprio dove il virus entra: bastano 15 minuti a 4,4 °C per far scendere di circa 5 °C la temperatura dentro il naso, e lì la nube di vescicole che intercetta i virus cala del 42%, mentre la replicazione virale raddoppia. Ci si mettono poi l'aria secca delle case riscaldate, che tiene gli aerosol sospesi molto più a lungo, e i mesi passati al chiuso con le stesse persone.</p>
@@ -265,7 +267,7 @@
         <g id="cellule"></g>
         <g id="vescicole"></g>
         <g id="virioni"></g>
-        <text x="150" y="30" font-family="sans-serif" font-size="11" fill="#8e44ad" text-anchor="middle">aria inspirata</text>
+        <text x="150" y="30" font-family="sans-serif" font-size="11" fill="#6b2d6f" text-anchor="middle">aria inspirata</text>
         <text x="170" y="196" font-family="sans-serif" font-size="10.5" fill="#9b8aa3" text-anchor="middle">epitelio nasale — le cellule da proteggere</text>
       </svg>
     </div>
@@ -428,7 +430,7 @@ function disegnaNaso(i) {
     var vx = 42 + ((k * 37) % 252);
     var vy = 84 + ((k * 23) % 66);
     var r = 2.6 + ((k % 3) * 0.7);
-    hv += '<circle cx="' + vx + '" cy="' + vy + '" r="' + r + '" fill="#8e44ad" opacity="0.55">';
+    hv += '<circle cx="' + vx + '" cy="' + vy + '" r="' + r + '" fill="#6b2d6f" opacity="0.55">';
     hv += '<animate attributeName="cy" values="' + vy + ';' + (vy - 7) + ';' + vy + '" dur="' + (2.4 + (k % 5) * 0.4) + 's" repeatCount="indefinite"/>';
     hv += '</circle>';
   }
@@ -440,8 +442,8 @@ function disegnaNaso(i) {
     var px = 56 + j * 26;
     var bloccato = j >= passati;
     var py = bloccato ? 100 : 154;
-    hvir += '<g><circle cx="' + px + '" cy="' + py + '" r="4.6" fill="' + (bloccato ? '#b9a7c4' : '#c0392b') + '"></circle>';
-    hvir += '<circle cx="' + px + '" cy="' + py + '" r="6.6" fill="none" stroke="' + (bloccato ? '#b9a7c4' : '#c0392b') + '" stroke-width="1" stroke-dasharray="2 2"></circle></g>';
+    hvir += '<g><circle cx="' + px + '" cy="' + py + '" r="4.6" fill="' + (bloccato ? '#b9a7c4' : '#9b2226') + '"></circle>';
+    hvir += '<circle cx="' + px + '" cy="' + py + '" r="6.6" fill="none" stroke="' + (bloccato ? '#b9a7c4' : '#9b2226') + '" stroke-width="1" stroke-dasharray="2 2"></circle></g>';
   }
   document.getElementById('virioni').innerHTML = hvir;
 
@@ -530,7 +532,7 @@ function animaStanza() {
   ctx.fillStyle = '#b9a7c4';
   ctx.beginPath(); ctx.arc(50, 100, 15, 0, Math.PI * 2); ctx.fill();
   ctx.fillRect(38, 118, 24, 108);
-  ctx.fillStyle = '#7f8c8d';
+  ctx.fillStyle = '#575d66';
   ctx.font = '12px sans-serif';
   ctx.fillText('espira', 30, 250);
   ctx.fillText('pavimento', 500, 250);
@@ -633,7 +635,7 @@ function aggiornaCurva() {
         labels: etichette,
         datasets: [
           { label: 'Senza vacanze', data: datiBase, borderColor: '#b9a7c4', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.3, fill: false },
-          { label: 'Con la chiusura delle scuole', data: datiCon, borderColor: '#8e44ad', borderWidth: 2.5, pointRadius: 0, tension: 0.3, fill: false }
+          { label: 'Con la chiusura delle scuole', data: datiCon, borderColor: '#6b2d6f', borderWidth: 2.5, pointRadius: 0, tension: 0.3, fill: false }
         ]
       },
       options: {
@@ -641,12 +643,12 @@ function aggiornaCurva() {
         maintainAspectRatio: false,
         interaction: { intersect: false, mode: 'index' },
         plugins: {
-          legend: { labels: { font: { family: 'Source Sans 3', size: 12 }, boxWidth: 22, color: '#1c1c2e' } },
+          legend: { labels: { font: { family: 'IBM Plex Sans', size: 12 }, boxWidth: 22, color: '#1c1c2e' } },
           tooltip: { callbacks: { title: function (c) { return 'Giorno ' + c[0].label; }, label: function (c) { return c.dataset.label + ': ' + c.parsed.y.toFixed(0) + ' infetti su 100.000'; } } }
         },
         scales: {
-          x: { title: { display: true, text: 'giorni dall\'inizio della stagione', font: { family: 'Source Sans 3', size: 11 }, color: '#7f8c8d' }, ticks: { maxTicksLimit: 9, font: { size: 11 }, color: '#7f8c8d' }, grid: { display: false } },
-          y: { title: { display: true, text: 'infetti su 100.000', font: { family: 'Source Sans 3', size: 11 }, color: '#7f8c8d' }, ticks: { font: { size: 11 }, color: '#7f8c8d' }, grid: { color: '#f0ece6' } }
+          x: { title: { display: true, text: 'giorni dall\'inizio della stagione', font: { family: 'IBM Plex Sans', size: 11 }, color: '#575d66' }, ticks: { maxTicksLimit: 9, font: { size: 11 }, color: '#575d66' }, grid: { display: false } },
+          y: { title: { display: true, text: 'infetti su 100.000', font: { family: 'IBM Plex Sans', size: 11 }, color: '#575d66' }, ticks: { font: { size: 11 }, color: '#575d66' }, grid: { color: '#f0ece6' } }
         }
       }
     });

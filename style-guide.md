@@ -49,9 +49,11 @@ Sono il cuore di ogni pillola. Ogni pillola ne ha **almeno 3, idealmente 4**, di
 
 ## Stile visivo
 
-- **Sfondo**: `#fdfcf9` — **testo**: `#1c1c2e` — molto spazio bianco
-- **Font**: Playfair Display per titoli, Source Sans 3 per corpo testo, da Google Fonts
-- **Layout**: max-width 640px, centrato, responsive mobile-first
+- **Sfondo**: `#ffffff` (riquadri `#f5f4f0`) — **testo**: `#17171b` — impianto da quotidiano: filetti sottili, doppio filetto sotto la testata, niente angoli arrotondati né box colorati pieni
+- **Font**: Newsreader (serif) per titoli, sommario e corpo del testo; IBM Plex Sans per interfaccia delle applet, didascalie e dati. Da Google Fonts
+- **Foglio comune**: ogni pagina carica `clessidra.css` subito prima di `</head>` (dopo il proprio `<style>`), più la favicon `simbolo.svg`. È quel foglio a dare l'aspetto della testata: non duplicarne le regole nella pagina
+- **Logo**: `logo.svg` (marchio con scritta) e `simbolo.svg` (solo la clessidra). In cima a ogni articolo il link alla home è `<a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>`
+- **Layout**: max-width 680px negli articoli, centrato, responsive mobile-first
 - **Densità**: tanto spazio bianco tra i blocchi — ogni applet respira
 - Riusa sempre le stesse classi CSS di base delle pillole esistenti (`.tag`, `.risposta-box`, `.meta`, `.testo`, `.applet`, `.applet-header`, `.applet-titolo`, `.applet-istruzione`, `.applet-fonte`, `.frase-finale`, `.fonti`, `.home-link`) per coerenza strutturale — copia il blocco `<style>` da `lingua-al-verde-origine.html` come base e aggiungi solo le classi nuove che ti servono per l'applet specifica (es. `.asta-scena`, `.ipo-lista`, `.tl-track`: nomi descrittivi del contenuto, non rinominare le classi strutturali di base che già esistono).
 
@@ -61,16 +63,16 @@ Riusa sempre lo stesso colore per la stessa categoria. Se una pillola introduce 
 
 | Categoria | Colore |
 |---|---|
-| Scienze | `#16a085` |
-| Economia | `#2980b9` |
-| Ambiente | `#27ae60` |
-| Civica/Società | `#c0392b` |
-| Storia | `#c0392b` |
-| Salute | `#8e44ad` |
-| Lingua | `#d35400` |
-| Demografia | `#7f8c8d` |
-| Neuroscienze | `#9b59b6` |
-| Fisica | `#f39c12` |
+| Scienze | `#0f6b66` |
+| Economia | `#1f4e79` |
+| Ambiente | `#3f6b2f` |
+| Civica/Società | `#9b2226` |
+| Storia | `#9b2226` |
+| Salute | `#6b2d6f` |
+| Lingua | `#b04a17` |
+| Demografia | `#575d66` |
+| Neuroscienze | `#46408c` |
+| Fisica | `#a8741a` |
 
 ## Cosa NON fare
 
@@ -108,13 +110,13 @@ File da mantenere nel repo:
 
 **Firma:** ogni nuova voce di `articoli.json` ha anche il campo `"autore"`. La pagina `redazione.html` elenca gli autori (fittizi, dichiarati tali): quando nasce un autore, aggiungi la sua scheda `.autore` lì.
 
-**Link alla home:** in ogni pillola il link in alto è `← La Clessidra` (classe `.home-link`).
+**Link alla home:** in ogni pillola il link in alto è il logo (vedi Stile visivo).
 
 **Checklist prima di fare commit di una nuova pillola:**
 - Almeno 3 applet (idealmente 4), tutte di tipo diverso e pensate su misura per l'argomento — nessuna sarebbe intercambiabile con un'altra pillola
 - Il testo ha 5-8 paragrafi brevi, ognuno con almeno un fatto/nome/data/citazione concreta, mai riempitivo
 - La sezione "Fonti dei dati" è presente, compilata, con autore/titolo/anno puntuali — se manca un dato reale, non pubblicare l'applet corrispondente
-- `index.html` aggiornato con la nuova card in cima (con `data-categoria` e `data-autore`) e contatore pillole incrementato
+- `index.html` aggiornato con la nuova card in cima (con `data-categoria` e `data-autore`, tag senza `#` colorato con `style="color:…"`) e contatore articoli incrementato
 - `articoli.json` aggiornato con la nuova voce, campo `autore` compreso
 - Nome file coerente con la naming convention e non duplicato
 - Coerenza stilistica verificata con `lingua-al-verde-origine.html` (classi CSS di base riusate, stesso impianto visivo)

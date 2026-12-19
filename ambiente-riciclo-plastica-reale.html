@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quanta della plastica che ricicliamo viene davvero riciclata?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #27ae60;
-    --accent-light: #e4f4ea;
-    --accent-mid: #2ecc71;
-    --muted: #7f8c8d;
+    --accent: #3f6b2f;
+    --accent-light: #e4eae2;
+    --accent-mid: #79976d;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -116,7 +116,7 @@
   /* ── APPLET 1 · LINEA DI SELEZIONE ── */
   .sel-scelte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 16px; }
   .sel-btn {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 12.5px;
     font-weight: 600;
     line-height: 1.25;
@@ -133,28 +133,28 @@
   .sel-svg { display: block; width: 100%; height: auto; }
   .sel-avvia {
     width: 100%;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13.5px; font-weight: 600;
     background: var(--accent); border: 1.5px solid var(--accent); color: #fff;
     border-radius: 4px; padding: 11px; cursor: pointer; margin-bottom: 14px;
   }
   .sel-avvia:disabled { opacity: 0.45; cursor: default; }
   .sel-esito { font-size: 14.5px; line-height: 1.6; }
-  .sel-esito strong { display: block; font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 4px; }
+  .sel-esito strong { display: block; font-family: 'Newsreader', serif; font-size: 17px; margin-bottom: 4px; }
 
   /* ── APPLET 2 · PUNTO DI CALCOLO ── */
   .pc-tubo { position: relative; margin: 6px 0 18px; }
   .pc-svg { display: block; width: 100%; height: auto; }
   .pc-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
   .pc-btn {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11.5px; font-weight: 600; line-height: 1.25;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 8px 4px; cursor: pointer; transition: all 0.15s;
   }
   .pc-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .pc-numerone { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900; color: var(--accent); line-height: 1; text-align: center; margin-bottom: 2px; }
+  .pc-numerone { font-family: 'Newsreader', serif; font-size: 52px; font-weight: 900; color: var(--accent); line-height: 1; text-align: center; margin-bottom: 2px; }
   .pc-etichetta { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
   /* ── APPLET 3 · CODICI RESINA ── */
@@ -162,17 +162,17 @@
   .rc-cella { background: none; border: none; padding: 0; cursor: pointer; }
   .rc-cella svg { display: block; width: 100%; height: auto; }
   .rc-tri { fill: none; stroke: #b9b3a8; stroke-width: 4; }
-  .rc-num { font-family: 'Source Sans 3', sans-serif; font-size: 20px; font-weight: 600; fill: #b9b3a8; text-anchor: middle; }
+  .rc-num { font-family: 'IBM Plex Sans', sans-serif; font-size: 20px; font-weight: 600; fill: #b9b3a8; text-anchor: middle; }
   .rc-cella.attivo .rc-tri { stroke: var(--accent); }
   .rc-cella.attivo .rc-num { fill: var(--accent); }
   .rc-sigla { display: block; text-align: center; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; margin-top: 2px; }
   .rc-cella.attivo .rc-sigla { color: var(--accent); }
   .rc-verdetto { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; margin-bottom: 8px; color: #fff; }
-  .rc-nome { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .rc-nome { font-family: 'Newsreader', serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
 
   /* ── APPLET 4 · LINEA DEL TEMPO ── */
   .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo { flex: 1 0 auto; min-width: 78px; background: none; border: none; cursor: pointer; font-family: 'Source Sans 3', sans-serif; padding: 0; position: relative; }
+  .tl-nodo { flex: 1 0 auto; min-width: 78px; background: none; border: none; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; padding: 0; position: relative; }
   .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
   .tl-nodo:last-child::after { display: none; }
   .tl-punto { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2.5px solid var(--border); margin: 8px auto 8px; position: relative; z-index: 1; transition: all 0.15s; }
@@ -180,7 +180,7 @@
   .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
   .tl-dettaglio { background: #f7faf8; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
@@ -188,14 +188,14 @@
   .cal-regioni { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
   .cal-reg {
     flex: 1; min-width: 80px;
-    font-family: 'Source Sans 3', sans-serif; font-size: 12.5px; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 12.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 8px 6px; cursor: pointer; transition: all 0.15s;
   }
   .cal-reg.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
   .cal-slider-riga { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
   .cal-slider-riga input[type=range] { flex: 1; accent-color: var(--accent); }
-  .cal-kg { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--accent); min-width: 92px; text-align: right; }
+  .cal-kg { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 900; color: var(--accent); min-width: 92px; text-align: right; }
   .cal-barra { display: flex; height: 34px; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
   .cal-seg { display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600; color: #fff; transition: width 0.35s ease; overflow: hidden; white-space: nowrap; }
   .cal-legenda { display: grid; gap: 7px; }
@@ -205,10 +205,10 @@
   .cal-voce span { color: var(--muted); font-size: 13.5px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -227,13 +227,15 @@
     .cal-reg { min-width: 44%; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Ambiente</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Ambiente</div>
     <h1>Quanta della plastica che ricicliamo viene davvero riciclata?</h1>
     <div class="risposta-box">
       <p>Molto meno di quanto suggerisca il bidone. Nel mondo, secondo l'OCSE, torna a essere materia il 9% della plastica che buttiamo. In Italia il dato ufficiale sugli imballaggi sfiora il 50%, ma è la cifra migliore di una scala che dipende da dove metti il metro: nel 2024 sono state raccolte oltre 1,5 milioni di tonnellate e ne sono state riciclate 931.096 — il resto, in gran parte «plasmix», è finito bruciato nei forni dei cementifici.</p>
@@ -263,16 +265,16 @@
         <rect x="176" y="28" width="6" height="30" fill="#6b7a72"></rect>
         <rect x="218" y="28" width="6" height="30" fill="#6b7a72"></rect>
         <text x="200" y="15" font-family="sans-serif" font-size="9" fill="#6b7a72" text-anchor="middle">lettore NIR</text>
-        <path id="raggio" d="M182 58 L218 58 L212 96 L188 96 Z" fill="#27ae60" opacity="0"></path>
+        <path id="raggio" d="M182 58 L218 58 L212 96 L188 96 Z" fill="#3f6b2f" opacity="0"></path>
         <!-- soffio d'aria -->
         <g id="soffio" opacity="0">
-          <path d="M196 120 L200 108 L204 120 Z" fill="#27ae60"></path>
-          <path d="M196 134 L200 122 L204 134 Z" fill="#27ae60" opacity="0.5"></path>
+          <path d="M196 120 L200 108 L204 120 Z" fill="#3f6b2f"></path>
+          <path d="M196 134 L200 122 L204 134 Z" fill="#3f6b2f" opacity="0.5"></path>
         </g>
         <!-- balla riciclo (in alto a destra) -->
-        <rect x="316" y="34" width="70" height="46" rx="4" fill="#e4f4ea" stroke="#27ae60" stroke-width="1.5"></rect>
-        <text x="351" y="55" font-family="sans-serif" font-size="9.5" fill="#27ae60" text-anchor="middle">balla</text>
-        <text x="351" y="67" font-family="sans-serif" font-size="9.5" fill="#27ae60" text-anchor="middle">da riciclare</text>
+        <rect x="316" y="34" width="70" height="46" rx="4" fill="#e4f4ea" stroke="#3f6b2f" stroke-width="1.5"></rect>
+        <text x="351" y="55" font-family="sans-serif" font-size="9.5" fill="#3f6b2f" text-anchor="middle">balla</text>
+        <text x="351" y="67" font-family="sans-serif" font-size="9.5" fill="#3f6b2f" text-anchor="middle">da riciclare</text>
         <!-- scivolo plasmix (in basso a destra) -->
         <rect x="316" y="122" width="70" height="52" rx="4" fill="#f7e9e2" stroke="#b0553a" stroke-width="1.5"></rect>
         <text x="351" y="142" font-family="sans-serif" font-size="9.5" fill="#b0553a" text-anchor="middle">plasmix</text>
@@ -310,12 +312,12 @@
     <div class="pc-tubo">
       <svg class="pc-svg" viewBox="0 0 400 76" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="34" width="372" height="20" rx="10" fill="#eceae4"></rect>
-        <rect id="pcRiempi" x="14" y="34" width="372" height="20" rx="10" fill="#27ae60" opacity="0.28"></rect>
+        <rect id="pcRiempi" x="14" y="34" width="372" height="20" rx="10" fill="#3f6b2f" opacity="0.28"></rect>
         <g id="pcTacche"></g>
         <g id="pcMetro" transform="translate(386,0)">
-          <line x1="0" y1="18" x2="0" y2="70" stroke="#27ae60" stroke-width="2.5"></line>
-          <polygon points="-6,18 6,18 0,28" fill="#27ae60"></polygon>
-          <circle cx="0" cy="70" r="3.5" fill="#27ae60"></circle>
+          <line x1="0" y1="18" x2="0" y2="70" stroke="#3f6b2f" stroke-width="2.5"></line>
+          <polygon points="-6,18 6,18 0,28" fill="#3f6b2f"></polygon>
+          <circle cx="0" cy="70" r="3.5" fill="#3f6b2f"></circle>
         </g>
       </svg>
     </div>
@@ -381,7 +383,7 @@
       <div class="cal-kg" id="calKg">26,0 kg</div>
     </div>
     <div class="cal-barra">
-      <div class="cal-seg" id="segRic" style="background:#27ae60;"></div>
+      <div class="cal-seg" id="segRic" style="background:#3f6b2f;"></div>
       <div class="cal-seg" id="segCem" style="background:#b0553a;"></div>
       <div class="cal-seg" id="segTer" style="background:#d3a04a;"></div>
     </div>
@@ -462,7 +464,7 @@ function scegliOggetto(i) {
   document.getElementById('oggetto').setAttribute('transform', 'translate(30,' + (96 - o.h / 2) + ')');
   document.getElementById('raggio').setAttribute('opacity', 0);
   document.getElementById('soffio').setAttribute('opacity', 0);
-  document.getElementById('selEsito').innerHTML = '<span style="color:#7f8c8d">Premi «Avvia il nastro» per far passare l\'oggetto sotto il lettore.</span>';
+  document.getElementById('selEsito').innerHTML = '<span style="color:#575d66">Premi «Avvia il nastro» per far passare l\'oggetto sotto il lettore.</span>';
   document.getElementById('selAvvia').disabled = false;
 }
 
@@ -472,7 +474,7 @@ function avviaNastro() {
   var yBase = 96 - o.h / 2;
   var t0 = performance.now(), DUR = 3200;
   document.getElementById('selAvvia').disabled = true;
-  document.getElementById('selEsito').innerHTML = '<span style="color:#7f8c8d">Il nastro corre…</span>';
+  document.getElementById('selEsito').innerHTML = '<span style="color:#575d66">Il nastro corre…</span>';
   function passo(ts) {
     var t = Math.min((ts - t0) / DUR, 1);
     var x, y;
@@ -549,9 +551,9 @@ function mostraPunto(i) {
 
 /* ── APPLET 03 · CODICI RESINA ── */
 var codici = [
-  { n: 1, sigla: 'PET', nome: 'Polietilene tereftalato', col: '#27ae60', verd: 'Filiera reale',
+  { n: 1, sigla: 'PET', nome: 'Polietilene tereftalato', col: '#3f6b2f', verd: 'Filiera reale',
     txt: "Bottiglie di acqua e bibite, vaschette trasparenti. È la plastica più riciclata al mondo e l'unica con un mercato che paga bene le balle incolori. Anche qui, però, il cerchio non si chiude: in Europa solo il 31% delle scaglie ricavate dalle bottiglie torna a essere bottiglia." },
-  { n: 2, sigla: 'HDPE', nome: 'Polietilene ad alta densità', col: '#27ae60', verd: 'Filiera reale',
+  { n: 2, sigla: 'HDPE', nome: 'Polietilene ad alta densità', col: '#3f6b2f', verd: 'Filiera reale',
     txt: "Flaconi di detersivo e shampoo, taniche, tappi. Polimero unico, parete spessa, facile da leggere e da lavare: insieme al PET è il secondo dei due soli flussi italiani con impianti che se lo contendono." },
   { n: 3, sigla: 'PVC', nome: 'Cloruro di polivinile', col: '#b0553a', verd: 'Quasi nessuno sbocco',
     txt: "Tubi, infissi, blister dei farmaci. Contiene cloro: se finisce per errore in un lotto di PET, durante l'estrusione libera acido cloridrico e manda fuori specifica l'intera partita. Per questo negli impianti è cercato per essere <em>eliminato</em>, non per essere recuperato." },
@@ -673,7 +675,7 @@ function aggiornaCalc(kg, regIdx) {
   document.getElementById('segTer').textContent = '5%';
   var grammi = Math.round(kg * QUOTE.dis * 1000);
   document.getElementById('calLegenda').innerHTML =
-    voce('#27ae60', fmt(kg * QUOTE.ric) + ' kg', 'tornano materia: nuovi flaconi, fibre tessili, reggette, tubi') +
+    voce('#3f6b2f', fmt(kg * QUOTE.ric) + ' kg', 'tornano materia: nuovi flaconi, fibre tessili, reggette, tubi') +
     voce('#b0553a', fmt(kg * QUOTE.cem) + ' kg', 'bruciati nei forni dei cementifici al posto del carbone — poco più della metà in impianti fuori dall\'Italia') +
     voce('#d3a04a', fmt(kg * QUOTE.ter) + ' kg', 'bruciati nei termovalorizzatori, con recupero di energia elettrica e calore') +
     voce('#b9b3a8', grammi + ' g', 'in discarica: lo 0,06% degli scarti, il dato di cui la filiera va giustamente fiera');

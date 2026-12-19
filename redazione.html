@@ -4,34 +4,44 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>La redazione — La Clessidra</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --bg: #fdfcf9; --text: #1c1c2e; --muted: #888; --border: #e8e4dc; --max: 640px; }
-    body { background: var(--bg); color: var(--text); font-family: 'Source Sans 3', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.7; }
+    body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.7; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
     .home-link { display: inline-flex; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 2.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
     .home-link:hover { color: var(--text); }
     .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
-    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.6rem; }
+    h1 { font-family: 'Newsreader', serif; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.6rem; }
     p { margin-bottom: 1.1rem; max-width: 560px; }
     .nota { border-left: 3px solid var(--text); padding: 0.9rem 1.1rem; background: #fff; margin: 2rem 0; font-size: 0.95rem; }
     .autori { border-top: 1px solid var(--border); margin-top: 2.5rem; }
     .autore { padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
-    .autore-nome { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; }
+    .autore-nome { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 700; }
     .autore-ambito { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0.2rem 0 0.5rem; }
     .vuoto { padding: 2rem 0; color: var(--muted); font-style: italic; font-size: 0.95rem; }
     footer { max-width: var(--max); margin: 0 auto; padding: 1.5rem 1.5rem 3rem; font-size: 0.75rem; color: #bbb; border-top: 1px solid var(--border); }
   </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+<style>
+  h1 { margin-top: 26px; }
+  .eyebrow { font-family: var(--serif); font-variant: small-caps; text-transform: lowercase; font-size: 17px; letter-spacing: 0.06em; color: var(--muted); margin-top: 26px; }
+  .eyebrow + h1 { margin-top: 0; }
+  .wrap p { font-family: var(--serif); font-size: 19px; }
+  .nota { background: var(--carta-scura); border-left: 3px solid var(--text); }
+  .nota { font-family: var(--serif); font-size: 18px; }
+  .vuoto { font-family: var(--serif); }
+  footer { border-top: 3px double var(--text); }
+</style>
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html" class="home-link">← La Clessidra</a>
+  <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
   <div class="eyebrow">Chi scrive</div>
   <h1>La redazione</h1>
-  <p>La Clessidra racconta storia, scienza e cultura una domanda alla volta. Ogni pezzo è firmato da un autore della redazione, e ognuno ha il suo ambito di competenza e la sua voce.</p>
+  <p>La Clessidra si occupa di storia, scienza e cultura. Ogni pezzo è firmato da un autore della redazione, e ognuno ha il suo ambito di competenza e la sua voce.</p>
   <div class="nota">Gli autori della Clessidra sono personaggi di fantasia. I fatti che raccontano invece sono veri: ogni articolo riporta in fondo le fonti, con titolo e link.</div>
 
   <!-- AUTORI: una scheda .autore per ogni autore, in ordine di arrivo in redazione -->

@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché un aereo consuma più carburante nei primi minuti di decollo che in ore di crociera?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #f39c12;
-    --accent-light: #fdf1dc;
-    --accent-mid: #e67e22;
-    --muted: #7f8c8d;
+    --accent: #a8741a;
+    --accent-light: #f3ecdf;
+    --accent-mid: #c29e5f;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent-mid); text-decoration: none; }
@@ -118,7 +118,7 @@
   .volo-btn {
     flex: 1;
     min-width: 130px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -138,7 +138,7 @@
   .volo-quadri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .volo-q { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 9px 8px; text-align: center; }
   .volo-q-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-  .volo-q-val { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.25; }
+  .volo-q-val { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.25; }
   .volo-q-sub { font-size: 11px; color: var(--muted); }
 
   .volo-registro {
@@ -160,7 +160,7 @@
   .lto-tab {
     flex: 1;
     min-width: 100px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -190,9 +190,9 @@
   .mot-quadri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .mot-q { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 9px 8px; text-align: center; }
   .mot-q-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
-  .mot-q-val { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.3; }
+  .mot-q-val { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.3; }
   .mot-tacche { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .mot-tacca { flex: 1; min-width: 88px; font-family: 'Source Sans 3', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border); border-radius: 4px; padding: 7px 6px; cursor: pointer; }
+  .mot-tacca { flex: 1; min-width: 88px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border); border-radius: 4px; padding: 7px 6px; cursor: pointer; }
   .mot-tacca.attivo { background: var(--accent-mid); border-color: var(--accent-mid); color: #fff; }
 
   /* ── APPLET 4 · BUDGET ENERGETICO ── */
@@ -202,7 +202,7 @@
   .bud-btn {
     display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px; font-weight: 600;
     color: var(--muted);
     background: #f3f1ec;
@@ -216,10 +216,10 @@
   .bud-btn em { font-style: normal; font-weight: 700; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -238,13 +238,15 @@
     .volo-q-val, .mot-q-val { font-size: 18px; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Fisica</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Fisica</div>
     <h1>Perché un aereo consuma più carburante nei primi minuti di decollo che in ore di crociera?</h1>
     <div class="risposta-box">
       <p>Non è vero — ma quasi. Al <em>ritmo</em> sì: sotto i 950 metri di quota un A320 beve 2,1 kg di cherosene al secondo, in crociera 0,65, tre volte meno. Al <em>totale</em> no, e non c'è partita: la corsa di decollo dura 42 secondi e brucia 88 kg, cioè quanto due minuti e un quarto di crociera. È la salita fino a quota, non il decollo, a costare davvero: due tonnellate.</p>
@@ -280,17 +282,17 @@
         <line x1="0" y1="122" x2="420" y2="122" stroke="#c9b79a" stroke-width="2"></line>
         <rect x="14" y="118" width="96" height="4" fill="#8d8577"></rect>
         <text x="14" y="136" font-family="sans-serif" font-size="8.5" fill="#a9a296">pista</text>
-        <path id="traccia" d="M 20 120 L 20 120" fill="none" stroke="#e67e22" stroke-width="1.6" stroke-linecap="round" opacity="0.85"></path>
+        <path id="traccia" d="M 20 120 L 20 120" fill="none" stroke="#c8805d" stroke-width="1.6" stroke-linecap="round" opacity="0.85"></path>
         <g id="aereo" transform="translate(20,120)">
           <g id="aereoRot">
             <path d="M -9 0 L 7 0 L 11 -1.5 L 7 -3 L -6 -3 Z" fill="#1c1c2e"></path>
             <path d="M -3 -2 L 2 -9 L 4 -9 L 1 -2 Z" fill="#1c1c2e"></path>
             <path d="M -8 -2 L -6 -7 L -4.5 -7 L -5 -2 Z" fill="#1c1c2e"></path>
-            <circle cx="-1" cy="1.5" r="1.6" fill="#e67e22"></circle>
+            <circle cx="-1" cy="1.5" r="1.6" fill="#c8805d"></circle>
           </g>
         </g>
         <g id="fase">
-          <text x="416" y="14" text-anchor="end" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e67e22" id="faseTxt">fermo ai blocchi</text>
+          <text x="416" y="14" text-anchor="end" font-family="sans-serif" font-size="10" font-weight="bold" fill="#c8805d" id="faseTxt">fermo ai blocchi</text>
         </g>
       </svg>
     </div>
@@ -363,7 +365,7 @@
       <text x="150" y="106" font-family="sans-serif" font-size="9" fill="#a9a296">CFM56-5B4</text>
       <text x="410" y="18" text-anchor="end" font-family="sans-serif" font-size="9" fill="#a9a296">getto in uscita — 400 m/s, sempre</text>
       <g id="frecceOut"></g>
-      <text x="410" y="106" text-anchor="end" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#e67e22" id="motSpreco">tutto sprecato nella scia</text>
+      <text x="410" y="106" text-anchor="end" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#c8805d" id="motSpreco">tutto sprecato nella scia</text>
     </svg>
     <input class="mot-slider" id="motSlider" type="range" min="0" max="90" value="0" step="1" oninput="aggiornaMotore(this.value)">
     <div class="mot-vel">Velocità dell'aereo: <strong id="motV">0</strong> m/s <span id="motNodi">(0 nodi)</span></div>
@@ -411,7 +413,7 @@
         <rect x="26" y="16" width="44" height="176" rx="5" fill="#efe8db" stroke="#d9d2c3" stroke-width="1.5"></rect>
         <rect id="budQuota" x="26" y="16" width="44" height="15" fill="#f7c873"></rect>
         <rect id="budVel" x="26" y="31" width="44" height="4" fill="#f0a93c"></rect>
-        <rect id="budAttrito" x="26" y="35" width="44" height="26" fill="#e67e22"></rect>
+        <rect id="budAttrito" x="26" y="35" width="44" height="26" fill="#c8805d"></rect>
         <rect id="budMotore" x="26" y="61" width="44" height="131" fill="#b9b2a2"></rect>
         <rect id="budEvid" x="24" y="14" width="48" height="0" fill="none" stroke="#1c1c2e" stroke-width="2.5" rx="3"></rect>
         <text x="48" y="206" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#a9a296">88 GJ</text>
@@ -623,8 +625,8 @@ function aggiornaMotore(v) {
     var y = 46 + i * 18;
     gin.innerHTML += '<line x1="' + (140 - lin) + '" y1="' + y + '" x2="140" y2="' + y + '" stroke="#8d8577" stroke-width="2.5" stroke-linecap="round"></line>' +
       '<path d="M 140 ' + y + ' l -5 -3.5 l 0 7 Z" fill="#8d8577"></path>';
-    gout.innerHTML += '<line x1="248" y1="' + y + '" x2="' + (248 + 74) + '" y2="' + y + '" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"></line>' +
-      '<path d="M ' + (248 + 79) + ' ' + y + ' l -5 -3.5 l 0 7 Z" fill="#e67e22"></path>';
+    gout.innerHTML += '<line x1="248" y1="' + y + '" x2="' + (248 + 74) + '" y2="' + y + '" stroke="#c8805d" stroke-width="2.5" stroke-linecap="round"></line>' +
+      '<path d="M ' + (248 + 79) + ' ' + y + ' l -5 -3.5 l 0 7 Z" fill="#c8805d"></path>';
   }
   document.getElementById('motSpreco').textContent = v === 0 ? 'tutto sprecato nella scia' :
     Math.round((1 - eta) * 100) + '% sprecato nella scia';

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quale sarà la popolazione mondiale nei prossimi 100 anni?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,15 +12,15 @@
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #7f8c8d;
-    --accent-light: #edefef;
-    --accent-mid: #95a5a6;
-    --muted: #7f8c8d;
+    --accent: #575d66;
+    --accent-light: #e7e8ea;
+    --accent-mid: #898e94;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
-    --su: #c0392b;
-    --giu: #2980b9;
+    --su: #9b2226;
+    --giu: #1f4e79;
   }
 
   html { scroll-behavior: smooth; }
@@ -28,7 +28,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -44,7 +44,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -57,7 +57,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -108,7 +108,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -120,7 +120,7 @@
   .cnt-griglia { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   .cnt-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 12px 10px; text-align: center; }
   .cnt-etichetta { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .cnt-numero { font-family: 'Playfair Display', serif; font-size: clamp(22px, 6vw, 30px); font-weight: 700; line-height: 1.1; }
+  .cnt-numero { font-family: 'Newsreader', serif; font-size: clamp(22px, 6vw, 30px); font-weight: 700; line-height: 1.1; }
   .cnt-nascite .cnt-numero { color: var(--su); }
   .cnt-morti .cnt-numero { color: var(--giu); }
   .cnt-saldo .cnt-numero { color: var(--text); }
@@ -133,7 +133,7 @@
   .pir-controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .pir-btn {
     flex: 1; min-width: 132px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
@@ -143,7 +143,7 @@
   .pir-azioni { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .pir-azione {
     flex: 1; min-width: 132px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px; font-weight: 600;
     color: #fff; background: var(--text);
     border: 1.5px solid var(--text); border-radius: 4px;
@@ -154,7 +154,7 @@
   .pir-scena { display: grid; grid-template-columns: 1fr 152px; gap: 14px; align-items: start; }
   .pir-svg { display: block; width: 100%; height: auto; background: #faf8f4; border-radius: 6px; }
   .pir-pannello { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 12px 13px; }
-  .pir-anno { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 2px; }
+  .pir-anno { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 2px; }
   .pir-tot { font-size: 20px; font-weight: 600; color: var(--text); }
   .pir-delta { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
   .pir-legenda { font-size: 11.5px; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 8px; }
@@ -165,7 +165,7 @@
   .tr-wrap { display: flex; gap: 7px; margin-bottom: 18px; flex-wrap: wrap; }
   .tr-btn {
     flex: 1; min-width: 92px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
@@ -173,13 +173,13 @@
   }
   .tr-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
   .tr-svg { display: block; width: 100%; height: auto; background: #faf8f4; border-radius: 6px; margin-bottom: 14px; }
-  .tr-titolo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .tr-titolo { font-family: 'Newsreader', serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
 
   /* ── APPLET 4 · SCENARI ── */
   .sc-wrap { display: flex; gap: 7px; margin-bottom: 16px; flex-wrap: wrap; }
   .sc-btn {
     flex: 1; min-width: 108px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 12.5px; font-weight: 600;
     background: #f3f1ec; color: var(--muted);
     border: 1.5px solid var(--border); border-left-width: 5px;
@@ -194,7 +194,7 @@
   .tl-nodo {
     flex: 1 0 auto; min-width: 84px;
     background: none; border: none; cursor: pointer;
-    font-family: 'Source Sans 3', sans-serif; padding: 0; position: relative;
+    font-family: 'IBM Plex Sans', sans-serif; padding: 0; position: relative;
   }
   .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
   .tl-nodo:last-child::after { display: none; }
@@ -207,15 +207,15 @@
   .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
   .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -235,13 +235,15 @@
     .cnt-cella { padding: 10px 4px; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Demografia</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Demografia</div>
     <h1>Quale sarà la popolazione mondiale nei prossimi 100 anni?</h1>
     <div class="risposta-box">
       <p>Secondo l'ONU cresceremo dagli 8,2 miliardi del 2024 fino a un massimo di circa 10,3 miliardi a metà degli anni Ottanta di questo secolo, per poi iniziare a calare: 10,2 miliardi nel 2100. È la prima volta che l'ONU dà per probabile — all'80% — che il picco arrivi entro il secolo.</p>
@@ -278,10 +280,10 @@
     </div>
     <svg class="cnt-bilancia" id="cntBilancia" viewBox="0 0 400 74" xmlns="http://www.w3.org/2000/svg">
       <rect x="0" y="0" width="400" height="74" fill="#faf8f4"></rect>
-      <text x="12" y="17" font-family="sans-serif" font-size="10" fill="#7f8c8d">NASCITE IN UN ANNO · 132 MILIONI</text>
-      <rect x="12" y="22" width="376" height="12" rx="2" fill="#c0392b"></rect>
-      <text x="12" y="52" font-family="sans-serif" font-size="10" fill="#7f8c8d">MORTI IN UN ANNO · 63 MILIONI</text>
-      <rect x="12" y="57" width="179" height="12" rx="2" fill="#2980b9"></rect>
+      <text x="12" y="17" font-family="sans-serif" font-size="10" fill="#575d66">NASCITE IN UN ANNO · 132 MILIONI</text>
+      <rect x="12" y="22" width="376" height="12" rx="2" fill="#9b2226"></rect>
+      <text x="12" y="52" font-family="sans-serif" font-size="10" fill="#575d66">MORTI IN UN ANNO · 63 MILIONI</text>
+      <rect x="12" y="57" width="179" height="12" rx="2" fill="#1f4e79"></rect>
     </svg>
     <div class="cnt-nota">In un anno il mondo guadagna circa <strong>69 milioni</strong> di persone: quanto la popolazione della Francia, ogni dodici mesi.</div>
     <div class="applet-fonte">
@@ -315,8 +317,8 @@
         <div class="pir-tot" id="pirTot">8,00 mld</div>
         <div class="pir-delta" id="pirDelta">punto di partenza</div>
         <div class="pir-legenda">
-          <div><i style="background:#7f8c8d"></i>fuori dall'età fertile</div>
-          <div><i style="background:#c0392b"></i>15-49 anni: è questa fascia che genera le nascite</div>
+          <div><i style="background:#575d66"></i>fuori dall'età fertile</div>
+          <div><i style="background:#9b2226"></i>15-49 anni: è questa fascia che genera le nascite</div>
         </div>
       </div>
     </div>
@@ -365,10 +367,10 @@
       <div class="applet-istruzione">Accendi e spegni le curve: sono tutte previsioni serie e recenti, e nel 2100 non vanno d'accordo su oltre due miliardi di persone.</div>
     </div>
     <div class="sc-wrap">
-      <button class="sc-btn" id="scBtn0" style="border-left-color:#7f8c8d" onclick="toggleScenario(0)">ONU 2019</button>
-      <button class="sc-btn" id="scBtn1" style="border-left-color:#95a5a6" onclick="toggleScenario(1)">ONU 2022</button>
-      <button class="sc-btn" id="scBtn2" style="border-left-color:#c0392b" onclick="toggleScenario(2)">ONU 2024</button>
-      <button class="sc-btn" id="scBtn3" style="border-left-color:#2980b9" onclick="toggleScenario(3)">Lancet 2020</button>
+      <button class="sc-btn" id="scBtn0" style="border-left-color:#575d66" onclick="toggleScenario(0)">ONU 2019</button>
+      <button class="sc-btn" id="scBtn1" style="border-left-color:#898e94" onclick="toggleScenario(1)">ONU 2022</button>
+      <button class="sc-btn" id="scBtn2" style="border-left-color:#9b2226" onclick="toggleScenario(2)">ONU 2024</button>
+      <button class="sc-btn" id="scBtn3" style="border-left-color:#1f4e79" onclick="toggleScenario(3)">Lancet 2020</button>
     </div>
     <div class="sc-canvas-wrap"><canvas id="scChart"></canvas></div>
     <div class="sc-divario" id="scDivario"></div>
@@ -467,11 +469,11 @@ function disegnaPiramide() {
     var meta = Math.max(coorti[i] / 2 * scala, 0.5);
     var y = H - 16 - (i + 1) * alt;
     var fertile = (i >= 3 && i <= 9);
-    var col = fertile ? '#c0392b' : '#7f8c8d';
+    var col = fertile ? '#9b2226' : '#575d66';
     out += '<rect x="' + (cx - meta) + '" y="' + y + '" width="' + (meta * 2) + '" height="' + (alt - 2.5) + '" rx="1" fill="' + col + '" opacity="' + (fertile ? 0.85 : 0.6) + '"></rect>';
     if (i % 2 === 0) out += '<text x="' + cx + '" y="' + (y + alt - 5) + '" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#fdfcf9">' + ETICHETTE[i] + '</text>';
   }
-  out += '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7f8c8d">larghezza = persone in quella fascia d\'età</text>';
+  out += '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#575d66">larghezza = persone in quella fascia d\'età</text>';
   svg.innerHTML = out;
 }
 
@@ -576,15 +578,15 @@ function mostraTraiettoria(i) {
   s += '<line x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '" stroke="#e8e4de" stroke-width="1"></line>';
   var d = '';
   for (var j = 0; j < p.length; j++) d += (j ? ' L ' : 'M ') + X(p[j][0]).toFixed(1) + ' ' + Y(p[j][1]).toFixed(1);
-  s += '<path d="' + d + '" fill="none" stroke="#7f8c8d" stroke-width="2.5" stroke-linejoin="round"></path>';
+  s += '<path d="' + d + '" fill="none" stroke="#575d66" stroke-width="2.5" stroke-linejoin="round"></path>';
   for (var j2 = 0; j2 < p.length; j2++) {
     var isP = (j2 === t.picco);
-    s += '<circle cx="' + X(p[j2][0]).toFixed(1) + '" cy="' + Y(p[j2][1]).toFixed(1) + '" r="' + (isP ? 6 : 4) + '" fill="' + (isP ? '#c0392b' : '#fdfcf9') + '" stroke="' + (isP ? '#c0392b' : '#7f8c8d') + '" stroke-width="2"></circle>';
+    s += '<circle cx="' + X(p[j2][0]).toFixed(1) + '" cy="' + Y(p[j2][1]).toFixed(1) + '" r="' + (isP ? 6 : 4) + '" fill="' + (isP ? '#9b2226' : '#fdfcf9') + '" stroke="' + (isP ? '#9b2226' : '#575d66') + '" stroke-width="2"></circle>';
     var dy = (j2 === 0) ? -13 : -13;
-    s += '<text x="' + X(p[j2][0]).toFixed(1) + '" y="' + (Y(p[j2][1]) + dy).toFixed(1) + '" text-anchor="' + (j2 === p.length - 1 ? 'end' : (j2 === 0 ? 'start' : 'middle')) + '" font-family="sans-serif" font-size="10" font-weight="600" fill="' + (isP ? '#c0392b' : '#1c1c2e') + '">' + etich(p[j2][1]) + '</text>';
-    s += '<text x="' + X(p[j2][0]).toFixed(1) + '" y="' + (H - mb + 14) + '" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#7f8c8d">' + p[j2][0] + '</text>';
+    s += '<text x="' + X(p[j2][0]).toFixed(1) + '" y="' + (Y(p[j2][1]) + dy).toFixed(1) + '" text-anchor="' + (j2 === p.length - 1 ? 'end' : (j2 === 0 ? 'start' : 'middle')) + '" font-family="sans-serif" font-size="10" font-weight="600" fill="' + (isP ? '#9b2226' : '#1c1c2e') + '">' + etich(p[j2][1]) + '</text>';
+    s += '<text x="' + X(p[j2][0]).toFixed(1) + '" y="' + (H - mb + 14) + '" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#575d66">' + p[j2][0] + '</text>';
   }
-  s += '<text x="' + X(p[t.picco][0]).toFixed(1) + '" y="' + (Y(p[t.picco][1]) - 26).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#c0392b">PICCO</text>';
+  s += '<text x="' + X(p[t.picco][0]).toFixed(1) + '" y="' + (Y(p[t.picco][1]) - 26).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#9b2226">PICCO</text>';
   document.getElementById('trSvg').innerHTML = s;
   document.getElementById('trTitolo').textContent = t.tit;
   document.getElementById('trTesto').innerHTML = t.txt;
@@ -604,10 +606,10 @@ function interp(punti) {
   });
 }
 var scenari = [
-  { nome: 'ONU 2019', colore: '#7f8c8d', punti: [[2024, 7.95], [2050, 9.7], [2100, 10.9]] },
-  { nome: 'ONU 2022', colore: '#95a5a6', punti: [[2024, 8.0], [2050, 9.7], [2086, 10.4], [2100, 10.35]] },
-  { nome: 'ONU 2024', colore: '#c0392b', punti: [[2024, 8.2], [2050, 9.7], [2085, 10.3], [2100, 10.2]] },
-  { nome: 'Lancet 2020', colore: '#2980b9', punti: [[2024, 8.0], [2064, 9.73], [2100, 8.79]] }
+  { nome: 'ONU 2019', colore: '#575d66', punti: [[2024, 7.95], [2050, 9.7], [2100, 10.9]] },
+  { nome: 'ONU 2022', colore: '#898e94', punti: [[2024, 8.0], [2050, 9.7], [2086, 10.4], [2100, 10.35]] },
+  { nome: 'ONU 2024', colore: '#9b2226', punti: [[2024, 8.2], [2050, 9.7], [2085, 10.3], [2100, 10.2]] },
+  { nome: 'Lancet 2020', colore: '#1f4e79', punti: [[2024, 8.0], [2064, 9.73], [2100, 8.79]] }
 ];
 var visibili = [true, true, true, true];
 var grafico;

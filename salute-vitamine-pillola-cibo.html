@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Le vitamine in pillola funzionano come quelle nel cibo?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,14 +12,14 @@
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #8e44ad;
-    --accent-light: #f4e9fa;
-    --accent-mid: #a569bd;
-    --muted: #7f8c8d;
+    --accent: #6b2d6f;
+    --accent-light: #eae2eb;
+    --accent-mid: #976c9a;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
-    --verde: #27ae60;
-    --rosso: #c0392b;
+    --verde: #3f6b2f;
+    --rosso: #9b2226;
     --max: 640px;
   }
 
@@ -28,7 +28,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -44,7 +44,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -57,7 +57,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -108,7 +108,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -119,7 +119,7 @@
   /* ── APPLET 1 · IL VARCO DELL'INTESTINO ── */
   .varco-sel { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 7px; margin-bottom: 16px; }
   .varco-btn {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 12.5px;
     font-weight: 600;
     color: var(--muted);
@@ -136,18 +136,18 @@
   .varco-svg { display: block; width: 100%; height: auto; }
   .varco-azione { text-align: center; margin-bottom: 14px; }
   .varco-go {
-    font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
     background: var(--accent); border: 1.5px solid var(--accent); color: #fff;
     border-radius: 4px; padding: 10px 22px; cursor: pointer;
   }
   .varco-go:disabled { opacity: 0.45; cursor: default; }
-  .varco-verdetto { text-align: center; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .varco-verdetto { text-align: center; font-family: 'Newsreader', serif; font-size: 19px; font-weight: 700; margin-bottom: 10px; }
 
   /* ── APPLET 2 · GLI OTTO GEMELLI ── */
   .iso-toggle { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .iso-tbtn {
     flex: 1; min-width: 150px;
-    font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 10px; cursor: pointer; transition: all 0.15s;
   }
@@ -157,7 +157,7 @@
     background: #faf8f4; border: 1.5px solid var(--border); border-radius: 4px;
     padding: 12px 2px 9px; text-align: center; transition: all 0.45s ease;
   }
-  .iso-sigla { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; }
+  .iso-sigla { font-family: 'Newsreader', serif; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; }
   .iso-stato { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
   .iso-tile.tenuta { background: #eaf7ef; border-color: var(--verde); }
   .iso-tile.tenuta .iso-sigla { color: var(--verde); }
@@ -167,23 +167,23 @@
   .iso-conto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
   .iso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px 12px; }
   .iso-cella span { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .iso-cella strong { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--accent); }
+  .iso-cella strong { font-family: 'Newsreader', serif; font-size: 22px; color: var(--accent); }
 
   /* ── APPLET 3 · IL BANCO DI PROVA ── */
   .studi-lista { display: grid; gap: 7px; margin-bottom: 16px; }
   .studi-btn {
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif; font-size: 13.5px; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 13px; cursor: pointer; transition: all 0.15s;
   }
   .studi-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
   .gauge-wrap { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px 4px; margin-bottom: 12px; }
   .gauge-svg { display: block; width: 100%; height: auto; }
-  .gauge-etichetta { text-align: center; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; padding: 2px 0 8px; }
+  .gauge-etichetta { text-align: center; font-family: 'Newsreader', serif; font-size: 18px; font-weight: 700; padding: 2px 0 8px; }
   .iso-tbtn small { display: block; font-weight: 400; font-size: 11px; opacity: 0.8; margin-top: 2px; }
   .studio-dett { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 15px 17px; }
-  .studio-dett h4 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .studio-dett h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
   .studio-riga { font-size: 13px; color: var(--muted); margin-bottom: 9px; }
   .studio-dett p { font-size: 14.5px; line-height: 1.6; }
   .studio-dett em.esito { display: block; margin-top: 9px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; line-height: 1.55; color: var(--text); font-style: normal; }
@@ -192,7 +192,7 @@
   .piatto-opz { display: grid; gap: 7px; margin-bottom: 16px; }
   .piatto-btn {
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif; font-size: 13.5px; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 13px; cursor: pointer; transition: all 0.15s;
   }
@@ -209,7 +209,7 @@
   /* ── APPLET 5 · LA DOSE ── */
   .dose-stops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
   .dose-btn {
-    font-family: 'Source Sans 3', sans-serif; font-size: 12.5px; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 12.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 2px; cursor: pointer; transition: all 0.15s;
   }
@@ -217,14 +217,14 @@
   .dose-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
   .dose-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px 10px; text-align: center; }
   .dose-cella span { display: block; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
-  .dose-cella strong { font-family: 'Playfair Display', serif; font-size: 21px; color: var(--accent); }
+  .dose-cella strong { font-family: 'Newsreader', serif; font-size: 21px; color: var(--accent); }
   .dose-grafico { height: 190px; margin-bottom: 12px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -243,13 +243,15 @@
     .dose-out { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Salute</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Salute</div>
     <h1>Le vitamine in pillola funzionano come quelle nel cibo?</h1>
     <div class="risposta-box">
       <p>Dipende dalla vitamina, e non nel verso che ci si aspetta. Sull'assorbimento la pillola spesso vince: l'acido folico di una compressa è biodisponibile almeno all'85%, i folati degli spinaci intorno al 50%, e della vitamina K1 di un piatto di spinaci l'intestino recupera solo il 4-17% di quella di una pastiglia. Ma quando si misura la salute invece dei milligrammi il conto si rovescia: in 29.133 fumatori finlandesi il beta-carotene in capsule ha prodotto il 18% di tumori al polmone in più — cosa che le carote non hanno mai fatto.</p>
@@ -271,14 +273,14 @@
     <div class="varco-via">
       <svg class="varco-svg" id="varcoSvg" viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
         <rect x="0" y="0" width="320" height="250" fill="#faf8f4"></rect>
-        <text id="etCibo" x="80" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#7f8c8d">DAL CIBO</text>
-        <text id="etPillola" x="240" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#7f8c8d">DALLA PILLOLA</text>
+        <text id="etCibo" x="80" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#575d66">DAL CIBO</text>
+        <text id="etPillola" x="240" y="17" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#575d66">DALLA PILLOLA</text>
         <rect x="24" y="26" width="112" height="176" rx="5" fill="#fff" stroke="#e8e4de"></rect>
         <rect x="184" y="26" width="112" height="176" rx="5" fill="#fff" stroke="#e8e4de"></rect>
-        <line x1="24" y1="128" x2="136" y2="128" stroke="#8e44ad" stroke-width="2" stroke-dasharray="5 4"></line>
-        <line x1="184" y1="128" x2="296" y2="128" stroke="#8e44ad" stroke-width="2" stroke-dasharray="5 4"></line>
-        <text x="80" y="107" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#a569bd">parete intestinale</text>
-        <text x="240" y="107" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#a569bd">parete intestinale</text>
+        <line x1="24" y1="128" x2="136" y2="128" stroke="#6b2d6f" stroke-width="2" stroke-dasharray="5 4"></line>
+        <line x1="184" y1="128" x2="296" y2="128" stroke="#6b2d6f" stroke-width="2" stroke-dasharray="5 4"></line>
+        <text x="80" y="107" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#976c9a">parete intestinale</text>
+        <text x="240" y="107" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#976c9a">parete intestinale</text>
         <g id="dotsCibo"></g>
         <g id="dotsPillola"></g>
         <rect x="24" y="206" width="112" height="34" rx="4" fill="#f3f1ec" stroke="#e8e4de"></rect>
@@ -340,12 +342,12 @@
     <div class="studi-lista" id="studiLista"></div>
     <div class="gauge-wrap">
       <svg class="gauge-svg" id="gaugeSvg" viewBox="0 0 320 168" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 40 140 A 120 120 0 0 1 82 47" fill="none" stroke="#c0392b" stroke-width="13" stroke-linecap="round"></path>
+        <path d="M 40 140 A 120 120 0 0 1 82 47" fill="none" stroke="#9b2226" stroke-width="13" stroke-linecap="round"></path>
         <path d="M 88 42 A 120 120 0 0 1 232 42" fill="none" stroke="#d8d4ce" stroke-width="13" stroke-linecap="round"></path>
-        <path d="M 238 47 A 120 120 0 0 1 280 140" fill="none" stroke="#27ae60" stroke-width="13" stroke-linecap="round"></path>
-        <text x="34" y="158" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#c0392b">DANNO</text>
-        <text x="160" y="30" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#7f8c8d">NESSUN EFFETTO</text>
-        <text x="286" y="158" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#27ae60">BENEFICIO</text>
+        <path d="M 238 47 A 120 120 0 0 1 280 140" fill="none" stroke="#3f6b2f" stroke-width="13" stroke-linecap="round"></path>
+        <text x="34" y="158" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#9b2226">DANNO</text>
+        <text x="160" y="30" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#575d66">NESSUN EFFETTO</text>
+        <text x="286" y="158" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#3f6b2f">BENEFICIO</text>
         <line id="ago" x1="160" y1="140" x2="160" y2="52" stroke="#1c1c2e" stroke-width="3.5" stroke-linecap="round"></line>
         <circle cx="160" cy="140" r="8" fill="#1c1c2e"></circle>
         <circle cx="160" cy="140" r="3" fill="#fdfcf9"></circle>
@@ -519,7 +521,7 @@ function scegliVitamina(i) {
 function azzeraVarco() {
   if (varcoAnim) { cancelAnimationFrame(varcoAnim); varcoAnim = null; }
   creaDots('dotsCibo', 80, 0, '#7fb069');
-  creaDots('dotsPillola', 240, 0, '#a569bd');
+  creaDots('dotsPillola', 240, 0, '#976c9a');
   document.getElementById('pozzoCibo').setAttribute('height', 0);
   document.getElementById('pozzoCibo').setAttribute('y', 239);
   document.getElementById('pozzoPillola').setAttribute('height', 0);
@@ -553,7 +555,7 @@ function mandaGiu() {
   azzeraVarco();
   document.getElementById('varcoGo').disabled = true;
   var dCibo = creaDots('dotsCibo', 80, v.cibo, '#7fb069');
-  var dPill = creaDots('dotsPillola', 240, v.pillola, '#a569bd');
+  var dPill = creaDots('dotsPillola', 240, v.pillola, '#976c9a');
   varcoT0 = performance.now();
   function passo(ts) {
     var t = Math.min((ts - varcoT0) / VARCO_DUR, 1);
@@ -696,10 +698,10 @@ function mostraStudio(i) {
   ago.setAttribute('x2', x2.toFixed(1));
   ago.setAttribute('y2', y2.toFixed(1));
   ago.style.transition = 'all 0.6s ease';
-  ago.setAttribute('stroke', s.ago < -12 ? '#c0392b' : (s.ago > 12 ? '#27ae60' : '#1c1c2e'));
+  ago.setAttribute('stroke', s.ago < -12 ? '#9b2226' : (s.ago > 12 ? '#3f6b2f' : '#1c1c2e'));
   var et = document.getElementById('gaugeEtichetta');
   et.textContent = s.etic;
-  et.style.color = s.ago < -12 ? '#c0392b' : (s.ago > 12 ? '#27ae60' : '#7f8c8d');
+  et.style.color = s.ago < -12 ? '#9b2226' : (s.ago > 12 ? '#3f6b2f' : '#575d66');
   document.getElementById('studioDett').innerHTML =
     '<h4>' + s.sigla + '</h4><div class="studio-riga">' + s.riga + '</div><p>' + s.txt + '</p><em class="esito">' + s.esito + '</em>';
 }
@@ -802,13 +804,13 @@ function creaGrafico() {
       datasets: [{
         label: 'Biodisponibilità (%)',
         data: DOSI.map(function (d) { return d.bio; }),
-        borderColor: '#8e44ad',
+        borderColor: '#6b2d6f',
         backgroundColor: 'rgba(142,68,173,0.10)',
         fill: true,
         tension: 0.25,
         pointRadius: DOSI.map(function (d, i) { return i === 0 ? 8 : 4; }),
-        pointBackgroundColor: DOSI.map(function (d, i) { return i === 0 ? '#8e44ad' : '#ffffff'; }),
-        pointBorderColor: '#8e44ad',
+        pointBackgroundColor: DOSI.map(function (d, i) { return i === 0 ? '#6b2d6f' : '#ffffff'; }),
+        pointBorderColor: '#6b2d6f',
         pointBorderWidth: 2
       }]
     },
@@ -834,7 +836,7 @@ function mostraDose(i) {
   document.getElementById('doseTesto').innerHTML = d.txt;
   if (doseChart) {
     doseChart.data.datasets[0].pointRadius = DOSI.map(function (x, k) { return k === i ? 8 : 4; });
-    doseChart.data.datasets[0].pointBackgroundColor = DOSI.map(function (x, k) { return k === i ? '#8e44ad' : '#ffffff'; });
+    doseChart.data.datasets[0].pointBackgroundColor = DOSI.map(function (x, k) { return k === i ? '#6b2d6f' : '#ffffff'; });
     doseChart.update();
   }
 }

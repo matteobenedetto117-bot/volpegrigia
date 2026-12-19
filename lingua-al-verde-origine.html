@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché si dice "sono al verde"?</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #d35400;
-    --accent-light: #fbe7d6;
-    --accent-mid: #e67e22;
-    --muted: #7f8c8d;
+    --accent: #b04a17;
+    --accent-light: #f4e6df;
+    --accent-mid: #c8805d;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
     --max: 640px;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Newsreader', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -116,7 +116,7 @@
   .asta-btn {
     flex: 1;
     min-width: 140px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -154,7 +154,7 @@
   .ipo-lista { display: grid; gap: 8px; margin-bottom: 18px; }
   .ipo-btn {
     text-align: left;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 14px;
     font-weight: 600;
     color: var(--muted);
@@ -184,7 +184,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     padding: 0;
     position: relative;
   }
@@ -201,7 +201,7 @@
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
 
   .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
@@ -210,7 +210,7 @@
   .lang-btn {
     flex: 1;
     min-width: 92px;
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: 'IBM Plex Sans', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
@@ -222,14 +222,14 @@
     transition: all 0.15s;
   }
   .lang-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .lang-frase { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.25; margin-bottom: 6px; }
+  .lang-frase { font-family: 'Newsreader', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.25; margin-bottom: 6px; }
   .lang-lett { font-size: 14.5px; line-height: 1.6; color: var(--text); }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'Source Sans 3', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -247,13 +247,15 @@
     .lang-btn { min-width: 44%; }
   }
 </style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="container">
 
   <header>
-    <a href="index.html" class="home-link">← La Clessidra</a>
-    <div class="tag">#Lingua</div>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag">Lingua</div>
     <h1>Perché si dice "sono al verde"?</h1>
     <div class="risposta-box">
       <p>La spiegazione più accreditata viene dalle aste pubbliche della Firenze del Seicento: il tempo per rilanciare si misurava con una candela tinta di verde alla base, e quando la fiamma arrivava «al verde» l'asta era chiusa. Da «la candela è al verde» si passò a «essere al verde di danari», poi contratto in «essere al verde».</p>
@@ -280,13 +282,13 @@
         <svg class="candela-svg" id="candelaSvg" viewBox="0 0 120 260" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="120" height="260" fill="#fdf4ec"></rect>
           <rect x="30" y="228" width="60" height="10" rx="2" fill="#c9b79a"></rect>
-          <rect id="ceraVerde" x="42" y="198" width="36" height="30" fill="#27ae60"></rect>
+          <rect id="ceraVerde" x="42" y="198" width="36" height="30" fill="#3f6b2f"></rect>
           <rect id="ceraBianca" x="42" y="62" width="36" height="136" fill="#f2ece0"></rect>
           <line id="stoppino" x1="60" y1="56" x2="60" y2="62" stroke="#4a4a4a" stroke-width="2"></line>
-          <ellipse id="fiamma" cx="60" cy="48" rx="7" ry="13" fill="#e67e22"></ellipse>
+          <ellipse id="fiamma" cx="60" cy="48" rx="7" ry="13" fill="#c8805d"></ellipse>
           <ellipse id="fiammaCuore" cx="60" cy="51" rx="3" ry="7" fill="#ffd9a0"></ellipse>
-          <line x1="86" y1="213" x2="100" y2="213" stroke="#27ae60" stroke-width="1.5"></line>
-          <text x="102" y="217" font-family="sans-serif" font-size="11" fill="#27ae60">verde</text>
+          <line x1="86" y1="213" x2="100" y2="213" stroke="#3f6b2f" stroke-width="1.5"></line>
+          <text x="102" y="217" font-family="sans-serif" font-size="11" fill="#3f6b2f">verde</text>
         </svg>
       </div>
       <div class="asta-registro" id="astaRegistro">
