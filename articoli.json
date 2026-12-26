@@ -58,7 +58,7 @@
   {
     "file": "fisica-aereo-consumo-decollo.html",
     "domanda": "Perché un aereo consuma più carburante nei primi minuti di decollo che in ore di crociera?",
-    "risposta_breve": "Non è vero — ma quasi. Al ritmo sì: sotto i 950 metri di quota un A320 beve 2,1 kg di cherosene al secondo, in crociera 0,65, tre volte meno. Al totale no, e non c'è partita: la corsa di decollo dura 42 secondi e brucia 88 kg, cioè quanto due minuti e un quarto di crociera. È la salita fino a quota, non il decollo, a costare davvero: due tonnellate.",
+    "risposta_breve": "Non è così, anche se sembra. Al decollo un A320 consuma 2,1 kg di cherosene al secondo, tre volte più che in crociera. Ma la corsa sulla pista dura 42 secondi e brucia 88 kg, quanto due minuti di crociera. Quello che costa davvero è la salita fino a quota, circa due tonnellate, e pesa tanto più quanto il volo è corto.",
     "sommario": "Solo al ritmo: il decollo brucia tre volte più veloce, ma a costare davvero è la salita fino alla quota di crociera.",
     "categoria": "Fisica",
     "data": "Agosto 2026"
