@@ -37,7 +37,7 @@ Struttura, in quest'ordine:
 - Titolo breve, istruzione di una riga, una frase di commento che cambia con la scelta, didascalia con la fonte
 - Solo HTML + CSS + JavaScript vanilla, barre in CSS o grafici in SVG disegnati a mano; niente librerie esterne
 - Modelli già pronti nel file di riferimento: `.scelta-riga`/`.scelta-btn` (pulsanti), `.barre`/`.barra-riga` (barre orizzontali), `.curve-svg` (curve in SVG su pannelli sovrapposti con lo stesso asse degli anni)
-- Due grandezze diverse nello stesso grafico vanno su due pannelli separati, mai su due assi sovrapposti. Se due curve vanno in direzioni opposte, il testo dice se una spiega l'altra oppure no
+- Due grandezze messe a confronto devono essere omogenee: entrambe in valori assoluti o entrambe in percentuale, mai un assoluto contro un relativo (Padrone lo considera un inganno). Se sono percentuali, stessa scala nello stesso grafico; se sono grandezze diverse, due pannelli separati, mai due assi sovrapposti. Se due curve vanno in direzioni opposte, il testo dice se una spiega l'altra oppure no
 
 ## Stile visivo
 
