@@ -14,11 +14,10 @@
     --accent: #b5452f;
     --accent-light: #f4e3e0;
     --accent-mid: #cb7d6d;
-    --est: #16708a;
-    --est-light: #e0eef3;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -57,7 +56,7 @@
 
   h1 {
     font-family: 'Bricolage Grotesque', serif;
-    font-size: clamp(26px, 5.4vw, 40px);
+    font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
     color: var(--text);
@@ -114,110 +113,64 @@
   .applet-fonte a:hover { text-decoration: underline; }
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
-  .box-testo.est { background: var(--est-light); border-left-color: var(--est); }
 
-  /* ── APPLET 1 · MAPPA DEI FRONTI ── */
-  .mappa-wrap { background: #f7f4ee; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
-  .mappa-svg { display: block; width: 100%; height: auto; }
-  .fr-seg { cursor: pointer; }
-  .fr-hit { stroke: transparent; stroke-width: 22; fill: none; }
-  .fr-linea { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-width 0.15s, opacity 0.15s; opacity: 0.55; pointer-events: none; }
-  .fr-seg.attivo .fr-linea { stroke-width: 8.5; opacity: 1; }
-  .fr-etich { font-family: 'Outfit', sans-serif; font-size: 11.5px; font-weight: 600; pointer-events: none; }
-  .fr-seg .fr-etich { pointer-events: auto; }
-  .fr-seg:hover .fr-linea { opacity: 1; }
-
-  .conteggio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .conteggio-cella { border: 1.5px solid var(--border); border-radius: 4px; padding: 10px 12px; background: #faf8f4; }
-  .conteggio-cella .ct-lab { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .conteggio-cella .ct-num { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; line-height: 1.1; }
-  .conteggio-cella .ct-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-  .conteggio-cella.occ { border-color: var(--accent); }
-  .conteggio-cella.occ .ct-num { color: var(--accent); }
-  .conteggio-cella.ori { border-color: var(--est); }
-  .conteggio-cella.ori .ct-num { color: var(--est); }
-
-  /* ── APPLET 2 · REGISTRO DEL CRONISTA ── */
-  .reg-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-  .reg-col h5 { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-  .reg-col.ori h5 { color: var(--est); }
-  .reg-col.occ h5 { color: var(--accent); }
-  .reg-btn {
-    display: block; width: 100%; text-align: left;
-    font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 7px 10px; margin-bottom: 6px; cursor: pointer; transition: all 0.15s;
-  }
-  .reg-btn .reg-anno { font-weight: 400; opacity: 0.8; }
-  .reg-col.ori .reg-btn.attivo { background: var(--est); border-color: var(--est); color: #fff; }
-  .reg-col.occ .reg-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .reg-lat { font-family: 'Bricolage Grotesque', serif; font-size: 16px; font-style: italic; line-height: 1.5; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
-  .reg-lat b { font-style: normal; font-weight: 700; color: var(--accent); background: #f9e3e0; padding: 0 3px; border-radius: 2px; }
-  .reg-lat.ori b { color: var(--est); background: var(--est-light); }
-  .reg-esito { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-  .reg-esito.violenta { color: var(--accent); }
-  .reg-esito.naturale { color: var(--est); }
-
-  /* ── APPLET 3 · REGISTRO CONTABILE ── */
-  .crisi { border: 1px solid var(--border); border-radius: 6px; padding: 13px 14px; margin-bottom: 10px; background: #faf8f4; }
-  .crisi-tit { font-family: 'Bricolage Grotesque', serif; font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
-  .crisi-dom { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
-  .crisi-scelte { display: flex; gap: 8px; flex-wrap: wrap; }
-  .crisi-btn {
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
     flex: 1; min-width: 130px;
     font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #fff;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .crisi-btn.scelto { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .crisi-esito { font-size: 13.5px; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: none; }
-  .crisi-esito.visibile { display: block; }
-  .crisi-esito .cifra { font-weight: 700; color: var(--accent); }
-  .crisi-esito .storico { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--muted); border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .libro { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; background: #fff; border: 1.5px solid var(--accent); border-radius: 6px; padding: 14px 16px; margin: 14px 0 0; }
-  .libro-tot { font-family: 'Bricolage Grotesque', serif; font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; }
-  .libro-lab { font-size: 13px; color: var(--muted); line-height: 1.4; }
-  .libro-barra { grid-column: 1 / -1; margin-top: 10px; }
-  .libro-riga { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .libro-track { background: #f3f1ec; border-radius: 3px; height: 13px; overflow: hidden; }
-  .libro-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 4 · SEZIONE DELLE MURA ── */
-  .mura-wrap { background: #eef1f4; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
-  .mura-svg { display: block; width: 100%; height: auto; }
-  .mura-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .mura-btn {
-    flex: 1; min-width: 140px;
-    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 10px; cursor: pointer; transition: all 0.15s;
-  }
-  .mura-btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .mura-btn:disabled { opacity: 0.4; cursor: default; }
-  .mura-quota { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 600; fill: #5d6b73; }
-  .mura-nome { font-family: 'Outfit', sans-serif; font-size: 11.5px; font-weight: 600; fill: #34495e; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* ── APPLET 5 · ESPLORATORE DI DATE ── */
-  .date-lista { display: grid; gap: 8px; margin-bottom: 18px; }
-  .date-btn {
-    text-align: left;
-    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 10px 14px; cursor: pointer; transition: all 0.15s;
-  }
-  .date-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .perc-riga { display: grid; gap: 5px; margin-bottom: 14px; }
-  .perc-label { display: flex; justify-content: space-between; font-size: 13px; gap: 10px; }
-  .perc-label strong { color: var(--text); }
-  .perc-label span { color: var(--accent); font-weight: 700; text-align: right; }
-  .perc-track { background: #f3f1ec; border-radius: 3px; height: 16px; overflow: hidden; }
-  .perc-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -236,12 +189,66 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .conteggio { grid-template-columns: 1fr; }
-    .reg-colonne { grid-template-columns: 1fr; }
-    .crisi-btn { min-width: 100%; }
-    .mura-btn { min-width: 100%; }
-    .libro-riga { grid-template-columns: 96px 1fr; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .cartina { grid-template-columns: 1fr; }
+  .cartina svg { max-width: none !important; }
+  .fronte { fill: none; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; }
+  .fronte-hit { fill: none; stroke: transparent; stroke-width: 26; cursor: pointer; }
+  .fronte-vis { stroke-width: 7; }
+  .fr.attivo .fronte-vis { stroke: #f2b33d !important; stroke-width: 10; }
+  .punti { display: grid; grid-template-columns: 110px 1fr; gap: 10px 14px; align-items: center; margin: 6px 0 4px; }
+  .punti-nome { font-weight: 700; font-size: 15px; }
+  .punti-riga { display: flex; flex-wrap: wrap; gap: 6px; }
+  .punto { width: 26px; height: 26px; border-radius: 50%; }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .punti-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .punti-legenda i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -254,502 +261,208 @@
     <div class="tag"><img class="icona-tema" src="icone/storia-impero-oriente-mille-anni.svg" alt="">Storia</div>
     <h1>Perché l'impero romano d'Occidente cadde nel 476 ma quello d'Oriente sopravvisse altri mille anni?</h1>
     <div class="risposta-box">
-      <p>Perché non erano due metà simmetriche: l'Oriente aveva un fronte terrestre in meno da presidiare, le province fiscalmente più solide e una capitale che nessun esercito espugnò per mille anni, mentre l'Occidente perse l'Africa nel 439 e finì con imperatori nominati e deposti dai propri generali. E il 476 stesso è una data costruita a posteriori: a scriverla come «la fine» fu un cronista di Costantinopoli, quasi sessant'anni dopo.</p>
+      <p>Perché le due metà non partivano alla pari. L'Oriente aveva meno confini da difendere, province più ricche e una capitale protetta da mura quasi imprendibili. L'Occidente perse l'Africa, che gli dava grano e tasse, e finì in mano a generali che facevano e disfacevano gli imperatori. E il 476 come «fine» lo scrisse un cronista di Costantinopoli quasi sessant'anni dopo.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: novembre 2026</div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Le mura di Teodosio a Costantinopoli: il fossato, il muro esterno e il muro interno con le torri, e dietro le cupole della città">
+<rect width="680" height="320" fill="#dfe8f3"/>
+<circle cx="600" cy="50" r="24" fill="#f2b33d"/>
+<!-- città dietro -->
+<g transform="translate(0 -26)"><rect x="70" y="100" width="100" height="30" fill="#e9b98f"/><rect x="120" y="100" width="50" height="30" fill="#d9a477"/><path d="M80 110 a40 40 0 0 1 80 0z" fill="#c4951c"/><path d="M120 70 a40 40 0 0 1 40 40 h-40z" fill="#a67c14"/><rect x="117" y="56" width="6" height="16" fill="#a67c14"/>
+<rect x="390" y="104" width="124" height="30" fill="#e9b98f"/><rect x="452" y="104" width="62" height="30" fill="#d9a477"/><path d="M400 112 a52 52 0 0 1 104 0z" fill="#b5452f"/><path d="M452 60 a52 52 0 0 1 52 52 h-52z" fill="#963826"/>
+</g>
+<!-- muro interno -->
+<rect y="108" width="680" height="92" fill="#e6d3b3"/>
+<rect y="104" width="680" height="6" fill="#d2bb92"/>
+<rect x="0" y="98" width="10" height="10" fill="#c4a97c"/><rect x="22" y="98" width="10" height="10" fill="#c4a97c"/><rect x="44" y="98" width="10" height="10" fill="#c4a97c"/><rect x="66" y="98" width="10" height="10" fill="#c4a97c"/><rect x="88" y="98" width="10" height="10" fill="#c4a97c"/><rect x="110" y="98" width="10" height="10" fill="#c4a97c"/><rect x="132" y="98" width="10" height="10" fill="#c4a97c"/><rect x="154" y="98" width="10" height="10" fill="#c4a97c"/><rect x="176" y="98" width="10" height="10" fill="#c4a97c"/><rect x="198" y="98" width="10" height="10" fill="#c4a97c"/><rect x="220" y="98" width="10" height="10" fill="#c4a97c"/><rect x="242" y="98" width="10" height="10" fill="#c4a97c"/><rect x="264" y="98" width="10" height="10" fill="#c4a97c"/><rect x="286" y="98" width="10" height="10" fill="#c4a97c"/><rect x="308" y="98" width="10" height="10" fill="#c4a97c"/><rect x="330" y="98" width="10" height="10" fill="#c4a97c"/><rect x="352" y="98" width="10" height="10" fill="#c4a97c"/><rect x="374" y="98" width="10" height="10" fill="#c4a97c"/><rect x="396" y="98" width="10" height="10" fill="#c4a97c"/><rect x="418" y="98" width="10" height="10" fill="#c4a97c"/><rect x="440" y="98" width="10" height="10" fill="#c4a97c"/><rect x="462" y="98" width="10" height="10" fill="#c4a97c"/><rect x="484" y="98" width="10" height="10" fill="#c4a97c"/><rect x="506" y="98" width="10" height="10" fill="#c4a97c"/><rect x="528" y="98" width="10" height="10" fill="#c4a97c"/><rect x="550" y="98" width="10" height="10" fill="#c4a97c"/><rect x="572" y="98" width="10" height="10" fill="#c4a97c"/><rect x="594" y="98" width="10" height="10" fill="#c4a97c"/><rect x="616" y="98" width="10" height="10" fill="#c4a97c"/><rect x="638" y="98" width="10" height="10" fill="#c4a97c"/><rect x="660" y="98" width="10" height="10" fill="#c4a97c"/>
+<g fill="#c4a97c"><rect y="140" width="680" height="4"/><rect y="170" width="680" height="4"/></g>
+<rect x="20" y="70" width="56" height="130" fill="#d9c29a"/><rect x="48" y="70" width="28" height="130" fill="#c4a97c"/><rect x="16" y="62" width="64" height="10" fill="#c4a97c"/><rect x="40" y="96" width="16" height="26" rx="8" fill="#5b4a3a"/><rect x="140" y="70" width="56" height="130" fill="#d9c29a"/><rect x="168" y="70" width="28" height="130" fill="#c4a97c"/><rect x="136" y="62" width="64" height="10" fill="#c4a97c"/><rect x="160" y="96" width="16" height="26" rx="8" fill="#5b4a3a"/><rect x="260" y="70" width="56" height="130" fill="#d9c29a"/><rect x="288" y="70" width="28" height="130" fill="#c4a97c"/><rect x="256" y="62" width="64" height="10" fill="#c4a97c"/><rect x="280" y="96" width="16" height="26" rx="8" fill="#5b4a3a"/><rect x="380" y="70" width="56" height="130" fill="#d9c29a"/><rect x="408" y="70" width="28" height="130" fill="#c4a97c"/><rect x="376" y="62" width="64" height="10" fill="#c4a97c"/><rect x="400" y="96" width="16" height="26" rx="8" fill="#5b4a3a"/><rect x="500" y="70" width="56" height="130" fill="#d9c29a"/><rect x="528" y="70" width="28" height="130" fill="#c4a97c"/><rect x="496" y="62" width="64" height="10" fill="#c4a97c"/><rect x="520" y="96" width="16" height="26" rx="8" fill="#5b4a3a"/><rect x="620" y="70" width="56" height="130" fill="#d9c29a"/><rect x="648" y="70" width="28" height="130" fill="#c4a97c"/><rect x="616" y="62" width="64" height="10" fill="#c4a97c"/><rect x="640" y="96" width="16" height="26" rx="8" fill="#5b4a3a"/>
+<!-- muro esterno -->
+<rect y="182" width="680" height="48" fill="#f1e4c8"/>
+<rect x="0" y="174" width="8" height="8" fill="#d2bb92"/><rect x="18" y="174" width="8" height="8" fill="#d2bb92"/><rect x="36" y="174" width="8" height="8" fill="#d2bb92"/><rect x="54" y="174" width="8" height="8" fill="#d2bb92"/><rect x="72" y="174" width="8" height="8" fill="#d2bb92"/><rect x="90" y="174" width="8" height="8" fill="#d2bb92"/><rect x="108" y="174" width="8" height="8" fill="#d2bb92"/><rect x="126" y="174" width="8" height="8" fill="#d2bb92"/><rect x="144" y="174" width="8" height="8" fill="#d2bb92"/><rect x="162" y="174" width="8" height="8" fill="#d2bb92"/><rect x="180" y="174" width="8" height="8" fill="#d2bb92"/><rect x="198" y="174" width="8" height="8" fill="#d2bb92"/><rect x="216" y="174" width="8" height="8" fill="#d2bb92"/><rect x="234" y="174" width="8" height="8" fill="#d2bb92"/><rect x="252" y="174" width="8" height="8" fill="#d2bb92"/><rect x="270" y="174" width="8" height="8" fill="#d2bb92"/><rect x="288" y="174" width="8" height="8" fill="#d2bb92"/><rect x="306" y="174" width="8" height="8" fill="#d2bb92"/><rect x="324" y="174" width="8" height="8" fill="#d2bb92"/><rect x="342" y="174" width="8" height="8" fill="#d2bb92"/><rect x="360" y="174" width="8" height="8" fill="#d2bb92"/><rect x="378" y="174" width="8" height="8" fill="#d2bb92"/><rect x="396" y="174" width="8" height="8" fill="#d2bb92"/><rect x="414" y="174" width="8" height="8" fill="#d2bb92"/><rect x="432" y="174" width="8" height="8" fill="#d2bb92"/><rect x="450" y="174" width="8" height="8" fill="#d2bb92"/><rect x="468" y="174" width="8" height="8" fill="#d2bb92"/><rect x="486" y="174" width="8" height="8" fill="#d2bb92"/><rect x="504" y="174" width="8" height="8" fill="#d2bb92"/><rect x="522" y="174" width="8" height="8" fill="#d2bb92"/><rect x="540" y="174" width="8" height="8" fill="#d2bb92"/><rect x="558" y="174" width="8" height="8" fill="#d2bb92"/><rect x="576" y="174" width="8" height="8" fill="#d2bb92"/><rect x="594" y="174" width="8" height="8" fill="#d2bb92"/><rect x="612" y="174" width="8" height="8" fill="#d2bb92"/><rect x="630" y="174" width="8" height="8" fill="#d2bb92"/><rect x="648" y="174" width="8" height="8" fill="#d2bb92"/><rect x="666" y="174" width="8" height="8" fill="#d2bb92"/>
+<g fill="#e0cca6"><rect y="204" width="680" height="3"/></g>
+<rect x="50" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="67" y="150" width="17" height="80" fill="#d2bb92"/><rect x="47" y="144" width="40" height="8" fill="#d2bb92"/><rect x="170" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="187" y="150" width="17" height="80" fill="#d2bb92"/><rect x="167" y="144" width="40" height="8" fill="#d2bb92"/><rect x="290" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="307" y="150" width="17" height="80" fill="#d2bb92"/><rect x="287" y="144" width="40" height="8" fill="#d2bb92"/><rect x="410" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="427" y="150" width="17" height="80" fill="#d2bb92"/><rect x="407" y="144" width="40" height="8" fill="#d2bb92"/><rect x="530" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="547" y="150" width="17" height="80" fill="#d2bb92"/><rect x="527" y="144" width="40" height="8" fill="#d2bb92"/><rect x="650" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="667" y="150" width="17" height="80" fill="#d2bb92"/><rect x="647" y="144" width="40" height="8" fill="#d2bb92"/><rect x="770" y="150" width="34" height="80" fill="#e6d3b3"/><rect x="787" y="150" width="17" height="80" fill="#d2bb92"/><rect x="767" y="144" width="40" height="8" fill="#d2bb92"/>
+<!-- terrapieno e fossato -->
+<rect y="230" width="680" height="22" fill="#b39a6b"/>
+<rect y="246" width="680" height="6" fill="#8a6f4e"/>
+<rect y="252" width="680" height="38" fill="#3f7fa3"/>
+<g fill="#2f6a8c"><rect x="80" y="266" width="70" height="3" rx="1.5"/><rect x="420" y="276" width="90" height="3" rx="1.5"/></g>
+<rect y="290" width="680" height="30" fill="#6fa04a"/><rect y="306" width="680" height="14" fill="#4f8a3a"/>
+</svg>
+  </figure>
+
   <div class="testo">
-    <p>Quando Teodosio I muore il 17 gennaio 395 e l'impero passa ai suoi due figli, nessuno sta spezzando in due una civiltà: si divide un'amministrazione, come era già accaduto più volte. Solo che le due amministrazioni ereditano problemi di difficoltà molto diversa — e la differenza si vede prima di tutto sulla carta geografica.</p>
+    <p>Chi va a Istanbul e dalla periferia si dirige verso il centro storico, a un certo punto passa in mezzo a una lunga fila di mura sbrecciate, con un fossato davanti e una torre ogni cinquanta metri circa. Sono le mura di Teodosio, e sono romane. Furono costruite all'inizio del V secolo, proprio negli anni in cui l'impero d'Occidente cominciava a sfaldarsi.</p>
+    <p>A scuola abbiamo imparato una data: nel 476 cade l'impero romano. Eppure dentro quelle mura c'era gente che si chiamava romana, pagava le tasse a un imperatore romano e obbediva a leggi romane, e ci rimase fino al 29 maggio 1453, quando la città fu presa dagli Ottomani. Come è possibile che metà impero sia crollata e l'altra metà sia andata avanti quasi mille anni?</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">977 anni</div>
+    <div class="cifra-testo">Quanto durò ancora l'impero d'Oriente dopo il 476, fino alla caduta di Costantinopoli nel 1453</div>
+  </div>
+
+  <div class="testo">
+    <p>La storia comincia il 17 gennaio 395, quando muore l'imperatore Teodosio I. L'impero passa ai suoi due figli: Arcadio governa l'Oriente da Costantinopoli, Onorio l'Occidente dall'Italia. Non sembrava una rottura. Era già successo altre volte che l'impero avesse due amministrazioni, una per parte. Ma basta guardare la carta per capire che le due metà non avevano gli stessi problemi.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Due imperi, un numero diverso di fronti</div>
-      <div class="applet-istruzione">Clicca una frontiera sulla mappa: vedi a quale metà toccava presidiarla e chi premeva dall'altra parte.</div>
+      <div class="applet-titolo">Chi doveva difendere cosa</div>
+      <div class="applet-istruzione">Tocca una frontiera sulla cartina.</div>
     </div>
-    <div class="conteggio">
-      <div class="conteggio-cella occ">
-        <div class="ct-lab">Occidente</div>
-        <div class="ct-num">4</div>
-        <div class="ct-sub">fronti terrestri aperti insieme, su circa 2.000.000 km² di territorio nel 395</div>
-      </div>
-      <div class="conteggio-cella ori">
-        <div class="ct-lab">Oriente</div>
-        <div class="ct-num">2</div>
-        <div class="ct-sub">fronti terrestri, di cui uno verso un solo Stato organizzato con cui si poteva trattare</div>
-      </div>
-    </div>
-    <div class="mappa-wrap">
-      <svg class="mappa-svg" id="mappaSvg" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="600" height="340" fill="#efe9de"></rect>
-        <path d="M86 158 Q200 140 320 152 Q440 164 528 156 L524 232 Q400 252 280 244 Q170 238 92 224 Z" fill="#cfdfe6"></path>
-        <rect x="48" y="16" width="54" height="34" rx="11" fill="#e5ddcf"></rect>
-        <line x1="322" y1="6" x2="310" y2="334" stroke="#1c1c2e" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.38"></line>
-        <text x="330" y="18" class="fr-etich" fill="#1c1c2e" opacity="0.5">linea della divisione del 395</text>
-        <text x="168" y="326" class="fr-etich" fill="#a2937b" style="font-size:13px;letter-spacing:0.1em">OCCIDENTE</text>
-        <text x="438" y="326" class="fr-etich" fill="#a2937b" style="font-size:13px;letter-spacing:0.1em">ORIENTE</text>
-
-        <g class="fr-seg attivo" data-i="0">
-          <path class="fr-hit" d="M42 60 L108 60"></path>
-          <path class="fr-linea" d="M42 60 L108 60" stroke="#b5452f"></path>
-          <text x="114" y="40" class="fr-etich" fill="#b5452f">Britannia</text>
-        </g>
-        <g class="fr-seg" data-i="1">
-          <path class="fr-hit" d="M160 134 L156 70"></path>
-          <path class="fr-linea" d="M160 134 L156 70" stroke="#b5452f"></path>
-          <text x="148" y="110" class="fr-etich" fill="#b5452f" text-anchor="end">Reno</text>
-        </g>
-        <g class="fr-seg" data-i="2">
-          <path class="fr-hit" d="M170 66 Q236 76 298 94"></path>
-          <path class="fr-linea" d="M170 66 Q236 76 298 94" stroke="#b5452f"></path>
-          <text x="196" y="46" class="fr-etich" fill="#b5452f">Danubio superiore</text>
-        </g>
-        <g class="fr-seg" data-i="3">
-          <path class="fr-hit" d="M342 96 Q398 84 456 98"></path>
-          <path class="fr-linea" d="M342 96 Q398 84 456 98" stroke="#16708a"></path>
-          <text x="350" y="70" class="fr-etich" fill="#16708a">Basso Danubio</text>
-        </g>
-        <g class="fr-seg" data-i="4">
-          <path class="fr-hit" d="M556 158 Q568 200 556 248"></path>
-          <path class="fr-linea" d="M556 158 Q568 200 556 248" stroke="#16708a"></path>
-          <text x="548" y="152" class="fr-etich" fill="#16708a" text-anchor="end">Eufrate</text>
-        </g>
-        <g class="fr-seg" data-i="5">
-          <path class="fr-hit" d="M118 292 Q212 302 306 294"></path>
-          <path class="fr-linea" d="M118 292 Q212 302 306 294" stroke="#b5452f"></path>
-          <text x="118" y="282" class="fr-etich" fill="#b5452f">Africa</text>
-        </g>
-        <circle cx="470" cy="142" r="5" fill="#16708a"></circle>
-        <text x="462" y="146" class="fr-etich" fill="#16708a" text-anchor="end">Costantinopoli</text>
-        <circle cx="206" cy="140" r="4.5" fill="#b5452f"></circle>
-        <text x="198" y="144" class="fr-etich" fill="#b5452f" text-anchor="end">Roma</text>
-      </svg>
-    </div>
-    <div class="box-testo" id="frTesto"></div>
-    <div class="applet-fonte">
-      Schema non in scala: le linee indicano quali settori di frontiera ricadevano a ciascuna delle due amministrazioni dopo il 395, non i confini esatti. Superficie dell'Occidente nel 395 (2.000.000 km²) e passaggio del Reno del 406 dalla voce <em>Western Roman Empire</em>, Wikipedia in inglese. Per il peso del fronte persiano: Peter Heather, <em>Empire and development: the fall of the Roman west</em>, History &amp; Policy (policy paper), dove si legge che «much more important to imperial collapse than any internal developments was the rise of Persia to superpower status in the third century AD».
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>La prima differenza, però, non è geografica ma politica: in Occidente a comandare non sono più gli imperatori. Stilicone, metà romano metà barbaro, viene fatto uccidere da Onorio nel 408; Ezio viene ammazzato a corte dalle mani di Valentiniano III in persona; e Ricimero, svevo, fece e disfece quattro imperatori senza poter salire lui sul trono per la propria origine barbarica. In Oriente, nello stesso periodo, nessun generale depone nessun imperatore.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Il registro di Marcellino: come finivano gli imperatori</div>
-      <div class="applet-istruzione">Clicca un nome e leggi il latino con cui lo stesso cronista registrò la sua morte — il verbo è evidenziato.</div>
-    </div>
-    <div class="reg-colonne">
-      <div class="reg-col ori" id="colOri">
-        <h5>Oriente · 395-476</h5>
-      </div>
-      <div class="reg-col occ" id="colOcc">
-        <h5>Occidente · 395-476</h5>
+    <div class="cartina">
+      <svg viewBox="0 0 620 504" role="img" aria-label="Cartina dell'impero romano nel 395 diviso fra Occidente e Oriente, con le frontiere">
+<rect width="620" height="504" fill="#d9e6ef"/>
+<path d="M136.7 261.0L137.3 262.1L135.0 264.7L133.0 264.0L134.3 261.5ZM157.2 251.9L153.1 258.4L150.1 257.2L149.0 255.0L146.8 255.9L145.4 254.0L154.0 248.9L153.9 251.5ZM165.6 248.0L166.2 250.9L161.4 248.8L161.6 247.6ZM102.6 97.0L105.4 95.5L108.1 96.7L106.0 98.1ZM159.9 81.9L162.6 81.8L164.0 83.1L162.6 83.4ZM72.1 62.0L70.0 58.4L71.1 57.9L75.6 59.6ZM44.1 32.9L53.0 32.4L57.5 38.1L55.7 40.6L58.9 40.3L60.1 42.6L60.0 43.4L58.0 41.9L58.7 45.8L50.6 49.9L52.8 55.7L54.1 64.9L52.0 70.4L49.3 73.2L50.9 74.6L44.7 75.8L43.9 74.6L43.5 75.7L37.8 76.7L32.0 80.6L28.2 79.7L28.2 82.2L18.5 85.2L12.7 85.4L15.4 82.5L9.6 83.8L15.2 79.9L7.2 81.0L6.8 80.0L11.9 76.3L6.6 76.2L7.0 75.2L9.4 74.1L13.4 74.5L11.9 72.4L14.9 70.3L24.1 68.4L21.9 67.4L19.8 69.1L11.8 70.0L16.7 66.4L18.5 62.5L22.5 61.0L16.2 60.5L14.9 59.1L12.2 59.0L13.1 58.3L9.9 58.0L9.6 56.1L13.9 55.3L11.9 53.6L15.5 52.5L15.5 51.4L11.8 51.6L12.4 48.3L11.6 48.6L11.1 47.0L9.9 47.5L10.3 46.0L26.7 46.3L25.9 44.8L30.1 42.5L31.2 40.6L24.3 40.0L28.5 37.1L29.6 33.4L36.3 31.9L37.5 33.8L36.3 35.9L38.3 34.8L37.9 32.0L40.2 31.3L39.5 30.4L43.9 32.1L41.6 34.7ZM100.3 0.0L91.4 13.3L83.6 16.1L88.3 15.7L90.8 16.8L90.6 17.7L83.1 20.9L78.4 19.9L86.5 22.0L91.4 20.9L96.3 22.7L101.6 27.4L106.2 39.7L112.3 42.5L118.7 48.0L117.4 49.4L120.9 55.2L116.7 53.4L112.5 53.6L116.5 54.1L122.6 59.1L123.5 61.6L120.1 65.2L122.7 66.6L125.7 64.4L131.1 64.5L137.7 67.4L138.6 71.4L137.0 76.4L133.1 78.5L132.6 80.9L127.8 81.9L129.4 82.5L129.3 84.2L124.3 85.7L129.3 87.2L135.0 87.1L134.9 89.7L131.0 91.6L130.1 93.3L121.9 95.7L111.1 95.6L104.2 93.8L105.1 94.8L103.2 95.9L97.6 96.2L97.5 97.9L87.0 96.3L82.6 97.5L79.6 103.1L74.0 100.9L68.2 102.4L64.0 105.9L60.5 105.0L58.5 105.8L58.1 104.6L66.4 98.9L69.8 95.5L70.5 92.6L72.9 91.9L74.1 89.6L85.5 89.4L93.2 81.8L83.8 86.8L80.9 86.4L77.3 83.9L73.6 84.2L75.2 82.9L71.9 81.8L66.3 83.4L63.9 82.3L62.4 79.8L74.5 73.5L76.4 70.4L75.3 69.5L75.0 65.1L68.7 66.6L73.2 61.8L78.7 59.5L83.5 59.0L86.0 60.2L85.2 58.3L86.3 57.8L87.9 59.6L89.7 59.5L86.3 56.6L87.8 53.5L86.5 51.9L88.1 50.3L88.5 47.2L85.2 47.9L80.6 41.7L82.0 38.7L86.6 36.2L81.0 36.2L76.6 38.6L73.4 37.7L70.5 38.9L67.2 37.7L66.2 39.9L63.8 37.5L63.4 35.7L64.7 35.7L68.8 28.4L66.4 25.6L67.2 22.3L69.8 22.2L67.0 20.6L67.4 19.1L62.9 22.9L62.8 20.4L65.3 18.0L61.1 21.0L59.2 30.0L56.9 30.3L59.8 24.1L58.5 24.0L59.4 17.7L63.2 10.5L58.2 13.7L52.9 11.3L57.3 9.2L55.9 8.5L58.8 5.6L59.2 3.8L56.4 0.9L57.1 0.0ZM11.4 49.9L11.4 51.3L8.0 50.0L8.9 49.5ZM70.6 44.3L72.0 44.1L71.7 47.1L69.5 48.9L67.6 48.7ZM62.5 25.3L64.1 27.3L64.1 29.1L61.7 28.7L61.0 26.7ZM51.0 26.7L51.3 24.5L49.0 25.6L49.4 24.0L53.0 22.3L53.8 25.6ZM53.9 24.0L55.0 20.7L57.4 19.6ZM50.9 13.2L53.3 12.1L57.0 14.3L56.8 16.4L51.0 17.1L52.9 14.3ZM40.3 1.7L40.8 5.3L40.3 5.5L38.9 3.8L39.0 1.7ZM52.9 2.6L58.0 3.9L54.5 6.5L54.0 4.2L50.9 4.2L46.1 0.8L52.8 0.0ZM236.5 335.3L238.4 335.2L239.7 336.7L236.7 337.7ZM283.9 284.6L286.0 290.9L284.4 292.6L284.0 295.5L280.4 295.2L277.4 293.9L273.5 289.6L270.9 289.7L262.9 284.3L257.1 282.6L254.9 279.4L258.2 274.3L260.0 276.4L264.2 274.2L269.6 277.2L284.1 274.7L289.0 272.7L289.7 273.1ZM224.5 244.7L223.7 260.3L218.2 259.3L217.2 263.2L213.7 263.7L211.2 259.8L211.0 255.8L212.6 250.8L211.1 249.7L211.8 244.3L208.7 239.2L209.1 235.5L212.9 236.4L220.0 230.6L222.5 232.2L224.2 234.0L223.6 235.2L226.2 240.6ZM223.6 217.8L219.6 228.8L215.5 225.9L216.3 224.3L214.5 223.5L214.7 221.1L213.4 221.1L214.3 218.7L213.1 217.8L214.0 216.1L212.8 215.0L215.5 211.5L221.0 210.0L222.1 205.6ZM229.8 209.6L232.7 207.9L233.0 210.0ZM275.0 175.4L275.8 175.1L277.0 177.9L277.2 182.9ZM276.7 176.1L278.1 174.3L280.7 177.8L277.5 177.0ZM262.8 44.5L263.7 40.6L265.7 39.8L268.2 41.8L267.4 43.1L269.0 45.2L266.3 44.9L265.0 46.2ZM244.3 40.8L239.7 38.7L239.9 36.3L247.3 38.2L247.6 40.0ZM210.8 36.9L213.5 37.0L209.8 38.8L211.1 34.7ZM238.8 33.3L236.7 38.3L235.9 39.1L235.2 37.6ZM229.0 36.8L226.3 36.8L225.9 34.6L228.4 35.7ZM251.5 36.7L253.2 34.6L256.1 36.0ZM233.2 34.8L228.3 33.2L226.9 28.2L235.4 26.8L237.3 30.9L237.0 33.6ZM252.8 27.9L254.7 31.4L251.2 32.8L250.7 38.1L248.7 38.7L246.4 32.8L242.4 32.6L239.1 25.3L242.8 24.8L244.5 22.1L246.1 21.9L246.8 25.1L248.2 25.6L249.5 22.8L248.7 21.8L252.6 19.6L255.9 20.1L256.8 20.8L256.4 25.8ZM297.5 11.2L291.8 19.5L280.4 19.0L280.1 20.8L276.3 21.6L274.3 23.7L275.6 28.0L273.8 29.9L264.5 30.6L259.8 29.7L260.8 24.9L255.3 17.2L258.9 17.6L257.3 15.0L259.5 14.9L259.8 12.5L254.8 8.4L249.4 0.0L300.8 0.0L298.9 3.3L299.4 6.1ZM370.9 301.8L370.3 303.2L369.2 302.8L369.3 299.8ZM344.7 277.9L346.3 279.1L348.0 281.0L346.1 281.6L343.9 278.9ZM342.9 275.4L342.1 273.6L341.0 273.7L343.3 270.1L345.8 274.9L345.5 275.9ZM381.8 267.4L383.7 273.8L387.1 275.1L386.5 277.2L383.0 275.2L381.1 271.3L376.9 270.6L372.6 265.5L368.4 264.5L373.2 262.2L375.5 265.3ZM344.7 264.9L345.0 267.8L343.2 268.6L343.6 266.1ZM335.4 251.0L336.5 252.1L335.5 253.2L336.4 255.5L338.3 257.3L335.9 256.1L333.4 252.4ZM544.9 498.5L536.1 476.9L532.1 473.0L528.0 471.5L524.1 464.0L525.0 462.0L523.7 457.3L502.3 418.4L497.3 417.0L496.3 418.0L500.1 396.8L497.5 400.8L493.8 418.6L491.9 422.2L486.9 418.2L481.3 410.8L480.0 405.0L475.6 397.3L473.9 390.8L471.6 395.7L474.2 400.1L474.9 405.7L484.5 420.3L484.6 424.5L487.8 430.4L489.0 438.1L502.5 468.9L508.9 476.6L506.2 476.8L505.8 478.8L507.9 490.6L510.3 493.6L513.7 495.1L520.7 504.1L0.0 504.1L0.0 408.1L5.6 403.8L14.5 388.9L14.7 384.1L12.2 380.3L13.0 370.2L18.0 360.9L19.1 354.0L27.1 344.3L44.6 334.1L50.5 322.7L55.2 308.3L62.2 306.7L62.5 310.8L69.3 316.6L72.6 317.2L79.5 315.5L82.7 316.5L87.3 313.7L88.8 317.7L98.8 318.1L109.7 310.0L115.0 307.2L119.1 307.7L123.0 303.0L133.3 297.9L147.9 296.8L152.0 294.1L157.9 294.0L160.8 292.6L171.4 292.6L177.2 296.1L185.6 293.0L190.2 289.9L195.0 292.2L198.4 291.5L198.0 289.8L200.5 290.2L205.7 293.1L215.6 291.1L219.1 288.3L225.0 286.2L226.7 286.7L226.6 289.2L227.1 287.5L230.6 288.2L231.6 294.2L232.9 294.9L238.8 290.2L239.9 290.1L240.7 292.9L233.7 301.7L234.8 306.9L239.3 310.5L240.6 316.1L235.9 324.0L229.1 330.7L229.0 332.9L231.7 337.5L236.2 338.1L236.3 340.6L238.8 339.0L242.1 343.5L241.5 344.3L248.1 346.5L253.2 349.9L258.4 350.7L264.1 349.1L273.6 352.0L277.5 354.8L284.7 356.5L286.7 359.8L288.2 367.0L290.5 370.2L295.0 372.5L302.2 373.2L313.6 377.3L325.6 386.4L329.5 386.4L332.7 384.6L337.3 379.1L338.7 373.5L336.4 364.7L338.5 359.0L343.9 353.8L355.9 348.7L361.0 349.0L370.8 353.3L371.0 357.4L372.9 359.0L378.5 359.8L382.1 361.9L390.3 362.3L394.0 368.7L401.3 367.5L410.8 369.6L423.9 374.9L429.8 375.6L435.9 378.7L439.7 377.3L445.2 373.0L448.4 372.6L450.3 369.8L456.0 368.2L452.1 370.4L456.9 369.7L457.7 367.7L462.5 369.8L466.5 368.6L469.2 371.4L466.5 369.4L465.2 372.1L468.8 375.0L470.8 373.4L470.4 372.1L474.3 375.3L480.0 373.9L480.7 375.1L485.8 374.4L491.4 372.0L494.7 367.9L507.4 330.2L511.0 325.9L510.2 313.5L508.7 311.4L510.8 305.3L509.2 300.9L513.3 295.9L513.2 293.8L511.8 292.4L504.6 297.1L497.1 293.7L486.2 302.7L476.4 304.8L471.8 302.7L468.0 297.7L459.5 293.6L453.0 293.0L450.8 301.5L448.5 300.9L442.6 303.1L437.5 300.7L434.8 295.1L433.1 295.7L427.5 293.8L425.4 296.1L424.4 296.3L425.1 294.6L419.2 295.6L418.4 294.7L424.3 293.5L426.8 290.7L416.2 291.4L416.6 289.3L419.2 288.8L415.7 285.6L414.1 281.7L415.8 280.8L415.9 277.2L405.6 272.9L407.0 271.7L407.3 267.8L409.8 272.1L410.4 270.9L414.9 270.5L412.3 270.0L410.8 266.8L413.5 264.3L411.3 263.2L411.7 261.0L409.9 258.5L412.2 254.9L403.7 256.0L404.4 248.6L410.5 242.8L416.4 242.0L418.5 243.9L421.3 243.8L422.6 243.1L421.3 241.6L422.8 241.2L424.1 241.5L423.8 243.2L435.2 243.0L432.8 240.9L434.6 239.5L444.3 237.7L439.1 237.0L436.3 235.2L435.6 234.2L436.7 231.1L459.6 232.8L461.8 229.7L471.1 223.9L482.7 219.8L497.6 220.7L500.4 219.2L502.0 219.7L501.7 221.6L503.6 223.9L506.4 225.3L511.8 224.6L513.2 228.2L515.6 230.4L519.7 229.1L522.8 231.7L537.1 235.4L548.5 232.8L552.6 234.5L557.6 234.8L570.1 228.3L573.9 222.7L570.2 209.6L553.4 199.2L540.8 187.6L535.0 185.7L531.4 181.8L527.5 181.8L524.3 177.9L518.1 175.3L521.5 173.4L519.1 172.2L520.6 171.4L524.4 173.6L529.1 172.1L528.8 169.5L532.3 163.3L533.1 162.6L533.8 164.2L535.0 161.9L538.3 162.0L533.8 157.7L532.0 157.5L530.4 154.3L538.4 153.9L537.8 151.7L546.8 148.5L546.0 145.3L540.3 147.0L539.0 147.0L541.3 145.4L539.3 145.7L534.9 148.0L528.0 148.0L519.9 153.1L517.3 152.5L509.3 154.4L502.6 160.9L500.5 161.8L503.4 159.3L502.9 157.0L498.7 160.6L500.6 167.5L505.3 173.0L513.1 171.1L517.5 171.9L515.5 176.6L509.8 177.4L505.5 176.1L501.3 180.3L494.6 181.4L488.5 186.2L483.5 183.8L485.3 178.8L484.6 176.1L477.7 172.5L474.4 172.8L473.2 171.8L485.8 164.0L485.1 161.9L483.3 162.5L480.8 160.8L472.9 162.1L465.9 159.3L465.3 158.7L467.8 157.2L462.9 155.4L471.6 156.5L474.0 154.5L471.6 155.3L468.2 154.2L467.1 149.3L465.1 146.1L466.8 150.1L466.3 154.1L462.6 153.9L463.0 152.3L461.2 154.4L454.6 155.5L453.1 159.5L448.3 165.2L441.9 167.2L443.0 172.6L441.2 179.7L435.6 180.9L436.1 177.8L434.3 178.0L433.0 183.7L433.9 183.5L431.2 187.5L430.3 198.8L429.3 200.4L425.7 200.3L423.4 203.2L423.0 209.4L418.6 213.4L424.0 219.4L424.1 222.1L426.4 226.4L435.7 231.0L434.6 234.2L426.1 233.1L418.8 234.7L416.1 238.7L410.9 241.4L404.7 247.4L405.2 244.0L411.1 239.6L403.6 239.8L400.9 236.5L392.7 234.4L389.3 236.3L385.9 235.0L381.6 238.2L378.1 237.9L379.3 242.5L383.0 243.8L384.4 246.4L379.8 243.4L377.7 243.8L380.3 246.9L380.1 249.0L377.1 245.3L374.5 244.7L374.5 246.8L377.2 249.1L374.1 248.6L373.2 245.4L368.7 242.8L369.0 240.1L365.8 241.4L365.4 248.0L373.4 260.2L371.5 261.2L371.6 259.0L369.0 258.3L368.6 260.3L369.4 262.2L370.6 262.1L365.1 264.6L372.6 267.5L377.3 271.9L380.3 273.0L381.4 280.1L380.4 281.5L375.7 276.4L370.3 278.3L372.0 282.3L375.2 284.5L371.6 286.3L370.0 284.2L366.8 283.4L371.6 298.9L366.7 294.0L365.6 294.2L364.3 298.9L359.8 290.7L358.5 291.2L357.8 294.8L356.1 293.0L354.4 289.9L355.5 285.6L349.4 278.4L352.5 274.1L355.2 274.4L357.0 272.2L368.2 277.3L371.8 275.0L363.5 270.7L362.4 271.8L358.6 271.0L353.2 272.3L351.7 270.0L351.4 271.6L349.3 271.4L345.6 264.5L346.9 263.5L349.3 264.2L349.4 262.3L345.7 262.6L340.5 258.0L335.6 247.9L331.6 245.5L329.8 242.7L331.3 242.7L330.0 239.1L332.6 223.1L328.3 220.8L322.5 213.8L305.1 205.7L312.4 208.0L303.5 200.3L298.0 198.2L293.5 198.5L293.0 196.6L284.8 189.2L284.1 188.0L287.9 187.8L282.6 183.1L281.2 176.3L277.9 173.3L275.3 172.7L271.6 179.8L270.4 179.8L267.9 176.0L266.7 170.6L269.6 168.6L267.9 166.5L266.1 167.4L263.3 166.5L261.4 168.4L253.2 171.2L252.6 174.1L255.9 177.9L252.9 181.4L254.5 188.5L267.2 197.8L272.0 210.3L277.8 216.6L284.6 221.0L295.5 221.6L292.6 227.0L314.9 239.2L320.4 245.3L319.2 251.0L316.3 249.4L314.0 244.5L308.9 243.7L306.5 241.3L303.8 242.0L299.4 252.1L305.8 257.3L306.5 262.7L300.4 265.5L299.6 271.1L296.8 273.3L294.3 277.7L290.7 277.7L289.8 276.4L289.8 274.4L292.6 270.0L292.4 268.2L295.8 266.1L296.0 263.5L290.3 248.6L282.3 245.1L282.2 241.8L280.3 239.0L275.6 240.0L276.9 238.1L272.4 237.0L269.0 230.9L262.0 230.8L257.0 227.6L246.2 216.0L242.5 214.1L240.8 214.6L241.1 212.5L236.1 206.8L234.0 206.3L234.1 203.0L230.5 192.4L220.7 187.2L215.0 185.7L212.7 186.8L206.7 193.4L198.6 196.0L191.1 203.1L186.2 204.9L178.5 202.6L174.7 199.6L170.9 200.6L163.7 197.5L155.1 203.1L152.7 208.2L155.6 216.0L153.9 217.8L155.0 220.9L142.3 230.2L130.9 233.4L127.4 236.8L129.0 238.7L126.1 239.8L118.8 250.2L116.1 256.8L118.2 263.1L121.8 266.1L114.0 272.4L110.8 280.2L111.8 282.1L105.2 283.1L101.8 285.6L95.9 294.7L93.0 293.5L89.3 295.1L72.2 295.1L68.8 298.1L63.4 299.3L61.3 303.4L58.5 304.9L53.9 302.6L50.2 296.2L49.9 294.9L52.0 292.3L50.1 293.5L44.8 288.3L45.0 287.1L43.8 288.3L38.1 288.7L34.4 291.0L26.1 289.4L21.8 290.6L23.8 285.0L23.0 270.5L25.4 270.9L23.9 269.5L19.4 270.5L19.0 267.6L21.5 266.3L22.4 262.7L24.0 261.6L22.3 262.5L20.3 266.3L17.9 267.0L16.5 265.5L17.7 257.9L20.1 255.0L23.5 246.8L25.2 237.8L24.4 224.4L23.0 223.4L24.2 220.9L23.1 220.8L23.0 218.6L25.1 216.2L23.8 216.0L24.7 214.2L23.8 211.0L21.4 211.7L22.5 208.7L19.2 206.2L19.8 203.4L23.1 201.1L28.8 200.3L29.9 199.6L29.8 197.7L35.9 195.0L42.8 198.0L56.1 196.7L70.5 200.0L80.4 198.5L86.5 200.6L88.4 199.4L94.2 201.2L98.0 201.0L103.5 197.9L106.1 183.7L107.9 181.9L107.1 180.8L106.1 182.2L107.9 169.9L110.7 172.1L112.1 176.2L113.7 177.5L111.0 170.8L106.6 167.3L106.5 166.5L108.4 167.0L107.2 158.9L100.2 156.0L96.9 151.0L97.7 148.6L95.8 146.8L96.3 145.9L100.7 146.0L98.2 144.7L92.4 144.7L93.2 142.4L89.5 141.8L89.3 140.2L87.4 140.6L77.2 137.2L72.7 137.4L71.5 135.3L68.8 134.3L72.6 132.5L69.9 130.8L73.5 130.6L68.3 129.7L68.3 127.2L84.5 123.0L87.0 123.7L90.4 127.3L93.0 125.7L97.9 126.6L98.9 125.0L99.8 125.9L104.7 125.6L102.6 123.5L102.4 117.8L99.5 111.0L106.0 111.0L107.3 115.2L117.9 116.5L124.2 114.3L121.1 113.5L121.7 110.7L135.0 105.2L137.0 102.9L136.8 96.0L138.9 93.2L156.9 86.7L165.6 86.8L158.7 85.8L157.2 84.6L160.4 83.8L166.1 85.6L163.2 83.8L165.1 83.6L162.6 80.8L163.4 79.1L168.4 73.7L171.5 64.7L174.7 64.5L179.8 60.1L185.6 58.1L193.8 57.6L197.9 59.9L196.4 58.6L198.0 54.6L202.6 54.0L206.8 54.1L208.9 57.8L210.3 55.3L212.0 56.6L212.1 58.3L213.4 51.5L219.8 51.7L223.9 55.4L226.1 56.0L220.9 51.7L217.3 50.7L216.5 46.0L213.7 45.5L213.7 44.1L217.0 43.1L217.1 42.1L214.1 38.5L213.4 29.6L208.1 27.0L208.9 21.5L208.0 19.3L208.5 12.7L214.0 14.3L216.3 10.9L218.3 10.0L219.7 11.3L220.3 6.9L217.5 6.9L215.1 11.0L211.8 11.9L209.6 10.6L211.3 7.3L213.4 5.5L222.3 4.6L226.7 0.0L233.8 0.0L234.1 3.6L231.6 7.1L231.5 12.5L238.5 15.0L236.6 17.9L231.9 18.3L230.4 23.2L227.4 23.5L228.7 24.7L224.0 28.5L224.8 31.7L222.5 34.9L225.0 35.5L225.7 38.2L228.7 40.1L227.0 43.0L230.0 42.8L236.4 45.2L239.4 44.3L240.0 45.7L237.2 48.6L237.7 49.6L243.6 50.5L248.0 47.6L251.4 47.3L256.4 43.1L261.4 43.9L265.9 47.7L268.9 47.5L271.4 52.5L278.3 54.8L278.0 52.2L271.1 51.4L270.1 47.9L276.1 50.8L295.7 45.6L299.8 41.8L307.4 39.3L316.4 37.8L323.7 40.0L324.1 40.7L320.2 39.1L322.7 43.6L324.5 44.4L330.7 44.2L335.7 40.7L336.9 36.6L341.5 36.2L344.6 34.0L349.3 26.7L348.4 30.5L343.7 35.7L350.1 36.4L350.7 29.0L348.7 23.9L348.4 12.3L348.8 9.6L351.9 6.8L353.1 2.5L355.2 0.0L368.0 0.0L371.3 2.5L372.9 5.8L376.9 7.5L383.8 4.7L384.9 3.5L384.8 0.0L620.0 0.0L620.0 504.1L544.0 504.1ZM389.3 238.5L387.7 240.3L386.3 239.3L387.5 237.2ZM297.8 202.9L305.2 203.8L306.7 204.1L301.1 204.1ZM303.4 201.4L300.5 202.1L298.3 201.4L298.6 200.4ZM280.0 181.8L281.7 183.0L285.4 186.7L283.2 186.1ZM283.8 35.2L279.4 34.0L280.3 31.3L284.2 33.4ZM298.2 13.2L304.8 2.2L305.8 2.6L298.4 17.8ZM325.3 1.4L319.1 7.4L317.0 8.2L318.5 5.9L316.6 3.2L316.9 0.0L324.1 0.0ZM517.3 452.3L519.4 453.5L521.6 455.6L520.7 456.0ZM490.0 319.6L479.3 324.1L478.7 325.6L472.6 323.3L471.0 318.3L477.3 316.9L478.0 313.9L485.2 314.5L495.5 310.1L488.8 315.3ZM381.9 312.4L384.6 314.4L388.5 313.4L396.8 315.1L399.5 314.5L400.2 317.7L405.9 315.0L404.3 319.2L389.4 320.4L388.4 318.2L375.9 315.3L376.0 311.9L377.1 312.2L377.8 310.2L379.1 311.9L382.5 311.0ZM415.8 307.8L415.9 312.7L414.8 313.7L414.1 311.0ZM421.1 302.8L426.7 299.1L425.2 304.4L421.7 306.6ZM397.5 291.5L396.5 292.1L395.5 290.1L397.3 288.3ZM411.6 281.9L408.8 280.8L411.4 279.6L413.9 281.0ZM389.3 277.0L391.1 278.2L391.2 281.3L388.5 278.3ZM400.8 268.7L404.2 269.2L404.2 272.6L402.4 274.6L401.1 273.1L402.4 271.9ZM408.7 261.1L407.6 263.1L404.2 262.3L403.6 261.5L405.4 259.9L403.2 261.3L400.8 259.8L401.5 258.6L406.2 257.2ZM394.0 250.0L392.3 250.6L392.2 248.5L394.7 249.1L396.5 248.0L395.5 251.2ZM462.4 158.0L467.9 160.4L469.4 161.1L463.0 159.6Z" fill="#efe8d6"/>
+<path d="M209.9 113.6L202.3 140.6L224.1 140.6L228.4 129.2L250.2 122.1L266.5 126.4L298.0 132.1L304.6 134.9L325.2 137.7L326.3 217.8L322.5 213.8L305.1 205.7L312.4 208.0L303.5 200.3L298.0 198.2L293.5 198.5L293.0 196.6L284.8 189.2L284.1 188.0L287.9 187.8L282.6 183.1L281.2 176.3L277.9 173.3L275.3 172.7L271.6 179.8L270.4 179.8L267.9 176.0L266.7 170.6L269.6 168.6L267.9 166.5L266.1 167.4L263.3 166.5L258.5 169.8L254.0 170.5L252.9 172.3L252.6 174.1L255.9 177.9L252.9 181.4L254.5 188.5L267.2 197.8L273.9 212.9L284.6 221.0L295.5 221.6L292.6 227.0L314.9 239.2L320.4 245.3L319.2 251.0L316.3 249.4L314.0 244.5L308.9 243.7L306.5 241.3L303.8 242.0L299.4 252.1L305.8 257.3L306.5 262.7L300.4 265.5L299.6 271.1L296.8 273.3L294.3 277.7L290.7 277.7L289.8 276.4L289.8 274.4L292.6 270.0L292.4 268.2L295.8 266.1L296.0 263.5L290.3 248.6L282.3 245.1L282.2 241.8L280.3 239.0L275.6 240.0L276.9 238.1L272.4 237.0L269.0 230.9L262.0 230.8L257.0 227.6L246.2 216.0L242.5 214.1L240.8 214.6L241.1 212.5L236.1 206.8L234.0 206.3L234.1 203.0L230.5 192.4L220.7 187.2L215.0 185.7L212.7 186.8L206.7 193.4L198.6 196.0L191.1 203.1L186.2 204.9L178.5 202.6L174.7 199.6L170.9 200.6L163.7 197.5L155.1 203.1L152.7 208.2L155.6 216.0L153.9 217.8L155.0 220.9L142.3 230.2L130.9 233.4L127.4 236.8L129.3 238.2L126.1 239.8L116.1 255.3L117.4 261.8L121.8 266.1L114.0 272.4L110.8 280.2L111.8 282.1L105.2 283.1L101.8 285.6L96.7 294.3L93.0 293.5L89.3 295.1L72.2 295.1L68.8 298.1L63.4 299.3L61.3 303.4L58.5 304.9L53.9 302.6L50.2 296.2L49.9 294.9L52.0 292.3L50.1 293.5L44.8 288.3L45.0 287.1L43.8 288.3L38.1 288.7L34.4 291.0L26.1 289.4L21.8 290.6L23.8 285.0L23.0 270.5L25.4 270.9L23.9 269.5L19.4 270.5L19.0 267.6L21.5 266.3L22.4 262.7L24.0 261.6L22.3 262.5L20.3 266.3L17.9 267.0L16.5 265.5L17.7 257.9L20.1 255.0L23.5 246.8L25.2 237.8L24.4 224.4L23.0 223.4L24.2 220.9L23.1 220.8L23.0 218.6L25.1 216.2L23.8 216.0L24.7 214.2L23.8 211.0L21.4 211.7L22.5 208.7L19.2 206.2L19.8 203.4L23.1 201.1L28.8 200.3L29.9 199.6L29.8 197.7L35.9 195.0L42.8 198.0L56.1 196.7L70.5 200.0L80.4 198.5L86.5 200.6L88.4 199.4L94.2 201.2L98.0 201.0L103.5 197.9L106.1 183.7L107.9 181.9L107.1 180.8L106.1 182.2L107.9 169.9L110.7 172.1L112.1 176.2L113.7 177.5L111.0 170.8L106.6 167.3L106.5 166.5L108.4 167.0L107.2 158.9L100.2 156.0L96.9 151.0L97.7 148.6L95.8 146.8L96.3 145.9L100.7 146.0L98.2 144.7L92.4 144.7L93.2 142.4L89.5 141.8L89.3 140.2L87.4 140.6L77.2 137.2L72.7 137.4L71.5 135.3L68.8 134.3L72.6 132.5L69.9 130.8L73.5 130.6L68.3 129.7L68.3 127.2L84.5 123.0L87.0 123.7L90.4 127.3L93.0 125.7L97.9 126.6L98.9 125.0L99.8 125.9L104.7 125.6L102.6 123.5L102.4 117.8L99.5 111.0L106.0 111.0L107.3 115.2L117.9 116.5L124.2 114.3L121.1 113.5L121.7 110.7L135.0 105.2L137.0 102.9L136.8 96.0L138.9 93.2L156.9 86.7L165.6 86.8L158.7 85.8L157.2 84.6L160.4 83.8L166.1 85.6L163.2 83.8L165.1 83.6L162.6 80.8L166.9 75.7L184.9 80.9ZM288.2 376.3L239.3 369.2L223.0 347.9L206.7 329.4L152.3 322.3L108.8 326.6L65.3 322.3L48.9 336.5L42.0 336.0L46.2 331.8L50.5 322.7L55.2 308.3L60.9 306.3L62.2 306.7L61.6 308.9L64.1 312.8L69.3 316.6L72.6 317.2L79.5 315.5L82.7 316.5L87.3 313.7L88.8 317.7L98.8 318.1L109.7 310.0L115.0 307.2L119.1 307.7L123.0 303.0L133.3 297.9L147.9 296.8L152.0 294.1L157.9 294.0L160.8 292.6L171.4 292.6L177.2 296.1L185.6 293.0L190.2 289.9L195.0 292.2L198.4 291.5L198.0 289.8L200.5 290.2L205.7 293.1L215.6 291.1L219.1 288.3L225.0 286.2L226.7 286.7L226.6 289.2L227.1 287.5L230.6 288.2L231.6 294.2L232.9 294.9L238.8 290.2L239.9 290.1L240.7 292.9L233.7 301.7L234.8 306.9L239.3 310.5L240.6 316.1L235.9 324.0L229.1 330.7L229.0 332.9L231.7 337.5L236.2 338.1L236.3 340.6L238.8 339.0L242.1 343.5L241.5 344.3L248.1 346.5L253.2 349.9L258.4 350.7L264.1 349.1L273.6 352.0L277.5 354.8L284.7 356.5L286.7 359.8L288.2 367.0L290.5 370.2L295.0 372.5L302.2 373.2L313.6 377.3L326.3 386.5L326.3 387.6ZM54.9 35.5L57.5 38.1L55.7 40.6L58.9 40.3L60.1 42.6L60.0 43.4L58.0 41.9L58.7 45.8L50.6 49.9L52.8 55.7L54.1 64.9L52.0 70.4L49.3 73.2L50.9 74.6L48.9 75.3L48.9 35.5ZM64.7 35.7L104.3 35.5L106.2 39.7L112.3 42.5L118.7 48.0L117.4 49.4L120.9 55.2L116.7 53.4L112.5 53.6L116.5 54.1L122.6 59.1L123.5 61.6L120.1 65.2L122.7 66.6L125.7 64.4L131.1 64.5L134.7 65.4L138.3 68.5L138.6 71.4L136.6 76.9L133.1 78.5L132.6 80.9L127.8 81.9L129.4 82.5L129.3 84.2L124.3 85.7L129.3 87.2L135.0 87.1L134.9 89.7L131.0 91.6L130.1 93.3L121.9 95.7L111.1 95.6L104.2 93.8L105.1 94.8L103.2 95.9L97.6 96.2L97.5 97.9L87.0 96.3L82.6 97.5L79.6 103.1L74.0 100.9L68.2 102.4L64.0 105.9L60.5 105.0L58.5 105.8L58.1 104.6L66.4 98.9L69.8 95.5L70.5 92.6L72.9 91.9L74.1 89.6L85.5 89.4L93.2 81.8L83.8 86.8L80.9 86.4L77.3 83.9L73.6 84.2L75.2 82.9L71.9 81.8L66.3 83.4L63.4 81.8L62.4 79.8L63.3 78.8L73.8 74.2L76.4 70.4L75.3 69.5L75.0 65.1L68.7 66.6L73.2 61.8L78.7 59.5L83.5 59.0L86.0 60.2L85.2 58.3L86.3 57.8L87.9 59.6L89.7 59.5L86.3 56.6L87.8 53.5L86.5 51.9L88.1 50.3L88.5 47.2L85.2 47.9L80.6 41.7L82.0 38.7L86.6 36.2L81.0 36.2L76.6 38.6L73.4 37.7L70.5 38.9L67.2 37.7L66.2 39.9L63.4 36.7ZM137.3 262.1L135.0 264.7L133.0 264.0L134.3 261.5L136.7 261.0ZM154.0 258.0L150.1 257.2L149.0 255.0L146.8 255.9L145.4 254.0L151.2 249.8L154.4 249.0L153.9 251.5L156.6 251.6L157.3 252.8ZM165.6 248.0L166.2 250.9L161.7 249.1L161.6 247.6ZM102.6 97.0L105.4 95.5L108.1 96.7L106.0 98.1ZM70.0 58.4L72.7 58.0L75.6 59.6L72.1 62.0ZM71.8 44.0L71.7 47.1L69.5 48.9L67.6 48.7ZM239.5 336.2L238.0 338.1L236.3 337.4L236.5 335.3ZM284.1 286.3L286.0 290.9L284.4 292.6L284.0 295.5L280.4 295.2L277.4 293.9L273.5 289.6L270.9 289.7L262.9 284.3L257.1 282.6L254.9 279.4L258.2 274.3L260.0 276.4L264.2 274.2L269.6 277.2L284.1 274.7L289.0 272.7L289.7 273.1L285.4 279.9ZM224.5 244.7L223.7 260.3L218.2 259.3L217.2 263.2L213.7 263.7L211.2 259.8L211.0 255.8L212.6 250.8L211.1 249.7L211.8 244.3L208.7 239.2L209.1 235.5L212.9 236.4L220.0 230.6L222.5 232.2L224.2 234.0L223.6 235.2L226.3 241.4ZM223.6 217.8L219.6 228.8L215.8 226.4L216.3 224.3L214.5 223.5L214.7 221.1L213.4 221.1L214.3 218.7L213.1 217.8L214.0 216.1L212.8 215.0L215.5 211.5L221.0 210.0L222.1 205.6ZM229.8 209.6L232.7 207.9L233.0 210.0ZM275.8 175.1L277.0 177.9L277.2 182.9L275.2 178.3ZM278.1 174.3L280.0 176.6L280.7 177.8L276.8 176.4ZM306.7 204.1L301.1 204.1L297.8 202.9L299.4 202.6ZM280.0 181.8L281.7 183.0L285.4 186.7L283.2 186.1Z" fill="#eab5a7"/>
+<path d="M340.5 180.3L364.4 183.2L380.7 195.9L402.5 191.7L424.2 190.3L433.4 182.0L433.0 183.7L433.9 183.5L431.2 187.5L430.3 198.8L429.3 200.4L425.7 200.3L423.4 203.2L423.0 209.4L418.6 213.4L424.0 219.4L424.1 222.1L426.4 226.4L435.7 231.0L434.6 234.2L426.1 233.1L418.8 234.7L416.1 238.7L410.9 241.4L404.7 247.4L405.2 244.0L411.1 239.6L403.6 239.8L400.9 236.5L392.7 234.4L389.3 236.3L385.9 235.0L381.6 238.2L378.1 237.9L379.3 242.5L383.0 243.8L384.4 246.4L379.8 243.4L377.7 243.8L380.3 246.9L380.1 249.0L377.1 245.3L374.5 244.7L374.5 246.8L377.2 249.1L374.1 248.6L373.2 245.4L368.7 242.8L369.0 240.1L365.8 241.4L365.4 248.0L373.4 260.2L371.5 261.2L371.6 259.0L369.0 258.3L368.6 260.3L369.4 262.2L370.6 262.1L365.1 264.6L372.6 267.5L377.3 271.9L380.3 273.0L381.0 274.9L380.9 281.5L375.3 276.4L370.2 278.6L372.0 282.3L374.1 282.9L375.1 284.8L371.6 286.3L370.0 284.2L366.8 283.4L371.6 298.9L366.7 294.0L365.6 294.2L363.6 298.5L363.0 295.3L359.8 290.7L358.5 291.2L357.8 294.8L354.4 289.9L355.5 285.6L349.4 278.4L352.5 274.1L355.2 274.4L357.0 272.2L369.0 277.5L368.7 276.2L371.2 275.8L371.4 274.4L363.5 270.7L362.4 271.8L358.6 271.0L353.2 272.3L351.7 270.0L351.4 271.6L349.3 271.4L345.6 264.5L346.9 263.5L349.3 264.2L349.4 262.3L345.7 262.6L340.5 258.0L335.6 247.9L331.6 245.5L329.8 242.7L331.3 242.7L330.0 239.1L332.6 223.1L328.3 220.8L326.3 217.8L326.3 163.3ZM442.6 174.5L441.2 179.7L435.6 180.9L435.9 179.8ZM502.6 223.0L506.4 225.3L511.8 224.6L513.2 228.2L515.6 230.4L519.7 229.1L522.8 231.7L537.1 235.4L548.5 232.8L552.6 234.5L557.6 234.8L571.1 227.2L571.1 241.4L549.3 276.9L535.2 291.1L564.5 328.0L527.5 357.8L505.8 390.5L500.6 417.6L497.3 417.0L496.3 418.0L496.2 416.8L500.1 396.8L497.5 400.8L493.8 418.6L491.9 422.2L486.9 418.2L481.3 410.8L480.0 405.0L475.6 397.3L473.9 390.8L472.9 391.5L471.6 395.7L474.2 400.1L474.9 405.7L484.0 419.2L484.6 424.5L487.6 430.0L484.0 433.1L477.5 475.7L473.2 475.7L451.4 418.9L435.1 390.5L391.6 383.4L337.2 383.4L326.3 387.6L326.3 386.5L329.5 386.4L334.1 383.5L338.4 376.8L338.7 373.5L336.4 364.7L338.5 359.0L343.9 353.8L348.7 351.1L352.7 350.7L355.0 348.8L361.0 349.0L370.8 353.3L371.0 357.4L372.9 359.0L378.5 359.8L382.1 361.9L390.3 362.3L394.0 368.7L401.3 367.5L410.8 369.6L423.9 374.9L429.8 375.6L435.9 378.7L439.7 377.3L445.2 373.0L448.4 372.6L450.3 369.8L456.0 368.2L452.1 370.4L456.9 369.7L457.7 367.7L462.5 369.8L466.5 368.6L469.2 371.4L466.5 369.4L465.2 372.1L468.8 375.0L470.8 373.4L470.1 372.1L474.3 375.3L480.0 373.9L480.7 375.1L485.8 374.4L491.4 372.0L496.9 363.6L507.4 330.2L511.0 325.9L510.2 313.5L508.7 311.4L510.8 305.3L509.2 300.9L513.3 295.9L513.2 293.8L511.8 292.4L504.6 297.1L497.1 293.7L486.2 302.7L476.4 304.8L471.8 302.7L468.0 297.7L459.5 293.6L453.0 293.0L450.8 301.5L448.5 300.9L442.6 303.1L437.5 300.7L434.8 295.1L433.1 295.7L427.5 293.8L425.4 296.1L424.4 296.3L425.1 294.6L419.2 295.6L418.4 294.7L424.3 293.5L426.8 290.7L416.2 291.4L416.6 289.3L419.2 288.8L415.7 285.6L414.1 281.7L415.8 280.8L415.9 277.2L405.6 272.9L407.0 271.7L407.3 267.8L409.8 272.1L410.4 270.9L414.9 270.5L412.3 270.0L410.8 266.8L413.5 264.3L411.3 263.2L411.7 261.0L409.9 258.5L412.2 254.9L403.5 255.3L404.4 248.6L410.5 242.8L416.4 242.0L418.5 243.9L421.3 243.8L422.6 243.1L421.3 241.6L422.8 241.2L424.1 241.5L423.8 243.2L435.2 243.0L432.8 240.9L434.6 239.5L444.3 238.0L439.1 237.0L436.3 235.2L435.6 234.2L436.7 231.1L459.6 232.8L461.8 229.7L471.1 223.9L478.5 221.4ZM370.3 303.2L368.9 302.1L369.3 299.8L370.9 301.8ZM344.7 277.9L348.0 281.0L346.1 281.6L343.9 278.9ZM342.9 275.4L341.0 273.7L343.3 270.1L345.7 275.6ZM381.8 267.4L383.7 273.8L387.1 275.1L386.5 277.2L383.0 275.2L381.1 271.3L376.9 270.6L372.6 265.5L368.4 264.5L373.2 262.2L375.5 265.3ZM336.4 251.7L335.5 253.2L338.3 257.3L335.9 256.1L333.4 252.4L334.0 251.4ZM389.1 239.8L386.3 239.3L387.5 237.2L389.1 238.1ZM486.2 319.9L483.1 323.0L479.3 324.1L478.7 325.6L472.6 323.3L471.0 318.3L477.3 316.9L478.0 313.9L485.2 314.5L495.5 310.1L488.8 315.3L490.0 319.6ZM382.6 313.0L384.6 314.4L388.5 313.4L396.8 315.1L399.5 314.5L400.2 317.7L405.9 315.0L404.3 319.2L389.4 320.4L388.4 318.2L375.9 315.3L376.0 311.9L377.1 312.2L377.8 310.2L379.1 311.9L382.5 311.0ZM415.8 307.8L414.8 313.7L414.1 311.0ZM426.1 299.2L425.2 304.4L421.4 306.5L421.1 302.8ZM412.8 295.0L415.7 292.5L417.2 292.9L415.0 294.2ZM397.5 291.5L395.5 290.1L397.7 288.5ZM402.3 283.6L403.4 282.1L406.3 281.5L404.7 283.0ZM408.8 280.8L411.4 279.6L413.9 281.0L411.6 281.9ZM391.1 278.2L391.5 280.3L391.2 281.3L388.3 277.4ZM403.7 269.2L404.2 272.6L402.4 274.6L401.1 273.1L402.4 271.9L400.8 268.7ZM407.6 263.1L403.6 261.5L405.4 259.9L403.2 261.3L401.4 260.7L401.5 258.6L406.2 257.2L408.7 261.1ZM394.3 250.0L392.3 250.6L392.2 248.5L394.7 249.1L396.5 248.0L395.5 251.2ZM399.6 245.7L401.6 245.1L402.1 246.5L399.6 247.0Z" fill="#a9c0e2"/>
+<path d="M326.3 163.3L326.3 387.6" stroke="#1d2433" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<text x="120" y="250" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#963826">Occidente</text>
+<text x="430" y="290" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#26507f">Oriente</text>
+<g class="fr" data-fronte="brit"><path class="fronte fronte-vis" d="M65.3 35.5L103.3 35.5" style="stroke:#b5452f"/><path class="fronte-hit" d="M65.3 35.5L103.3 35.5"/></g><g class="fr" data-fronte="reno"><path class="fronte fronte-vis" d="M165.3 75.3L184.9 80.9L209.9 113.6L202.3 140.6L224.1 140.6L228.4 129.2" style="stroke:#b5452f"/><path class="fronte-hit" d="M165.3 75.3L184.9 80.9L209.9 113.6L202.3 140.6L224.1 140.6L228.4 129.2"/></g><g class="fr" data-fronte="dans"><path class="fronte fronte-vis" d="M228.4 129.2L250.2 122.1L266.5 126.4L298.0 132.1L304.6 134.9L325.2 137.7L326.3 163.3" style="stroke:#b5452f"/><path class="fronte-hit" d="M228.4 129.2L250.2 122.1L266.5 126.4L298.0 132.1L304.6 134.9L325.2 137.7L326.3 163.3"/></g><g class="fr" data-fronte="dani"><path class="fronte fronte-vis" d="M326.3 163.3L340.5 180.3L364.4 183.2L380.7 195.9L402.5 191.7L424.2 190.3L441.6 174.6" style="stroke:#2f5f9e"/><path class="fronte-hit" d="M326.3 163.3L340.5 180.3L364.4 183.2L380.7 195.9L402.5 191.7L424.2 190.3L441.6 174.6"/></g><g class="fr" data-fronte="eufr"><path class="fronte fronte-vis" d="M571.1 241.4L549.3 276.9L535.2 291.1L552.6 312.4L564.5 328.0" style="stroke:#2f5f9e"/><path class="fronte-hit" d="M571.1 241.4L549.3 276.9L535.2 291.1L552.6 312.4L564.5 328.0"/></g><g class="fr" data-fronte="afri"><path class="fronte fronte-vis" d="M48.9 336.5L108.8 326.6L152.3 322.3L206.7 329.4L223.0 347.9L239.3 369.2L288.2 376.3L326.3 387.6" style="stroke:#b5452f"/><path class="fronte-hit" d="M48.9 336.5L108.8 326.6L152.3 322.3L206.7 329.4L223.0 347.9L239.3 369.2L288.2 376.3L326.3 387.6"/></g>
+<circle cx="255.6" cy="221.5" r="6" fill="#1d2433"/><text x="265.6" y="232.5" text-anchor="start" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Roma</text><circle cx="252.4" cy="185.7" r="6" fill="#1d2433"/><text x="242.4" y="186.7" text-anchor="end" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Ravenna</text><circle cx="434.9" cy="234.1" r="6" fill="#1d2433"/><text x="444.9" y="225.1" text-anchor="start" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Costantinopoli</text><circle cx="231.9" cy="293.2" r="6" fill="#1d2433"/><text x="221.9" y="306.2" text-anchor="end" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Cartagine</text>
+</svg>
+      <div>
+        <div class="luogo-scheda" id="frScheda"></div>
       </div>
     </div>
-    <div class="reg-esito" id="regEsito"></div>
-    <div class="reg-lat" id="regLat"></div>
-    <div class="box-testo" id="regTrad"></div>
-    <div class="applet-fonte">
-      Testo latino trascritto dal <em>Chronicon</em> di Marcellino Conte (Marcellinus Comes), illirico di nascita e funzionario alla corte di Costantinopoli, morto intorno al 534: la sua cronaca copre gli anni 379-534 e un continuatore anonimo la porta al 566. Edizione online: <em>Marcellinus Comes</em>, The Latin Library (annate 408-474 e 475-476). Conteggio dei regni: in Oriente sei imperatori fra 395 e 476 (Arcadio, Teodosio II, Marciano, Leone I, Leone II, Zenone), tutti morti per malattia o vecchiaia, più la sola usurpazione di Basilisco — 9 gennaio 475 ad agosto 476 — poi rientrata; in Occidente undici imperatori riconosciuti, di cui otto deposti o uccisi e tre morti in carica. Le traduzioni italiane sono nostre.
-    </div>
+    <div class="applet-fonte">Coste: Natural Earth, scala 1:50 milioni. I territori e le frontiere del 395 sono uno schema disegnato da noi, non confini esatti. Divisione e fronti secondo P. Heather e le voci <em>Western Roman Empire</em> e <em>Fall of the Western Roman Empire</em>.</div>
   </div>
 
   <div class="testo">
-    <p>La seconda differenza è il bilancio. Il 19 ottobre 439 — «X kalendas Nouembris», annota Marcellino, cioè il 23 ottobre secondo il suo computo — i Vandali di Genserico prendono Cartagine, e l'Occidente perde in un colpo la provincia che secondo Giuseppe Flavio sfamava Roma per otto mesi l'anno. Cinque anni dopo lo Stato ammette per iscritto di non farcela: il 14 luglio 444 una legge cancella l'esenzione dei burocrati dalla tassa di reclutamento, arriva un'imposta sulle vendite intorno al 4%, e i senatori di rango illustre devono pagare di tasca propria il mantenimento di tre soldati a testa.</p>
+    <p>All'Occidente toccavano quattro fronti di terra da tenere insieme: la Britannia, il Reno, il Danubio superiore e il deserto africano. Dall'altra parte del Reno non c'era un regno con cui firmare la pace, ma popoli interi in cerca di terra. Nell'inverno del 406 Vandali, Alani e Svevi passarono il fiume e si sparsero per la Gallia e la Spagna.</p>
+    <p>L'Oriente aveva due fronti. Uno era il basso Danubio, il più esposto. L'altro era l'Eufrate, dove c'era la Persia. Era un nemico fortissimo, ma era uno Stato, con ambasciatori e trattati, e per gran parte del V secolo con la Persia si riuscì a trattare.</p>
+    <p>Poi c'era la dispensa. Il 19 ottobre 439 i Vandali di Genserico presero Cartagine, e con lei la provincia più ricca dell'Occidente. Secondo lo storico Giuseppe Flavio, il grano africano sfamava Roma per otto mesi l'anno.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" role="img" aria-label="Una nave carica di sacchi di grano salpa da Cartagine verso Roma">
+<rect width="680" height="230" rx="14" fill="#dfe8f3"/>
+<path d="M0 120 L40 110 H120 V90 H180 V112 H230 L260 120Z" fill="#e6d3b3"/>
+<g fill="#d2bb92"><rect x="120" y="90" width="30" height="22"/><rect x="40" y="110" width="40" height="10"/></g>
+<rect x="150" y="80" width="10" height="10" fill="#e6d3b3"/>
+<path d="M0 150 H680 V216 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14Z" fill="#3f7fa3"/>
+<g fill="#2f6a8c"><rect x="60" y="190" width="70" height="3" rx="1.5"/><rect x="540" y="200" width="80" height="3" rx="1.5"/></g>
+<path d="M230 150 H470 C462 174 440 184 350 184 C260 184 238 174 230 150Z" fill="#a86f3c"/>
+<path d="M350 150 H470 C462 174 440 184 350 184Z" fill="#8a5630"/>
+<path d="M470 150 C486 136 488 120 478 108 C476 124 472 138 460 150Z" fill="#8a5630"/>
+<path d="M250 150 q0 -22 14 -22 q14 0 14 22z" fill="#e6c36a"/><path d="M264 128 q14 0 14 22 h-14z" fill="#c4951c"/><path d="M280 150 q0 -22 14 -22 q14 0 14 22z" fill="#e6c36a"/><path d="M294 128 q14 0 14 22 h-14z" fill="#c4951c"/><path d="M310 150 q0 -22 14 -22 q14 0 14 22z" fill="#e6c36a"/><path d="M324 128 q14 0 14 22 h-14z" fill="#c4951c"/><path d="M340 150 q0 -22 14 -22 q14 0 14 22z" fill="#e6c36a"/><path d="M354 128 q14 0 14 22 h-14z" fill="#c4951c"/><path d="M370 150 q0 -22 14 -22 q14 0 14 22z" fill="#e6c36a"/><path d="M384 128 q14 0 14 22 h-14z" fill="#c4951c"/><path d="M400 150 q0 -22 14 -22 q14 0 14 22z" fill="#e6c36a"/><path d="M414 128 q14 0 14 22 h-14z" fill="#c4951c"/>
+<rect x="346" y="40" width="6" height="110" fill="#8a5630"/>
+<path d="M300 50 H400 L392 116 H308Z" fill="#fbf3e4"/><path d="M350 50 H400 L392 116 H350Z" fill="#e6d3b3"/>
+<rect x="296" y="46" width="108" height="6" rx="2" fill="#8a5630"/>
+<text x="560" y="80" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#1d2433">verso Roma</text>
+<path d="M560 90 h70" stroke="#1d2433" stroke-width="3"/><path d="M630 84 l10 6 l-10 6z" fill="#1d2433"/>
+<text x="40" y="70" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#1d2433">Cartagine</text>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>Senza l'Africa mancavano grano e tasse, e senza tasse non si pagavano i soldati. Cinque anni dopo lo Stato lo ammise per iscritto: nel 444 una legge mise un'imposta di circa il 4% sulle vendite e obbligò i senatori più ricchi a mantenere di tasca propria tre soldati a testa.</p>
+    <p>Intanto in Occidente a comandare non erano più gli imperatori, ma i loro generali. Stilicone, che teneva in piedi l'esercito, fu fatto uccidere da Onorio nel 408. Ezio, il generale che aveva fermato Attila, fu ucciso a corte da Valentiniano III in persona. Lo svevo Ricimero mise sul trono e ne tolse quattro imperatori. In Oriente, negli stessi anni, gli imperatori morivano quasi sempre nel loro letto.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Il prezzo della pace, in libbre d'oro</div>
-      <div class="applet-istruzione">Decidi tu per l'imperatore d'Oriente in tre crisi: paga o combatti. Il libro mastro in fondo tiene il conto.</div>
+      <div class="applet-titolo">Come finivano gli imperatori, dal 395 al 476</div>
+      <div class="applet-istruzione">Un cerchio per ogni imperatore.</div>
     </div>
-    <div id="crisiLista"></div>
-    <div class="libro">
-      <div class="libro-tot" id="libroTot">0</div>
-      <div class="libro-lab">libbre romane d'oro uscite dal tesoro di Costantinopoli con le scelte che hai fatto</div>
-      <div class="libro-barra" id="libroBarra"></div>
+    <div class="punti">
+      <span class="punti-nome">Oriente</span><span class="punti-riga" id="puntiOri"></span>
+      <span class="punti-nome">Occidente</span><span class="punti-riga" id="puntiOcc"></span>
     </div>
-    <div class="applet-fonte">
-      Cifre: trattato di Margus (435), tributo annuo raddoppiato da 350 a 700 libbre romane d'oro — voce <em>Treaty of Margus</em>, Wikipedia in inglese, che cita E. A. Thompson, <em>The Huns</em> (1999), p. 136; accordo del 443 negoziato da Anatolio, 6.000 libbre una volta sola e tributo annuo triplicato a 2.100 libbre, più 12 solidi di riscatto per prigioniero — voce <em>Attila</em>, Wikipedia in inglese. Spedizione del 468: «1.300 centenaria d'oro», cioè 130.000 libbre romane, in Procopio, <em>De bello Vandalico</em> III.6.2; Candido Isauro (frammento 2, trad. C. D. Gordon, <em>The Age of Attila</em>, p. 121) dà 65.000 d'oro e 700.000 d'argento, Giovanni Lido 64.000 e 700.000; flotta di 1.113 navi secondo Cedreno, circa 30.000 soldati e 50.000 uomini in tutto secondo Peter Heather, <em>The Fall of the Roman Empire</em> (2006), p. 400. I totali cumulati per anni di tributo sono un nostro calcolo sulle cifre citate, non dati delle fonti.
-    </div>
+    <div class="punti-legenda"><span><i style="background:#4f8a3a"></i>Rimasto sul trono fino alla morte</span><span><i style="background:#b5452f"></i>Deposto o ucciso</span></div>
+    <p class="barre-nota">In Oriente sei imperatori, tutti morti sul trono. In Occidente dodici, otto deposti o uccisi.</p>
+    <div class="applet-fonte">Fonte: <em>Chronicon</em> di Marcellino Conte e J. R. Martindale, <em>The Prosopography of the Later Roman Empire</em>, vol. II. Zenone fu cacciato per venti mesi dall'usurpatore Basilisco (475-476), ma tornò e regnò fino alla morte nel 491. Libio Severo è contato come morto in carica, anche se alcune fonti sospettano un avvelenamento.</div>
   </div>
 
   <div class="testo">
-    <p>La terza differenza è un muro. Le mura di Teodosio II vengono completate nel 413 secondo una legge del <em>Codice Teodosiano</em>, ma un'iscrizione trovata nel 1993 dice che il lavoro durò nove anni: il cantiere era dunque già aperto verso il 404-405. Il terremoto del 6 novembre 447 ne abbatte larghi tratti e 57 torri mentre Attila è nei Balcani; i cantieri, con 16.000 uomini forniti dalle fazioni del circo — Azzurri e Verdi — rimettono tutto in piedi in sessanta giorni secondo i cronisti e tre iscrizioni trovate sul posto, «intra tres menses» secondo Marcellino, che sul posto c'era.</p>
+    <p>Anche l'Oriente ebbe il suo Attila, ma poteva permettersi di pagarlo. Nel 435 gli versava 700 libbre d'oro l'anno. Dopo l'invasione dei Balcani, nel 443, dovette pagarne 6.000 in un colpo e poi 2.100 ogni anno. Era carissimo, ma funzionò: nel 451 Attila andò a cercare fortuna in Gallia. Nel 468 l'Oriente provò perfino a riprendere l'Africa per conto dell'Occidente, con una flotta enorme. Fu un disastro, e costò più di sessant'anni di tributi ad Attila.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Avanzare verso Costantinopoli, in sezione</div>
-      <div class="applet-istruzione">Premi «Avanza» e prova ad arrivare in città: a ogni passo vedi cosa c'è davanti e quanto misura.</div>
+      <div class="applet-titolo">Quanto oro usciva da Costantinopoli</div>
+      <div class="applet-istruzione">In libbre romane d'oro (una libbra pesava circa un terzo di chilo).</div>
     </div>
-    <div class="mura-controls">
-      <button class="mura-btn primario" id="btnAvanza" onclick="avanzaMura()">Avanza</button>
-      <button class="mura-btn" id="btnReset" onclick="resetMura()">Torna all'accampamento</button>
-    </div>
-    <div class="mura-wrap">
-      <svg class="mura-svg" id="muraSvg" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="600" height="260" fill="#eef1f4"></rect>
-        <rect x="0" y="212" width="600" height="48" fill="#d8cfc0"></rect>
-
-        <!-- fossato -->
-        <path d="M118 212 L132 246 L218 246 L232 212 Z" fill="#9fc0cf"></path>
-        <rect x="232" y="186" width="7" height="26" fill="#b9ab93"></rect>
-
-        <!-- muro esterno -->
-        <rect x="290" y="130" width="16" height="82" fill="#bdae95"></rect>
-        <rect x="286" y="96" width="24" height="36" fill="#a89878"></rect>
-
-        <!-- terrazza -->
-        <rect x="306" y="206" width="78" height="6" fill="#c7bda9"></rect>
-
-        <!-- muro interno -->
-        <rect x="384" y="86" width="34" height="126" fill="#a79578"></rect>
-        <rect x="378" y="38" width="46" height="50" fill="#8d7c5f"></rect>
-
-        <!-- città -->
-        <rect x="432" y="168" width="26" height="44" fill="#cbc3b2"></rect>
-        <rect x="466" y="148" width="34" height="64" fill="#d4ccbb"></rect>
-        <circle cx="530" cy="156" r="24" fill="#c9bfa9"></circle>
-        <rect x="506" y="156" width="48" height="56" fill="#d4ccbb"></rect>
-
-        <!-- nomi degli elementi -->
-        <text x="124" y="258" class="mura-nome">fossato</text>
-        <text x="232" y="258" class="mura-nome">muro esterno</text>
-        <text x="340" y="258" class="mura-nome">muro interno</text>
-        <text x="458" y="258" class="mura-nome">Costantinopoli</text>
-
-        <!-- quote -->
-        <text x="124" y="236" class="mura-quota" fill="#2c5663">largo &gt;20 m, fondo 10 m</text>
-        <text x="284" y="150" class="mura-quota" text-anchor="end">alto 8,5-9 m</text>
-        <text x="378" y="118" class="mura-quota" text-anchor="end">alto 12 m</text>
-        <text x="282" y="88" class="mura-quota" text-anchor="end">torri 12-14 m</text>
-        <text x="374" y="30" class="mura-quota" text-anchor="end">torri 15-20 m</text>
-
-        <!-- assedianti -->
-        <g id="assediante">
-          <circle cx="40" cy="190" r="10" fill="#b5452f"></circle>
-          <rect x="35" y="200" width="10" height="18" fill="#b5452f"></rect>
-          <line x1="54" y1="168" x2="54" y2="218" stroke="#7b2b20" stroke-width="3.5"></line>
-        </g>
-        <g id="bandiera" opacity="0">
-          <line x1="40" y1="140" x2="40" y2="182" stroke="#7b2b20" stroke-width="2.5"></line>
-          <path d="M40 140 L72 149 L40 158 Z" fill="#b5452f"></path>
-        </g>
-      </svg>
-    </div>
-    <div class="box-testo" id="muraTesto"></div>
-    <div class="applet-fonte">
-      Misure dalla voce <em>Theodosian Walls</em> / <em>Walls of Constantinople</em>, Wikipedia in inglese: muro interno spesso 4,5-6 m e alto 12 m con 96 torri alte 15-20 m e larghe 10-12 m, distanti fra 21 e 77 m (per la maggior parte 40-60 m); muro esterno spesso 2 m alla base e alto 8,5-9 m, con torri alte 12-14 m e larghe 4 m, distanti 48-78 m; fossato a circa 20 m dal muro esterno, largo oltre 20 m e profondo fino a 10 m, con un muretto merlato di 1,5 m sul lato interno. Le pagine citano come fonti S. Turnbull, <em>The Walls of Constantinople AD 324-1453</em> (Osprey) e Cyril Mango. Il disegno è schematico e non in scala.
-    </div>
+    <div class="barre" id="barreOro"></div>
+    <p class="barre-nota">Pagare Attila costava molto meno che fargli la guerra.</p>
+    <div class="applet-fonte">Fonti: trattato di Margus del 435 (E. A. Thompson, <em>The Huns</em>, p. 136); accordo del 443 (voce <em>Attila</em>); spedizione del 468, 1.300 centenaria secondo Procopio, <em>Guerra vandalica</em> III.6.2.</div>
   </div>
 
   <div class="testo">
-    <p>Resta il punto più scomodo: nel 476 a Costantinopoli non pensarono di aver visto cadere un impero. Il senato di Roma mandò un'ambasceria a Zenone — Malco di Filadelfia la racconta nel frammento 10 — per dire che l'Occidente non aveva più bisogno di un imperatore suo, perché «un solo monarca bastava a governare il mondo»; Odoacre si fece chiamare re degli Eruli in Italia, non re d'Italia, e riconobbe esplicitamente la sovranità di Zenone. Giulio Nepote, l'imperatore legittimo, era vivo in Dalmazia e lo restò fino al 9 maggio 480; Romolo Augustolo ottenne una villa in Campania e morì prima del 488.</p>
+    <p>E poi c'erano le mura. Le mura di terra di Costantinopoli erano tre linee: un fossato largo più di venti metri, un muro esterno alto circa nove metri e dietro un muro interno di dodici, con 96 torri. Il 6 novembre 447 un terremoto ne abbatté lunghi tratti e 57 torri, proprio mentre Attila era nei Balcani. In città si misero al lavoro 16.000 uomini forniti dalle squadre del circo, gli Azzurri e i Verdi, e le rialzarono in circa due mesi. Attila arrivò fino alle Termopili, ma Costantinopoli non la vide mai.</p>
   </div>
 
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">05</div>
-      <div class="applet-titolo">Quando è caduto, allora?</div>
-      <div class="applet-istruzione">Seleziona una data candidata: vedi la tesi che la sostiene e quanto i contemporanei la registrarono come «la fine».</div>
-    </div>
-    <div class="date-lista">
-      <button class="date-btn attivo" data-d="0" onclick="mostraData(0)">406 · Il passaggio del Reno</button>
-      <button class="date-btn" data-d="1" onclick="mostraData(1)">410 · Il sacco di Roma di Alarico</button>
-      <button class="date-btn" data-d="2" onclick="mostraData(2)">439 · La caduta di Cartagine</button>
-      <button class="date-btn" data-d="3" onclick="mostraData(3)">455 · Il sacco vandalico di Roma</button>
-      <button class="date-btn" data-d="4" onclick="mostraData(4)">476 · Odoacre depone Romolo Augustolo</button>
-      <button class="date-btn" data-d="5" onclick="mostraData(5)">480 · L'uccisione di Giulio Nepote</button>
-    </div>
-    <div class="perc-riga">
-      <div class="perc-label"><strong>Quanto i contemporanei la registrarono come «la fine»</strong><span id="percVal">Quasi nulla</span></div>
-      <div class="perc-track"><div class="perc-fill" id="percBar" style="width:15%"></div></div>
-    </div>
-    <div class="box-testo" id="dateTesto"></div>
-    <div class="applet-fonte">
-      Elenco delle date alternative dalla voce <em>Fall of the Western Roman Empire</em>, Wikipedia in inglese, che indica fra i «key dates» la crisi del III secolo, il passaggio del Reno del 406 (o 405), il sacco di Roma del 410, il 476 — «as one convenient marker for the end, 476 has been used since Gibbon» — e la morte di Giulio Nepote nel 480. Citazioni: Edward Gibbon, <em>The History of the Decline and Fall of the Roman Empire</em>, cap. XXXVIII, «instead of inquiring why the Roman empire was destroyed, we should rather be surprised that it had subsisted so long»; sul rifiuto di Henri Pirenne di far coincidere la fine dell'impero d'Occidente con la fine della carica imperiale in Italia, stessa voce. La barra è una valutazione redazionale basata su un solo criterio — se una fonte coeva o quasi coeva presenta l'evento come la fine di un impero — non un dato misurato.
-    </div>
+  <div class="cifra">
+    <div class="cifra-num">60 giorni</div>
+    <div class="cifra-testo">Il tempo per ricostruire le mura abbattute dal terremoto del 447, secondo i cronisti e tre iscrizioni trovate sul posto</div>
   </div>
 
   <div class="testo">
-    <p>La frase che ha fatto del 476 una data fu scritta da Marcellino Conte, illirico, funzionario a Costantinopoli, quasi sessant'anni dopo: «Hesperium Romanae gentis imperium ... cum hoc Augustulo periit». Scrivendo da lontano sbagliò due cose: chiamò Odoacre «rex Gothorum», che non era, e gli fece prendere Roma, mentre aveva preso Ravenna. Poi ci mise il sigillo Gibbon, con il suo «helpless Augustulus»: da allora il 476 sta nei manuali — ma l'impero che in quell'anno non finì durò ancora 977 anni, fino al 29 maggio 1453.</p>
+    <p>Resta la sorpresa più grande. Nel 476 a Costantinopoli nessuno pensò di aver visto cadere un impero. Quell'anno il generale Odoacre depose a Ravenna il giovanissimo Romolo Augustolo e gli diede una villa in Campania. Poi il senato di Roma mandò un'ambasciata all'imperatore d'Oriente Zenone: all'Occidente non serviva più un imperatore suo, «un solo monarca bastava». Odoacre si fece chiamare re e riconobbe Zenone come sovrano. L'ultimo imperatore d'Occidente riconosciuto da Costantinopoli, Giulio Nepote, era ancora vivo in Dalmazia, e lo restò fino al 480.</p>
+    <p>A fare del 476 una data fu Marcellino Conte, un funzionario di Costantinopoli, che quasi sessant'anni dopo scrisse nella sua cronaca che con Augustolo «perì l'impero d'Occidente». Scriveva da lontano e sbagliò perfino due dettagli: chiamò Odoacre re dei Goti, che non era, e gli fece prendere Roma invece di Ravenna. Tredici secoli dopo lo storico inglese Edward Gibbon riprese quella data, e da lì è arrivata nei nostri libri di scuola.</p>
+    <p>L'Oriente, insomma, se la cavò per motivi molto concreti: meno confini da tenere, province che continuavano a pagare le tasse e una capitale chiusa dietro un muro triplo. Nel terremoto del 1999 crollarono alcuni tratti di quelle mura, ma erano quelli restaurati di recente. La muratura di Teodosio, sotto, era ancora in piedi.</p>
   </div>
 
   <div class="frase-finale">
-    <p>L'Oriente non sopravvisse perché fosse più romano: sopravvisse perché aveva un fronte in meno, una dispensa in più e un muro che nessuna artiglieria sfondò in mille anni. Nel 1999 un terremoto fece crollare i tratti restaurati di quelle mura: sotto, la muratura di Teodosio era intatta.</p>
+    <p>La prossima volta che leggi «476, cade l'impero romano», ricordati che a Costantinopoli quel giorno nessuno se ne accorse.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Marcellino Conte (Marcellinus Comes), <em>Chronicon</em> (annate 408, 439, 447, 450, 455, 457, 474, 475, 476), redatto a Costantinopoli entro il 534 ca. — testo latino in The Latin Library, <a href="https://thelatinlibrary.com/marcellinus1.html">marcellinus1</a> e <a href="https://www.thelatinlibrary.com/marcellinus2.html">marcellinus2</a></li>
-      <li>Procopio di Cesarea, <em>De bello Vandalico</em> (<em>Guerre</em>, libro III), III.6.2 per le 1.300 centenaria d'oro della spedizione del 468; ed. H. B. Dewing, vol. II, p. 55</li>
-      <li>Candido Isauro, frammento 2, e Malco di Filadelfia, frammento 10, nella traduzione di C. D. Gordon, <em>The Age of Attila: Fifth-Century Byzantium and the Barbarians</em>, University of Michigan Press, 1960, pp. 121 e 127-129</li>
-      <li>Peter Heather, <em>The Fall of the Roman Empire: A New History of Rome and the Barbarians</em>, Oxford University Press, 2006 (pp. 400 e 406 per la spedizione del 468 e il tesoro svuotato)</li>
-      <li>Peter Heather, <em>Empire and development: the fall of the Roman west</em>, policy paper, History &amp; Policy — <a href="https://historyandpolicy.org/policy-papers/papers/empire-and-development-the-fall-of-the-roman-west/">historyandpolicy.org</a></li>
-      <li>Gerard Friell e Stephen Williams, <em>The Rome that Did Not Fall: The Survival of the East in the Fifth Century</em>, Routledge, Londra-New York 1999, recensito da Patrick Rogers in <em>Bryn Mawr Classical Review</em> 2000.01.07 — <a href="https://bmcr.brynmawr.edu/2000/2000.01.07/">bmcr.brynmawr.edu</a></li>
-      <li>E. A. Thompson, <em>The Huns</em>, Blackwell, 1999 (ed. rivista da P. Heather), p. 136, per il tributo del trattato di Margus</li>
-      <li>Edward Gibbon, <em>The History of the Decline and Fall of the Roman Empire</em>, 1776-1789, cap. XXXVIII</li>
-      <li>Stephen Turnbull, <em>The Walls of Constantinople AD 324-1453</em>, Osprey, 2004, e Cyril Mango per le misure e la cronologia delle mura (citati nelle voci enciclopediche usate)</li>
-      <li>Voci <em>Theodosian Walls</em>, <em>Walls of Constantinople</em>, <em>Fall of the Western Roman Empire</em>, <em>Deposition of Romulus Augustus</em>, <em>Odoacer</em>, <em>Zeno (emperor)</em>, <em>Leo I (emperor)</em>, <em>Treaty of Margus</em>, <em>Attila</em>, <em>Battle of Cape Bon (468)</em>, <em>Vandal Kingdom</em>, <em>Valentinian III</em>, <em>Western Roman Empire</em>, Wikipedia in inglese (consultate nell'ottobre-novembre 2026)</li>
-      <li>Geoffrey Rickman, <em>The Corn Supply of Ancient Rome</em>, Clarendon Press, 1980, p. 264, per la notizia di Giuseppe Flavio sugli otto mesi di grano africano</li>
-      <li>Girolamo, <em>Epistola</em> 127 (a Principia), 412 ca., per «capitur Urbs, quae totum cepit orbem»; Agostino d'Ippona, <em>De civitate Dei</em>, iniziato nel 413 come risposta al sacco del 410</li>
-      <li>Per il crollo dei tratti restaurati e la tenuta della muratura originale nei terremoti del 1999: voce <em>Walls of Constantinople</em>, Wikipedia in inglese</li>
-      <li>J. R. Martindale, <em>The Prosopography of the Later Roman Empire</em>, vol. II (395-527), Cambridge University Press, 1980, per date di regno e identificazioni dei personaggi</li>
+      <li>Marcellino Conte (Marcellinus Comes), <em>Chronicon</em>, annate 408-476, scritto a Costantinopoli entro il 534 circa, testo latino in The Latin Library: <a href="https://thelatinlibrary.com/marcellinus1.html">marcellinus1</a> e <a href="https://www.thelatinlibrary.com/marcellinus2.html">marcellinus2</a></li>
+      <li>Procopio di Cesarea, <em>Guerra vandalica</em> (<em>Guerre</em>, libro III), III.6.2, ed. H. B. Dewing, vol. II (costo della spedizione del 468)</li>
+      <li>Malco di Filadelfia, frammento 10, e Candido Isauro, frammento 2, in C. D. Gordon, <em>The Age of Attila</em>, University of Michigan Press, 1960 (l'ambasciata del senato a Zenone)</li>
+      <li>P. Heather, <em>The Fall of the Roman Empire: A New History of Rome and the Barbarians</em>, Oxford University Press, 2006</li>
+      <li>P. Heather, <em>Empire and development: the fall of the Roman west</em>, History &amp; Policy: <a href="https://historyandpolicy.org/policy-papers/papers/empire-and-development-the-fall-of-the-roman-west/">historyandpolicy.org</a></li>
+      <li>G. Friell, S. Williams, <em>The Rome that Did Not Fall: The Survival of the East in the Fifth Century</em>, Routledge, 1999, recensione di P. Rogers in <em>Bryn Mawr Classical Review</em> 2000.01.07: <a href="https://bmcr.brynmawr.edu/2000/2000.01.07/">bmcr.brynmawr.edu</a></li>
+      <li>E. A. Thompson, <em>The Huns</em>, Blackwell, 1999, p. 136 (tributo del trattato di Margus)</li>
+      <li>G. Rickman, <em>The Corn Supply of Ancient Rome</em>, Clarendon Press, 1980, p. 264 (Giuseppe Flavio e gli otto mesi di grano africano)</li>
+      <li>E. Gibbon, <em>The History of the Decline and Fall of the Roman Empire</em>, 1776-1789</li>
+      <li>J. R. Martindale, <em>The Prosopography of the Later Roman Empire</em>, vol. II (395-527), Cambridge University Press, 1980 (date di regno)</li>
+      <li>S. Turnbull, <em>The Walls of Constantinople AD 324-1453</em>, Osprey, 2004, misure e cronologia delle mura riprese nelle voci <em>Theodosian Walls</em> e <em>Walls of Constantinople</em>, Wikipedia in inglese: <a href="https://en.wikipedia.org/wiki/Walls_of_Constantinople">en.wikipedia.org</a></li>
+      <li>Voci <em>Fall of the Western Roman Empire</em>, <em>Western Roman Empire</em>, <em>Deposition of Romulus Augustus</em>, <em>Odoacer</em>, <em>Treaty of Margus</em>, <em>Attila</em>, <em>Battle of Cape Bon (468)</em>, Wikipedia in inglese: <a href="https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire">en.wikipedia.org</a></li>
+      <li>Natural Earth, dati vettoriali 1:50 milioni, usati per le coste della cartina: <a href="https://www.naturalearthdata.com/">naturalearthdata.com</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ── APPLET 01 · FRONTI ── */
-var fronti = [
-  { nome: 'Britannia', meta: 'occ',
-    txt: "Isola, quindi fronte senza fine: nessun fiume da presidiare, solo coste e il muro nel nord. È la prima provincia che l'Occidente lascia andare, di fatto abbandonata dall'impero entro il 410 — e con essa spariscono le guarnigioni che erano già state richiamate per difendere l'Italia." },
-  { nome: 'Il Reno', meta: 'occ',
-    txt: "Il fronte che cede tutto in una notte: nel 406 Vandali, Alani e Svevi passano il Reno e dilagano in Gallia e in Spagna. Non è un'incursione da respingere, è un trasferimento di popoli: secondo Peter Heather Visigoti e Vandali sono «amalgamations of three separate immigrant groups of 10,000 plus warriors», mentre i gruppi germanici dei secoli precedenti «could field no more than a few thousand warriors at most»." },
-  { nome: 'Danubio superiore e medio', meta: 'occ',
-    txt: "Il secondo fronte settentrionale dell'Occidente, da tenere contemporaneamente al Reno con lo stesso esercito. E con un vincolo che oggi si fa fatica a immaginare: ordini e truppe viaggiavano, calcola Heather, a circa 45 chilometri al giorno. Decidere a Ravenna e agire sul Danubio voleva dire settimane." },
-  { nome: 'Il basso Danubio', meta: 'ori',
-    txt: "L'unico vero fronte terrestre aperto dell'Oriente, e quello su cui si abbatte Attila: nel 447 Marcellino scrive di una guerra «ingens bellum et priore maius» che rase al suolo città e castelli, e di Arnegisclo, magister militiae, ucciso combattendo sul fiume Utus. Attila arrivò fino alle Termopili — «usque ad Thermopolim infestus aduenit» — ma non vide mai le mura di Costantinopoli." },
-  { nome: "L'Eufrate", meta: 'ori',
-    txt: "Il fronte più temibile sulla carta e il più gestibile in pratica: di là c'è la Persia sasanide, cioè un impero con una corte, degli ambasciatori e dei trattati. Con i popoli che premevano sul Reno non si poteva negoziare un confine, perché cercavano terra da abitare; con la Persia si poteva — e per gran parte del V secolo si fece." },
-  { nome: "L'Africa", meta: 'occ',
-    txt: "Per un secolo il fronte più tranquillo dell'Occidente: richiedeva «only a small percentage of the Roman Empire's military forces» e in cambio riempiva granai e casse. Dal 429 diventa il più costoso, quando circa 80.000 Vandali e Alani — la cifra è di Procopio, <em>Guerre</em> 3.5.18-19 — passano dalla Spagna e cominciano a prendersi le province una per una." }
-];
-
-function mostraFronte(i) {
-  var segs = document.querySelectorAll('.fr-seg');
-  for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('attivo', k === i);
-  var box = document.getElementById('frTesto');
-  box.className = 'box-testo' + (fronti[i].meta === 'ori' ? ' est' : '');
-  box.innerHTML = '<strong>' + fronti[i].nome + '</strong> — ' + (fronti[i].meta === 'ori' ? 'a carico dell’Oriente. ' : 'a carico dell’Occidente. ') + fronti[i].txt;
-}
-
 (function () {
-  var segs = document.querySelectorAll('.fr-seg');
-  for (var i = 0; i < segs.length; i++) {
-    segs[i].onclick = (function (k) { return function () { mostraFronte(k); }; })(i);
+  var fronti = {
+    brit: { nome: 'Britannia', meta: 'Occidente', txt: 'Un\u2019isola da difendere su coste e muro del nord. Le truppe furono richiamate per proteggere l\u2019Italia, e verso il 410 la provincia fu di fatto abbandonata.' },
+    reno: { nome: 'Il Reno', meta: 'Occidente', txt: 'Nell\u2019inverno del 406 Vandali, Alani e Svevi lo attraversarono. Non era una scorreria: erano popoli interi in cerca di terra, e non se ne andarono più.' },
+    dans: { nome: 'Il Danubio superiore', meta: 'Occidente', txt: 'Andava tenuto insieme al Reno, con lo stesso esercito. Ordini e soldati viaggiavano a circa 45 km al giorno: da Ravenna al fronte passavano settimane.' },
+    afri: { nome: 'L\u2019Africa', meta: 'Occidente', txt: 'Per un secolo il fronte più tranquillo e la provincia più ricca. Dal 429 i Vandali la attraversarono, e nel 439 presero Cartagine.' },
+    dani: { nome: 'Il basso Danubio', meta: 'Oriente', txt: 'L\u2019unico fronte davvero aperto dell\u2019Oriente. Da qui passò Attila, che nel 447 arrivò fino alle Termopili ma non a Costantinopoli.' },
+    eufr: { nome: 'L\u2019Eufrate', meta: 'Oriente', txt: 'Di là c\u2019era la Persia: un nemico fortissimo, ma uno Stato con cui si potevano firmare trattati. Per gran parte del V secolo restò in pace.' }
+  };
+  var frs = document.querySelectorAll('.fr');
+  function fronte(k) {
+    frs.forEach(function (f) { f.classList.toggle('attivo', f.getAttribute('data-fronte') === k); });
+    var f = fronti[k];
+    document.getElementById('frScheda').innerHTML = '<div class="luogo-anno">' + f.meta + '</div><h4>' + f.nome + '</h4><p>' + f.txt + '</p>';
   }
-  mostraFronte(0);
+  frs.forEach(function (f) { f.addEventListener('click', function () { fronte(f.getAttribute('data-fronte')); }); });
+  fronte('reno');
+
+  function punti(id, lista) {
+    document.getElementById(id).innerHTML = lista.map(function (p) {
+      return '<span class="punto" title="' + p[0] + '" style="background:' + (p[1] ? '#b5452f' : '#4f8a3a') + '"></span>';
+    }).join('');
+  }
+  punti('puntiOri', [['Arcadio', 0], ['Teodosio II', 0], ['Marciano', 0], ['Leone I', 0], ['Leone II', 0], ['Zenone', 0]]);
+  punti('puntiOcc', [['Onorio', 0], ['Costanzo III', 0], ['Valentiniano III', 1], ['Petronio Massimo', 1], ['Avito', 1], ['Maggioriano', 1], ['Libio Severo', 0], ['Antemio', 1], ['Olibrio', 0], ['Glicerio', 1], ['Giulio Nepote', 1], ['Romolo Augustolo', 1]]);
+
+  document.getElementById('barreOro').innerHTML = [['Tributo annuo ad Attila, 435', 700, '#c4951c'], ['Tributo annuo dopo il 443', 2100, '#c4951c'], ['Penale del 443, una volta', 6000, '#d4902a'], ['Flotta contro i Vandali, 468', 130000, '#2f5f9e']].map(function (q) {
+    return '<div class="barra-riga"><span class="barra-nome">' + q[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(q[1] / 130000 * 100, 1.2) + '%;background:' + q[2] + '"></span></span><span class="barra-valore">' + String(q[1]).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</span></div>';
+  }).join('');
 })();
-
-/* ── APPLET 02 · REGISTRO DI MARCELLINO ── */
-var registro = [
-  { meta: 'ori', nome: 'Arcadio', anno: '408', esito: 'naturale',
-    lat: 'Arcadius imperator <b>uitae finem fecit</b>; regnauit post obitum patris sui Theodosii annos tredecim.',
-    trad: "«L'imperatore Arcadio pose fine alla sua vita: regnò tredici anni dopo la morte di suo padre Teodosio.» Tredici anni di regno, chiusi da una formula che il cronista riserva a chi muore nel proprio letto." },
-  { meta: 'ori', nome: 'Teodosio II', anno: '450', esito: 'naturale',
-    lat: 'Theodosius imperator <b>uiuendi finem fecit</b>; regnauit post mortem Arcadii patris sui annos XLII. Loco eius Marcianus imperium adeptus est.',
-    trad: "«L'imperatore Teodosio pose fine al vivere: regnò quarantadue anni dopo la morte di suo padre Arcadio. Al suo posto Marciano ottenne l'impero.» Quarantadue anni sul trono — più di quanto durarono tutti gli ultimi dieci imperatori d'Occidente messi insieme — e una successione in una riga, senza un esercito di mezzo." },
-  { meta: 'ori', nome: 'Marciano', anno: '457', esito: 'naturale',
-    lat: 'Marcianus imperator bonis principibus conparandus <b>uitae spiritum amisit</b>; imperauit annos sex menses sex.',
-    trad: "«L'imperatore Marciano, da annoverare fra i buoni principi, perse il soffio della vita: regnò sei anni e sei mesi.» Marciano era arrivato al trono sposando Pulcheria, sorella maggiore di Teodosio II: in Oriente la continuità dinastica si costruiva con un matrimonio, non con un colpo di mano." },
-  { meta: 'ori', nome: 'Leone I', anno: '474', esito: 'naturale',
-    lat: 'Leo senior imperator Leone iuniore a se iam Caesare constituto <b>morbo periit</b>, ... annis decem et septem mensibus sex.',
-    trad: "«L'imperatore Leone il vecchio, dopo aver già nominato cesare Leone il giovane, morì di malattia, ... diciassette anni e sei mesi.» Le fonti precisano la malattia: dissenteria, il 18 gennaio 474, a 73 anni. Suo nipote settenne gli succede e nomina a sua volta Zenone: due passaggi di potere in pochi mesi, zero spargimenti di sangue." },
-  { meta: 'occ', nome: 'Stilicone (reggente)', anno: '408', esito: 'violenta',
-    lat: '... qui cum eodem Eucherio dolo suo detecto <b>occisus est</b>.',
-    trad: "«... il quale, scoperto il suo inganno, fu ucciso insieme al medesimo Eucherio.» Non era imperatore: era il generale che teneva in piedi l'Occidente. Onorio lo fa eliminare nel 408 con il figlio, convinto da Olimpio che cospirasse contro di lui — e da quel momento il posto di chi comanda davvero è vacante, e se lo prendono i generali uno dopo l'altro." },
-  { meta: 'occ', nome: 'Valentiniano III', anno: '455', esito: 'violenta',
-    lat: 'Valentinianus princeps dolo Maximi patricii, cuius etiam fraude Aetius perierat, in campo Martio per Optilam et Thraustilam Aetii satellites iam percusso Heraclio spadone <b>truncatus est</b>.',
-    trad: "«Il principe Valentiniano, per l'inganno del patrizio Massimo — per la cui frode era anche morto Ezio — fu fatto a pezzi nel Campo Marzio da Optila e Thraustila, scudieri di Ezio, dopo che era già stato colpito l'eunuco Eraclio.» Il 16 marzo 455: l'imperatore che l'anno prima aveva ucciso di persona il proprio generale viene ammazzato dagli uomini di quel generale." },
-  { meta: 'occ', nome: 'Petronio Massimo', anno: '455', esito: 'violenta',
-    lat: 'Idem Maximus inuasit imperium tertioque tyrannidis suae mense <b>membratim Romae a Romanis discerptus est</b>.',
-    trad: "«Il medesimo Massimo usurpò l'impero e nel terzo mese della sua tirannide fu fatto a pezzi membro a membro, a Roma, dai Romani.» Settantasette giorni di regno, chiusi da una folla mentre fuggiva dai Vandali di Genserico che stavano entrando in città." },
-  { meta: 'occ', nome: 'Glicerio', anno: '474', esito: 'violenta',
-    lat: 'Glycerius Caesar Romae imperium tenens a Nepote ... <b>imperio expulsus</b> in portu urbis Romae ex Caesare episcopus ordinatus est et obiit.',
-    trad: "«Glicerio cesare, che teneva l'impero a Roma, cacciato dall'impero da Nepote ... nel porto di Roma fu da cesare ordinato vescovo, e morì.» Finisce vescovo di Salona: in Occidente anche l'esito mite di un regno è una deposizione." },
-  { meta: 'occ', nome: 'Romolo Augustolo', anno: '476', esito: 'violenta',
-    lat: 'Odoacer rex Gothorum Romam obtinuit; Orestem Odoacer illico <b>trucidavit</b>; Augustulum filium Orestis Odoacer in Lucullano Campaniae castello exsilii poena <b>damnavit</b>.',
-    trad: "«Odoacre re dei Goti ottenne Roma; Odoacre trucidò sul posto Oreste; Odoacre condannò alla pena dell'esilio nel castello Lucullano in Campania Augustolo, figlio di Oreste.» Qui Marcellino sbaglia due volte: Odoacre non era goto, e non prese Roma ma Ravenna, il 4 settembre 476. È la riga da cui nasce una data." }
-];
-
-function costruisciRegistro() {
-  for (var i = 0; i < registro.length; i++) {
-    var col = document.getElementById(registro[i].meta === 'ori' ? 'colOri' : 'colOcc');
-    var b = document.createElement('button');
-    b.className = 'reg-btn';
-    b.setAttribute('data-reg', i);
-    b.innerHTML = registro[i].nome + ' <span class="reg-anno">· ' + registro[i].anno + '</span>';
-    b.onclick = (function (k) { return function () { mostraRegistro(k); }; })(i);
-    col.appendChild(b);
-  }
-  mostraRegistro(1);
-}
-
-function mostraRegistro(i) {
-  var btns = document.querySelectorAll('.reg-btn');
-  for (var k = 0; k < btns.length; k++) {
-    btns[k].classList.toggle('attivo', parseInt(btns[k].getAttribute('data-reg'), 10) === i);
-  }
-  var r = registro[i];
-  var es = document.getElementById('regEsito');
-  es.className = 'reg-esito ' + r.esito;
-  es.textContent = (r.meta === 'ori' ? 'Oriente · ' : 'Occidente · ') + r.anno + ' · ' +
-    (r.esito === 'naturale' ? 'morte per malattia o vecchiaia' : 'morte violenta o deposizione');
-  var lat = document.getElementById('regLat');
-  lat.className = 'reg-lat' + (r.meta === 'ori' ? ' ori' : '');
-  lat.innerHTML = '«' + r.lat + '»';
-  var trad = document.getElementById('regTrad');
-  trad.className = 'box-testo' + (r.meta === 'ori' ? ' est' : '');
-  trad.innerHTML = r.trad;
-}
-
-costruisciRegistro();
-
-/* ── APPLET 03 · PREZZO DELLA PACE ── */
-var crisi = [
-  { tit: '435 · Il trattato di Margus',
-    dom: 'Gli Unni sono sul basso Danubio e chiedono il raddoppio del tributo. Il console Flavio Plinta è pronto a firmare.',
-    a: { lab: 'Paga il tributo', costo: 5600,
-         txt: "Il tributo annuo passa da 350 a 700 libbre d'oro, in più Costantinopoli si impegna a restituire i fuggitivi, ad aprire i mercati ai commercianti unni e a pagare 8 solidi di riscatto per ogni prigioniero romano. Dal 435 al 442 fanno <span class=\"cifra\">5.600 libbre</span>: circa quanto una sola grande chiesa di marmo." },
-    b: { lab: 'Rifiuta e combatti', costo: 0,
-         txt: "È quello che l'Oriente finirà per fare comunque, perché il tributo non compra la pace a lungo: pochi anni dopo Attila invade i Balcani e nel 443 Teodosio II deve ricomprare la pace a condizioni molto peggiori. Il tributo, qui, non serve a evitare la guerra: serve a scegliere quando combatterla." } ,
-    storico: 'a' },
-  { tit: "443 · Il conto dopo l'invasione",
-    dom: "Attila ha devastato i Balcani. Teodosio II manda a trattare Anatolio, magister militum per Orientem.",
-    a: { lab: "Accetta le condizioni", costo: 27000,
-         txt: "Una penale di 6.000 libbre d'oro in un colpo solo, tributo annuo triplicato a 2.100 libbre, riscatto per prigioniero portato a 12 solidi. Dal 443 al 452 il conto arriva a <span class=\"cifra\">27.000 libbre</span>. È carissimo, e funziona: Attila gira verso Occidente." },
-    b: { lab: 'Resisti sul Danubio', costo: 0,
-         txt: "Nel 447 Attila torna comunque, con una guerra che Marcellino definisce «ingens bellum et priore maius», e arriva fino alle Termopili. A fermare le trattative penserà Marciano, che da imperatore smette di pagare: Attila progetta di tornare su Costantinopoli, ma muore nei primi mesi del 453." },
-    storico: 'a' },
-  { tit: '468 · La flotta contro i Vandali',
-    dom: "Leone I vuole riprendere l'Africa e rimettere in piedi l'Occidente. Si arma la più grande spedizione del secolo.",
-    a: { lab: 'Manda la flotta', costo: 130000,
-         txt: "1.113 navi secondo Cedreno, circa 30.000 soldati e 50.000 uomini in tutto secondo Heather, e un costo di 1.300 centenaria — <span class=\"cifra\">130.000 libbre d'oro</span>. A Capo Bon i brulotti vandali bruciano la flotta: oltre cento navi affondate, circa diecimila morti. «The treasuries of the Eastern Roman Empire were now empty», scrive Heather." },
-    b: { lab: "Lascia l'Africa ai Vandali", costo: 0,
-         txt: "È il risultato che si ottenne comunque, ma senza spendere nulla. L'Africa resterà vandala fino al 533-534, quando la riprenderà Belisario per conto di Giustiniano: a quel punto l'impero d'Occidente, sulla carta, non esiste da mezzo secolo." },
-    storico: 'a' }
-];
-var scelte = [null, null, null];
-
-function costruisciCrisi() {
-  var cont = document.getElementById('crisiLista');
-  for (var i = 0; i < crisi.length; i++) {
-    var d = document.createElement('div');
-    d.className = 'crisi';
-    d.innerHTML =
-      '<div class="crisi-tit">' + crisi[i].tit + '</div>' +
-      '<div class="crisi-dom">' + crisi[i].dom + '</div>' +
-      '<div class="crisi-scelte">' +
-        '<button class="crisi-btn" data-c="' + i + '" data-s="a">' + crisi[i].a.lab + '</button>' +
-        '<button class="crisi-btn" data-c="' + i + '" data-s="b">' + crisi[i].b.lab + '</button>' +
-      '</div>' +
-      '<div class="crisi-esito" id="esito' + i + '"></div>';
-    cont.appendChild(d);
-  }
-  var btns = document.querySelectorAll('.crisi-btn');
-  for (var k = 0; k < btns.length; k++) {
-    btns[k].onclick = (function (b) {
-      return function () { scegli(parseInt(b.getAttribute('data-c'), 10), b.getAttribute('data-s')); };
-    })(btns[k]);
-  }
-  aggiornaLibro();
-}
-
-function scegli(i, s) {
-  scelte[i] = s;
-  var btns = document.querySelectorAll('.crisi-btn[data-c="' + i + '"]');
-  for (var k = 0; k < btns.length; k++) {
-    btns[k].classList.toggle('scelto', btns[k].getAttribute('data-s') === s);
-  }
-  var e = document.getElementById('esito' + i);
-  e.className = 'crisi-esito visibile';
-  e.innerHTML = crisi[i][s].txt + (crisi[i].storico === s ? '<span class="storico">scelta storica</span>' : '<span class="storico">non è andata così</span>');
-  aggiornaLibro();
-}
-
-function aggiornaLibro() {
-  var tot = 0, fatte = 0;
-  for (var i = 0; i < 3; i++) {
-    if (scelte[i]) { tot += crisi[i][scelte[i]].costo; fatte++; }
-  }
-  document.getElementById('libroTot').textContent = tot.toLocaleString('it-IT');
-  var barre = [
-    { lab: 'Tributo 435-442', val: 5600 },
-    { lab: 'Tributo 443-452', val: 27000 },
-    { lab: 'Flotta del 468', val: 130000 }
-  ];
-  var html = '';
-  for (var b = 0; b < barre.length; b++) {
-    var attivo = scelte[b] === 'a';
-    html += '<div class="libro-riga"><span>' + barre[b].lab + '</span>' +
-      '<div class="libro-track"><div class="libro-fill" style="width:' +
-      (attivo ? (barre[b].val / 130000 * 100) : 0) + '%;background:' + (attivo ? '#b5452f' : '#e8e4de') + '"></div></div></div>';
-  }
-  if (fatte === 3) {
-    html += '<div class="libro-riga" style="grid-template-columns:1fr;margin-top:8px;color:#1c1c2e;font-size:13.5px;line-height:1.6">' +
-      "I diciotto anni di tributo ad Attila, sommati, costarono circa 32.600 libbre d'oro: un quarto della sola flotta affondata a Capo Bon nel 468 (nostro calcolo sulle cifre delle fonti). L'Oriente svuotò il tesoro in una notte e durò altri 985 anni, perché Egitto, Siria e Asia Minore continuavano a versare le imposte. L'Occidente perse l'Africa nel 439 e non si riprese mai: quella base fiscale non tornò." +
-      '</div>';
-  }
-  document.getElementById('libroBarra').innerHTML = html;
-}
-
-costruisciCrisi();
-
-/* ── APPLET 04 · SEZIONE DELLE MURA ── */
-var tappeMura = [
-  { x: 40, txt: "<strong>L'accampamento.</strong> Sei davanti alla linea di mura che Teodosio II fece costruire circa due chilometri a ovest del vecchio muro di Costantino, completata nel 413 secondo una legge del <em>Codice Teodosiano</em>. Davanti a te ci sono tre ostacoli in fila, non uno. Premi «Avanza»." },
-  { x: 160, txt: "<strong>Il fossato.</strong> Largo oltre 20 metri e profondo fino a 10, a una ventina di metri dal primo muro, con un muretto merlato di 1,5 metri sul bordo interno — quindi non basta attraversarlo: bisogna anche uscirne sotto tiro. Sei esposto su un fondo scoperto per l'intera larghezza." },
-  { x: 258, txt: "<strong>Il muro esterno.</strong> Spesso 2 metri alla base e alto 8,5-9, con torri di 12-14 metri distanti fra 48 e 78 metri l'una dall'altra. È sottile per reggere un assedio da solo: serve a tenerti fermo allo scoperto mentre dall'alto ti colpiscono dal secondo muro." },
-  { x: 348, txt: "<strong>La terrazza intermedia.</strong> Ammesso che il primo muro ceda, non si entra in città: si entra in uno spazio chiuso fra due murature, con il muro interno che sovrasta di dodici metri. Né gli Avari e i Persiani nel 626 né gli Arabi nel 674-678 risultano aver aperto questa linea: di nessuno dei due assedi le fonti registrano una breccia nelle mura di terra." },
-  { x: 348, txt: "<strong>Il muro interno.</strong> Spesso 4,5-6 metri e alto 12, con 96 torri alte 15-20 metri e larghe 10-12, distanti per la maggior parte 40-60 metri: ogni tratto di cortina è coperto da due torri. Nel 1453 l'artiglieria ottomana lo bombardò per sette settimane senza mai aprirlo — «at no point ... were the Ottoman artillery able to breach the wall», e già nel 1422 i cannoni avevano fallito." },
-  { x: 348, txt: "<strong>Qui si fermano tutti.</strong> La città cadde due volte in mille anni, e mai per cedimento di queste mura: nel 1204 i Veneziani del doge Enrico Dandolo scalarono le mura marittime alla porta del Petrion, sul Corno d'Oro; nel 1453 l'ingresso avvenne il 29 maggio da una postierla e dalla Quinta Porta Militare, non da una breccia d'artiglieria. Per il resto, dal 413 al 1453, questa sezione tenne." }
-];
-var passoMura = 0;
-
-function disegnaMura() {
-  var t = tappeMura[passoMura];
-  document.getElementById('assediante').setAttribute('transform', 'translate(' + (t.x - 40) + ',0)');
-  document.getElementById('bandiera').setAttribute('opacity', passoMura >= tappeMura.length - 1 ? '1' : '0');
-  document.getElementById('bandiera').setAttribute('transform', 'translate(' + (t.x - 40) + ',0)');
-  document.getElementById('muraTesto').innerHTML = t.txt;
-  document.getElementById('btnAvanza').disabled = passoMura >= tappeMura.length - 1;
-  document.getElementById('btnAvanza').textContent = passoMura >= tappeMura.length - 1 ? 'Non si passa' : 'Avanza';
-}
-
-function avanzaMura() {
-  if (passoMura < tappeMura.length - 1) { passoMura++; disegnaMura(); }
-}
-
-function resetMura() { passoMura = 0; disegnaMura(); }
-
-disegnaMura();
-
-/* ── APPLET 05 · QUANDO È CADUTO ── */
-var date = [
-  { perc: 45, lab: 'Molto, ma come disastro',
-    txt: "Nel 406 Vandali, Alani e Svevi passano il Reno: è l'evento che l'Occidente non riassorbirà mai, perché non sono razziatori ma popoli che cercano terra. I contemporanei lo registrano come una catastrofe militare enorme, non come la fine dell'impero: Roma reagisce, negozia, insedia i nuovi arrivati come federati. Per Peter Heather è però la causa vera — «the external factor ... was the prime mover behind western-imperial collapse»." },
-  { perc: 80, lab: 'Enormemente',
-    txt: "Il sacco di Alarico è lo shock che percorre tutto il Mediterraneo: da Betlemme Girolamo scrive nell'<em>Epistola</em> 127 che «capitur Urbs, quae totum cepit orbem», è presa la città che aveva preso il mondo intero, e Agostino comincia il <em>De civitate Dei</em> per rispondere a chi ne dava la colpa al cristianesimo. Nessuna data è più sentita come «la fine» dai contemporanei. Solo che l'impero non finisce: il titolo imperiale d'Occidente continua per altri sessantasei anni." },
-  { perc: 30, lab: 'Poco sul momento',
-    txt: "Il 439 è la data che conta sul piano materiale, non su quello emotivo: con Cartagine l'Occidente perde la provincia che pagava e sfamava. Cinque anni dopo lo Stato lo scrive nelle sue leggi, ammettendo di non avere entrate sufficienti per le necessità militari. Nessun cronista, però, ne parla come della fine di un impero: Marcellino la liquida in una riga sul mese di ottobre." },
-  { perc: 55, lab: 'Molto, come umiliazione',
-    txt: "Genserico entra a Roma su invito — nelle lettere di Eudossia, vedova di Valentiniano, secondo Marcellino — spoglia la città di ogni cosa e si porta via Eudossia e due figlie. È un secondo sacco, più sistematico del primo, e in quello stesso anno si susseguono tre imperatori. Ma il titolo imperiale continua, e continuerà per altri ventun anni." },
-  { perc: 15, lab: 'Quasi nulla',
-    txt: "Il senato manda a Zenone le insegne imperiali con il messaggio che «un solo monarca bastava a governare il mondo»; Odoacre si fa patrizio e governa l'Italia riconoscendo Zenone, chiamandosi re degli Eruli e non re d'Italia; Giulio Nepote è vivo in Dalmazia e lo resta fino al 480; i consoli continuano a essere nominati. Nel 476 nessuno a Roma o a Costantinopoli scrive che un impero è finito: il 476 è «as one convenient marker for the end ... used since Gibbon»." },
-  { perc: 20, lab: 'Poco, ma è più coerente',
-    txt: "Il 9 maggio 480, ucciso Giulio Nepote in Dalmazia, muore l'ultimo imperatore d'Occidente legittimamente riconosciuto dall'Oriente, e Zenone può dichiararsi unico imperatore. Sul piano giuridico è la data più pulita, ed è per questo che diversi studiosi la preferiscono. Henri Pirenne andava oltre: si rifiutava di far coincidere la fine dell'impero d'Occidente con la fine della carica imperiale in Italia." }
-];
-
-function mostraData(i) {
-  var btns = document.querySelectorAll('.date-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  document.getElementById('percBar').style.width = date[i].perc + '%';
-  document.getElementById('percVal').textContent = date[i].lab;
-  document.getElementById('dateTesto').innerHTML = date[i].txt;
-}
-
-mostraData(4);
 </script>
 </body>
 </html>
