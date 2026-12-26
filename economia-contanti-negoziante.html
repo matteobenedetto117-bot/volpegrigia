@@ -204,6 +204,8 @@
   .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
   .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
   .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
   @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
 </style>
 <link rel="stylesheet" href="clessidra.css">
@@ -219,13 +221,14 @@
     <div class="risposta-box">
       <p>Quasi mai, anche se al bancone sembra il contrario. Secondo la Banca d'Italia, per ogni 100 euro incassati il contante costa al negozio 1,05 euro e le carte 0,57. Il costo della carta si vede, perché arriva ogni mese sull'estratto conto. Quello del contante resta nascosto nel tempo per contare la cassa, nei versamenti in banca e negli ammanchi. Al cliente, invece, nessuno può far pagare di più per come paga.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
   <div class="testo">
     <p>Al bar sotto casa il caffè costa 1,30 euro. Tiri fuori la carta e il barista alza un sopracciglio, oppure ti indica il cartello scritto a mano vicino alla cassa: «sotto i 10 euro solo contanti». Se gli chiedi perché, di solito la risposta è questa: su ogni pagamento con la carta una parte dell'incasso se la prende la banca. Con le monete, invece, pensa che tutto resti nel cassetto.</p>
     <p>Nel 2022 quella smorfia diventò un caso nazionale. A fine novembre la bozza della legge di bilancio alzava da 30 a 60 euro la soglia sotto la quale si poteva rifiutare la carta senza prendere la multa. Confcommercio e Confesercenti ringraziarono il governo e indicarono il vero problema, le commissioni bancarie. Bruxelles ricordò che quelle multe erano un impegno preso per il PNRR, e a dicembre la norma saltò. Ancora oggi chi rifiuta la carta rischia 30 euro più il 4% del pagamento.</p>
-    <p>Ma il barista ha ragione? Per capirlo bisogna mettere sul bancone anche il conto del contante, che non arriva mai per posta. Le banconote vanno contate la sera, portate in banca o affidate a un trasporto valori, e ogni tanto la cassa non torna. Nel giugno 2025 la Banca d'Italia ha messo in fila tutte queste voci, proprio con i dati del 2022.</p>
+    <p>Ma il barista ha ragione? Per capirlo bisogna mettere sul bancone anche il conto del contante, che non arriva mai per posta ed è fatto di tante piccole voci. Ogni sera qualcuno deve contare la cassa e farla quadrare, e intanto non sta servendo i clienti. Poi le banconote vanno portate in banca, dove il versamento e le monete per il resto hanno un costo, a volte nascosto nel canone del conto. Un negozio con molto contante deve anche difendersi: la cassaforte o la cassetta di sicurezza, il rilevatore di banconote false, l'assicurazione, a volte un servizio di trasporto valori. E ci sono le perdite, che nessuno mette in conto finché non succedono: i furti, le banconote false accettate per errore, la cassa che a fine giornata non torna.</p>
+    <p>Nel giugno 2025 la Banca d'Italia ha chiesto ai negozi di mettere in fila proprio tutte queste voci, con i dati del 2022, e le ha confrontate con il costo delle carte.</p>
   </div>
 
   <div class="applet">
@@ -277,6 +280,21 @@
 
   <div class="testo">
     <p>Eppure in Italia il contante resiste: nel 2024 lo usavamo ancora nel 61% dei pagamenti nei negozi, contro il 52% della media dell'area euro. Il motivo sta anche nel conto che non si vede. La commissione della carta arriva ogni mese, nero su bianco. Il tempo passato a contare le monete, i viaggi in banca e i soldi che a fine giornata mancano non li stampa nessuno.</p>
+    <p>C'è poi un motivo di cui al bancone non si parla: il nero. Al bar il caffè sconta l'IVA al 10%, quindi dentro un caffè da 1,30 euro ci sono circa 12 centesimi che spettano allo Stato. Chi lo incassa in monete e non batte lo scontrino se li tiene, insieme alle imposte sul guadagno. Messi accanto ai 2,5 centesimi di commissione della tariffa da listino, si capisce che per chi evade la vera convenienza del contante non sono le commissioni.</p>
+    <p>La carta, invece, lascia una traccia. Dal 1° gennaio 2026 ogni POS deve anche essere collegato al registratore di cassa, così l'Agenzia delle Entrate può confrontare i pagamenti elettronici con gli scontrini emessi. Ma i pagamenti digitali bastano davvero a far scendere l'evasione?</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Più pagamenti digitali, meno IVA evasa</div>
+      <div class="applet-istruzione">Le due curve dal 2018 al 2022, anno per anno.</div>
+    </div>
+    <svg class="curve-svg" id="curve" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pagamenti digitali in crescita da 240 a 397 miliardi, IVA evasa in calo dal 23,4% al 18,4% tra il 2018 e il 2022"></svg>
+    <div class="applet-fonte">Fonti: pagamenti digitali in Italia, Osservatorio Innovative Payments del Politecnico di Milano (carte di pagamento nel 2018, carte e altri strumenti digitali dal 2019); IVA evasa in percentuale dell'IVA dovuta, <em>Relazione sull'economia non osservata e sull'evasione fiscale e contributiva</em>, MEF, 2025, Tavola I.2 (dato 2022 semi-definitivo).</div>
+  </div>
+
+  <div class="testo">
+    <p>Tra il 2018 e il 2022 i pagamenti digitali sono passati da 240 a 397 miliardi di euro, mentre la quota di IVA evasa è scesa dal 23,4% al 18,4% di quella dovuta. Le due curve vanno in direzioni opposte, ma una non spiega da sola l'altra. Il Ministero dell'Economia attribuisce il calo soprattutto alla fattura elettronica e a meccanismi come lo split payment e il reverse charge, che riguardano gli scambi tra imprese e con lo Stato. Le carte aiutano là dove la fattura non arriva: al bancone, sullo scontrino di un caffè.</p>
   </div>
 
   <div class="frase-finale">
@@ -297,6 +315,11 @@
       <li>Codice del consumo (D.lgs. 206/2005), art. 62; Autorità garante della concorrenza e del mercato, avviso sul divieto di <em>credit card surcharge</em>, 26 novembre 2018 — <a href="https://agcm.it/dotcmsdoc/allegati-news/avviso_credit_card_surcharge.pdf">agcm.it</a></li>
       <li>Commissione media per prelievo da ATM di altra banca, circa 1,80 €, dato Banca d'Italia 2023 riportato da QN — <a href="https://www.quotidiano.net/economia/contanti-prelievi-bancomat-carte-di-credito-commissioni-0a482697">quotidiano.net</a></li>
       <li>Banca Centrale Europea, indagine SPACE 2024 (contante al 52% delle transazioni nei negozi dell'area euro) e Banca d'Italia, <em>Rapporto sulle abitudini di pagamento dei consumatori in Italia: evidenze dall'indagine BCE del 2024</em>, ottobre 2025 (Italia al 61%, dall'86% del 2016) — <a href="https://www.bancaditalia.it/pubblicazioni/mercati-infrastrutture-e-sistemi-di-pagamento/approfondimenti/2025-068/index.html">bancaditalia.it</a></li>
+      <li>Banca d'Italia, terza indagine sul costo sociale, giugno 2025, § 3.2 e Tav. 2.4: voci di costo del contante per gli esercenti (commissioni per versamenti e approvvigionamento, registratori di cassa, dispositivi di verifica delle banconote, casseforti e cassette di sicurezza, trasporto valori e vigilanza, furti, frodi e falsi, ammanchi, assicurazioni, personale dedicato) — <a href="https://www.bancaditalia.it/compiti/sispaga-mercati/comitato-pagamenti-italia/CPI-Costo-sociale-strumenti-pagamento-Italia.pdf">bancaditalia.it</a></li>
+      <li>IVA al 10% sulla somministrazione di alimenti e bevande, principio di diritto n. 9/2019 dell'Agenzia delle Entrate, ripreso in G. Guarasci, <em>IVA alimenti e bevande: due aliquote diverse per somministrazione e cessione</em>, Informazione Fiscale, 7 maggio 2020 — <a href="https://www.informazionefiscale.it/iva-alimenti-bevande-aliquote-somministrazione-cessione">informazionefiscale.it</a></li>
+      <li><em>Pagamenti elettronici, nuove regole per collegare registratori di cassa e Pos</em>, Sky TG24, 1° gennaio 2026 (Legge di bilancio 2025 e provvedimento dell'Agenzia delle Entrate) — <a href="https://tg24.sky.it/economia/2026/01/01/pagamenti-elettronici-nuove-regole-cosa-cambia">tg24.sky.it</a></li>
+      <li>Ministero dell'Economia e delle Finanze, <em>Relazione sull'economia non osservata e sull'evasione fiscale e contributiva. Anno 2025</em> (Doc. XXVII n. 25), Tavola I.2: propensione al gap dell'IVA 23,4% (2018), 22,3% (2019), 21,6% (2020), 19,8% (2021), 18,4% (2022) — <a href="https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/indiceetesti/027/025/INTERO.pdf">camera.it</a>; ruolo della fatturazione elettronica, split payment e reverse charge nel calo, in <em>Evasione fiscale in calo: le stime aggiornate della Relazione 2025</em>, Osservatorio CPI — <a href="https://osservatoriocpi.unicatt.it/pubblicazioni/2025/evasione-fiscale-in-calo-le-stime-aggiornate-della-relazione-2025.html">osservatoriocpi.unicatt.it</a></li>
+      <li>Osservatorio Innovative Payments, Politecnico di Milano: pagamenti con carta 240 miliardi nel 2018 (<a href="https://www.teleborsa.it/News/2019/03/14/nel-2018-i-pagamenti-con-carta-in-italia-salgono-a-240-miliardi-di-euro-9percent-59.html">Teleborsa, 14 marzo 2019</a>), 270 miliardi nel 2019 (<a href="https://www.italiaoggi.it/news/nel-2019-i-pagamenti-con-carta-in-italia-salgono-a-270-miliardi-di-euro-11-202004151100278713">ItaliaOggi, 15 aprile 2020</a>), 268 miliardi nel 2020 (<a href="https://www.milanofinanza.it/news/un-euro-su-tre-si-paga-in-digitale-202103112238599095">MF, 12 marzo 2021</a>), 327 miliardi nel 2021 (<a href="https://www.pagamentidigitali.it/news/il-contactless-spinge-i-pagamenti-digitali-in-italia-22-rispetto-al-2020/">PagamentiDigitali, 24 marzo 2022</a>), 397 miliardi nel 2022 (<a href="https://www.pagamentidigitali.it/payment-innovation/corrono-i-pagamenti-digitali-in-italia-nel-2022-raggiunti-i-397-miliardi-di-euro-18-sul-2021/">PagamentiDigitali, 7 marzo 2023</a>)</li>
     </ul>
   </div>
 
@@ -344,6 +367,31 @@
   scelta('misura', misura); misura('pag');
   scelta('contratto', contratto); contratto('media');
   disegna('barre3', [['Italia 2016', 86, '#9aa3b2'], ['Italia 2024', 61, ORO], ['Area euro 2024', 52, BLU]], 100, function (v) { return v + '%'; });
+
+  (function () {
+    var anni = [2018, 2019, 2020, 2021, 2022];
+    var pag = [240, 270, 268, 327, 397];
+    var iva = [23.4, 22.3, 21.6, 19.8, 18.4];
+    var svg = document.getElementById('curve');
+    var X0 = 70, X1 = 560;
+    function x(i) { return X0 + (X1 - X0) * i / (anni.length - 1); }
+    function pannello(top, h, dati, min, max, colore, titolo, fmt) {
+      var out = '<text x="' + X0 + '" y="' + (top - 12) + '" font-size="16" font-weight="700" fill="' + colore + '">' + titolo + '</text>';
+      out += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + (top + h) + '" y2="' + (top + h) + '" stroke="#c9d0da"/>';
+      var pts = dati.map(function (v, i) { return [x(i), top + h - (v - min) / (max - min) * h]; });
+      out += '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="' + colore + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+      pts.forEach(function (p, i) {
+        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" fill="' + colore + '"/>';
+        out += '<text x="' + p[0] + '" y="' + (p[1] - 12) + '" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2433">' + fmt(dati[i]) + '</text>';
+      });
+      return out;
+    }
+    var html = '';
+    html += pannello(40, 110, pag, 200, 420, '#2f5f9e', 'Pagamenti digitali (miliardi di euro)', function (v) { return v; });
+    html += pannello(220, 110, iva, 16, 25, '#b5452f', 'IVA evasa (% dell\'IVA dovuta)', function (v) { return v.toFixed(1).replace('.', ','); });
+    anni.forEach(function (a, i) { html += '<text x="' + x(i) + '" y="366" text-anchor="middle" font-size="14" fill="#4a5263">' + a + '</text>'; });
+    svg.innerHTML = html;
+  })();
 })();
 </script>
 </body>
