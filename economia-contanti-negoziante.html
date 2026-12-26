@@ -192,6 +192,19 @@
     .scelta-btn { min-width: 100%; }
     .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -204,398 +217,134 @@
     <div class="tag"><img class="icona-tema" src="icone/economia-contanti-negoziante.svg" alt="">Economia</div>
     <h1>Pagare in contanti conviene davvero al negoziante?</h1>
     <div class="risposta-box">
-      <p>Quasi mai. Per la Banca d'Italia (dati 2022) ogni euro incassato in contanti costa al negoziante l'1,05%: quasi il doppio dello 0,57% delle carte, tra versamenti, trasporto valori, ammanchi e sicurezza. Il contante sembra più economico solo se si contano i singoli pagamenti invece degli euro incassati. Al cliente, invece, alla cassa ogni mezzo costa uguale: la legge vieta di fargli pagare un supplemento.</p>
+      <p>Quasi mai, anche se al bancone sembra il contrario. Secondo la Banca d'Italia, per ogni 100 euro incassati il contante costa al negozio 1,05 euro e le carte 0,57. Il costo della carta si vede, perché arriva ogni mese sull'estratto conto. Quello del contante resta nascosto nel tempo per contare la cassa, nei versamenti in banca e negli ammanchi. Al cliente, invece, nessuno può far pagare di più per come paga.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
   <div class="testo">
-    <p>Nel giugno 2025 la Banca d'Italia ha pubblicato la terza indagine sul costo sociale dei pagamenti, firmata da Guerino Ardizzi, Serena Palazzo ed Emanuele Pimpini. Per regolare le transazioni nel 2022 l'Italia ha speso 11,6 miliardi di euro, lo 0,61% del PIL. Di questi, 5,2 miliardi se ne vanno per banconote e monete e 5,7 per tutti gli strumenti elettronici insieme. Sul contante non compare nessuna commissione, ma il costo c'è lo stesso.</p>
+    <p>Al bar sotto casa il caffè costa 1,30 euro. Tiri fuori la carta e il barista alza un sopracciglio, oppure ti indica il cartello scritto a mano vicino alla cassa: «sotto i 10 euro solo contanti». Se gli chiedi perché, di solito la risposta è questa: su ogni pagamento con la carta una parte dell'incasso se la prende la banca. Con le monete, invece, pensa che tutto resti nel cassetto.</p>
+    <p>Nel 2022 quella smorfia diventò un caso nazionale. A fine novembre la bozza della legge di bilancio alzava da 30 a 60 euro la soglia sotto la quale si poteva rifiutare la carta senza prendere la multa. Confcommercio e Confesercenti ringraziarono il governo e indicarono il vero problema, le commissioni bancarie. Bruxelles ricordò che quelle multe erano un impegno preso per il PNRR, e a dicembre la norma saltò. Ancora oggi chi rifiuta la carta rischia 30 euro più il 4% del pagamento.</p>
+    <p>Ma il barista ha ragione? Per capirlo bisogna mettere sul bancone anche il conto del contante, che non arriva mai per posta. Le banconote vanno contate la sera, portate in banca o affidate a un trasporto valori, e ogni tanto la cassa non torna. Nel giugno 2025 la Banca d'Italia ha messo in fila tutte queste voci, proprio con i dati del 2022.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Due righelli, due vincitori</div>
-      <div class="applet-istruzione">Cambia l'unità di misura e guarda come si inverte il risultato. Poi passa dal negozio medio a quello con meno di dieci addetti.</div>
+      <div class="applet-titolo">Lo stesso conto, misurato in due modi</div>
+      <div class="applet-istruzione">Cambia il modo di contare e guarda chi vince.</div>
     </div>
     <div class="scelta-riga">
-      <button class="scelta-btn attivo" id="rgPag" onclick="rgMisura('pag')">Costo per pagamento</button>
-      <button class="scelta-btn" id="rgCento" onclick="rgMisura('cento')">Costo per 100 € incassati</button>
+      <button class="scelta-btn attivo" data-misura="pag">Per ogni pagamento</button>
+      <button class="scelta-btn" data-misura="cento">Per ogni 100 € incassati</button>
     </div>
-    <div class="scelta-riga">
-      <button class="scelta-btn attivo" id="rgMedia" onclick="rgNegozio('media')">Esercente medio</button>
-      <button class="scelta-btn" id="rgPiccolo" onclick="rgNegozio('piccolo')">Meno di 10 addetti</button>
-    </div>
-    <svg class="righello-svg" id="rgSvg" viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="righello-verdetto" id="rgVerdetto"></div>
-    <div class="box-testo" id="rgTesto"></div>
-    <div class="applet-fonte">
-      Fonte: G. Ardizzi, S. Palazzo, E. Pimpini, <em>Il costo sociale degli strumenti di pagamento in Italia. I risultati della terza indagine</em>, Banca d'Italia – Comitato Pagamenti Italia, giugno 2025, dati 2022. Per gli esercenti il contante costa 0,23 € a transazione (1,05% del valore, scontrino medio 21 €) e le carte circa 0,28 € (0,57%, scontrino medio 49 €). Per gli esercenti con meno di 10 addetti la stessa indagine indica costi del contante superiori del 33% alla media e costi delle carte superiori del 3,8%. I valori della vista «meno di 10 addetti» sono un nostro calcolo: applichiamo quei due rincari a entrambe le misure, e per la misura in percentuale questo presuppone scontrini medi uguali a quelli dell'esercente medio.
-    </div>
+    <div class="barre" id="barre1"></div>
+    <p class="barre-nota" id="nota1"></p>
+    <div class="applet-fonte">Fonte: Banca d'Italia, <em>Il costo sociale degli strumenti di pagamento in Italia</em>, terza indagine, giugno 2025, dati 2022. Costi per il negozio.</div>
   </div>
 
   <div class="testo">
-    <p>L'equivoco nasce dalla misura. Un pagamento medio in contanti vale 21 euro, uno con carta 49 euro: se si confronta pagamento con pagamento, si confronta un caffè e un brioche con una spesa al supermercato. Contando gli euro incassati il risultato si ribalta. Nel 2016 il quadro era lo stesso, solo più marcato: il contante costava 0,19 euro a transazione, pari all'1,10%, mentre le carte costavano lo 0,65%.</p>
+    <p>Ecco dove nasce l'equivoco. Il barista guarda un pagamento alla volta: uno in contanti gli costa in media 23 centesimi, uno con la carta 28, e sembra che vinca il contante. Ma in contanti si pagano le cose piccole, 21 euro in media, mentre con la carta si pagano quelle grandi, 49 euro. Se invece dei pagamenti si contano gli euro incassati, il risultato si capovolge.</p>
+    <p>Non tutti i negozi, però, hanno lo stesso contratto. La cifra della Banca d'Italia è una media: chi usa un lettore con una tariffa da listino senza canone, come l'1,95% di SumUp, paga per la carta quasi il doppio di quanto gli costa il contante. Per lui la smorfia ha un senso.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Lo scontrino sotto la lente</div>
-      <div class="applet-istruzione">Scegli l'importo di uno scontrino e guarda quanto costa al negozio incassarlo, centesimo per centesimo, con ciascun mezzo. Prova un caffè, poi una spesa da 60 euro.</div>
+      <div class="applet-titolo">Una spesa da 20 euro</div>
+      <div class="applet-istruzione">Scegli il contratto del negozio.</div>
     </div>
-    <div class="scontrino-importo"><span>Importo dello scontrino</span><strong id="scImporto">2,00 €</strong></div>
-    <input type="range" class="scontrino-slider" id="scSlider" min="1" max="100" step="0.5" value="2" oninput="scAggiorna()">
-    <div class="scontrino-esempi">
-      <button class="scontrino-esempio" onclick="scImposta(1.3)">Caffè · 1,30 €</button>
-      <button class="scontrino-esempio" onclick="scImposta(9.5)">Pizza · 9,50 €</button>
-      <button class="scontrino-esempio" onclick="scImposta(21)">Scontrino medio in contanti · 21 €</button>
-      <button class="scontrino-esempio" onclick="scImposta(60)">Spesa · 60 €</button>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-contratto="media">Contratto medio</button>
+      <button class="scelta-btn" data-contratto="listino">Tariffa da listino</button>
     </div>
-    <div class="scontrino-opzioni">
-      <label><input type="checkbox" id="scPiccolo" onchange="scAggiorna()"> Negozio con meno di 10 addetti</label>
-      <label><input type="checkbox" id="scCredito" onchange="scAggiorna()"> Conta il credito d'imposta del 30% sulle commissioni elettroniche (ricavi fino a 400.000 €)</label>
-    </div>
-    <div class="scontrino-lista" id="scLista"></div>
-    <div class="box-testo" id="scTesto"></div>
-    <div class="applet-fonte">
-      Fonti: costo del contante e media delle carte da Banca d'Italia, <em>Il costo sociale degli strumenti di pagamento in Italia</em>, giugno 2025 (1,05% e 0,57%; per i piccoli esercenti +33% e +3,8%). L'indagine esprime il costo del contante in percentuale del valore incassato: qui lo applichiamo in proporzione all'importo, ed è una semplificazione nostra. SumUp, listino consultato a dicembre 2026: 1,95% senza canone; piano Pagamenti Plus a 19 €/mese con 0,95% sulle carte personali emesse nel SEE e zero commissioni fino a 10 € entro 7.500 € di transato mensile (il canone non è incluso nel calcolo per singolo scontrino). Satispay, dal settembre 2026: zero commissioni sotto i 10 € e 0,95% dai 10 € in su, con condizioni a parte per tabaccai, distributori ed edicole (QN, 24 giugno 2026). Credito d'imposta del 30% sulle commissioni per chi ha ricavi fino a 400.000 €, introdotto dal 1° luglio 2020 e confermato nel 2026 (Facile.it, 16 luglio 2026).
-    </div>
+    <div class="barre" id="barre2"></div>
+    <p class="barre-nota" id="nota2"></p>
+    <div class="applet-fonte">Fonti: Banca d'Italia, giugno 2025 (contante 1,05%, carte 0,57% in media); listino SumUp senza canone, 1,95%. Calcolo nostro, in proporzione all'importo.</div>
   </div>
 
   <div class="testo">
-    <p>Sui piccoli importi, quelli che hanno sempre giustificato il cartello «sotto i 10 euro solo contanti», il mercato si è mosso in fretta. Il 7 aprile 2025 Satispay, presente in oltre 350.000 esercizi, aveva introdotto per la prima volta una commissione dell'1% anche sotto i 10 euro. Poi è arrivato il decreto Carburanti-ter, convertito in legge il 24 giugno 2026, che obbliga i negozi ad accettare anche app e portafogli digitali. Da settembre Satispay è tornata a zero.</p>
+    <p>Anche il mercato se n'è accorto, e si è mosso proprio sugli scontrini piccoli. Nel giugno 2026 il decreto Carburanti-ter ha obbligato i negozi ad accettare anche le app di pagamento, e da settembre Satispay non chiede più commissioni sotto i 10 euro.</p>
+    <p>E tu, dall'altra parte del bancone? Alla cassa non cambia niente. L'articolo 62 del Codice del consumo vieta al negozio di far pagare un sovrapprezzo a chi usa la carta, e l'Antitrust ha multato più volte chi ci provava. Il contante a te costa prima, allo sportello: circa 1,80 euro se prelevi da un bancomat di un'altra banca.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Dove vanno a finire 20 euro</div>
-      <div class="applet-istruzione">Scegli come paga il cliente e segui il denaro: chi incassa la commissione, chi paga il prelievo, chi non vede nemmeno un centesimo.</div>
+      <div class="applet-titolo">Quanto paghiamo ancora in contanti</div>
+      <div class="applet-istruzione">Quota dei pagamenti nei negozi fatti in contanti.</div>
     </div>
-    <div class="scelta-riga">
-      <button class="scelta-btn attivo" id="flContante" onclick="flMostra('contante')">Contanti</button>
-      <button class="scelta-btn" id="flDebito" onclick="flMostra('debito')">Bancomat / debito</button>
-    </div>
-    <div class="scelta-riga">
-      <button class="scelta-btn" id="flCredito" onclick="flMostra('credito')">Carta di credito</button>
-      <button class="scelta-btn" id="flApp" onclick="flMostra('app')">Satispay</button>
-    </div>
-    <svg class="flusso-svg" id="flSvg" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="flusso-quadro">
-      <div class="flusso-cella"><span>Costa al cliente</span><strong id="flCliente">0,00 €</strong></div>
-      <div class="flusso-cella"><span>Costa al negozio</span><strong id="flNegozio">0,21 €</strong></div>
-    </div>
-    <div class="box-testo" id="flTesto"></div>
-    <div class="applet-fonte">
-      Fonti: massimali delle commissioni interbancarie allo 0,2% per le carte di debito e allo 0,3% per le carte di credito dei consumatori, Regolamento (UE) 2015/751 del 29 aprile 2015, in vigore dal 9 dicembre 2015 (le carte aziendali ne sono escluse). Commissione per l'esercente: listino SumUp senza canone, 1,95%, preso come esempio di tariffa pubblica; ogni contratto ha la sua. Satispay: 0,95% dai 10 € in su, dal settembre 2026, gratuita per chi paga. Prelievo a un ATM di un'altra banca: circa 1,80 € di commissione media, dato Banca d'Italia 2023 riportato da QN; gratuito agli sportelli della propria banca. Costo del contante per il negozio: 1,05% del valore secondo la Banca d'Italia, giugno 2025. Divieto di sovrapprezzo: art. 62 del Codice del consumo (D.lgs. 206/2005), in vigore nella forma attuale dal 13 giugno 2014. La ripartizione tra gestore del POS e circuito non è pubblica: qui è indicata solo come differenza.
-    </div>
+    <div class="barre" id="barre3"></div>
+    <div class="applet-fonte">Fonte: BCE, indagine SPACE 2024, e Banca d'Italia, <em>Rapporto sulle abitudini di pagamento dei consumatori in Italia</em>, ottobre 2025.</div>
   </div>
 
   <div class="testo">
-    <p>Per il cliente il conto è più semplice di quanto sembri. L'articolo 62 del Codice del consumo vieta ai negozianti di imporre «spese per l'uso» di un mezzo di pagamento, e l'Antitrust ha sanzionato più volte chi ci provava. Il prezzo esposto è uno solo, per chi paga in contanti come per chi usa la carta di credito. Al cliente il contante costa solo prima del negozio, allo sportello: circa 1,80 euro per prelievo se l'ATM è di un'altra banca.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Quattordici anni di regole e di prezzi</div>
-      <div class="applet-istruzione">Clicca una tappa, o scorri con le frecce. In blu le leggi, in oro le mosse del mercato.</div>
-    </div>
-    <div class="tl-legenda"><span><i style="border-color:#2f5f9e"></i>Legge o regolamento</span><span><i style="border-color:#b7950b"></i>Mercato e dati</span></div>
-    <div class="tl-wrap"><div class="tl-track" id="tlTrack"><div class="tl-linea"></div></div></div>
-    <div class="box-testo"><div class="tl-titolo" id="tlTitolo"></div><div id="tlTesto"></div></div>
-    <div class="tl-nav">
-      <button class="scelta-btn" onclick="tlPasso(-1)">← Tappa precedente</button>
-      <button class="scelta-btn" onclick="tlPasso(1)">Tappa successiva →</button>
-    </div>
-    <div class="applet-fonte">
-      Fonti: art. 15 del D.L. 179/2012; D.L. 36/2022 convertito dalla L. 79/2022 (sanzione di 30 € più il 4% della transazione rifiutata, dal 30 giugno 2022); art. 62 del Codice del consumo e avviso AGCM del 26 novembre 2018; Regolamento (UE) 2015/751; Legge di Bilancio 2025 (collegamento POS-registratore telematico dal 1° gennaio 2026); comunicato MEF del 15 giugno 2026 sul nuovo Protocollo d'intesa; D.L. 63/2026 «Carburanti-ter», approvato in via definitiva dal Senato il 24 giugno 2026. Dati BCE, <em>Study on the payment attitudes of consumers in the euro area</em> (SPACE), 2024, e Banca d'Italia, <em>Rapporto sulle abitudini di pagamento dei consumatori in Italia</em>, ottobre 2025. Satispay: Il Sole 24 Ore, 10 febbraio 2025; QN, 24 giugno 2026.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Eppure in Italia il contante resiste. Secondo l'indagine SPACE della BCE, nel 2024 si pagava in contanti il 61% delle transazioni nei negozi: era l'86% nel 2016, mentre la media dell'area euro è scesa al 52%. Nel frattempo i pagamenti con carta sono arrivati a 12,3 miliardi di operazioni nel 2025, e l'88% dei pagamenti al POS avviene ormai senza contatto. Il punto debole del contante è che ha solo costi nascosti: non c'è un estratto conto che ne mostri il prezzo.</p>
+    <p>Eppure in Italia il contante resiste: nel 2024 lo usavamo ancora nel 61% dei pagamenti nei negozi, contro il 52% della media dell'area euro. Il motivo sta anche nel conto che non si vede. La commissione della carta arriva ogni mese, nero su bianco. Il tempo passato a contare le monete, i viaggi in banca e i soldi che a fine giornata mancano non li stampa nessuno.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Il contante non lascia commissioni sullo scontrino: il suo conto il negoziante lo paga a fine giornata, mentre conta le monete e le porta in banca.</p>
+    <p>La prossima volta che il barista storce il naso davanti alla carta, ricordati che anche le sue monete hanno un prezzo: solo che lo paga la sera, mentre le conta.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>G. Ardizzi, S. Palazzo, E. Pimpini, <em>Il costo sociale degli strumenti di pagamento in Italia. I risultati della terza indagine</em>, Banca d'Italia – Comitato Pagamenti Italia, giugno 2025, dati 2022: costo sociale complessivo 11,6 miliardi (0,61% del PIL); contante 5,2 miliardi, strumenti elettronici 5,7; per gli esercenti contante 0,23 € a transazione (1,05%), carte 0,28 € (0,57%) — <a href="https://www.bancaditalia.it/compiti/sispaga-mercati/comitato-pagamenti-italia/CPI-Costo-sociale-strumenti-pagamento-Italia.pdf">bancaditalia.it</a></li>
-      <li>Banca d'Italia, <em>Il costo sociale degli strumenti di pagamento in Italia. I risultati della seconda indagine</em>, 2020, dati 2016 (contante 0,19 € e 1,10% del valore, carte 0,65%), ripreso in <em>Pagamenti, ai commercianti costa di più il contante che bancomat e carte di credito</em>, Il Sole 24 Ore, 6 dicembre 2022 — <a href="https://www.bancaditalia.it/pubblicazioni/tematiche-istituzionali/2020-costo-soc-strum-pagamento/index.html">bancaditalia.it</a></li>
-      <li>Regolamento (UE) 2015/751 del Parlamento europeo e del Consiglio, 29 aprile 2015, relativo alle commissioni interbancarie sulle operazioni di pagamento basate su carta — <a href="https://eur-lex.europa.eu/IT/legal-content/summary/fees-for-card-based-payments.html">eur-lex.europa.eu</a></li>
-      <li>Codice del consumo (D.lgs. 206/2005), art. 62; Autorità garante della concorrenza e del mercato, avviso sul divieto di <em>credit card surcharge</em>, 26 novembre 2018 — <a href="https://agcm.it/dotcmsdoc/allegati-news/avviso_credit_card_surcharge.pdf">agcm.it</a></li>
+      <li>G. Ardizzi, S. Palazzo, E. Pimpini, <em>Il costo sociale degli strumenti di pagamento in Italia. I risultati della terza indagine</em>, Banca d'Italia – Comitato Pagamenti Italia, giugno 2025, dati 2022: per gli esercenti contante 0,23 € a transazione (1,05% del valore, scontrino medio 21 €), carte 0,28 € (0,57%, scontrino medio 49 €) — <a href="https://www.bancaditalia.it/compiti/sispaga-mercati/comitato-pagamenti-italia/CPI-Costo-sociale-strumenti-pagamento-Italia.pdf">bancaditalia.it</a></li>
+      <li><em>Manovra 2023, Palazzo Chigi: «Su tetto obbligo Pos interlocuzione con Ue»</em>, Sky TG24, 28 novembre 2022 (soglia da 30 a 60 euro nella bozza della legge di bilancio) — <a href="https://tg24.sky.it/economia/2022/11/28/pos-pagamenti-obbligo-60-euro">tg24.sky.it</a></li>
+      <li><em>È davvero così costoso per i commercianti usare il Pos?</em>, Il Foglio, 28 novembre 2022 (Confcommercio e Confesercenti e le commissioni) — <a href="https://www.ilfoglio.it/cronaca/2022/11/28/news/e-davvero-cosi-costoso-per-i-commercianti-usare-il-pos--157915">ilfoglio.it</a></li>
+      <li><em>Nella manovra salta la norma sul Pos obbligatorio</em>, Linkiesta, 19 dicembre 2022 (il passo indietro e gli impegni del PNRR) — <a href="https://www.linkiesta.it/2022/12/nella-manovra-salta-la-norma-sul-pos-obbligatorio-e-spunta-una-soluzione-alla-draghi/">linkiesta.it</a></li>
       <li>D.L. 36/2022, art. 18, convertito dalla L. 79/2022: sanzione di 30 € aumentata del 4% del valore della transazione rifiutata, dal 30 giugno 2022 — sintesi in IPSOA Quotidiano, 21 giugno 2022</li>
+      <li>SumUp, listino prezzi per gli esercenti (1,95% senza canone) — <a href="https://www.sumup.com/it-it/retail-pricing/">sumup.com</a></li>
       <li>D.L. 30 aprile 2026, n. 63 («Carburanti-ter»), approvato in via definitiva dal Senato il 24 giugno 2026: obbligo di accettazione esteso a wallet digitali e app di pagamento — <a href="https://www.pagamentidigitali.it/payment-innovation/scatta-lobbligo-di-accettazione-per-pagamenti-con-wallet-digitali-e-app/">pagamentidigitali.it</a></li>
-      <li>Ministero dell'Economia e delle Finanze, Protocollo d'intesa sui costi di accettazione dei pagamenti elettronici, 15 giugno 2026 (ABI, APSP, Assofin, CNA, Confartigianato, Confcommercio, Confesercenti, FIPE; durata 24 mesi; focus sui pagamenti fino a 30 € e sotto i 10 €, senza tetti obbligatori) — <a href="https://www.edotto.com/articolo/commissioni-pos-nuovo-accordo-mef-per-ridurre-i-costi-agli-esercenti">edotto.com</a></li>
-      <li>Satispay: commissione dell'1% anche sotto i 10 € dal 7 aprile 2025 (Il Sole 24 Ore, 10 febbraio 2025; Il Post, 10 febbraio 2025); ritorno a zero sotto i 10 € e 0,95% dai 10 € dal settembre 2026, con dichiarazione di Alberto Dalmasso — <a href="https://www.quotidiano.net/economia/ultimaora/satispay-tornano-a-zero-commissioni-1bd1c3d1">QN, 24 giugno 2026</a></li>
-      <li>SumUp, listino prezzi per gli esercenti (1,95% senza canone; Pagamenti Plus 0,95% a 19 €/mese) — <a href="https://www.sumup.com/it-it/retail-pricing/">sumup.com</a>; azzeramento fino a 10 € entro 7.500 € mensili, <a href="https://www.pagamentidigitali.it/digital-banking/sumup-pagamenti-plus-commissioni-zero-micropagamenti/">pagamentidigitali.it, 28 settembre 2026</a></li>
-      <li>Credito d'imposta del 30% sulle commissioni per esercenti con ricavi fino a 400.000 €, introdotto dal 1° luglio 2020 (Altroconsumo) e confermato nel 2026 — <a href="https://www.facile.it/carta-di-credito/news/pagamenti-pos-nuove-agevolazioni.html">Facile.it, 16 luglio 2026</a></li>
+      <li>Satispay: zero commissioni sotto i 10 € dal settembre 2026 — <a href="https://www.quotidiano.net/economia/ultimaora/satispay-tornano-a-zero-commissioni-1bd1c3d1">QN, 24 giugno 2026</a></li>
+      <li>Codice del consumo (D.lgs. 206/2005), art. 62; Autorità garante della concorrenza e del mercato, avviso sul divieto di <em>credit card surcharge</em>, 26 novembre 2018 — <a href="https://agcm.it/dotcmsdoc/allegati-news/avviso_credit_card_surcharge.pdf">agcm.it</a></li>
       <li>Commissione media per prelievo da ATM di altra banca, circa 1,80 €, dato Banca d'Italia 2023 riportato da QN — <a href="https://www.quotidiano.net/economia/contanti-prelievi-bancomat-carte-di-credito-commissioni-0a482697">quotidiano.net</a></li>
       <li>Banca Centrale Europea, indagine SPACE 2024 (contante al 52% delle transazioni nei negozi dell'area euro) e Banca d'Italia, <em>Rapporto sulle abitudini di pagamento dei consumatori in Italia: evidenze dall'indagine BCE del 2024</em>, ottobre 2025 (Italia al 61%, dall'86% del 2016) — <a href="https://www.bancaditalia.it/pubblicazioni/mercati-infrastrutture-e-sistemi-di-pagamento/approfondimenti/2025-068/index.html">bancaditalia.it</a></li>
-      <li>Banca d'Italia, statistiche sugli strumenti di pagamento 2025: 12,3 miliardi di operazioni con carta per oltre 506 miliardi di euro, 88% dei pagamenti al POS in modalità contactless — riprese da Panorama e <a href="https://www.pagamentidigitali.it/payment-innovation/bankitalia-pagamenti-digitali-in-italia-oltre-16-miliardi-di-euro/">pagamentidigitali.it</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-function eur(x, dec) {
-  return x.toFixed(dec === undefined ? 2 : dec).replace('.', ',') + ' €';
-}
-
-/* ══════════ APPLET 01 · DUE RIGHELLI ══════════ */
-var RG = {
-  media:   { contante: { pag: 0.23,  cento: 1.05 }, carte: { pag: 0.28,  cento: 0.57 } },
-  piccolo: { contante: { pag: 0.306, cento: 1.40 }, carte: { pag: 0.291, cento: 0.59 } }
-};
-var rgStato = { misura: 'pag', negozio: 'media' };
-
-var rgTesti = {
-  'pag-media': "Contato pagamento per pagamento, il contante vince: 23 centesimi contro 28. È il numero che dà ragione al cartello «solo contanti». Ma i due mucchi non pesano la stessa cosa: dietro un pagamento in contanti ci sono in media 21 euro, dietro uno con carta 49.",
-  'cento-media': "Sugli stessi 100 euro incassati, il contante costa al negozio 1,05 euro e le carte 57 centesimi. Il contante va contato, messo in cassaforte, versato in banca, a volte portato da un furgone portavalori. E ogni tanto manca: furti e ammanchi sono tra le voci che la Banca d'Italia rileva.",
-  'pag-piccolo': "Nei negozi con meno di dieci addetti la classifica si rovescia anche con questo righello: il contante costa il 33% in più della media, le carte solo il 3,8% in più. Con meno volume e senza servizi di gestione dedicati, ogni versamento e ogni conteggio pesa di più.",
-  'cento-piccolo': "Per il piccolo negozio la distanza diventa enorme: 1,40 euro ogni 100 incassati in contanti, contro 59 centesimi con le carte. Proprio i negozi dove il cartello «solo contanti» si vede più spesso sono quelli a cui il contante costa di più."
-};
-
-function rgMisura(m) { rgStato.misura = m; rgDisegna(); }
-function rgNegozio(n) { rgStato.negozio = n; rgDisegna(); }
-
-function rgPila(x, valore, scala, colore, etichetta, vincente) {
-  var base = 205, h = valore * scala, html = '';
-  var passo = 7, n = Math.max(1, Math.round(h / passo));
-  for (var i = 0; i < n; i++) {
-    var y = base - i * passo;
-    html += '<ellipse cx="' + x + '" cy="' + y + '" rx="46" ry="9" fill="' + colore + '" stroke="#fff" stroke-width="1.5"></ellipse>';
+(function () {
+  function disegna(id, righe, max, fmt) {
+    var box = document.getElementById(id);
+    box.innerHTML = righe.map(function (r) {
+      return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span>' +
+        '<span class="barra-binario"><span class="barra" style="width:' + (r[1] / max * 100) + '%;background:' + r[2] + '"></span></span>' +
+        '<span class="barra-valore">' + fmt(r[1]) + '</span></div>';
+    }).join('');
   }
-  var top = base - (n - 1) * passo;
-  html += '<text x="' + x + '" y="' + (top - 18) + '" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="900" fill="' + colore + '">' + etichetta + '</text>';
-  if (vincente) {
-    html += '<text x="' + x + '" y="' + (top - 44) + '" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#3f6b2f" letter-spacing="1">COSTA MENO</text>';
+  function euro(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+  var ORO = '#c4951c', BLU = '#2f5f9e', ROSSO = '#b5452f';
+
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
   }
-  return html;
-}
 
-function rgDisegna() {
-  var d = RG[rgStato.negozio], m = rgStato.misura;
-  var c = d.contante[m], k = d.carte[m];
-  var scala = (m === 'pag') ? 420 : 105;
-  var fmt = function (v) { return (m === 'pag') ? v.toFixed(2).replace('.', ',') + ' €' : v.toFixed(2).replace('.', ',') + ' €'; };
-  var html = '';
-  html += '<line x1="40" y1="218" x2="560" y2="218" stroke="#c9d6e2" stroke-width="2"></line>';
-  html += rgPila(170, c, scala, '#b7950b', fmt(c), c < k);
-  html += rgPila(430, k, scala, '#2f5f9e', fmt(k), k < c);
-  html += '<text x="170" y="242" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#575d66">Contanti</text>';
-  html += '<text x="430" y="242" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#575d66">Carte</text>';
-  document.getElementById('rgSvg').innerHTML = html;
-  document.getElementById('rgVerdetto').textContent = (m === 'pag' ? 'Per ogni pagamento' : 'Per ogni 100 € incassati') + ' · ' + (c < k ? 'vince il contante' : 'vincono le carte');
-  document.getElementById('rgTesto').innerHTML = rgTesti[m + '-' + rgStato.negozio];
-  document.getElementById('rgPag').classList.toggle('attivo', m === 'pag');
-  document.getElementById('rgCento').classList.toggle('attivo', m === 'cento');
-  document.getElementById('rgMedia').classList.toggle('attivo', rgStato.negozio === 'media');
-  document.getElementById('rgPiccolo').classList.toggle('attivo', rgStato.negozio === 'piccolo');
-}
-
-/* ══════════ APPLET 02 · LO SCONTRINO ══════════ */
-var scMezzi = [
-  { k: 'contante', nome: 'Contanti', nota: 'stima Banca d\'Italia', col: '#b7950b', elettronico: false,
-    costo: function (x, p) { return x * (p ? 0.0140 : 0.0105); } },
-  { k: 'media', nome: 'Carte, media del mercato', nota: 'Banca d\'Italia', col: '#6d8fbb', elettronico: true,
-    costo: function (x, p) { return x * (p ? 0.0059 : 0.0057); } },
-  { k: 'sumup', nome: 'Carta, POS senza canone', nota: 'SumUp 1,95%', col: '#2f5f9e', elettronico: true,
-    costo: function (x) { return x * 0.0195; } },
-  { k: 'plus', nome: 'Carta, POS con canone', nota: 'SumUp Plus, 0 fino a 10 €', col: '#1f618d', elettronico: true,
-    costo: function (x) { return x <= 10 ? 0 : x * 0.0095; } },
-  { k: 'satispay', nome: 'Satispay', nota: '0 sotto i 10 €, poi 0,95%', col: '#b96467', elettronico: true,
-    costo: function (x) { return x < 10 ? 0 : x * 0.0095; } }
-];
-
-function scImposta(v) { document.getElementById('scSlider').value = v; scAggiorna(); }
-
-function scAggiorna() {
-  var x = parseFloat(document.getElementById('scSlider').value);
-  var piccolo = document.getElementById('scPiccolo').checked;
-  var credito = document.getElementById('scCredito').checked;
-  document.getElementById('scImporto').textContent = eur(x);
-
-  var valori = [], max = 0, minV = Infinity;
-  for (var i = 0; i < scMezzi.length; i++) {
-    var m = scMezzi[i];
-    var v = m.costo(x, piccolo);
-    if (credito && m.elettronico) v *= 0.70;
-    valori.push(v);
-    if (v > max) max = v;
-    if (v < minV) minV = v;
-  }
-  var html = '';
-  for (var j = 0; j < scMezzi.length; j++) {
-    var mm = scMezzi[j], vv = valori[j];
-    var w = max > 0 ? (vv / max * 100) : 0;
-    var best = Math.abs(vv - minV) < 0.00005;
-    html += '<div class="scontrino-riga' + (best ? ' migliore' : '') + '">' +
-            '<div class="scontrino-nome">' + mm.nome + ' <em>· ' + mm.nota + '</em></div>' +
-            '<div class="scontrino-val">' + (vv * 100).toFixed(1).replace('.', ',') + ' cent</div>' +
-            '<div class="scontrino-traccia"><div class="scontrino-fill" style="width:' + w.toFixed(1) + '%;background:' + mm.col + '"></div></div>' +
-            '</div>';
-  }
-  document.getElementById('scLista').innerHTML = html;
-
-  var cont = valori[0], testo;
-  if (x < 10) {
-    testo = 'Su ' + eur(x) + ' il contante costa al negozio circa ' + (cont * 100).toFixed(1).replace('.', ',') + ' centesimi. Il POS senza canone ne prende di più, ma con i piani a zero commissioni sotto i 10 euro, e con Satispay dal settembre 2026, il pagamento elettronico costa <strong>zero</strong>. Il vecchio argomento del caffè «che con il bancomat non conviene» dipende ormai dal contratto, non dal mezzo.';
-  } else if (x <= 30) {
-    testo = 'Nella fascia tra 10 e 30 euro, quella su cui punta il Protocollo firmato al MEF il 15 giugno 2026, il contante costa ' + (cont * 100).toFixed(1).replace('.', ',') + ' centesimi. Le tariffe allo 0,95% gli stanno sotto, quella all\'1,95% sopra: chi ha ancora il contratto più caro è l\'unico negozio a cui il contante conviene davvero.';
-  } else {
-    testo = 'Su ' + eur(x) + ' il contante costa al negozio ' + eur(cont, 2) + '. Più alto è lo scontrino, più conta il fatto che i contanti vanno custoditi, versati e trasportati: con le tariffe più basse incassare con carta costa meno. Il POS senza canone all\'1,95%, invece, senza agevolazioni resta più caro del contante a qualsiasi importo.';
-  }
-  if (credito) testo += ' Con il credito d\'imposta, il 30% di ogni commissione elettronica torna indietro in compensazione: sul contante non esiste nessuno sconto equivalente.';
-  document.getElementById('scTesto').innerHTML = testo;
-}
-
-/* ══════════ APPLET 03 · DOVE VANNO I 20 EURO ══════════ */
-var FL = {
-  contante: {
-    cliente: 0, negozio: 0.21,
-    frecce: [ ['cl', 'ne', '20,00 € in banconote', '#b7950b'], ['ne', 'ba', 'gestione del contante: ~0,21 €', '#b7950b'], ['cl', 'bc', 'prelievo: 0 € o ~1,80 €', '#575d66'] ],
-    nomi: { bc: 'Banca o ATM del cliente', ba: 'Banca e portavalori' },
-    txt: "Il cliente consegna 20 euro e non paga nulla di più. Il costo per lui sta a monte: prelevare alla propria banca è di solito gratis, a uno sportello di un'altra banca costa in media circa 1,80 euro. Il negozio paga a valle, quando i contanti vanno contati, chiusi in cassaforte e versati: circa 21 centesimi su 20 euro secondo la stima della Banca d'Italia."
-  },
-  debito: {
-    cliente: 0, negozio: 0.39,
-    frecce: [ ['cl', 'ne', '20,00 € con carta', '#2f5f9e'], ['ne', 'ba', 'commissione: 0,39 €', '#2f5f9e'], ['ba', 'bc', 'interscambio: max 0,04 €', '#6d8fbb'] ],
-    nomi: { bc: 'Banca del cliente', ba: 'Gestore POS e circuito' },
-    txt: "Con il POS senza canone a 1,95% il negozio lascia 39 centesimi. Di questi, la banca che ha emesso la carta del cliente può ricevere al massimo 4 centesimi: dal 2015 un regolamento europeo limita la commissione interbancaria allo 0,2% per le carte di debito. Il resto se lo dividono il gestore del POS e il circuito: la quota di ciascuno non è pubblica. Al cliente il pagamento non costa nulla."
-  },
-  credito: {
-    cliente: 0, negozio: 0.39,
-    frecce: [ ['cl', 'ne', '20,00 € con carta', '#2f5f9e'], ['ne', 'ba', 'commissione: 0,39 €', '#2f5f9e'], ['ba', 'bc', 'interscambio: max 0,06 €', '#6d8fbb'] ],
-    nomi: { bc: 'Banca del cliente', ba: 'Gestore POS e circuito' },
-    txt: "Con la carta di credito il massimale europeo sale allo 0,3%: 6 centesimi su 20 euro alla banca del cliente. Molti contratti fanno pagare di più le carte di credito e soprattutto quelle aziendali, che il regolamento non copre. Il cliente però paga sempre 20 euro esatti: un sovrapprezzo per la carta di credito è vietato dall'articolo 62 del Codice del consumo."
-  },
-  app: {
-    cliente: 0, negozio: 0.19,
-    frecce: [ ['cl', 'ne', '20,00 € dall\'app', '#b96467'], ['ne', 'ba', 'commissione: 0,19 €', '#b96467'] ],
-    nomi: { bc: 'Banca del cliente', ba: 'Satispay' },
-    txt: "Sopra i 10 euro, dal settembre 2026, Satispay chiede al negozio lo 0,95%: 19 centesimi su 20 euro, meno del contante secondo la stima della Banca d'Italia. Sotto i 10 euro il negozio non paga nulla, e il cliente non paga mai. Dal giugno 2026 il negozio non può rifiutare app e portafogli digitali, anche se resta libero di scegliere con quale servizio accettarli."
-  }
-};
-var FL_POS = { cl: [90, 70], ne: [300, 70], ba: [510, 70], bc: [300, 200] };
-var FL_NOMI = { cl: 'Cliente', ne: 'Negozio' };
-
-function flFreccia(a, b, label, col, idx) {
-  var p = FL_POS[a], q = FL_POS[b], html = '';
-  var x1 = p[0], y1 = p[1], x2 = q[0], y2 = q[1];
-  var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
-  var ux = dx / L, uy = dy / L;
-  var sx = x1 + ux * 58, sy = y1 + uy * 30, ex = x2 - ux * 58, ey = y2 - uy * 30;
-  if (dy !== 0 && dx !== 0) { sx = x1 + ux * 40; sy = y1 + uy * 40; ex = x2 - ux * 40; ey = y2 - uy * 40; }
-  if (dx === 0) { sy = y1 + 26; ey = y2 - 26; }
-  html += '<line x1="' + sx.toFixed(1) + '" y1="' + sy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + col + '" stroke-width="3" marker-end="url(#punta' + idx + ')"></line>';
-  html += '<defs><marker id="punta' + idx + '" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="' + col + '"></path></marker></defs>';
-  var mx = (sx + ex) / 2, my = (sy + ey) / 2;
-  var off = (dy === 0) ? -32 : 0, ox = (dy === 0) ? 0 : (dx > 0 ? 12 : -12);
-  var anchor = (dy === 0) ? 'middle' : (dx > 0 ? 'start' : 'end');
-  html += '<text x="' + (mx + ox).toFixed(1) + '" y="' + (my + off).toFixed(1) + '" text-anchor="' + anchor + '" font-family="sans-serif" font-size="11" font-weight="600" fill="' + col + '">' + label + '</text>';
-  return html;
-}
-
-function flNodo(k, nome) {
-  var p = FL_POS[k];
-  return '<rect x="' + (p[0] - 56) + '" y="' + (p[1] - 22) + '" width="112" height="44" rx="6" fill="#ffffff" stroke="#c9d6e2" stroke-width="2"></rect>' +
-         '<text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#1c1c2e">' + nome + '</text>';
-}
-
-function flMostra(k) {
-  var d = FL[k], html = '';
-  var nomi = { cl: FL_NOMI.cl, ne: FL_NOMI.ne, ba: d.nomi.ba, bc: d.nomi.bc };
-  for (var i = 0; i < d.frecce.length; i++) {
-    var f = d.frecce[i];
-    html += flFreccia(f[0], f[1], f[2], f[3], i);
-  }
-  for (var n in nomi) {
-    var usato = false;
-    for (var j = 0; j < d.frecce.length; j++) if (d.frecce[j][0] === n || d.frecce[j][1] === n) usato = true;
-    if (!usato) continue;
-    var nome = nomi[n];
-    if (nome.length > 17) {
-      var parti = nome.split(' ');
-      var meta = Math.ceil(parti.length / 2);
-      var p = FL_POS[n];
-      html += '<rect x="' + (p[0] - 62) + '" y="' + (p[1] - 24) + '" width="124" height="48" rx="6" fill="#ffffff" stroke="#c9d6e2" stroke-width="2"></rect>';
-      html += '<text x="' + p[0] + '" y="' + (p[1] - 3) + '" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#1c1c2e">' + parti.slice(0, meta).join(' ') + '</text>';
-      html += '<text x="' + p[0] + '" y="' + (p[1] + 12) + '" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#1c1c2e">' + parti.slice(meta).join(' ') + '</text>';
+  function misura(m) {
+    if (m === 'pag') {
+      disegna('barre1', [['Contanti', 0.23, ORO], ['Carte', 0.28, BLU]], 1.1, euro);
+      document.getElementById('nota1').textContent = 'Un pagamento alla volta sembra vincere il contante.';
     } else {
-      html += flNodo(n, nome);
+      disegna('barre1', [['Contanti', 1.05, ORO], ['Carte', 0.57, BLU]], 1.1, euro);
+      document.getElementById('nota1').textContent = 'Contando gli euro incassati, la carta costa quasi la metà.';
     }
   }
-  document.getElementById('flSvg').innerHTML = html;
-  document.getElementById('flCliente').textContent = (k === 'contante') ? '0 – 1,80 €' : eur(d.cliente);
-  document.getElementById('flNegozio').textContent = eur(d.negozio);
-  document.getElementById('flTesto').innerHTML = d.txt;
-  var ids = { contante: 'flContante', debito: 'flDebito', credito: 'flCredito', app: 'flApp' };
-  for (var kk in ids) document.getElementById(ids[kk]).classList.toggle('attivo', kk === k);
-}
-
-/* ══════════ APPLET 04 · LINEA DEL TEMPO ══════════ */
-var TL = [
-  { a: '2012', t: 'regola', tit: 'Nasce l\'obbligo del POS',
-    txt: "L'articolo 15 del decreto legge 179/2012, il «Crescita 2.0», stabilisce che chi vende beni e servizi deve accettare pagamenti con carta. Per dieci anni l'obbligo resterà però senza una sanzione applicabile: rifiutare la carta non costa nulla." },
-  { a: '2014', t: 'regola', tit: 'Vietato far pagare la carta',
-    txt: "Dal 13 giugno 2014 l'articolo 62 del Codice del consumo vieta di imporre ai consumatori «spese per l'uso» di un mezzo di pagamento. Dal 30 giugno 2014 l'obbligo del POS diventa operativo. L'Antitrust userà l'articolo 62 contro compagnie aeree, società energetiche, distributori di carburante." },
-  { a: '2015', t: 'regola', tit: 'Il tetto europeo alle commissioni',
-    txt: "Dal 9 dicembre 2015 il Regolamento (UE) 2015/751 limita la commissione interbancaria allo 0,2% per le carte di debito e allo 0,3% per quelle di credito dei consumatori. È la parte della commissione che va alla banca del cliente; il resto della tariffa pagata dal negozio non ha tetti." },
-  { a: '2016', t: 'mercato', tit: 'Il contante all\'86%',
-    txt: "Secondo le indagini della BCE, in Italia l'86% dei pagamenti nei negozi avviene in contanti. La Banca d'Italia misura per quell'anno un costo per gli esercenti di 0,19 euro a transazione in contanti, pari all'1,10% del valore, contro lo 0,65% delle carte." },
-  { a: '2020', t: 'regola', tit: 'Il credito d\'imposta del 30%',
-    txt: "Dal 1° luglio 2020 gli esercenti con ricavi fino a 400.000 euro recuperano come credito d'imposta il 30% delle commissioni pagate sugli incassi elettronici. È una misura che non ha equivalenti per il contante." },
-  { a: '2022', t: 'regola', tit: 'Arriva la multa',
-    txt: "Dal 30 giugno 2022 chi rifiuta un pagamento elettronico, di qualsiasi importo, rischia 30 euro di sanzione più il 4% della transazione rifiutata. Su un caffè da 1,30 euro la multa sarebbe di circa 30,05 euro. Sparisce così, almeno sulla carta, la soglia minima «sotto i 10 euro solo contanti»." },
-  { a: '2025', t: 'mercato', tit: 'Satispay mette la commissione',
-    txt: "Il 7 aprile 2025 Satispay, che dal lancio non aveva mai chiesto nulla sotto i 10 euro, introduce l'1% per i negozi fisici. Assoutenti protesta. A giugno la Banca d'Italia pubblica la terza indagine: nel 2022 il contante costava agli esercenti l'1,05% del valore, le carte lo 0,57%." },
-  { a: 'gen 2026', t: 'regola', tit: 'POS collegato alla cassa',
-    txt: "Con la Legge di Bilancio 2025, dal 1° gennaio 2026 il POS deve essere collegato al registratore telematico: gli incassi elettronici e gli scontrini finiscono nello stesso flusso di dati." },
-  { a: 'giu 2026', t: 'regola', tit: 'Protocollo MEF e Carburanti-ter',
-    txt: "Il 15 giugno 2026 banche, operatori e associazioni dei commercianti firmano al MEF un protocollo volontario di 24 mesi per ridurre le commissioni fino a 30 euro, senza tetti obbligatori. Il 24 giugno il Senato converte in legge il decreto Carburanti-ter, che estende l'obbligo di accettazione ad app e portafogli digitali." },
-  { a: 'set 2026', t: 'mercato', tit: 'Satispay torna a zero',
-    txt: "Satispay riporta a zero le commissioni sotto i 10 euro e scende allo 0,95% sopra. «Per molti esercenti un nuovo obbligo può sembrare un onere», commenta il cofondatore Alberto Dalmasso. Nello stesso autunno anche SumUp lancia un piano a zero commissioni fino a 10 euro." }
-];
-var tlCorrente = TL.length - 1;
-
-function tlCostruisci() {
-  var track = document.getElementById('tlTrack'), html = '<div class="tl-linea"></div>';
-  for (var i = 0; i < TL.length; i++) {
-    var left = 4 + i * (92 / (TL.length - 1));
-    html += '<button class="tl-punto ' + TL[i].t + '" id="tlP' + i + '" style="left:' + left + '%" onclick="tlMostra(' + i + ')" aria-label="' + TL[i].a + '"></button>';
-    html += '<span class="tl-anno' + (i % 2 ? ' tl-anno-su' : '') + '" style="left:' + left + '%">' + TL[i].a + '</span>';
+  function contratto(c) {
+    var carta = c === 'media' ? 0.57 : 1.95;
+    disegna('barre2', [['Contanti', 20 * 1.05 / 100, ORO], ['Carta', 20 * carta / 100, c === 'media' ? BLU : ROSSO]], 0.42, euro);
+    document.getElementById('nota2').textContent = c === 'media'
+      ? 'Con un contratto nella media, la carta costa meno delle monete.'
+      : 'Con la tariffa da listino, la carta costa quasi il doppio.';
   }
-  track.innerHTML = html;
-  tlMostra(tlCorrente);
-}
-
-function tlMostra(i) {
-  tlCorrente = i;
-  for (var k = 0; k < TL.length; k++) document.getElementById('tlP' + k).classList.toggle('attivo', k === i);
-  document.getElementById('tlTitolo').textContent = TL[i].a + ' · ' + TL[i].tit;
-  document.getElementById('tlTesto').innerHTML = TL[i].txt;
-}
-
-function tlPasso(d) {
-  var n = tlCorrente + d;
-  if (n < 0) n = 0;
-  if (n > TL.length - 1) n = TL.length - 1;
-  tlMostra(n);
-}
-
-/* ── avvio ── */
-rgDisegna();
-scAggiorna();
-flMostra('contante');
-tlCostruisci();
+  scelta('misura', misura); misura('pag');
+  scelta('contratto', contratto); contratto('media');
+  disegna('barre3', [['Italia 2016', 86, '#9aa3b2'], ['Italia 2024', 61, ORO], ['Area euro 2024', 52, BLU]], 100, function (v) { return v + '%'; });
+})();
 </script>
 </body>
 </html>
