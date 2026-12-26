@@ -99,7 +99,7 @@ Questo processo gira senza supervisione umana (attività notturna schedulata), q
 
 File da mantenere nel repo:
 - `index.html` — home page con tutte le pillole
-- `articoli.json` — metadati di ogni pillola (domanda, risposta breve, categoria, nome file, data)
+- `articoli.json` — metadati di ogni pillola (domanda, risposta breve, sommario per la home, categoria, nome file, data)
 - `coda-argomenti.txt` — coda degli argomenti ancora da pubblicare, uno per riga, in ordine
 - `style-guide.md` — questo documento, non va online
 
@@ -107,7 +107,7 @@ File da mantenere nel repo:
 
 **Formato di `coda-argomenti.txt`:** una riga per argomento, campi separati da `|`: `Categoria|Domanda|Suggerimento`. Il terzo campo (suggerimento) è opzionale e può essere vuoto (`Categoria|Domanda|`): quando presente è una traccia di risposta o un punto di partenza per la ricerca fornito dall'utente, da verificare e approfondire comunque con ricerca autonoma, non da copiare così com'è. La categoria nella coda è quella da usare: se non è già nella tabella colori qui sopra, scegli un colore coerente e aggiungi la riga. Se una riga della coda fosse in un formato vecchio (solo testo, senza `|`), trattala come domanda con categoria da dedurre tu.
 
-**Home page (`index.html`):** lista di tutte le pillole in ordine cronologico inverso (la più recente in cima), un unico flusso senza sezioni per categoria. Ogni voce mostra: domanda, risposta in 2 righe, categoria (tag colorato), data, tempo di lettura, link al file.
+**Home page (`index.html`):** lista di tutte le pillole in ordine cronologico inverso (la più recente in cima), un unico flusso senza sezioni per categoria. Ogni voce mostra: domanda, sommario di una riga (campo `sommario` di `articoli.json`, 15-20 parole, non la risposta breve intera), categoria (tag colorato), data, tempo di lettura, link al file.
 
 **Ricerca e filtri in home:** la home ha una barra di ricerca e filtri per tematica e per autore, generati in automatico dalle card. Ogni card deve quindi avere gli attributi `data-categoria` (uguale al testo del tag, senza `#`) e `data-autore` (nome dell'autore che firma, vuoto se non firmata). Il filtro per autore compare da solo quando almeno una card ha `data-autore` compilato. Non ci sono sezioni per tematica: un'eventuale divisione futura sarà per tipo di contenuto (articoli, applet, libri).
 
