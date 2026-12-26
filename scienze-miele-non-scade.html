@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché il miele non scade mai?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #1f8a7a;
     --accent-light: #ddedeb;
-    --accent-mid: #62ada2;
+    --accent-mid: #79b9af;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -114,78 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · IL VASETTO ── */
-  .vaso-controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-  .vaso-btn {
-    flex: 1; min-width: 150px;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
     font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 10px; cursor: pointer; transition: all 0.15s;
-  }
-  .vaso-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .vaso-btn.azione { background: #fff; border-color: var(--accent); color: var(--accent); }
-  .vaso-btn.azione:disabled { opacity: 0.4; cursor: default; border-color: var(--border); color: var(--muted); }
-
-  .vaso-scena { display: grid; grid-template-columns: 168px 1fr; gap: 16px; align-items: stretch; margin-top: 10px; }
-  .vaso-wrap { background: #fdf8ec; border-radius: 6px; overflow: hidden; }
-  .vaso-svg { display: block; width: 100%; height: auto; }
-  .vaso-diario {
-    background: #faf8f4; border: 1px solid var(--border); border-radius: 6px;
-    padding: 12px 14px; font-size: 13.5px; line-height: 1.5;
-    overflow-y: auto; max-height: 236px;
-  }
-  .vaso-diario div { padding: 2px 0; color: var(--muted); }
-  .vaso-diario div.forte { color: var(--accent); font-weight: 600; }
-  .vaso-diario div.esito { color: var(--text); font-weight: 600; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
-
-  /* ── APPLET 2 · RIGHELLO ACQUA ATTIVA ── */
-  .aw-track { position: relative; height: 64px; margin: 10px 0 18px; }
-  .aw-linea { position: absolute; top: 30px; left: 0; right: 0; height: 3px; background: var(--border); border-radius: 2px; }
-  .aw-banda { position: absolute; top: 18px; height: 27px; background: var(--accent-light); border: 1px dashed var(--accent); border-radius: 3px; }
-  .aw-banda span { position: absolute; top: -19px; right: 0; font-size: 10.5px; font-weight: 600; color: var(--accent); white-space: nowrap; letter-spacing: 0.04em; }
-  .aw-dot { position: absolute; top: 25px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #fff; border: 2.5px solid var(--muted); transition: all 0.2s; }
-  .aw-dot.attivo { background: var(--accent); border-color: var(--accent); transform: scale(1.45); }
-  .aw-scala { position: absolute; top: 48px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-
-  .aw-lista { display: grid; gap: 6px; margin-bottom: 16px; }
-  .aw-btn {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    text-align: left; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 8px 12px; cursor: pointer; transition: all 0.15s;
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .aw-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .aw-btn em { font-style: normal; font-weight: 400; font-size: 12.5px; opacity: 0.85; white-space: nowrap; }
-  .aw-verdetto { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; margin-bottom: 8px; color: #fff; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* ── APPLET 3 · CALCOLATORE FERMENTAZIONE ── */
-  .cf-riga { margin-bottom: 16px; }
-  .cf-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-  .cf-label span { color: var(--accent); font-weight: 700; }
-  .cf-slider { width: 100%; accent-color: #1f8a7a; }
-  .cf-opzioni { display: flex; gap: 6px; flex-wrap: wrap; }
-  .cf-opz {
-    flex: 1; min-width: 74px; font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 8px 6px; cursor: pointer; transition: all 0.15s;
-  }
-  .cf-opz.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .cf-esito { border-radius: 4px; padding: 14px 16px; color: #fff; margin-top: 20px; }
-  .cf-esito strong { display: block; font-family: 'Bricolage Grotesque', serif; font-size: 18px; margin-bottom: 5px; }
-  .cf-esito p { font-size: 14px; line-height: 1.55; }
-  .cf-nota { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 4 · INVECCHIAMENTO ── */
-  .tp-wrap { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-  .tp-btn {
-    flex: 1; min-width: 78px; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 9px 6px; cursor: pointer; transition: all 0.15s;
-  }
-  .tp-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .grafico-box { position: relative; height: 270px; margin-bottom: 10px; }
-  .tp-sintesi { font-size: 14.5px; line-height: 1.6; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -204,11 +189,56 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .vaso-btn { min-width: 100%; }
-    .vaso-scena { grid-template-columns: 116px 1fr; gap: 12px; }
-    .aw-btn { font-size: 12.5px; }
-    .aw-btn em { display: none; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -221,508 +251,149 @@
     <div class="tag"><img class="icona-tema" src="icone/scienze-miele-non-scade.svg" alt="">Scienze</div>
     <h1>Perché il miele non scade mai?</h1>
     <div class="risposta-box">
-      <p>Perché non c'è abbastanza acqua libera perché qualcosa ci viva dentro: 17,2% di acqua in media, pH 3,91, più un enzima delle api che libera acqua ossigenata. Ma «non marcisce» non significa «non scade»: il miele invecchia eccome, e a 20 °C sfonda il tetto di legge europeo sull'HMF in due anni e mezzo. Infatti sul vasetto la data c'è, per obbligo.</p>
+      <p>Perché ha troppo poca acqua libera perché un microbo ci viva: in media il 17% d'acqua, è acido e contiene un enzima che produce acqua ossigenata. Però non marcire non vuol dire non scadere: il miele invecchia, perde gli enzimi e accumula una sostanza chiamata HMF, tanto più in fretta quanto più fa caldo. Per questo sul vasetto la data c'è, per legge.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un vasetto di miele aperto con un cucchiaio di legno, sul ripiano di una dispensa, e un'ape che vola">
+<rect width="680" height="320" fill="#dff0ec"/>
+<rect y="250" width="680" height="70" fill="#a86f3c"/><rect y="250" width="680" height="10" fill="#8a5630"/>
+<rect x="60" y="150" width="70" height="100" rx="10" fill="#e6d3b3"/><rect x="95" y="150" width="35" height="100" fill="#d2bb92"/><rect x="56" y="140" width="78" height="16" rx="4" fill="#4f8a3a"/>
+<rect x="540" y="120" width="80" height="130" rx="10" fill="#b5452f"/><rect x="580" y="120" width="40" height="130" fill="#963826"/><rect x="536" y="108" width="88" height="16" rx="4" fill="#5b6475"/>
+<path d="M250 110 h180 v120 a20 20 0 0 1 -20 20 h-140 a20 20 0 0 1 -20 -20z" fill="#f2b33d"/>
+<path d="M340 110 h90 v120 a20 20 0 0 1 -20 20 h-70z" fill="#d4902a"/>
+<rect x="240" y="96" width="200" height="20" rx="6" fill="#fbf3e4"/><rect x="340" y="96" width="100" height="20" fill="#e6d3b3"/>
+<rect x="270" y="150" width="140" height="60" rx="6" fill="#fbf3e4"/><rect x="340" y="150" width="70" height="60" fill="#e6d3b3"/>
+<text x="340" y="190" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="26" fill="#8a5630">MIELE</text>
+<g transform="rotate(28 400 70)"><rect x="392" y="10" width="14" height="110" rx="7" fill="#c08550"/><rect x="399" y="10" width="7" height="110" fill="#a86f3c"/><ellipse cx="399" cy="120" rx="16" ry="12" fill="#c08550"/><g fill="#a86f3c"><rect x="383" y="112" width="32" height="3"/><rect x="383" y="120" width="32" height="3"/></g></g>
+<path d="M376 116 c4 14 -4 22 0 34" stroke="#f2b33d" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g transform="translate(170 70)"><ellipse cx="0" cy="0" rx="22" ry="15" fill="#f2b33d"/><g fill="#3b2a20"><rect x="-8" y="-15" width="6" height="30"/><rect x="6" y="-14" width="6" height="28"/></g><circle cx="24" cy="-2" r="9" fill="#3b2a20"/><ellipse cx="-4" cy="-22" rx="14" ry="9" fill="#e9f3f6"/><ellipse cx="10" cy="-20" rx="11" ry="8" fill="#d2e6ec"/><path d="M-22 0 l-8 3 l8 3z" fill="#3b2a20"/></g>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Il nettare che le api raccolgono è acqua per il 60-80%: una roba che va a male in un giorno. Le api non ci aggiungono conservanti — ne tolgono l'acqua ventilandola con le ali finché ne resta meno di un quinto. Nei 490 mieli analizzati da J. W. White per il Bollettino tecnico 1261 dell'USDA (1962) l'acqua media è il 17,2%, il pH medio 3,91: più acido di una birra.</p>
+    <p>In fondo alla dispensa c'è quasi sempre un vasetto di miele dimenticato. Il miele si è indurito, è diventato chiaro e granuloso, e sull'etichetta la data è passata da un pezzo. Lo butti? Tutti hanno sentito dire che il miele non scade mai, e che negli scavi archeologici se ne è trovato di commestibile dopo migliaia di anni. Ma allora perché sul vasetto c'è una data?</p>
+    <p>Per capirlo bisogna partire dall'alveare. Il nettare che le api raccolgono dai fiori è per lo più acqua, fra il 60 e l'80%: lasciato lì andrebbe a male in un giorno. Le api non ci aggiungono conservanti. Fanno il contrario: gli tolgono l'acqua, ventilandolo con le ali, finché ne resta meno di un quinto.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Le due difese del vasetto</div>
-      <div class="applet-istruzione">Scegli in che stato è il miele, poi lasciaci cadere dentro un batterio e guarda che cosa lo uccide. Le due difese non lavorano mai insieme.</div>
+      <div class="applet-titolo">Dal fiore al vasetto</div>
+      <div class="applet-istruzione">Quanta acqua c'è, in percentuale.</div>
     </div>
-    <div class="vaso-controls">
-      <button class="vaso-btn attivo" id="btnPuro" onclick="impostaStato('puro')">Miele sigillato · 17% acqua</button>
-      <button class="vaso-btn" id="btnDiluito" onclick="impostaStato('diluito')">Con un cucchiaio d'acqua · 35%</button>
-    </div>
-    <div class="vaso-controls">
-      <button class="vaso-btn azione" id="btnBatterio" onclick="lanciaBatterio()">Lascia cadere un batterio</button>
-    </div>
-    <div class="vaso-scena">
-      <div class="vaso-wrap">
-        <svg class="vaso-svg" id="vasoSvg" viewBox="0 0 170 250" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="170" height="250" fill="#fdf8ec"></rect>
-          <rect x="40" y="16" width="90" height="14" rx="3" fill="#b8a184"></rect>
-          <path d="M42 32 L42 226 Q42 236 52 236 L118 236 Q128 236 128 226 L128 32 Z" fill="#f7f1e4" stroke="#d8cdb8" stroke-width="2"></path>
-          <path id="mieleCorpo" d="M44 72 L44 226 Q44 234 52 234 L118 234 Q126 234 126 226 L126 72 Z" fill="#e8a317"></path>
-          <line id="mieleSup" x1="44" y1="72" x2="126" y2="72" stroke="#c98a0d" stroke-width="2"></line>
-          <g id="particelle"></g>
-          <ellipse id="batterio" cx="85" cy="-30" rx="13" ry="9" fill="#3a6ea5" stroke="#254c74" stroke-width="2" opacity="0"></ellipse>
-          <text id="etichettaAw" x="85" y="248" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#575d66"></text>
-        </svg>
-      </div>
-      <div class="vaso-diario" id="vasoDiario">
-        <div>Vasetto chiuso, miele appena smielato.</div>
-        <div>Acqua 17% · acqua attiva circa 0,58 · pH 3,9.</div>
-      </div>
-    </div>
-    <div class="applet-fonte">
-      Meccanismo e valori da J. W. White Jr. e L. W. Doner, <em>Honey Composition and Properties</em>, in «Beekeeping in the United States», USDA Agriculture Handbook 335, ed. riveduta 1980, pp. 82-91: «Honey is not a suitable medium for bacteria for two reasons – it is fairly acid and it is too high in sugar content for growth to occur… It seems to function by literally drying out the bacteria». Nello stesso testo, nove batteri patogeni aggiunti al miele morirono tutti «within a few hours or days»; e fu White nel 1963 a dimostrare che l'attività antibatterica chiamata <em>inhibine</em> è acqua ossigenata che si accumula <strong>solo nel miele diluito</strong>. Durata dell'animazione e numero di particelle sono illustrativi: le fonti descrivono il meccanismo, non la cinetica.
-    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonti: J. W. White Jr. e L. W. Doner, USDA Agriculture Handbook 335, 1980; J. W. White Jr. et al., USDA Technical Bulletin 1261, 1962, media su 490 mieli.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Nettare dei fiori", 70, "#2f9db5", "60-80%"], ["Miele maturo", 17.2, "#d4902a", "17,2%"]], "nota": "Le api tolgono quasi tutta l’acqua, ventilando il nettare con le ali."}], "max": 85, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>La seconda difesa è un paradosso: la glucosio ossidasi, l'enzima che le api aggiungono al nettare con la saliva, converte il glucosio in acido gluconico — il principale acido del miele — e in acqua ossigenata. Ma nel vasetto sigillato non lavora quasi: le serve acqua. Per questo il miele medicato non è folklore: le garze MEDIHONEY sono in commercio negli ospedali dal decennio scorso e funzionano perché sulla ferita umida l'enzima finalmente si sveglia.</p>
+    <p>Il miele, quindi, è quasi solo zucchero con poca acqua. E i microbi, per vivere, hanno bisogno di acqua libera. Un batterio caduto nel miele si trova come una persona in mezzo al deserto: lo zucchero gli tira fuori l'acqua dal corpo e lo secca. In più il miele è acido, con un pH medio di 3,9, più di una birra.</p>
+    <p>I microbiologi misurano quest'acqua disponibile con un numero, l'acqua attiva, che va da 1 per l'acqua pura in giù. Ogni microrganismo ha una soglia sotto la quale non riesce più a crescere. Il miele sta più in basso di quasi tutte.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Il righello dell'acqua attiva</div>
-      <div class="applet-istruzione">L'acqua attiva (a<sub>w</sub>) misura quanta acqua è davvero disponibile, da 1,00 in giù. Clicca un microrganismo per vedere dove si ferma — e chi invece arriva dentro la fascia del miele.</div>
+      <div class="applet-titolo">Chi riesce a vivere nel miele</div>
+      <div class="applet-istruzione">Acqua attiva minima per crescere. Più è bassa, più il microbo resiste.</div>
     </div>
-    <div class="aw-track">
-      <div class="aw-linea"></div>
-      <div class="aw-banda" id="awBanda"><span>fascia del miele · a<sub>w</sub> 0,50-0,65</span></div>
-      <div id="awDots"></div>
-      <div class="aw-scala"><span>0,95</span><span>0,85</span><span>0,75</span><span>0,65</span><span>0,55</span></div>
-    </div>
-    <div class="aw-lista" id="awLista"></div>
-    <div class="box-testo" id="awDettaglio"></div>
-    <div class="applet-fonte">
-      Soglie minime di crescita da G. V. Barbosa-Cánovas, A. J. Fontana, S. J. Schmidt e T. P. Labuza (a cura di), <em>Water Activity in Foods: Fundamentals and Applications</em>, Wiley-Blackwell, e dalla scheda <em>Water Activity 102: Microbial Growth</em> di METER Group/AQUALAB: <em>Clostridium botulinum</em> non cresce sotto 0,94, i batteri alteranti e patogeni comuni sotto 0,91, <em>Staphylococcus aureus</em> arriva a 0,86, le muffe alteranti comuni si fermano a 0,80, le muffe xerofile sono documentate fino a circa 0,65 e i lieviti osmofili fino a 0,60. La fascia del miele (a<sub>w</sub> 0,50-0,65) è quella riportata da J. Chirife, M. C. Zamora e A. Motto, <em>The correlation between water activity and % moisture in honey</em>, «Journal of Food Engineering», 2006.
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonti: G. V. Barbosa-Cánovas et al., <em>Water Activity in Foods</em>, Wiley-Blackwell; per il miele J. Chirife et al., «Journal of Food Engineering», 2006.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Batterio del botulino", 0.94, "#b5452f", "0,94"], ["Batteri comuni", 0.91, "#b5452f", "0,91"], ["Stafilococco", 0.86, "#b5452f", "0,86"], ["Muffe comuni", 0.8, "#7458b0", "0,80"], ["Muffe xerofile", 0.65, "#7458b0", "0,65"], ["Lieviti osmofili", 0.6, "#c4951c", "0,60"], ["Il miele", 0.58, "#d4902a", "0,50-0,65"]], "nota": "Solo alcuni lieviti e muffe specializzati arrivano fino al miele."}], "max": 1.0, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>C'è però una cosa che l'osmosi non uccide: le spore. Sono cellule in quiescenza, già disidratate per conto loro, e nel miele restano intatte per anni. Nel 1979 Stephen Arnon e colleghi, indagando i casi di botulismo infantile in California, trovarono spore di <em>Clostridium botulinum</em> in 9 campioni di miele su 90. È per questo che il miele non si dà ai bambini sotto i dodici mesi: nel loro intestino, ancora senza flora batterica matura, la spora germina.</p>
+    <p>C'è anche una seconda difesa, nascosta. Con la saliva le api aggiungono al nettare un enzima che, quando trova un po' d'acqua, produce acqua ossigenata. Nel vasetto chiuso lavora poco. Su una ferita umida si risveglia, ed è per questo che negli ospedali si usano garze al miele.</p>
+    <p>Le due difese, però, hanno due punti deboli. Il primo sono le spore, cellule che si sono già seccate da sole e aspettano tempi migliori. Nel 1979, in California, si trovarono spore del botulino in 9 campioni di miele su 90. Nell'intestino di un neonato possono germinare: per questo il miele non si dà ai bambini sotto l'anno. Il secondo punto debole sono i lieviti che amano lo zucchero. Se il miele contiene più del 17% d'acqua, per esempio perché è stato raccolto troppo presto o il vasetto è rimasto aperto in un posto umido, può fermentare.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">9 su 90</div>
+    <div class="cifra-testo">I campioni di miele con spore di botulino trovati in California nel 1979: il motivo per cui niente miele sotto l'anno</div>
+  </div>
+  <div class="testo">
+    <p>E le giare dei faraoni? La storia è diventata famosa con un articolo dello Smithsonian del 2013, che però non citava uno scavo preciso. Il miele antico davvero documentato viene dalla Georgia: nel 2003, durante i lavori per un oleodotto, in una tomba a tumulo sono emersi vasi con tracce di miele di 5.500 anni fa. Erano residui sulle pareti, non miele da mangiare.</p>
+    <p>Il miele, insomma, non marcisce. Ma invecchia. Col tempo si forma una sostanza chiamata HMF e si perdono gli enzimi delle api, e più fa caldo più tutto accelera. La legge europea fissa dei limiti oltre i quali non si può più vendere come miele, e per questo il vasetto deve avere la data: il miele non è nell'elenco dei cibi esentati, come sale, zucchero o aceto.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Questo miele fermenterà?</div>
-      <div class="applet-istruzione">Sposta l'acqua, scegli quanti lieviti ci sono e a che temperatura tieni il vasetto: il verdetto segue le soglie pubblicate dall'USDA, non una stima a occhio.</div>
+      <div class="applet-titolo">Quanto ci mette a invecchiare</div>
+      <div class="applet-istruzione">Anni prima di superare il limite di legge per l'HMF (40 mg/kg), partendo da un miele fresco.</div>
     </div>
-    <div class="cf-riga">
-      <div class="cf-label">Acqua nel miele <span id="cfAcquaVal">17,0%</span></div>
-      <input class="cf-slider" type="range" id="cfAcqua" min="130" max="220" step="5" value="170" oninput="calcolaFerm()">
-    </div>
-    <div class="cf-riga">
-      <div class="cf-label">Spore di lievito per grammo</div>
-      <div class="cf-opzioni" id="cfSpore">
-        <button class="cf-opz attivo" data-v="1" onclick="setSpore(1,this)">1</button>
-        <button class="cf-opz" data-v="10" onclick="setSpore(10,this)">10</button>
-        <button class="cf-opz" data-v="1000" onclick="setSpore(1000,this)">1.000</button>
-        <button class="cf-opz" data-v="10000" onclick="setSpore(10000,this)">10.000</button>
-      </div>
-    </div>
-    <div class="cf-riga">
-      <div class="cf-label">Temperatura di conservazione</div>
-      <div class="cf-opzioni" id="cfTemp">
-        <button class="cf-opz" data-v="8" onclick="setTemp(8,this)">8 °C</button>
-        <button class="cf-opz attivo" data-v="16" onclick="setTemp(16,this)">16 °C</button>
-        <button class="cf-opz" data-v="24" onclick="setTemp(24,this)">24 °C</button>
-        <button class="cf-opz" data-v="30" onclick="setTemp(30,this)">30 °C</button>
-      </div>
-    </div>
-    <div class="cf-esito" id="cfEsito"></div>
-    <div class="cf-nota" id="cfNota"></div>
-    <div class="applet-fonte">
-      Soglie da White e Doner, <em>Honey Composition and Properties</em>, USDA Agriculture Handbook 335, 1980: «Honey with less than 17.1 percent water will not ferment in a year, irrespective of the yeast count. Between 17.1 and 18 percent moisture, honey with 1,000 yeast spores or less per gram will be safe for a year. When moisture is between 18.1 and 19 percent, not more than 10 yeast spores per gram can be present for safe storage. Above 19 percent water, honey can be expected to ferment even with only one spore per gram». Per la temperatura, stesso testo: «Honey with a high moisture content will not ferment below 50ºF or above about 80º» (10 °C / 27 °C) e «honey even of relatively low water content will ferment at 60º» (15,5 °C). Il lievito responsabile appartiene quasi sempre al genere <em>Zygosaccharomyces</em>: la specie <em>Z. favi</em> è stata descritta come nuova nel 2015 proprio a partire da miele e pane d'api.
-    </div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Proiezione nostra sul tasso misurato da A. Kandolf (2007) a 20 °C, +16 mg/kg all'anno, riscalato per le altre temperature come in White e Doner, 1980. Limite: direttiva 2001/110/CE.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "", "rows": [["Cantina, 15 °C", 4.3, "#2f9db5", "4 anni"], ["Dispensa, 20 °C", 2.5, "#4f8a3a", "2,5 anni"], ["Cucina, 25 °C", 1.4, "#d4902a", "1,4 anni"], ["Vicino ai fornelli, 32 °C", 0.7, "#b5452f", "8 mesi"]], "nota": "Al fresco il miele resta «miele» molto più a lungo."}], "max": 5, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>E i vasetti dei faraoni ancora commestibili? L'articolo dello Smithsonian del 22 agosto 2013 che ha reso virale quella storia non rimanda a un rapporto di scavo, ma a un libro divulgativo, <em>Letters from the Hive</em> di Stephen Buchmann. Il miele antico davvero documentato è un altro: nel 2003, scavando il kurgan di Kodiani presso Sakire (Borjomi, Georgia) durante i lavori dell'oleodotto Baku-Tbilisi-Ceyhan, sono usciti vasi con residui identificati al laboratorio palinologico del Museo Nazionale Georgiano come miele di tiglio, di fiori di prato e di bacche. Ha 5.500 anni. Ma sono tracce sulle pareti interne, non miele da mangiare.</p>
+    <p>Quanto al vasetto in fondo alla dispensa: se non ha fermentato, non fa la schiuma e non ha odore acido, si può mangiare senza problemi. Diventare bianco e duro è normale: è il glucosio che cristallizza, e basta scaldarlo a bagnomaria per farlo tornare liquido. Senza esagerare, però: il calore lo invecchia. Secondo i dati dell'USDA, un'ora a 63 gradi equivale a quaranta giorni di magazzino a 25.</p>
   </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Il miele invecchia: quanto in fretta dipende da te</div>
-      <div class="applet-istruzione">Scegli dove tieni il vasetto e guarda le due lancette dell'invecchiamento: l'HMF che sale verso il tetto di legge, la diastasi che scende verso il minimo di legge.</div>
-    </div>
-    <div class="tp-wrap">
-      <button class="tp-btn" data-t="15" onclick="setTempConserv(15,this)">15 °C · cantina</button>
-      <button class="tp-btn attivo" data-t="20" onclick="setTempConserv(20,this)">20 °C · dispensa</button>
-      <button class="tp-btn" data-t="25" onclick="setTempConserv(25,this)">25 °C · cucina</button>
-      <button class="tp-btn" data-t="32" onclick="setTempConserv(32,this)">32 °C · estate</button>
-    </div>
-    <div class="grafico-box"><canvas id="graficoEta"></canvas></div>
-    <div class="box-testo tp-sintesi" id="tpSintesi"></div>
-    <div class="applet-fonte">
-      Curva dell'HMF costruita sul tasso misurato da A. Kandolf (2007) su miele conservato un anno a circa 20 °C, +16 mg/kg all'anno, riscalato con Q<sub>10</sub> ≈ 3 (energia di attivazione ≈ 76 kJ/mol) per le altre temperature, partendo da zero per leggere direttamente l'accumulo. Curva della diastasi calcolata dai tempi di dimezzamento pubblicati da White e Doner (USDA Handbook 335, 1980): 1.500 giorni a 68 °F (20 °C), 540 a 77 °F (25 °C), 126 a 90 °F (32 °C); il valore per 15 °C è estrapolato con lo stesso Q<sub>10</sub>. Partenza da 20,8 unità Schade, la media dei 270 mieli misurati nel Bollettino USDA 1261. Limiti di legge (HMF 40 mg/kg, diastasi 8) dalla direttiva 2001/110/CE, recepita in Italia col d.lgs. 179/2004. È una proiezione da dati pubblicati, non la misura di un vasetto reale.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>La legge lo dice meglio di qualunque leggenda. La direttiva 2001/110/CE fissa per il miele acqua non oltre il 20%, HMF non oltre 40 mg/kg e indice diastasico non sotto 8: oltre quelle soglie non è più commerciabile come miele. E l'allegato X del regolamento UE 1169/2011, che esenta dalla data aceti, sale da cucina, zuccheri allo stato solido e gomme da masticare, il miele non lo nomina: il «da consumarsi preferibilmente entro» va messo, di norma a 24-36 mesi. Il calore accelera tutto: secondo White un'ora a 63 °C in lavorazione equivale a quaranta giorni di magazzino a 25 °C.</p>
+  <div class="cifra">
+    <div class="cifra-num">17%</div>
+    <div class="cifra-testo">L'acqua oltre la quale il miele rischia di fermentare. Sotto questa soglia, secondo l'USDA, non fermenta in un anno qualunque sia il numero di lieviti</div>
   </div>
 
   <div class="frase-finale">
-    <p>Il miele non è eterno: è solo l'unico alimento che invecchia senza mai marcire. Le api non gli hanno aggiunto un conservante — gli hanno tolto l'acqua, e con l'acqua hanno tolto la stanza in cui la putrefazione va ad abitare.</p>
+    <p>La prossima volta che trovi il vasetto dimenticato in dispensa, guardalo bene: se non ha fermentato è ancora buono, solo un po' più vecchio di quanto dice l'etichetta.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>J. W. White Jr. e L. W. Doner, <em>Honey Composition and Properties</em>, in «Beekeeping in the United States», USDA Agriculture Handbook 335, ed. riveduta ottobre 1980, pp. 82-91 (composizione media, soglie di fermentazione, emivite di diastasi e invertasi, natura dell'<em>inhibine</em>) — <a href="https://sites.evergreen.edu/terroir-spring/wp-content/uploads/sites/186/2016/03/Honey-Composition-and-Properties.pdf">testo integrale</a></li>
+      <li>J. W. White Jr. e L. W. Doner, <em>Honey Composition and Properties</em>, in «Beekeeping in the United States», USDA Agriculture Handbook 335, ed. riveduta ottobre 1980, pp. 82-91 (composizione media, soglie di fermentazione, emivite di diastasi e invertasi, natura dell'<em>inhibine</em>): <a href="https://sites.evergreen.edu/terroir-spring/wp-content/uploads/sites/186/2016/03/Honey-Composition-and-Properties.pdf">testo integrale</a></li>
       <li>J. W. White Jr., M. L. Riethof, M. H. Subers e I. Kushnir, <em>Composition of American Honeys</em>, USDA Technical Bulletin 1261, 1962: 490 campioni, acqua media 17,2% (13,4-22,9), levulosio 38,19%, destrosio 31,28%, pH medio 3,91, diastasi media 20,8</li>
-      <li>Direttiva 2001/110/CE del Consiglio del 20 dicembre 2001 concernente il miele, allegato II: acqua ≤ 20% (23% per il miele di <em>Calluna</em>), HMF ≤ 40 mg/kg (80 per i mieli di clima tropicale), indice diastasico ≥ 8 — <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/PDF/?uri=CELEX%3A02001L0110-20140623">EUR-Lex</a>; recepimento italiano: d.lgs. 21 maggio 2004 n. 179</li>
-      <li>Regolamento (UE) 1169/2011, art. 24 e allegato X punto 1 lettera d): elenco degli alimenti esenti dal termine minimo di conservazione (ortofrutticoli freschi, vini, bevande sopra il 10% vol., prodotti da forno consumati entro 24 ore, aceti, sale da cucina, zuccheri allo stato solido, prodotti di confetteria di soli zuccheri, gomme da masticare) — il miele non vi compare</li>
-      <li>S. S. Arnon, T. F. Midura, K. Damus, R. M. Wood e J. Chin, <em>Honey and other environmental risk factors for infant botulism</em>, «The Journal of Pediatrics», 94(2), 1979, pp. 331-336: spore di <em>C. botulinum</em> in 9 campioni di miele su 90 — <a href="https://pubmed.ncbi.nlm.nih.gov/368301/">PubMed</a></li>
+      <li>Direttiva 2001/110/CE del Consiglio del 20 dicembre 2001 concernente il miele, allegato II: acqua ≤ 20% (23% per il miele di <em>Calluna</em>), HMF ≤ 40 mg/kg (80 per i mieli di clima tropicale), indice diastasico ≥ 8: <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/PDF/?uri=CELEX%3A02001L0110-20140623">EUR-Lex</a>; recepimento italiano: d.lgs. 21 maggio 2004 n. 179</li>
+      <li>Regolamento (UE) 1169/2011, art. 24 e allegato X punto 1 lettera d): elenco degli alimenti esenti dal termine minimo di conservazione (ortofrutticoli freschi, vini, bevande sopra il 10% vol., prodotti da forno consumati entro 24 ore, aceti, sale da cucina, zuccheri allo stato solido, prodotti di confetteria di soli zuccheri, gomme da masticare): il miele non vi compare</li>
+      <li>S. S. Arnon, T. F. Midura, K. Damus, R. M. Wood e J. Chin, <em>Honey and other environmental risk factors for infant botulism</em>, «The Journal of Pediatrics», 94(2), 1979, pp. 331-336: spore di <em>C. botulinum</em> in 9 campioni di miele su 90: <a href="https://pubmed.ncbi.nlm.nih.gov/368301/">PubMed</a></li>
       <li>A. Kandolf, misure sull'aumento dell'HMF dopo un anno di conservazione a circa 20 °C (+16 mg/kg all'anno, 1-2 mg/kg al mese), 2007</li>
       <li>J. Chirife, M. C. Zamora e A. Motto, <em>The correlation between water activity and % moisture in honey: Fundamental aspects and application to Argentine honeys</em>, «Journal of Food Engineering», vol. 72, 2006</li>
-      <li>G. V. Barbosa-Cánovas, A. J. Fontana, S. J. Schmidt e T. P. Labuza (a cura di), <em>Water Activity in Foods: Fundamentals and Applications</em>, Wiley-Blackwell; scheda <em>Water Activity 102: Microbial Growth</em>, METER Group/AQUALAB — <a href="https://aqualab.com/learn/water-activity-102-microbial-growth">aqualab.com</a></li>
-      <li>Natasha Geiling, <em>The Science Behind Honey's Eternal Shelf Life</em>, «Smithsonian Magazine», 22 agosto 2013, con l'intervista ad Amina Harris (Honey and Pollination Center, UC Davis): «Honey in its natural form is very low moisture. Very few bacteria or microorganisms can survive in an environment like that» — <a href="https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/">smithsonianmag.com</a></li>
-      <li>Analisi palinologiche del Museo Nazionale Georgiano sui vasi del kurgan di Kodiani presso Sakire (Borjomi), scavo del 2003 lungo l'oleodotto Baku-Tbilisi-Ceyhan; sintesi in <em>Report: Georgia Unearths the World's Oldest Honey</em>, «Eurasianet» — <a href="https://eurasianet.org/report-georgia-unearths-the-worlds-oldest-honey">eurasianet.org</a></li>
-      <li>A. Čadež, N. Fujii, T. Sipiczki et al., <em>Zygosaccharomyces favi sp. nov., an obligate osmophilic yeast species from bee bread and honey</em>, «Antonie van Leeuwenhoek», 2015 — <a href="https://pubmed.ncbi.nlm.nih.gov/25528339/">PubMed</a></li>
+      <li>G. V. Barbosa-Cánovas, A. J. Fontana, S. J. Schmidt e T. P. Labuza (a cura di), <em>Water Activity in Foods: Fundamentals and Applications</em>, Wiley-Blackwell; scheda <em>Water Activity 102: Microbial Growth</em>, METER Group/AQUALAB: <a href="https://aqualab.com/learn/water-activity-102-microbial-growth">aqualab.com</a></li>
+      <li>Natasha Geiling, <em>The Science Behind Honey's Eternal Shelf Life</em>, «Smithsonian Magazine», 22 agosto 2013, con l'intervista ad Amina Harris (Honey and Pollination Center, UC Davis): «Honey in its natural form is very low moisture. Very few bacteria or microorganisms can survive in an environment like that»: <a href="https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/">smithsonianmag.com</a></li>
+      <li>Analisi palinologiche del Museo Nazionale Georgiano sui vasi del kurgan di Kodiani presso Sakire (Borjomi), scavo del 2003 lungo l'oleodotto Baku-Tbilisi-Ceyhan; sintesi in <em>Report: Georgia Unearths the World's Oldest Honey</em>, «Eurasianet»: <a href="https://eurasianet.org/report-georgia-unearths-the-worlds-oldest-honey">eurasianet.org</a></li>
+      <li>A. Čadež, N. Fujii, T. Sipiczki et al., <em>Zygosaccharomyces favi sp. nov., an obligate osmophilic yeast species from bee bread and honey</em>, «Antonie van Leeuwenhoek», 2015: <a href="https://pubmed.ncbi.nlm.nih.gov/25528339/">PubMed</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ══════════ APPLET 01 · IL VASETTO ══════════ */
-var statoMiele = 'puro';
-var animAttiva = false;
-
-function diario(testo, classe) {
-  var d = document.getElementById('vasoDiario');
-  var riga = document.createElement('div');
-  if (classe) riga.className = classe;
-  riga.innerHTML = testo;
-  d.appendChild(riga);
-  d.scrollTop = d.scrollHeight;
-}
-
-function impostaStato(s) {
-  if (animAttiva) return;
-  statoMiele = s;
-  document.getElementById('btnPuro').classList.toggle('attivo', s === 'puro');
-  document.getElementById('btnDiluito').classList.toggle('attivo', s === 'diluito');
-  document.getElementById('particelle').innerHTML = '';
-  document.getElementById('batterio').setAttribute('opacity', 0);
-  document.getElementById('vasoDiario').innerHTML = '';
-  document.getElementById('etichettaAw').textContent = '';
-  if (s === 'puro') {
-    document.getElementById('mieleCorpo').setAttribute('fill', '#e8a317');
-    document.getElementById('mieleCorpo').setAttribute('d', 'M44 72 L44 226 Q44 234 52 234 L118 234 Q126 234 126 226 L126 72 Z');
-    document.getElementById('mieleSup').setAttribute('y1', 72);
-    document.getElementById('mieleSup').setAttribute('y2', 72);
-    diario('Vasetto chiuso, miele appena smielato.');
-    diario('Acqua 17% · acqua attiva circa 0,58 · pH 3,9.');
-  } else {
-    document.getElementById('mieleCorpo').setAttribute('fill', '#efc063');
-    document.getElementById('mieleCorpo').setAttribute('d', 'M44 52 L44 226 Q44 234 52 234 L118 234 Q126 234 126 226 L126 52 Z');
-    document.getElementById('mieleSup').setAttribute('y1', 52);
-    document.getElementById('mieleSup').setAttribute('y2', 52);
-    diario('Hai versato acqua nel vasetto.');
-    diario('Acqua 35% · acqua attiva sopra 0,90: la barriera osmotica non c’è più.');
-  }
-}
-
-function nuovaParticella(x, y, colore, testo) {
-  var g = document.getElementById('particelle');
-  var el = document.createElementNS('http://www.w3.org/2000/svg', testo ? 'text' : 'circle');
-  if (testo) {
-    el.setAttribute('x', x); el.setAttribute('y', y);
-    el.setAttribute('font-family', 'sans-serif'); el.setAttribute('font-size', '9');
-    el.setAttribute('text-anchor', 'middle'); el.setAttribute('fill', colore);
-    el.textContent = testo;
-  } else {
-    el.setAttribute('cx', x); el.setAttribute('cy', y);
-    el.setAttribute('r', 2.6); el.setAttribute('fill', colore);
-  }
-  g.appendChild(el);
-  return el;
-}
-
-function lanciaBatterio() {
-  if (animAttiva) return;
-  animAttiva = true;
-  document.getElementById('btnBatterio').disabled = true;
-  document.getElementById('particelle').innerHTML = '';
-  var b = document.getElementById('batterio');
-  b.setAttribute('opacity', 1);
-  b.setAttribute('rx', 13); b.setAttribute('ry', 9);
-  b.setAttribute('fill', '#3a6ea5');
-  var yPartenza = -20, yArrivo = 152, t0 = performance.now();
-  var fase = 'caduta', particelle = [], t1 = 0;
-
-  function passo(ts) {
-    var dt = ts - t0;
-    if (fase === 'caduta') {
-      var p = Math.min(dt / 900, 1);
-      b.setAttribute('cy', yPartenza + p * (yArrivo - yPartenza));
-      if (p >= 1) {
-        t1 = ts;
-        if (statoMiele === 'puro') {
-          fase = 'osmosi';
-          diario('Il batterio tocca il miele. Dentro la cellula c’è molta più acqua libera che fuori.', 'forte');
-          for (var i = 0; i < 14; i++) {
-            var a = (Math.PI * 2 * i) / 14;
-            particelle.push({ el: nuovaParticella(85, 152, '#5aa7d8'), a: a, r0: 6 });
-          }
-        } else {
-          fase = 'perossido';
-          diario('Il batterio sopravvive: con il 35% di acqua l’osmosi non lo tocca.', 'forte');
-          diario('Ma quell’acqua sveglia la glucosio ossidasi, ferma fino a un attimo fa.');
-          for (var j = 0; j < 8; j++) {
-            var ang = (Math.PI * 2 * j) / 8;
-            particelle.push({ el: nuovaParticella(85 + Math.cos(ang) * 46, 152 + Math.sin(ang) * 40, '#1f8a7a', 'H₂O₂'), a: ang, r0: 46 });
-          }
-        }
-      }
-      requestAnimationFrame(passo);
-      return;
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / sp.max * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-
-    var q = Math.min((ts - t1) / 2600, 1);
-
-    if (fase === 'osmosi') {
-      b.setAttribute('rx', 13 - 8.5 * q);
-      b.setAttribute('ry', 9 - 6 * q);
-      b.setAttribute('fill', q > 0.6 ? '#8d99a6' : '#3a6ea5');
-      for (var k = 0; k < particelle.length; k++) {
-        var pk = particelle[k];
-        var rr = pk.r0 + q * 44;
-        pk.el.setAttribute('cx', 85 + Math.cos(pk.a) * rr);
-        pk.el.setAttribute('cy', 152 + Math.sin(pk.a) * rr * 0.8);
-        pk.el.setAttribute('opacity', 1 - q * 0.7);
-      }
-    } else {
-      for (var m = 0; m < particelle.length; m++) {
-        var pm = particelle[m];
-        var rm = pm.r0 * (1 - q * 0.82);
-        pm.el.setAttribute('x', 85 + Math.cos(pm.a) * rm);
-        pm.el.setAttribute('y', 152 + Math.sin(pm.a) * rm * 0.8);
-      }
-      b.setAttribute('fill', q > 0.75 ? '#8d99a6' : '#3a6ea5');
-      b.setAttribute('opacity', 1 - q * 0.35);
-    }
-    if (q >= 1) { chiudiScena(); return; }
-    requestAnimationFrame(passo);
-  }
-  requestAnimationFrame(passo);
-}
-
-function chiudiScena() {
-  animAttiva = false;
-  document.getElementById('btnBatterio').disabled = false;
-  if (statoMiele === 'puro') {
-    diario('L’acqua esce dalla cellula e passa nel miele: è osmosi, nient’altro.');
-    document.getElementById('etichettaAw').textContent = 'acqua attiva 0,58 · nessuna crescita';
-    diario('Cellula disidratata. Morta in poche ore, senza che il miele muova un dito.', 'esito');
-  } else {
-    diario('L’enzima produce acido gluconico e acqua ossigenata, che attacca il batterio.');
-    document.getElementById('etichettaAw').textContent = 'acqua attiva > 0,90 · agisce l’enzima';
-    diario('Ucciso lo stesso, ma da un’arma chimica, non dalla sete. E ora il miele è aggredibile dai lieviti.', 'esito');
-  }
-}
-
-/* ══════════ APPLET 02 · RIGHELLO ACQUA ATTIVA ══════════ */
-var AW_MIN = 0.55, AW_MAX = 0.95;
-var organismi = [
-  { nome: 'Clostridium botulinum', aw: 0.94, stop: true,
-    txt: 'Sotto a<sub>w</sub> 0,94 non cresce e non produce tossina: nel miele è fuori gioco con un margine enorme. Il problema però non è la cellula, è la <strong>spora</strong>, che per restare viva non ha bisogno di crescere — e che il miele non elimina affatto.' },
-  { nome: 'Batteri alteranti e patogeni comuni', aw: 0.91, stop: true,
-    txt: 'La grande maggioranza dei batteri si ferma attorno a 0,91. È il motivo per cui, quando al miele furono aggiunti nove batteri patogeni diversi, morirono tutti «within a few hours or days»: nessuno ha mai avuto la possibilità di moltiplicarsi.' },
-  { nome: 'Staphylococcus aureus', aw: 0.86, stop: true,
-    txt: 'Fra i patogeni è l’asso della siccità: cresce fino a 0,86, un valore che gli permette di prosperare in salumi e formaggi stagionati dove nessun altro batterio arriva. Nel miele resta comunque lontanissimo dalla soglia.' },
-  { nome: 'Muffe alteranti comuni', aw: 0.80, stop: true,
-    txt: 'Le muffe che fanno ammuffire pane, frutta e confetture non scendono sotto 0,80. È la ragione per cui un vasetto di marmellata aperto in frigorifero prende la muffa e uno di miele, nelle stesse condizioni, no.' },
-  { nome: 'Muffe xerofile', aw: 0.65, stop: true,
-    txt: 'Le muffe amanti del secco arrivano fino a circa 0,65 e attaccano frutta essiccata, spezie, cereali stoccati. Sfiorano il bordo superiore della fascia del miele: su un miele molto umido, aperto e mal conservato, il margine si assottiglia parecchio.' },
-  { nome: 'Zygosaccharomyces rouxii', aw: 0.62, stop: false,
-    txt: 'È <strong>l’unico vero nemico del miele</strong>: un lievito osmofilo documentato in crescita fino ad a<sub>w</sub> 0,62, cioè dentro la fascia del miele. Non lo fa marcire, lo fa <em>fermentare</em>: trasforma gli zuccheri in alcol e anidride carbonica, la superficie si copre di schiuma e il sapore vira all’aceto. Una specie affine, <em>Z. favi</em>, è stata descritta nel 2015 proprio a partire da miele e pane d’api.' },
-  { nome: 'Xeromyces bisporus', aw: 0.61, stop: false,
-    txt: 'Detiene il primato di crescita al minimo di acqua disponibile mai documentato, attorno a 0,61: vive su datteri, prugne secche, tabacco, liquirizia. È la prova che la fascia del miele non è un muro invalicabile, ma un imbuto strettissimo in cui passano due o tre organismi in tutto.' }
-];
-
-function posAw(aw) {
-  var p = ((AW_MAX - aw) / (AW_MAX - AW_MIN)) * 100;
-  return Math.max(0, Math.min(100, p));
-}
-
-function costruisciRighello() {
-  var dots = document.getElementById('awDots');
-  var lista = document.getElementById('awLista');
-  var banda = document.getElementById('awBanda');
-  banda.style.left = posAw(0.65) + '%';
-  banda.style.width = (100 - posAw(0.65)) + '%';
-  for (var i = 0; i < organismi.length; i++) {
-    var d = document.createElement('div');
-    d.className = 'aw-dot';
-    d.style.left = posAw(organismi[i].aw) + '%';
-    dots.appendChild(d);
-
-    var b = document.createElement('button');
-    b.className = 'aw-btn';
-    b.innerHTML = '<span>' + organismi[i].nome + '</span><em>a<sub>w</sub> min ' + organismi[i].aw.toFixed(2).replace('.', ',') + '</em>';
-    b.onclick = (function (k) { return function () { mostraOrganismo(k); }; })(i);
-    lista.appendChild(b);
-  }
-  mostraOrganismo(5);
-}
-
-function mostraOrganismo(i) {
-  var btns = document.querySelectorAll('.aw-btn');
-  var dts = document.querySelectorAll('.aw-dot');
-  for (var k = 0; k < btns.length; k++) {
-    btns[k].classList.toggle('attivo', k === i);
-    dts[k].classList.toggle('attivo', k === i);
-  }
-  var o = organismi[i];
-  var badge = o.stop
-    ? '<span class="aw-verdetto" style="background:#1f8a7a">Fermato dal miele</span>'
-    : '<span class="aw-verdetto" style="background:#9b2226">Ce la può fare</span>';
-  document.getElementById('awDettaglio').innerHTML = badge + '<div>' + o.txt + '</div>';
-}
-
-/* ══════════ APPLET 03 · FERMENTAZIONE ══════════ */
-var cfSpore = 1, cfTemp = 16;
-
-function setSpore(v, el) {
-  cfSpore = v;
-  var b = document.querySelectorAll('#cfSpore .cf-opz');
-  for (var i = 0; i < b.length; i++) b[i].classList.toggle('attivo', b[i] === el);
-  calcolaFerm();
-}
-function setTemp(v, el) {
-  cfTemp = v;
-  var b = document.querySelectorAll('#cfTemp .cf-opz');
-  for (var i = 0; i < b.length; i++) b[i].classList.toggle('attivo', b[i] === el);
-  calcolaFerm();
-}
-
-function calcolaFerm() {
-  var acqua = parseInt(document.getElementById('cfAcqua').value, 10) / 10;
-  document.getElementById('cfAcquaVal').textContent = acqua.toFixed(1).replace('.', ',') + '%';
-
-  var rischio, titolo, spiega;
-  if (acqua < 17.1) {
-    rischio = 0;
-    titolo = 'Non fermenta';
-    spiega = 'Sotto il 17,1% di acqua il miele non fermenta entro l’anno <em>qualunque sia</em> la carica di lieviti: anche con 10.000 spore per grammo non c’è abbastanza acqua libera perché germinino. È la condizione della maggior parte dei mieli ben maturati.';
-  } else if (acqua <= 18.0) {
-    rischio = cfSpore <= 1000 ? 0 : 2;
-    titolo = cfSpore <= 1000 ? 'Al sicuro per un anno' : 'Fermenterà';
-    spiega = 'Tra 17,1 e 18% il limite è <strong>1.000 spore per grammo</strong>: sotto quella soglia il miele regge un anno, sopra no. Qui ne hai ' + cfSpore.toLocaleString('it-IT') + '.';
-  } else if (acqua <= 19.0) {
-    rischio = cfSpore <= 10 ? 0 : 2;
-    titolo = cfSpore <= 10 ? 'Al sicuro, ma per un soffio' : 'Fermenterà';
-    spiega = 'Tra 18,1 e 19% bastano <strong>più di 10 spore per grammo</strong> per far partire la fermentazione. Qui ne hai ' + cfSpore.toLocaleString('it-IT') + ': una contaminazione di quel livello è normalissima in qualunque laboratorio di smielatura.';
-  } else {
-    rischio = 2;
-    titolo = 'Fermenterà';
-    spiega = 'Sopra il 19% di acqua il miele fermenta <strong>anche con una sola spora per grammo</strong>, un livello di contaminazione così basso da essere rarissimo. E sopra il 20% non è nemmeno più vendibile come miele, per la direttiva 2001/110/CE.';
-  }
-
-  var notaT;
-  if (cfTemp <= 10) {
-    notaT = 'A ' + cfTemp + ' °C la fermentazione è bloccata finché il vasetto resta lì: sotto i 10 °C i lieviti non lavorano. Ma il freddo sospende, non sterilizza — riportando il miele a temperatura ambiente in primavera la fermentazione riparte da dove si era fermata.';
-    if (rischio === 2) rischio = 1;
-  } else if (cfTemp >= 30) {
-    notaT = 'Sopra i 27 °C circa la fermentazione si ferma di nuovo, ma è una vittoria di Pirro: a quella temperatura il miele si degrada per un’altra via, con l’HMF che sale di quasi 60 mg/kg all’anno (vedi l’applet qui sotto).';
-    if (rischio === 2) rischio = 1;
-  } else if (cfTemp === 16) {
-    notaT = '16 °C è la temperatura peggiore possibile: è esattamente il punto in cui, scrivono White e Doner, «honey even of relatively low water content will ferment». Ed è la temperatura tipica di una cantina.';
-  } else {
-    notaT = 'A 24 °C i lieviti osmofili sono pienamente attivi, dentro la finestra 10-27 °C in cui la fermentazione è possibile. Il miele già cristallizzato è più esposto: i cristalli di glucosio sottraggono acqua alla parte liquida, che diventa più umida e quindi più fermentabile.';
-  }
-
-  var colori = ['#1f8a7a', '#c8805d', '#9b2226'];
-  var e = document.getElementById('cfEsito');
-  e.style.background = colori[rischio];
-  e.innerHTML = '<strong>' + titolo + '</strong><p>' + spiega + '</p>';
-  document.getElementById('cfNota').innerHTML = notaT;
-}
-
-/* ══════════ APPLET 04 · INVECCHIAMENTO ══════════ */
-var K_HMF = { 15: 9.24, 20: 16, 25: 27.7, 32: 59.8 };
-var EMIVITA = { 15: 2598, 20: 1500, 25: 540, 32: 126 };
-var ORIZZONTE = { 15: 120, 20: 72, 25: 36, 32: 18 };
-var DIAST0 = 20.8, LIM_HMF = 40, LIM_DIAST = 8;
-var graficoEta = null, tempSel = 20;
-
-function mesiSerie(T) {
-  var out = [], max = ORIZZONTE[T];
-  for (var i = 0; i <= 24; i++) out.push(+(max * i / 24).toFixed(2));
-  return out;
-}
-
-function mesiTesto(m, T) {
-  if (m > ORIZZONTE[T]) return 'più di ' + Math.round(ORIZZONTE[T] / 12) + ' anni';
-  if (m < 12) return Math.round(m) + ' mesi';
-  return (m / 12).toFixed(1).replace('.', ',') + ' anni, cioè ' + Math.round(m) + ' mesi';
-}
-
-function setTempConserv(T, el) {
-  tempSel = T;
-  var b = document.querySelectorAll('.tp-btn');
-  for (var i = 0; i < b.length; i++) b[i].classList.toggle('attivo', b[i] === el);
-  aggiornaGrafico();
-}
-
-function aggiornaGrafico() {
-  var mesi = mesiSerie(tempSel);
-  var dHmf = mesi.map(function (m) { return +(K_HMF[tempSel] * m / 12).toFixed(1); });
-  var dDia = mesi.map(function (m) { return +(DIAST0 * Math.pow(0.5, (m * 30.44) / EMIVITA[tempSel])).toFixed(2); });
-
-  graficoEta.data.labels = mesi;
-  graficoEta.data.datasets[0].data = dHmf;
-  graficoEta.data.datasets[1].data = dDia;
-  graficoEta.data.datasets[2].data = mesi.map(function () { return LIM_HMF; });
-  graficoEta.data.datasets[3].data = mesi.map(function () { return LIM_DIAST; });
-  graficoEta.update();
-
-  var mHMF = LIM_HMF / K_HMF[tempSel] * 12;
-  var mDia = (EMIVITA[tempSel] * Math.log(DIAST0 / LIM_DIAST) / Math.LN2) / 30.44;
-  document.getElementById('tpSintesi').innerHTML =
-    'A <strong>' + tempSel + ' °C</strong> il miele supera il tetto di legge sull’HMF (40 mg/kg) dopo <strong>' + mesiTesto(mHMF, tempSel) + '</strong>, ' +
-    'e la diastasi scende sotto il minimo di legge (8 unità Schade) dopo <strong>' + mesiTesto(mDia, tempSel) + '</strong>. ' +
-    'Non è diventato pericoloso: è diventato, per la legge, un altro prodotto.';
-}
-
-function creaGrafico() {
-  graficoEta = new Chart(document.getElementById('graficoEta').getContext('2d'), {
-    type: 'line',
-    data: {
-      labels: [],
-      datasets: [
-        { label: 'HMF (mg/kg)', data: [], borderColor: '#9b2226', backgroundColor: 'rgba(192,57,43,0.08)',
-          borderWidth: 2.5, pointRadius: 0, tension: 0.1, yAxisID: 'y', fill: true },
-        { label: 'Diastasi (Schade)', data: [], borderColor: '#1f8a7a', backgroundColor: 'transparent',
-          borderWidth: 2.5, pointRadius: 0, tension: 0.1, yAxisID: 'y1' },
-        { label: 'Tetto di legge HMF', data: [], borderColor: '#9b2226',
-          borderWidth: 1.2, borderDash: [5, 4], pointRadius: 0, yAxisID: 'y' },
-        { label: 'Minimo di legge diastasi', data: [], borderColor: '#1f8a7a',
-          borderWidth: 1.2, borderDash: [5, 4], pointRadius: 0, yAxisID: 'y1' }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { labels: { boxWidth: 12, font: { family: 'Outfit', size: 11 }, color: '#575d66' } },
-        tooltip: { callbacks: { title: function (c) { return 'Dopo ' + Math.round(c[0].label) + ' mesi'; } } }
-      },
-      scales: {
-        x: { title: { display: true, text: 'mesi di conservazione', font: { size: 11 }, color: '#575d66' },
-             ticks: { font: { size: 10 }, color: '#575d66', maxTicksLimit: 9,
-                      callback: function (v) { return Math.round(this.getLabelForValue(v)); } },
-             grid: { display: false } },
-        y: { position: 'left', min: 0, max: 100, title: { display: true, text: 'HMF mg/kg', font: { size: 11 }, color: '#9b2226' },
-             ticks: { font: { size: 10 }, color: '#9b2226' }, grid: { color: '#f0ede7' } },
-        y1: { position: 'right', min: 0, max: 24, title: { display: true, text: 'diastasi', font: { size: 11 }, color: '#1f8a7a' },
-              ticks: { font: { size: 10 }, color: '#1f8a7a' }, grid: { display: false } }
-      }
-    }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-  aggiornaGrafico();
-}
-
-/* ── avvio ── */
-costruisciRighello();
-calcolaFerm();
-creaGrafico();
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
