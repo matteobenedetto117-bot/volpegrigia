@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Che cosa è successo alla diga di Banqiao? — Pillola culturale</title>
+<title>Che cosa è successo alla diga di Banqiao?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
     --accent: #b5452f;
     --accent-light: #f4e3e0;
-    --accent-mid: #cb7d6d;
+    --accent-mid: #d38f82;
     --muted: #575d66;
-    --border: #e8e4dc;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
@@ -26,292 +29,219 @@
     font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
-    padding: 0 20px 80px;
+    padding: 0 20px;
   }
 
   .container { max-width: var(--max); margin: 0 auto; }
 
-  .pill-header {
-    padding: 56px 0 32px;
-    border-bottom: 2px solid var(--accent);
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 40px;
   }
 
-  .pill-tag {
+  .tag {
+    display: inline-block;
     font-family: 'Outfit', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-
-  .pill-title {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: clamp(26px, 5vw, 36px);
-    line-height: 1.2;
-    color: var(--text);
-    margin-bottom: 24px;
-  }
-
-  .pill-answer {
-    background: var(--accent-light);
-    border-left: 4px solid var(--accent);
-    padding: 18px 22px;
-    border-radius: 0 8px 8px 0;
-  }
-
-  .pill-answer p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text);
-  }
-
-  .text-block { margin: 36px 0; }
-  .text-block p { margin-bottom: 16px; font-weight: 300; }
-
-  .applet {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    margin: 40px 0;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  }
-
-  .applet-title {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .applet-hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .applet-caption {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 16px;
-    font-style: italic;
-  }
-
-  /* ── TIMELINE ── */
-  .tl-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .tl-item {
-    display: grid;
-    grid-template-columns: 74px 20px 1fr;
-    gap: 0;
-    cursor: pointer;
-  }
-
-  .tl-date {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-    padding: 10px 8px 10px 0;
-  }
-
-  .tl-line {
-    position: relative;
-    display: flex;
-    justify-content: center;
-  }
-
-  .tl-line::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--accent-mid);
-  }
-
-  .tl-item:last-child .tl-line::before { bottom: 50%; }
-  .tl-item:first-child .tl-line::before { top: 50%; }
-
-  .tl-dot {
-    position: relative;
-    z-index: 1;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--accent-mid);
-    margin-top: 14px;
-    transition: all 0.15s;
-  }
-
-  .tl-item.open .tl-dot, .tl-item:hover .tl-dot {
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-light);
-  }
-
-  .tl-body { padding: 10px 0 10px 14px; }
-
-  .tl-label {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .tl-detail {
-    display: none;
-    font-size: 13.5px;
-    color: #555;
-    line-height: 1.55;
-    margin-top: 6px;
-    padding-right: 4px;
-  }
-
-  .tl-item.open .tl-detail { display: block; }
-  .tl-item.open .tl-label { color: var(--accent); }
-
-  /* ── CHART ── */
-  .chart-box { position: relative; height: 280px; }
-
-  /* ── RAIN COMPARATOR ── */
-  .rain-toggle {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  .rain-btn {
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: white;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .rain-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-
-  .rain-visual {
-    background: #faf4f3;
-    border-radius: 10px;
-    padding: 20px 20px 8px;
-  }
-
-  .rain-row { margin-bottom: 18px; }
-
-  .rain-row-label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .rain-row-label span:last-child { color: var(--accent); font-weight: 700; }
-
-  .rain-track {
-    height: 22px;
-    background: #eee2e0;
-    border-radius: 5px;
-    overflow: hidden;
-  }
-
-  .rain-fill {
-    height: 100%;
-    border-radius: 5px;
-    transition: width 0.5s ease;
-  }
-
-  .rain-fill.design { background: linear-gradient(90deg, #898e94, #bdc3c7); }
-  .rain-fill.actual { background: linear-gradient(90deg, var(--accent), #e67e60); }
-
-  .rain-multiplier {
-    text-align: center;
-    margin-top: 8px;
-    font-size: 13.5px;
-    color: var(--text);
-  }
-
-  .rain-multiplier strong {
-    font-family: 'Bricolage Grotesque', serif;
-    color: var(--accent);
-    font-size: 20px;
-  }
-
-  .takeaway {
-    margin: 48px 0 32px;
-    padding: 24px 28px;
-    border-top: 2px solid var(--border);
-    border-bottom: 2px solid var(--border);
-  }
-
-  .takeaway p {
-    font-family: 'Bricolage Grotesque', serif;
-    font-style: italic;
-    font-size: 19px;
-    line-height: 1.5;
-    color: var(--text);
-  }
-
-  .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
-
-  .footer-title {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
   }
 
-  .footer ul { list-style: none; }
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
 
-  .footer li {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    padding-left: 14px;
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
     position: relative;
   }
 
-  .footer li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 11px;
-  }
-
-  .reading-time {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .reading-time::before {
-    content: '';
+  .risposta-box::before {
+    content: "La risposta";
     display: block;
-    width: 18px; height: 1px;
-    background: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
   }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
+
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -319,195 +249,150 @@
 <body>
 <div class="container">
 
-  <nav style="max-width:640px;margin:0 auto;padding:1.5rem 0 1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e4dc;margin-bottom:2rem;">
-    <a href="index.html" style="font-family:'Bricolage Grotesque',serif;font-size:1rem;font-weight:700;color:#0f6b66;text-decoration:none;"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <span style="font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:0.1em;">4 min</span>
-  </nav>
-
-  <header class="pill-header">
-    <div class="pill-tag"><img class="icona-tema" src="icone/storia-diga-banqiao.svg" alt="">Storia</div>
-    <h1 class="pill-title">Che cosa è successo alla diga di Banqiao?</h1>
-    <div class="reading-time">4 minuti di lettura</div>
-    <div class="pill-answer">
-      <p>Nell'agosto 1975 il tifone Nina scaricò sulla regione cinese dello Henan una pioggia quasi quattro volte superiore a quella per cui la diga di Banqiao era stata progettata. La diga cedette insieme ad altre 61, provocando una delle alluvioni più mortali della storia — tenuta segreta dal governo cinese per trent'anni.</p>
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/storia-diga-banqiao.svg" alt="">Storia</div>
+    <h1>Che cosa è successo alla diga di Banqiao?</h1>
+    <div class="risposta-box">
+      <p>Nell'agosto 1975 il tifone Nina scaricò sullo Henan, in Cina, 1.060 millimetri di pioggia in un giorno: più di tre volte quella per cui la diga di Banqiao era progettata. La diga cedette insieme ad altre 61, in una delle alluvioni più mortali della storia: da 26.000 a oltre 200.000 morti, a seconda delle stime. Il governo cinese la tenne segreta per trent'anni.</p>
     </div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
-  <div class="text-block">
-    <p>Banqiao era stata soprannominata "diga di ferro" dopo un rinforzo strutturale guidato da tecnici sovietici negli anni '50. Era progettata per reggere una piena "one in a thousand years": circa 300 mm di pioggia in un giorno. Il 5 agosto 1975 caddero oltre 1.060 mm in 24 ore vicino al centro del tifone — più della pioggia media di un intero anno.</p>
-    <p>Le linee telefoniche erano già interrotte quando i tecnici capirono la gravità della situazione. Le paratoie non riuscivano a smaltire l'afflusso, anche a causa dei sedimenti che le ostruivano. Alle 01:00 dell'8 agosto l'acqua superò di 30 cm il muro paraonde e la diga collassò.</p>
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Una diga di terra sotto una pioggia torrenziale, con l'acqua che supera la cresta e la apre in una breccia">
+<rect width="680" height="320" fill="#5f6f86"/><path d="M0 0 h680 v60 q-100 20 -200 0 q-120 -20 -240 6 q-120 20 -240 -6z" fill="#4a586e"/>
+<path d="M20 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M20 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M46 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M46 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M72 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M72 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M98 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M98 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M124 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M124 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M150 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M150 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M176 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M176 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M202 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M202 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M228 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M228 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M254 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M254 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M280 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M280 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M306 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M306 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M332 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M332 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M358 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M358 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M384 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M384 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M410 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M410 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M436 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M436 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M462 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M462 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M488 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M488 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M514 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M514 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M540 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M540 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M566 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M566 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M592 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M592 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M618 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M618 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M644 20 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M644 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M670 70 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/><path d="M670 120 l-6 18" stroke="#9fb8d0" stroke-width="3" stroke-linecap="round"/>
+<rect x="0" y="170" width="300" height="150" fill="#5b8fb0"/><path d="M0 170 q60 -8 120 0 t120 0 t60 0" stroke="#7fb0cc" stroke-width="4" fill="none"/>
+<path d="M240 160 l70 0 l90 160 h-200z" fill="#8a7a5c"/><path d="M310 160 l90 160 h-60z" fill="#6f6248"/>
+<path d="M300 158 l30 0 l60 162 h-60z" fill="#5b8fb0"/>
+<path d="M330 158 q40 60 80 162 h80 q-40 -60 -110 -162z" fill="#7fb0cc"/>
+<rect x="400" y="260" width="280" height="60" fill="#7fb0cc"/>
+<rect x="540" y="220" width="40" height="40" fill="#d9c3a0"/><path d="M536 220 l24 -20 l24 20z" fill="#b5452f"/><rect x="610" y="230" width="34" height="30" fill="#d9c3a0"/><path d="M606 230 l21 -16 l21 16z" fill="#b5452f"/>
+<path d="M420 280 q30 -10 60 0 t60 0 t60 0 t60 0" stroke="#a9cde0" stroke-width="4" fill="none"/>
+</svg>
+  </figure>
+  <div class="testo">
+    <p>Ogni tanto si legge di una diga che cede dopo un nubifragio, e ci si chiede: possibile che nessuno l'avesse calcolata per reggere? La storia più terribile di questo tipo è quasi sconosciuta. È successa in Cina, nell'agosto 1975, e per trent'anni il governo cinese l'ha tenuta segreta.</p>
+    <p>La diga di Banqiao, nella provincia dello Henan, era stata costruita negli anni Cinquanta e poi rinforzata su indicazione di tecnici sovietici. Dopo i lavori la chiamavano «la diga di ferro». Era progettata per reggere la pioggia più forte attesa in mille anni: circa 300 millimetri in un giorno.</p>
   </div>
-
-  <!-- APPLET 1: Timeline -->
+  <div class="testo">
+    <p>Nell'agosto 1975 i resti del tifone Nina arrivarono sopra lo Henan. Vicino al centro della tempesta caddero 1.060 millimetri di pioggia in un solo giorno. Nella regione, in media, ne cadono circa 800 in un anno.</p>
+  </div>
   <div class="applet">
-    <div class="applet-title">Dodici giorni, agosto 1975 — cronologia del disastro</div>
-    <div class="applet-hint">Clicca su una data per leggere cosa accadde.</div>
-
-    <div class="tl-wrap" id="tlWrap"></div>
-
-    <div class="applet-caption">Fonte: Xu, Zhang & Jia (2008), "Lessons from catastrophic dam failures in August 1975 in Zhumadian, China", ASCE / Hong Kong University of Science and Technology; Wikipedia, "1975 Banqiao Dam failure" (sintesi di fonti citate: People's Daily, Xinhua, CCTV).</div>
-  </div>
-
-  <div class="text-block">
-    <p>La diga di Banqiao non cedette da sola: nello stesso temporale collassarono altre 61 dighe della regione. L'onda generata da Banqiao era larga 10 km e alta fino a 7 metri, e avanzava a quasi 50 km/h, spazzando un'area di 55 per 15 km. In totale l'alluvione sommerse 12.000 km² e coinvolse oltre 10 milioni di persone.</p>
-  </div>
-
-  <!-- APPLET 2: Grafico stime -->
-  <div class="applet">
-    <div class="applet-title">Quante persone morirono davvero? Le stime nel tempo</div>
-    <div class="applet-hint">Il numero "ufficiale" è cambiato più volte in trent'anni di segreto di stato.</div>
-
-    <div class="chart-box"><canvas id="deathChart"></canvas></div>
-
-    <div class="applet-caption">Fonte: rapporto del Comitato di partito dello Henan (agosto 1975, cifra preliminare); testimonianze di delegati CPPCC anni '80; Human Rights Watch (1995), "The Three Gorges Dam in China"; <em>Le grandi inondazioni della storia cinese</em>, prefazione di Qian Zhengying, ex Ministro delle Risorse Idriche (anni '90, cifra ufficiale dopo la declassificazione); Discovery Channel, "Ultimate 10" (2005).</div>
-  </div>
-
-  <div class="text-block">
-    <p>Il governo cinese trattò l'accaduto come un segreto di stato fino al 1995, quando iniziarono a filtrare le prime ricostruzioni giornalistiche; i documenti ufficiali furono declassificati solo nel 2005. Ancora oggi la cifra "ufficiale" più citata — 26.000 morti — riguarda solo i decessi diretti nello Henan, non le epidemie e la carestia che seguirono nelle settimane successive.</p>
-  </div>
-
-  <!-- APPLET 3: Confronto pioggia -->
-  <div class="applet">
-    <div class="applet-title">La pioggia di progetto contro la pioggia reale</div>
-    <div class="applet-hint">Seleziona un punto della regione per confrontare i due valori.</div>
-
-    <div class="rain-toggle" id="rainToggle">
-      <button class="rain-btn active" data-loc="zhumadian">Zona del centro del tifone</button>
-      <button class="rain-btn" data-loc="region">Media regionale, 3 giorni</button>
+    <div class="applet-header">
+      <div class="applet-titolo">La pioggia di progetto e quella vera</div>
+      <div class="applet-istruzione">Millimetri di pioggia in un giorno.</div>
     </div>
-
-    <div class="rain-visual">
-      <div class="rain-row">
-        <div class="rain-row-label"><span>Pioggia di progetto (1 su 1.000 anni)</span><span id="designVal">300 mm</span></div>
-        <div class="rain-track"><div class="rain-fill design" id="designBar" style="width:26%"></div></div>
-      </div>
-      <div class="rain-row">
-        <div class="rain-row-label"><span>Pioggia effettiva caduta</span><span id="actualVal">1.060 mm</span></div>
-        <div class="rain-track"><div class="rain-fill actual" id="actualBar" style="width:92%"></div></div>
-      </div>
-      <div class="rain-multiplier">Circa <strong id="multVal">3,5×</strong> la pioggia per cui la diga era progettata</div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonte: Wikipedia, 1975 Banqiao Dam failure, che riprende People's Daily e Xinhua.</div>
+  </div>
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Per cui era progettata la diga", 300, "#9aa3b2"], ["Caduta il giorno peggiore", 1060, "#b5452f"]], "nota": "Più di tre volte e mezzo la pioggia «da una volta ogni mille anni»."}], "max": 1100, "dec": 0, "suf": " mm", "pre": ""}</script>
+  <div class="testo">
+    <p>Le paratoie non riuscivano a far uscire tutta l'acqua che entrava. All'una di notte dell'8 agosto il lago superò di 30 centimetri il muro più alto della diga, e la diga si aprì. In sei ore uscirono circa 700 milioni di metri cubi d'acqua.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Quanta acqua</div>
+      <div class="applet-istruzione">Portata in metri cubi al secondo, al momento del crollo.</div>
     </div>
-
-    <div class="applet-caption">Fonte: People's Daily (China Energy News, 2012), "1975年那个黑色八月"; Wikipedia, "1975 Banqiao Dam failure" — 306 mm/giorno e 530 mm/3 giorni erano gli standard di progetto; 1.060 mm in 24 ore fu il record registrato vicino al centro del tifone, contro una media annua regionale di circa 800-1.060 mm.</div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonte: Wikipedia, 1975 Banqiao Dam failure.</div>
+  </div>
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Acqua che entrava nel lago", 13000, "#5b8fb0", "13.000"], ["Acqua che uscì dalla breccia", 78800, "#b5452f", "78.800"]], "nota": "Dalla breccia usciva sei volte l’acqua che arrivava al lago."}], "max": 80000, "dec": 0, "suf": "", "pre": ""}</script>
+  <div class="testo">
+    <p>Banqiao non cedette da sola. Nello stesso temporale crollarono altre 61 dighe della zona, compresa Shimantan. L'alluvione sommerse 12.000 chilometri quadrati e coinvolse più di dieci milioni di persone.</p>
+  </div>
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Lo Henan nell'agosto 1975</div>
+      <div class="applet-istruzione">Tocca un luogo.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 564" role="img" aria-label="Lo Henan nell&#x27;agosto 1975"><rect width="620" height="565" fill="#cfe0ec"/><path d="M0.0 564.4L0.0 0.0L620.0 0.0L620.0 564.4Z" fill="#e9e0c8" fill-rule="evenodd"/><path d="M595.0 455.1L594.7 453.0L595.2 451.2L597.8 449.2L598.4 447.9L598.3 445.6L599.7 447.2L601.1 447.4L602.1 446.3L602.7 441.8L603.3 440.5L605.1 438.6L607.7 434.9L609.4 433.9L611.4 435.0L612.4 436.6L611.9 437.7L610.7 438.9L609.3 440.5L604.7 449.9L602.5 452.7L601.9 453.2L600.5 454.6L599.5 456.2L600.4 456.9L602.2 457.8L602.3 459.9L601.2 462.3L600.0 463.9L599.9 461.4L598.8 460.2L597.4 459.2L596.5 457.9Z" fill="#9cc3dc"/><path d="M336.7 338.8L335.3 336.1L336.5 333.6L340.4 331.2L343.4 333.3L344.8 338.2L343.9 346.9L343.3 348.1L342.1 347.4L340.0 343.4L338.8 341.4Z" fill="#9cc3dc"/><path d="M141.1 288.8L140.5 291.9L140.7 296.0L140.1 299.6L137.3 301.1L135.1 299.8L133.5 297.1L131.8 295.1L129.2 296.0L128.3 294.3L126.9 292.7L125.3 291.5L123.5 290.4L122.0 289.0L121.1 287.1L120.8 285.0L121.5 282.7L122.6 285.7L124.0 288.1L125.9 290.1L128.3 291.9L129.7 289.6L130.0 288.8L130.0 290.9L130.9 290.9L131.2 290.1L131.4 289.6L131.7 289.0L131.8 287.9L132.3 289.7L132.8 291.0L133.4 292.0L134.2 293.0L135.0 293.6L136.9 294.5L137.7 295.0L138.6 295.0L138.6 292.9L138.9 291.1L139.7 289.7Z" fill="#9cc3dc"/><path d="M23.5 392.4L23.8 393.8L22.8 394.7L21.1 394.8L15.3 393.7L12.9 393.8L2.6 395.6L0.7 397.0L0.0 398.1L0.0 371.5L2.1 365.9L2.2 361.8L0.8 359.6L0.0 358.9L0.0 346.9L1.5 348.6L1.3 349.5L0.5 350.1L0.0 350.7L0.7 353.5L3.6 357.3L5.1 360.1L5.9 363.6L6.1 365.9L7.2 367.4L13.6 369.8L16.2 371.9L17.9 375.0L18.3 378.6L17.3 381.2L15.7 384.1L15.3 385.8L17.5 384.7L18.4 384.7L18.7 386.0L18.9 387.8L19.5 389.3L22.2 391.2Z" fill="#9cc3dc"/><path d="M503.0 312.3L484.5 309.0L481.4 307.6L477.8 305.1L471.2 299.4L457.9 291.3L451.1 289.2L433.9 281.2L431.8 280.5L430.3 279.7L427.7 277.0L422.6 275.1L421.0 273.1L419.6 270.4L417.3 267.2L410.5 261.4L391.4 251.8L383.5 250.2L382.4 250.3L381.3 250.9L379.4 252.8L378.4 253.1L375.0 252.1L369.3 247.9L366.2 246.1L357.1 244.2L355.1 242.9L353.1 240.9L350.8 239.6L343.1 236.4L341.4 236.4L329.0 243.9L322.0 246.9L319.8 248.5L318.4 250.5L316.5 255.1L315.0 257.1L312.3 258.0L308.2 257.9L304.0 257.1L294.1 253.4L290.2 252.9L285.2 253.3L283.2 253.1L281.3 252.5L280.0 251.7L278.5 251.2L271.5 251.0L269.2 249.5L267.6 246.8L266.4 244.2L265.4 243.1L264.2 242.8L264.0 241.8L264.1 240.7L264.1 240.1L263.1 239.9L261.4 240.1L260.2 240.1L248.4 236.1L244.7 236.4L240.5 237.9L237.1 240.6L235.9 244.2L233.8 241.7L232.3 242.6L230.9 244.9L229.4 246.5L226.6 246.9L223.9 246.2L221.4 244.9L212.1 237.2L209.0 233.7L207.9 233.1L206.6 233.0L203.4 234.8L201.5 235.1L186.2 232.4L170.6 233.4L165.1 233.4L162.0 232.5L156.2 229.5L152.7 229.2L151.4 229.7L149.0 231.4L147.8 231.9L145.9 232.3L145.1 232.0L144.4 231.3L142.8 230.3L138.4 229.3L129.2 228.9L119.5 225.9L116.9 225.7L111.6 226.9L109.0 227.1L103.5 226.4" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M620.0 416.1L617.5 416.2L615.3 414.7L613.3 412.6L610.0 410.9L608.9 410.9L607.0 411.5L605.8 411.5L604.2 410.7L602.2 409.2L600.3 407.4L599.3 405.8L598.5 402.4L597.4 399.8L595.7 398.1L592.6 397.3L590.4 395.2L587.9 382.1L585.5 377.7L583.2 375.5L580.4 375.2L573.8 377.2L572.5 376.8L571.6 375.1L569.7 372.4L566.4 369.5L563.8 369.0L561.1 369.2L557.4 368.6L549.3 365.6L545.7 363.5L542.0 360.7L539.2 357.7L534.0 350.6L531.8 346.8L530.1 341.9L529.1 340.4L527.4 339.7L525.4 339.4L523.6 338.8L522.4 337.1L521.6 333.6L520.5 331.0L518.8 328.9L515.9 326.9L511.1 324.6L508.9 323.0L507.1 320.6L506.6 318.9L506.0 315.0L505.2 313.6L503.0 312.3" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 412.3L5.9 418.1L14.3 422.6L17.8 425.7L20.5 430.4L17.4 435.5L16.5 438.3L17.0 441.5L18.2 442.8L21.4 445.1L24.7 450.8L24.0 456.9L28.1 461.7L33.7 466.0L37.4 470.0L39.0 476.4L40.6 478.5L43.8 479.3L46.7 478.9L53.5 476.2L56.2 476.1L59.0 476.6L61.2 477.8L63.0 482.1L65.3 483.3L81.6 485.1L85.9 486.9L85.9 491.4L85.1 492.4L84.0 492.9L83.1 493.7L82.5 495.5L82.4 497.3L82.8 499.1L83.6 500.8L84.6 502.1L89.0 505.7L89.3 507.4L84.6 516.5L84.0 520.3L86.3 521.9L88.8 522.8L93.1 527.4L95.2 529.1L103.7 531.1L105.8 532.6L107.9 535.8L109.2 538.8L112.4 548.6L113.7 550.7L116.9 554.1L118.1 557.0L117.8 560.2L116.9 563.6L116.7 564.4" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M275.3 428.4L276.2 427.3L277.5 428.3L278.6 428.2L279.6 427.6L280.9 427.3L281.8 427.5L284.7 429.3L285.0 427.4L285.8 426.9L288.1 427.3L288.4 427.6L291.5 429.3L292.2 430.3L294.7 439.2L295.0 441.0L295.5 442.8L296.7 443.4L297.8 443.9L298.3 445.1L297.5 447.7L297.5 449.1L301.3 450.8L302.9 453.0L304.2 454.3L306.0 452.7L308.0 454.1L310.5 454.3L312.6 453.0L314.2 448.4L317.1 445.3L317.7 444.1L318.9 435.8L320.5 431.2L322.9 429.3L322.8 426.8L324.1 424.4L326.2 423.3L328.4 424.8L329.7 426.8L330.2 427.4L331.4 428.4L332.6 429.1L334.0 429.7L335.4 429.8L336.5 429.3L339.5 432.3L348.4 436.6L350.4 438.4L352.3 441.1L354.0 444.4L355.2 447.6L357.4 446.7L359.7 447.4L362.0 448.5L364.6 448.7L368.4 446.4L370.8 445.5L372.7 446.1L374.7 447.4L376.5 446.7L378.5 445.3L381.1 444.6L382.6 444.8L383.8 445.2L384.9 445.1L386.2 444.1L387.2 443.7L390.2 444.2L391.7 443.6L391.8 447.5L394.1 446.7L398.9 442.7L401.5 443.5L404.6 445.1L407.7 446.1L410.0 445.1L412.1 444.7L419.2 446.7L421.5 447.6L424.0 449.4L425.4 449.9L427.5 449.7L428.8 448.9L430.5 446.7L431.7 445.6L434.6 446.7L438.1 446.6L441.5 445.8L443.6 444.6L445.9 437.8L447.5 435.4L449.6 437.5L452.0 436.8L454.5 437.2L456.6 438.5L458.0 440.5L458.7 439.9L459.5 439.4L460.2 439.4L461.0 440.0L461.9 440.6L462.7 440.0L463.5 439.1L464.4 438.6L468.0 438.4L469.8 438.0L477.2 433.5L479.5 431.1L477.5 429.3L477.5 428.4L478.8 427.5L480.0 427.3L481.1 427.8L481.8 429.3L482.7 429.3L486.9 425.6L499.7 430.6L504.0 429.3" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M504.0 430.4L506.6 428.9L509.5 428.3L512.2 428.8L514.2 430.4L519.2 420.8L520.0 417.1L524.0 418.7L526.0 419.0L527.6 416.2L529.3 417.2L531.9 420.2L534.2 415.4L538.6 409.6L543.7 405.2L548.1 404.9L553.2 401.2L556.7 399.5L558.3 400.3L559.2 402.4L561.3 404.8L565.1 408.0L567.5 409.4L569.9 411.4L570.6 411.7L571.3 412.3L571.9 413.1L572.0 414.0L571.9 414.9L571.9 415.8L573.7 419.0L575.0 422.2L576.7 425.0L579.6 426.3L588.1 421.7L588.6 419.2L589.9 416.4L591.7 414.1L593.9 413.1L596.9 414.0L601.0 419.1L602.9 420.2L604.8 421.0L610.2 424.3L612.7 425.3L617.7 424.0L620.0 420.6" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M138.7 0.0L138.8 0.4L138.2 0.9L137.1 1.4L136.9 2.5L137.2 3.8L137.7 4.9L138.6 3.8L140.1 5.4L141.2 7.1L142.0 9.2L142.0 12.0L144.1 11.2L143.9 13.1L143.0 15.8L143.2 17.1L145.0 17.7L146.3 19.3L148.9 23.3L149.8 24.4L151.3 25.9L153.2 26.7L156.8 24.9L159.3 24.2L161.8 24.0L163.6 24.8L165.5 25.9L172.6 26.2L174.7 26.9L178.6 28.9L180.6 29.4L184.6 30.8L189.6 36.6L193.8 37.5L195.9 36.8L205.3 37.5L207.0 37.4L208.5 37.0L209.9 36.2L211.2 34.9L212.8 33.9L214.4 34.0L216.0 34.4L217.6 34.4L223.8 31.4L227.5 30.1L229.9 30.8L231.2 31.6L232.7 31.7L234.0 32.1L235.0 35.2L235.8 36.6L236.2 38.1L235.5 39.5L236.2 41.4L238.6 45.7L242.0 49.5" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M413.9 41.6L415.1 38.9L415.0 32.5L417.2 26.7L416.6 23.7L415.6 20.9L415.6 18.1L417.1 16.5L423.2 13.7L425.3 13.1L426.7 12.1L431.7 4.9L434.3 2.3L435.1 0.9L435.4 0.0" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 66.8L7.1 64.9L8.6 64.0L9.0 63.3L9.7 60.8L10.2 59.9L10.7 59.3L12.1 58.7L12.8 57.9L13.7 56.3L15.1 52.4L16.2 50.7L17.5 49.8L20.8 48.6L22.1 47.7L21.1 44.9L22.7 43.4L25.3 42.7L27.7 42.5L29.8 41.8L32.6 38.3L34.5 37.5L36.7 36.9L38.1 35.5L39.3 33.7L40.8 32.3L42.9 31.6L47.3 31.3L49.3 30.3L51.5 31.2L56.7 30.6L59.0 31.9L61.0 33.6L66.3 37.5L69.2 39.6L77.6 41.0L80.8 42.5L82.0 44.5L84.2 48.9L85.5 49.7L87.1 50.1L89.0 50.8L90.8 51.8L91.9 52.8L93.8 50.8L94.9 50.0L96.1 49.7L96.9 50.3L97.3 51.3L97.8 52.3L99.1 52.8L102.2 53.3L106.8 55.7L109.6 56.8L119.9 57.9L121.5 58.4L122.9 59.7L153.0 73.1L158.6 74.6L164.1 74.2L175.1 71.0L191.9 69.6L197.1 68.0L202.2 65.3L204.7 64.4L207.8 64.0L210.5 62.9L212.1 60.3L214.1 54.7L216.8 52.2L219.6 51.8L222.3 51.7L226.8 49.2L229.8 48.7L247.7 49.7L249.1 49.2L250.6 48.2L252.2 47.6L253.7 48.2L259.2 52.8L268.5 58.3L273.5 60.1L278.8 60.8L280.1 60.6L282.7 60.0L283.9 59.9L285.3 60.2L288.5 61.9L289.8 62.1L292.2 62.8L293.6 62.9L294.8 62.6L297.0 61.3L298.3 60.8L299.9 60.7L301.4 60.7L302.9 60.6L304.3 59.9L305.4 58.3L306.4 54.9L307.2 53.3L309.7 52.1L312.8 52.7L317.7 54.7L320.6 54.8L329.3 53.8L332.3 54.1L347.6 59.6L350.1 59.9L352.6 59.2L357.0 56.7L359.5 55.8L362.3 55.7L371.2 58.5L372.2 59.0L373.2 59.1L374.8 58.9L375.9 58.4L377.8 57.3L379.0 56.8L381.6 56.8L385.6 59.0L388.3 59.9L390.1 59.8L391.1 59.2L391.8 58.4L392.5 57.9L393.9 57.8L396.7 58.0L397.7 57.9L400.5 56.3L402.4 54.0L405.3 48.6L406.9 46.7L413.0 41.6" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0.0 355.5L1.4 356.8L3.3 360.6L4.3 365.7L4.7 370.0L5.9 375.4L7.2 380.4L6.3 384.3L3.1 386.8L1.1 389.6L0.4 393.1L0.0 394.8" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="pin" data-mappa="m3" data-k="0" tabindex="0"><circle class="anello" cx="312.5" cy="344.6" r="14"/><circle class="cuore" cx="312.5" cy="344.6" r="9"/><text x="332.5" y="351.6" text-anchor="start" style="font-size:21px">Zhumadian</text></g><g class="pin" data-mappa="m3" data-k="1" tabindex="0"><circle class="anello" cx="313.7" cy="371.3" r="14"/><circle class="cuore" cx="313.7" cy="371.3" r="9"/><text x="293.7" y="388.3" text-anchor="end" style="font-size:21px">Queshan</text></g><g class="pin" data-mappa="m3" data-k="2" tabindex="0"><circle class="anello" cx="306.3" cy="319.3" r="14"/><circle class="cuore" cx="306.3" cy="319.3" r="9"/><text x="286.3" y="320.3" text-anchor="end" style="font-size:21px">Suiping</text></g><g class="pin" data-mappa="m3" data-k="3" tabindex="0"><circle class="anello" cx="262.9" cy="81.7" r="14"/><circle class="cuore" cx="262.9" cy="81.7" r="9"/><text x="282.9" y="88.7" text-anchor="start" style="font-size:21px">Zhengzhou</text></g></svg>
+      <div><div class="luogo-scheda" id="m3"></div></div>
+    </div>
+    <div class="applet-fonte">Coste e fiumi: Natural Earth. Posizioni indicative delle città. Fonte dei dati: Wikipedia, 1975 Banqiao Dam failure.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m3">[{"anno": "agosto 1975", "tit": "Zhumadian", "txt": "La prefettura dove si trovavano Banqiao e Shimantan. Nello stesso temporale cedettero 62 dighe in tutto."}, {"anno": "1.100 mm", "tit": "Queshan", "txt": "In tre giorni caddero circa 1.100 millimetri di pioggia, più di quanto ne cada di solito in un anno intero."}, {"anno": "50 km/h", "tit": "Suiping", "txt": "Qui l'onda della diga era larga 10 chilometri, alta da 3 a 7 metri, e correva a quasi 50 chilometri all'ora."}, {"anno": "", "tit": "Zhengzhou", "txt": "Il capoluogo dello Henan. Il comitato provinciale del partito, nell'agosto 1975, contò 85.600 morti nella sola provincia."}]</script>
+  <div class="cifra">
+    <div class="cifra-num">62</div>
+    <div class="cifra-testo">Le dighe crollate nello Henan in quei giorni di agosto 1975, Banqiao compresa</div>
+  </div>
+  <div class="testo">
+    <p>Quanti morirono? Non lo sappiamo con certezza, e proprio per via del segreto. Per anni i giornali non poterono parlarne. Solo negli anni Novanta un libro ufficiale fornì una cifra, e i documenti furono resi pubblici nel 2005. Le stime sono molto diverse, anche perché alcune contano soltanto chi morì annegato, altre anche chi morì nelle settimane seguenti di fame ed epidemie.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Le stime dei morti</div>
+      <div class="applet-istruzione">Numero di morti secondo fonti diverse.</div>
+    </div>
+    <div class="barre" id="b4"></div>
+    <p class="barre-nota" id="b4n"></p>
+    <div class="applet-fonte">Fonte: Wikipedia, 1975 Banqiao Dam failure, con i rimandi alle singole stime.</div>
+  </div>
+<script type="application/json" class="spec-barre" data-id="b4">{"stati": [{"label": "", "rows": [["Cifra ufficiale (anni Novanta)", 26000, "#9aa3b2", "26.000"], ["Partito dello Henan (agosto 1975)", 85600, "#d07a2c", "85.600"], ["Human Rights Watch (1995)", 230000, "#b5452f", "230.000"], ["Discovery Channel (2005)", 240000, "#b5452f", "240.000"]], "nota": "La stima più alta comprende circa 140.000 morti per fame ed epidemie dopo l’alluvione."}], "max": 250000, "dec": 0, "suf": "", "pre": ""}</script>
+  <div class="testo">
+    <p>La pioggia fu eccezionale, ma non spiega tutto. La diga non riusciva a scaricare abbastanza acqua, le comunicazioni erano saltate e il primo allarme partì per telegrafo solo la sera prima del crollo. E il silenzio che seguì impedì per decenni di imparare la lezione in pubblico.</p>
   </div>
 
-  <div class="takeaway">
-    <p>Non fu solo un evento meteorologico estremo a distruggere Banqiao: fu la distanza tra un progetto pensato per un mondo prevedibile e un clima che, quella notte, decise di non esserlo — più il silenzio che per trent'anni ha impedito di trarne lezioni pubbliche.</p>
+  <div class="frase-finale">
+    <p>La prossima volta che senti parlare di una piena «da una volta ogni mille anni», ricorda Banqiao: è un calcolo di probabilità, non una promessa.</p>
   </div>
 
-  <footer class="footer">
-    <div class="footer-title">Fonti dei dati</div>
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
     <ul>
-      <li>Xu, Y.; Zhang, L.M.; Jia, J. (2008). "Lessons from catastrophic dam failures in August 1975 in Zhumadian, China". Hong Kong University of Science and Technology / American Society of Civil Engineers</li>
-      <li>Wikipedia, "1975 Banqiao Dam failure" (consultato luglio 2026) — sintesi con fonti primarie citate: People's Daily, Xinhua News Agency, CCTV, Human Rights Watch</li>
-      <li>Human Rights Watch (1995). "The Three Gorges Dam in China: Forced Resettlement, Suppression of Dissent and Labor Rights Concerns"</li>
-      <li>Association of State Dam Safety Officials (ASDSO), "Dam Failure Case Study: Banqiao Dam (China, 1975)", damsafety.org</li>
-      <li>Xinhua News Agency (2005). "After 30 years, secrets, lessons of China's worst dams burst accident surface", People's Daily Online</li>
-      <li>Burt, C. (2018). "The Deadliest Weather-Related Catastrophe You Probably Never Heard Of", Weather Underground</li>
+      <li>Wikipedia, <em>1975 Banqiao Dam failure</em> (pioggia di progetto e reale, 62 dighe crollate, portate, onda, area allagata, stime dei morti, segreto e declassificazione): <a href="https://en.wikipedia.org/wiki/1975_Banqiao_Dam_failure">en.wikipedia.org</a></li>
+      <li>Wikipedia, <em>Banqiao Dam</em>: <a href="https://en.wikipedia.org/wiki/Banqiao_Dam">en.wikipedia.org</a></li>
+      <li>Association of State Dam Safety Officials (ASDSO), <em>Dam Failure Case Study: Banqiao Dam (China, 1975)</em>: <a href="https://damsafety.org/reference/dam-failure-case-study-banqiao-dam-china-1975">damsafety.org</a></li>
     </ul>
-  </footer>
+  </div>
 
 </div>
 
 <script>
-// ─────────────────────────────────────────────
-// APPLET 1 — Timeline
-// ─────────────────────────────────────────────
-(function() {
-  const events = [
-    { date: '4 ago', label: 'Inizia la pioggia intensa', detail: 'Dopo settimane di siccità, il 4 agosto iniziano piogge torrenziali sulla regione di Zhumadian, nello Henan, portate dal tifone Nina che si scontra con un fronte freddo e rimane bloccato sull\'area per giorni.' },
-    { date: '5 ago', label: 'Le piccole dighe già al limite', detail: 'A Queshan si misurano 1.100 mm di pioggia in tre giorni. Molti dei piccoli bacini costruiti durante il Grande Balzo in Avanti raggiungono la capacità massima; la città di Banqiao inizia ad allagarsi la sera stessa.' },
-    { date: '6 ago', label: 'Le comunicazioni si interrompono', detail: 'Il centralino telefonico viene sommerso e l\'ufficio di controllo della diga perde i contatti con le stazioni pluviometriche a monte. I funzionari, convinti dell\'invincibilità della "diga di ferro", non danno l\'allarme.' },
-    { date: '7 ago, 21:30', label: 'Primo allarme via telegrafo', detail: 'L\'unità dell\'Esercito Popolare di Liberazione di stanza sulla diga invia il primo telegramma di allerta. Un ordine di apertura delle paratoie, richiesto in mattinata, non raggiunge in tempo gli operatori.' },
-    { date: '8 ago, 01:00', label: 'La diga di Banqiao collassa', detail: 'L\'acqua supera di 30 cm il muro paraonde e la diga cede. Nello stesso temporale collassano altre 61 dighe della regione. Un\'onda alta fino a 7 metri e larga 10 km travolge la pianura a quasi 50 km/h.' },
-    { date: '8-9 ago', label: 'Aerei bombardano altre dighe', detail: 'Per salvare bacini più grandi a valle, l\'esercito fa esplodere con attacchi aerei alcune dighe minori, deviando deliberatamente l\'acqua verso aree già evacuate. Oltre 100 km della ferrovia Pechino-Guangzhou restano interrotti per 48 giorni.' },
-    { date: '17 ago', label: 'Un milione di persone isolate', detail: 'Oltre un milione di persone, soprattutto nella contea di Shangcai, restano intrappolate dalle acque, senza cibo o in attesa di lanci aerei — metà dei quali finisce in acqua. Epidemie di dissenteria, tifo ed encefalite si diffondono tra i sopravvissuti.' },
-    { date: '2005', label: 'I documenti vengono declassificati', detail: 'Per trent\'anni il disastro resta un segreto di stato. Solo nel 2005 il governo cinese declassifica i documenti ufficiali, permettendo i primi studi scientifici indipendenti sull\'accaduto.' }
-  ];
-
-  const wrap = document.getElementById('tlWrap');
-  events.forEach((ev, i) => {
-    const item = document.createElement('div');
-    item.className = 'tl-item';
-    item.innerHTML = `
-      <div class="tl-date">${ev.date}</div>
-      <div class="tl-line"><div class="tl-dot"></div></div>
-      <div class="tl-body">
-        <div class="tl-label">${ev.label}</div>
-        <div class="tl-detail">${ev.detail}</div>
-      </div>
-    `;
-    item.addEventListener('click', () => item.classList.toggle('open'));
-    wrap.appendChild(item);
-  });
-  wrap.children[0].classList.add('open');
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 2 — Grafico stime vittime
-// ─────────────────────────────────────────────
-(function() {
-  const ctx = document.getElementById('deathChart');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Ago 1975\n(rapporto provinciale)', 'Anni \'80\n(delegati CPPCC)', '1995\n(Human Rights Watch)', 'Anni \'90\n(cifra ufficiale post-secretazione)', '2005\n(Discovery Channel)'],
-      datasets: [{
-        label: 'Stima dei morti',
-        data: [85600, 230000, 230000, 26000, 240000],
-        backgroundColor: ['#cb7d6d', '#cb7d6d', '#cb7d6d', '#b5452f', '#cb7d6d'],
-        borderRadius: 4,
-        maxBarThickness: 46
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false },
-        tooltip: { callbacks: { label: (c) => c.parsed.y.toLocaleString('it-IT') + ' morti stimati' } } },
-      scales: {
-        y: { beginAtZero: true, ticks: { callback: (v) => (v/1000) + 'k' }, grid: { color: '#f0ebe6' } },
-        x: { ticks: { font: { size: 10.5 } }, grid: { display: false } }
-      }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 3 — Confronto pioggia
-// ─────────────────────────────────────────────
-(function() {
-  const data = {
-    zhumadian: { design: 300, actual: 1060, designLabel: '300 mm', actualLabel: '1.060 mm' },
-    region: { design: 530, actual: 1100, designLabel: '530 mm (3 giorni)', actualLabel: '1.100 mm (3 giorni)' }
-  };
-
-  const designBar = document.getElementById('designBar');
-  const actualBar = document.getElementById('actualBar');
-  const designVal = document.getElementById('designVal');
-  const actualVal = document.getElementById('actualVal');
-  const multVal = document.getElementById('multVal');
-  const btns = document.querySelectorAll('.rain-btn');
-
-  function render(loc) {
-    const d = data[loc];
-    const maxVal = Math.max(d.design, d.actual);
-    designBar.style.width = (d.design / maxVal * 100) + '%';
-    actualBar.style.width = (d.actual / maxVal * 100) + '%';
-    designVal.textContent = d.designLabel;
-    actualVal.textContent = d.actualLabel;
-    multVal.textContent = (d.actual / d.design).toFixed(1).replace('.', ',') + '×';
-  }
-
-  btns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      btns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      render(btn.dataset.loc);
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
     });
+    show(0);
   });
-
-  render('zhumadian');
 })();
 </script>
 </body>
