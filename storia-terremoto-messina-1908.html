@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quanto è stato devastante il terremoto di Messina? — Pillola culturale</title>
+<title>Quanto è stato devastante il terremoto di Messina?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
     --accent: #b5452f;
     --accent-light: #f4e3e0;
-    --accent-mid: #cb7d6d;
+    --accent-mid: #d38f82;
     --muted: #575d66;
-    --border: #e8e4dc;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
@@ -26,330 +29,219 @@
     font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
-    padding: 0 20px 80px;
+    padding: 0 20px;
   }
 
   .container { max-width: var(--max); margin: 0 auto; }
 
-  .pill-header {
-    padding: 56px 0 32px;
-    border-bottom: 2px solid var(--accent);
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 40px;
   }
 
-  .pill-tag {
+  .tag {
+    display: inline-block;
     font-family: 'Outfit', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-
-  .pill-title {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: clamp(26px, 5vw, 36px);
-    line-height: 1.2;
-    color: var(--text);
-    margin-bottom: 24px;
-  }
-
-  .pill-answer {
-    background: var(--accent-light);
-    border-left: 4px solid var(--accent);
-    padding: 18px 22px;
-    border-radius: 0 8px 8px 0;
-  }
-
-  .pill-answer p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text);
-  }
-
-  .text-block { margin: 36px 0; }
-  .text-block p { margin-bottom: 16px; font-weight: 300; }
-
-  .applet {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    margin: 40px 0;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  }
-
-  .applet-title {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .applet-hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .applet-caption {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 16px;
-    font-style: italic;
-  }
-
-  /* ── TIMELINE ── */
-  .tl-wrap { display: flex; flex-direction: column; gap: 0; }
-
-  .tl-item {
-    display: grid;
-    grid-template-columns: 80px 20px 1fr;
-    gap: 0;
-    cursor: pointer;
-  }
-
-  .tl-date {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-    padding: 10px 8px 10px 0;
-  }
-
-  .tl-line { position: relative; display: flex; justify-content: center; }
-
-  .tl-line::before {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 2px;
-    background: var(--accent-mid);
-  }
-
-  .tl-item:last-child .tl-line::before { bottom: 50%; }
-  .tl-item:first-child .tl-line::before { top: 50%; }
-
-  .tl-dot {
-    position: relative;
-    z-index: 1;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--accent-mid);
-    margin-top: 14px;
-    transition: all 0.15s;
-  }
-
-  .tl-item.open .tl-dot, .tl-item:hover .tl-dot {
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-light);
-  }
-
-  .tl-body { padding: 10px 0 10px 14px; }
-
-  .tl-label { font-size: 14.5px; font-weight: 600; color: var(--text); }
-
-  .tl-detail {
-    display: none;
-    font-size: 13.5px;
-    color: #555;
-    line-height: 1.55;
-    margin-top: 6px;
-    padding-right: 4px;
-  }
-
-  .tl-item.open .tl-detail { display: block; }
-  .tl-item.open .tl-label { color: var(--accent); }
-
-  /* ── CHART ── */
-  .chart-box { position: relative; height: 300px; }
-
-  .scale-toggle {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-  }
-
-  /* ── PILLOLE BOTTONI (condivisi) ── */
-  .vg-btn {
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: white;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .vg-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-
-  /* ── CITTÀ: griglia di 100 quadratini ── */
-  .city-toggle { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-
-  .city-visual { background: #faf4f3; border-radius: 10px; padding: 22px 20px 18px; }
-
-  .grid100 {
-    display: grid;
-    grid-template-columns: repeat(20, 1fr);
-    gap: 3px;
-    margin-bottom: 18px;
-  }
-
-  .cell {
-    aspect-ratio: 1;
-    border-radius: 2px;
-    background: #d9cfcd;
-    transition: background 0.35s ease;
-  }
-
-  .cell.dead { background: var(--accent); }
-
-  .city-legend {
-    display: flex;
-    gap: 18px;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-
-  .city-legend span { display: flex; align-items: center; gap: 6px; }
-
-  .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
-
-  .city-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 21px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1.2;
-  }
-
-  .stat-lab { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
-
-  /* ── MAREMOTO ── */
-  .wave-wrap { background: #f4f7f8; border-radius: 10px; padding: 20px 20px 10px; }
-
-  .wave-row { margin-bottom: 16px; cursor: pointer; }
-
-  .wave-label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 5px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .wave-label span:last-child { color: #2c6b8f; font-weight: 700; }
-
-  .wave-track { height: 20px; background: #e3ebee; border-radius: 5px; overflow: hidden; }
-
-  .wave-fill {
-    height: 100%;
-    border-radius: 5px;
-    width: 0;
-    background: linear-gradient(90deg, #4a90a4, #2c6b8f);
-    transition: width 0.7s cubic-bezier(.25,.8,.3,1);
-  }
-
-  .wave-detail {
-    display: none;
-    font-size: 13px;
-    color: #555;
-    line-height: 1.5;
-    margin-top: 7px;
-    padding-left: 2px;
-  }
-
-  .wave-row.open .wave-detail { display: block; }
-
-  .man-ref {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    margin-top: 4px;
-    padding: 10px 0 6px;
-    font-size: 12px;
-    color: var(--muted);
-    border-top: 1px dashed #d3dee2;
-  }
-
-  .takeaway {
-    margin: 48px 0 32px;
-    padding: 24px 28px;
-    border-top: 2px solid var(--border);
-    border-bottom: 2px solid var(--border);
-  }
-
-  .takeaway p {
-    font-family: 'Bricolage Grotesque', serif;
-    font-style: italic;
-    font-size: 19px;
-    line-height: 1.5;
-    color: var(--text);
-  }
-
-  .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
-
-  .footer-title {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
   }
 
-  .footer ul { list-style: none; }
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
 
-  .footer li {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    padding-left: 14px;
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
     position: relative;
   }
 
-  .footer li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 11px;
-  }
-
-  .reading-time {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .reading-time::before {
-    content: '';
+  .risposta-box::before {
+    content: "La risposta";
     display: block;
-    width: 18px; height: 1px;
-    background: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
   }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
+
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -357,266 +249,145 @@
 <body>
 <div class="container">
 
-  <nav style="max-width:640px;margin:0 auto;padding:1.5rem 0 1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e4dc;margin-bottom:2rem;">
-    <a href="index.html" style="font-family:'Bricolage Grotesque',serif;font-size:1rem;font-weight:700;color:#0f6b66;text-decoration:none;"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <span style="font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:0.1em;">4 min</span>
-  </nav>
-
-  <header class="pill-header">
-    <div class="pill-tag"><img class="icona-tema" src="icone/storia-terremoto-messina-1908.svg" alt="">Storia</div>
-    <h1 class="pill-title">Quanto è stato devastante il terremoto di Messina?</h1>
-    <div class="reading-time">4 minuti di lettura</div>
-    <div class="pill-answer">
-      <p>È il terremoto più mortale della storia europea: in poco più di trenta secondi, all'alba del 28 dicembre 1908, morirono circa 80.000 persone tra Messina e Reggio Calabria. A Messina restò intatto appena il 2% degli edifici, e pochi minuti dopo un maremoto con onde fino a 13 metri finì il lavoro.</p>
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/storia-terremoto-messina-1908.svg" alt="">Storia</div>
+    <h1>Quanto è stato devastante il terremoto di Messina?</h1>
+    <div class="risposta-box">
+      <p>È il terremoto più mortale della storia europea: in poco più di trenta secondi, all'alba del 28 dicembre 1908, morirono circa 80.000 persone tra Messina e Reggio Calabria. A Messina restò intatto appena il 2% degli edifici, e pochi minuti dopo un maremoto con onde fino a 13 metri colpì le due sponde dello Stretto.</p>
     </div>
+    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
-  <div class="text-block">
-    <p>La scossa arrivò alle 5:20:27 del mattino, con epicentro nello Stretto. Magnitudo 7,1, secondo le stime convergenti dell'INGV tra registrazioni strumentali e dati macrosismici. Durò 30-40 secondi e i testimoni la descrissero divisa in due o tre fasi, l'ultima molto più violenta delle precedenti.</p>
-    <p>Il momento contò quanto la forza: le città dormivano, e chi si svegliò lo fece già sotto le macerie.</p>
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="All'alba sullo Stretto di Messina: case crollate sulla riva siciliana, il mare agitato e la costa calabrese sullo sfondo">
+<rect width="680" height="320" fill="#f1cfb4"/><circle cx="560" cy="120" r="34" fill="#f2b33d"/>
+<path d="M0 150 l80 -30 l90 18 l120 -40 l110 30 l120 -22 l160 34 v20 h-680z" fill="#b98a9c"/><path d="M290 108 l110 30 l120 -22 l160 34 v20 h-390z" fill="#a37586"/>
+<rect x="0" y="160" width="680" height="60" fill="#5b8fb0"/>
+<path d="M0 190 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#7fb0cc" stroke-width="5" fill="none"/>
+<rect x="0" y="210" width="680" height="110" fill="#d9c3a0"/>
+<path d="M40 250 v-15 l12 -11 l14 7 l16 -9 v24z" fill="#d9b48a"/><path d="M66 250 l16 -9 v9z" fill="#b89a74"/><rect x="92" y="189" width="44" height="61" fill="#f0d8b4"/><rect x="114" y="189" width="22" height="61" fill="#c9a77e"/><rect x="100" y="199" width="8" height="12" fill="#6d4a2a"/><rect x="100" y="221" width="8" height="12" fill="#6d4a2a"/><path d="M144 250 v-26 l12 -19 l14 13 l16 -15 v41z" fill="#e8c9a0"/><path d="M170 250 l16 -15 v15z" fill="#b89a74"/><path d="M196 250 v-14 l12 -11 l14 7 l16 -8 v22z" fill="#e8c9a0"/><path d="M222 250 l16 -8 v8z" fill="#b89a74"/><rect x="248" y="155" width="44" height="95" fill="#f0d8b4"/><rect x="270" y="155" width="22" height="95" fill="#c9a77e"/><rect x="256" y="165" width="8" height="12" fill="#6d4a2a"/><rect x="256" y="187" width="8" height="12" fill="#6d4a2a"/><rect x="256" y="209" width="8" height="12" fill="#6d4a2a"/><rect x="300" y="145" width="44" height="105" fill="#f0d8b4"/><rect x="322" y="145" width="22" height="105" fill="#c9a77e"/><rect x="308" y="155" width="8" height="12" fill="#6d4a2a"/><rect x="308" y="177" width="8" height="12" fill="#6d4a2a"/><rect x="308" y="199" width="8" height="12" fill="#6d4a2a"/><rect x="308" y="221" width="8" height="12" fill="#6d4a2a"/><path d="M352 250 v-32 l12 -24 l14 16 l16 -19 v51z" fill="#e8c9a0"/><path d="M378 250 l16 -19 v19z" fill="#b89a74"/><path d="M404 250 v-14 l12 -10 l14 7 l16 -8 v22z" fill="#d9b48a"/><path d="M430 250 l16 -8 v8z" fill="#b89a74"/><path d="M456 250 v-29 l12 -22 l14 14 l16 -17 v46z" fill="#f0d8b4"/><path d="M482 250 l16 -17 v17z" fill="#b89a74"/><path d="M508 250 v-20 l12 -15 l14 10 l16 -12 v32z" fill="#e8c9a0"/><path d="M534 250 l16 -12 v12z" fill="#b89a74"/><path d="M560 250 v-23 l12 -17 l14 11 l16 -13 v36z" fill="#d9b48a"/><path d="M586 250 l16 -13 v13z" fill="#b89a74"/><path d="M612 250 v-20 l12 -15 l14 10 l16 -12 v32z" fill="#f0d8b4"/><path d="M638 250 l16 -12 v12z" fill="#b89a74"/>
+<rect x="0" y="250" width="680" height="70" fill="#c4a882"/>
+<rect x="80" y="262" width="40" height="10" fill="#a88b66" transform="rotate(-8 80 262)"/><rect x="210" y="270" width="30" height="10" fill="#a88b66" transform="rotate(10 210 270)"/><rect x="330" y="258" width="50" height="10" fill="#a88b66" transform="rotate(-4 330 258)"/><rect x="470" y="266" width="36" height="10" fill="#a88b66" transform="rotate(12 470 266)"/><rect x="590" y="260" width="44" height="10" fill="#a88b66" transform="rotate(-10 590 260)"/></svg>
+  </figure>
+  <div class="testo">
+    <p>Chi attraversa lo Stretto in traghetto vede due città affacciate l'una sull'altra, Messina e Reggio Calabria. Messina, in particolare, è stata ricostruita quasi da zero dopo il 28 dicembre 1908. Quanto fu grave, quel terremoto?</p>
+    <p>La scossa arrivò alle 5:20 del mattino, con l'epicentro nello Stretto. Magnitudo 7,1, secondo l'INGV. Durò tra 30 e 40 secondi. Era l'alba e quasi tutti erano a letto: molti si svegliarono già sotto le macerie. A Messina restò in piedi intatto appena il 2% degli edifici.</p>
   </div>
-
-  <!-- APPLET 1: Timeline -->
+  <div class="cifra">
+    <div class="cifra-num">2%</div>
+    <div class="cifra-testo">Gli edifici di Messina rimasti intatti dopo la scossa del 28 dicembre 1908</div>
+  </div>
+  <div class="testo">
+    <p>Fu il terremoto più mortale della storia europea: circa 80.000 morti tra le due sponde. Per capire la scala, conviene metterlo accanto agli altri grandi terremoti che ricordiamo.</p>
+  </div>
   <div class="applet">
-    <div class="applet-title">Dalle 5:20 del 28 dicembre alle norme del 1909</div>
-    <div class="applet-hint">Clicca su un momento per leggere cosa accadde.</div>
-
-    <div class="tl-wrap" id="tlWrap"></div>
-
-    <div class="applet-caption">Fonte: INGVterremoti, "La catastrofe sismica del 28 dicembre 1908"; INGV Centro Allerta Tsunami, "Il maremoto del 28 dicembre 1908 in Calabria e Sicilia"; Dipartimento della Protezione Civile, "The earthquake and tsunami in Messina and Reggio Calabria"; R.D. 18 aprile 1909 n. 193.</div>
+    <div class="applet-header">
+      <div class="applet-titolo">I grandi terremoti a confronto</div>
+      <div class="applet-istruzione">Numero di vittime.</div>
+    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonti: INGV (Messina, Marsica); stime storiche per Lisbona, qui con il valore centrale; Archivio Storico Istituto Luce (Irpinia); bilancio ufficiale (L'Aquila).</div>
   </div>
-
-  <div class="text-block">
-    <p>La distruzione più grave — grado X e XI della scala Mercalli — coprì circa 600 km²: 76 località in provincia di Reggio Calabria e 14 in provincia di Messina, con il 70-100% delle costruzioni abbattute. Per capire la scala del disastro conviene metterlo accanto agli altri terremoti che l'Italia e l'Europa ricordano.</p>
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Messina e Reggio, 1908", 80000, "#b5452f", "~80.000"], ["Lisbona, 1755", 75000, "#d07a2c", "60-90.000"], ["Marsica, 1915", 30519, "#9aa3b2", "30.519"], ["Irpinia, 1980", 2914, "#9aa3b2", "2.914"], ["L'Aquila, 2009", 309, "#9aa3b2", "309"]], "nota": "Messina supera anche il terremoto di Lisbona, quello che sconvolse l’Europa del Settecento."}], "max": 85000, "dec": 0, "suf": "", "pre": ""}</script>
+  <div class="testo">
+    <p>Ma il numero da solo non dice tutto. Messina non fu danneggiata: fu cancellata. Morì circa una persona su due. Poi, tra 5 e 10 minuti dopo la scossa, arrivò il mare. Il maremoto colpì entrambe le sponde, con onde di altezza molto diversa da un punto all'altro della costa. Probabilmente al terremoto si aggiunse una frana sottomarina.</p>
   </div>
-
-  <!-- APPLET 2: Grafico confronto -->
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Lo Stretto quella mattina</div>
+      <div class="applet-istruzione">Tocca un punto della costa.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 525" role="img" aria-label="Lo Stretto quella mattina"><rect width="620" height="526" fill="#cfe0ec"/><path d="M389.9 61.0L414.5 65.4L412.2 72.8L408.1 76.7L402.6 77.9L395.6 77.3L367.7 95.9L358.0 107.6L353.4 118.7L351.3 131.4L362.3 131.1L328.6 186.5L310.2 231.9L236.0 327.1L174.1 424.8L160.8 452.3L149.0 470.7L131.7 485.0L112.3 514.9L108.6 524.9L0.0 524.9L0.0 174.1L9.1 187.5L12.9 191.3L26.1 194.0L38.1 189.4L50.0 182.8L87.8 169.4L105.6 145.8L131.4 95.2L128.2 86.6L131.4 77.3L128.9 74.5L133.1 74.5L135.3 83.7L131.4 104.7L134.6 116.1L143.0 122.3L154.4 124.7L166.6 125.1L186.7 121.7L240.9 102.7L256.2 92.2L264.4 84.7L291.3 71.9L318.9 45.8L329.7 41.4L350.8 43.6ZM490.1 371.6L471.8 366.6L453.5 357.8L437.0 346.8L424.2 335.2L410.2 316.4L403.1 298.2L405.3 281.9L419.2 269.0L401.4 241.3L395.4 225.6L397.8 212.3L407.6 196.0L411.8 181.0L410.9 164.4L405.0 143.5L401.5 113.5L413.7 95.3L436.9 84.8L507.3 63.0L513.7 56.4L515.8 51.9L525.5 43.2L527.8 38.4L537.0 0.0L620.0 0.0L620.0 366.4L614.6 364.7Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m2" data-k="0" tabindex="0"><circle class="anello" cx="344.4" cy="140.0" r="14"/><circle class="cuore" cx="344.4" cy="140.0" r="9"/><text x="324.4" y="147.0" text-anchor="end" style="font-size:21px">Messina</text></g><g class="pin" data-mappa="m2" data-k="1" tabindex="0"><circle class="anello" cx="413.3" cy="210.0" r="14"/><circle class="cuore" cx="413.3" cy="210.0" r="9"/><text x="433.3" y="217.0" text-anchor="start" style="font-size:21px">Reggio Calabria</text></g><g class="pin" data-mappa="m2" data-k="2" tabindex="0"><circle class="anello" cx="413.3" cy="306.2" r="14"/><circle class="cuore" cx="413.3" cy="306.2" r="9"/><text x="433.3" y="313.2" text-anchor="start" style="font-size:21px">Pellaro</text></g><g class="pin" data-mappa="m2" data-k="3" tabindex="0"><circle class="anello" cx="206.7" cy="367.4" r="14"/><circle class="cuore" cx="206.7" cy="367.4" r="9"/><text x="186.7" y="374.4" text-anchor="end" style="font-size:21px">Capo Sant'Alessio</text></g><g class="pin" data-mappa="m2" data-k="4" tabindex="0"><circle class="anello" cx="151.6" cy="454.9" r="14"/><circle class="cuore" cx="151.6" cy="454.9" r="9"/><text x="171.6" y="461.9" text-anchor="start" style="font-size:21px">Giardini Naxos</text></g></svg>
+      <div><div class="luogo-scheda" id="m2"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth, scala 1:10 milioni. Dati: INGV; INGV Centro Allerta Tsunami (rilievi di Mario Baratta, 1910); Dipartimento della Protezione Civile.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m2">[{"anno": "", "tit": "Messina", "txt": "Restò intatto appena il 2% degli edifici. Morì circa una persona su due: forse 70.000 su circa 140.000 abitanti."}, {"anno": "", "tit": "Reggio Calabria", "txt": "Circa 15.000 vittime su circa 45.000 abitanti. Nel porto il mare salì di circa 4,5 metri."}, {"anno": "13 m", "tit": "Pellaro: l’onda più alta", "txt": "A sud di Reggio l'acqua risalì la costa fino a 13 metri, secondo i rilievi di Mario Baratta."}, {"anno": "11,7 m", "tit": "Capo Sant'Alessio", "txt": "Sulla costa siciliana l'onda arrivò a 11,70 metri."}, {"anno": "8-9 m", "tit": "Giardini Naxos", "txt": "Più a sud, l'acqua salì di circa 8-9 metri."}]</script>
   <div class="applet">
-    <div class="applet-title">Messina 1908 accanto agli altri grandi terremoti</div>
-    <div class="applet-hint">Passa alla scala logaritmica per vedere anche i sismi più recenti, altrimenti schiacciati.</div>
-
-    <div class="scale-toggle" id="scaleToggle">
-      <button class="vg-btn active" data-scale="linear">Scala reale</button>
-      <button class="vg-btn" data-scale="logarithmic">Scala logaritmica</button>
+    <div class="applet-header">
+      <div class="applet-titolo">Quanto salì l'acqua</div>
+      <div class="applet-istruzione">Altezza massima raggiunta dal maremoto sulla costa, in metri.</div>
     </div>
-
-    <div class="chart-box"><canvas id="quakeChart"></canvas></div>
-
-    <div class="applet-caption">Fonti: INGV / INGVterremoti per Messina 1908 (~80.000) e Marsica-Avezzano 1915 (30.519 secondo il Servizio Sismico Nazionale); stime storiche per Lisbona 1755 (60.000-90.000 vittime, qui indicato il valore centrale di 75.000); Archivio Storico Istituto Luce per Irpinia 1980 (2.914); bilancio definitivo per L'Aquila 2009 (309).</div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Fonti: INGV Centro Allerta Tsunami, Tsu-Memo; INGVterremoti, 2020; Encyclopædia Britannica (porti, convertiti da piedi).</div>
+  </div>
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "", "rows": [["Pellaro", 13, "#2f5f9e"], ["Capo Sant'Alessio", 11.7, "#2f5f9e"], ["Giardini Naxos", 8.5, "#2f5f9e", "8-9"], ["Porto di Reggio", 4.6, "#5b8fb0", "~4,5"], ["Porto di Messina", 2.4, "#5b8fb0", "~2,5"]], "nota": "A Pellaro l’acqua arrivò all’altezza di un palazzo di quattro piani."}], "max": 14, "dec": 1, "suf": " m", "pre": ""}</script>
+  <div class="testo">
+    <p>Per ore nessuno seppe quanto fosse grave. Telegrafo, porto e acquedotto erano distrutti, e le prime notizie arrivarono a Roma con navi e treni superstiti. Tra i primi ad arrivare ci furono i marinai di alcune navi da guerra russe che si trovavano nel Mediterraneo. Estrassero dalle macerie circa 2.500 persone.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">2.500</div>
+    <div class="cifra-testo">Le persone estratte vive dalle macerie dai marinai russi arrivati tra i primi soccorsi</div>
+  </div>
+  <div class="testo">
+    <p>Messina insegnò all'Italia una lezione: i terremoti non si possono prevedere, le case sì. Il 18 aprile 1909, meno di quattro mesi dopo, un decreto fissò le prime norme antisismiche obbligatorie del paese. Vietava di costruire su terreni franosi, limitava l'altezza degli edifici e il numero dei piani, imponeva strade larghe.</p>
   </div>
 
-  <div class="text-block">
-    <p>I numeri assoluti però nascondono la cosa più impressionante: non fu una città danneggiata, fu una città cancellata. A Messina morì quasi una persona su due.</p>
+  <div class="frase-finale">
+    <p>La prossima volta che attraversi lo Stretto, ricorda che le prime regole antisismiche italiane sono nate proprio lì, dalle macerie del 1908.</p>
   </div>
 
-  <!-- APPLET 3: Griglia 100 abitanti -->
-  <div class="applet">
-    <div class="applet-title">Su 100 abitanti, quanti non sopravvissero</div>
-    <div class="applet-hint">Seleziona una città per confrontare. Ogni quadratino vale una persona su cento.</div>
-
-    <div class="city-toggle" id="cityToggle">
-      <button class="vg-btn active" data-city="messina">Messina</button>
-      <button class="vg-btn" data-city="reggio">Reggio Calabria</button>
-    </div>
-
-    <div class="city-visual">
-      <div class="grid100" id="grid100"></div>
-      <div class="city-legend">
-        <span><i class="swatch" style="background:#b5452f"></i> vittime</span>
-        <span><i class="swatch" style="background:#d9cfcd"></i> sopravvissuti</span>
-      </div>
-      <div class="city-stats">
-        <div><div class="stat-num" id="statPop">~140.000</div><div class="stat-lab">abitanti prima del sisma</div></div>
-        <div><div class="stat-num" id="statDead">~70.000</div><div class="stat-lab">vittime stimate in città</div></div>
-        <div><div class="stat-num" id="statPct">50%</div><div class="stat-lab">quota della popolazione</div></div>
-      </div>
-    </div>
-
-    <div class="applet-caption">Fonte: INGVterremoti e Dipartimento della Protezione Civile. Messina: popolazione stimata tra 120.000 e 140.000 abitanti, vittime in città tra 60.000 e 80.000 (qui usato il valore centrale ~70.000, pari a circa metà della popolazione). Reggio Calabria: circa 15.000 vittime su ~45.000 abitanti. Le stime storiche variano sensibilmente tra le fonti.</div>
-  </div>
-
-  <div class="text-block">
-    <p>Poi arrivò il mare. Tra i 5 e i 10 minuti dopo la scossa le onde colpirono entrambe le sponde dello Stretto: non un'unica muraglia d'acqua, ma altezze molto diverse da un punto all'altro della costa — segno che al terremoto si sommò, quasi certamente, una frana sottomarina.</p>
-  </div>
-
-  <!-- APPLET 4: Maremoto -->
-  <div class="applet">
-    <div class="applet-title">Il maremoto: quanto salì l'acqua, dove</div>
-    <div class="applet-hint">Clicca su una località per il dettaglio. Le barre sono in scala tra loro.</div>
-
-    <div class="wave-wrap" id="waveWrap"></div>
-
-    <div class="man-ref">
-      <span style="display:inline-block;width:6px;height:34px;background:#b5452f;border-radius:2px;"></span>
-      Riferimento: una persona alta 1,75 m — circa un settimo dell'onda di Pellaro.
-    </div>
-
-    <div class="applet-caption">Fonti: INGV Centro Allerta Tsunami (CAT), "Tsu-Memo: il maremoto di Reggio Calabria e Messina" — run-up massimo di 13 m a Pellaro e 11,70 m a Capo Sant'Alessio, rilievi di Mario Baratta (1910); INGVterremoti (2020) per Giardini Naxos (~8-9 m); Encyclopædia Britannica, "Messina earthquake and tsunami of 1908" per i valori nei porti di Reggio (~15 piedi) e Messina (~8 piedi) e per l'arrivo dell'onda a Malta 115 minuti dopo la scossa.</div>
-  </div>
-
-  <div class="takeaway">
-    <p>Messina non fu solo la catastrofe naturale più letale d'Europa: fu il momento in cui l'Italia scoprì che i terremoti non si possono prevedere, ma le case sì — e quattro mesi dopo scrisse la sua prima legge antisismica.</p>
-  </div>
-
-  <footer class="footer">
-    <div class="footer-title">Fonti dei dati</div>
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
     <ul>
-      <li>INGVterremoti (Istituto Nazionale di Geofisica e Vulcanologia), "I terremoti del '900: la 'catastrofe sismica' del 28 dicembre 1908" — magnitudo 7,1, ora 5:20:27, durata, area di massima distruzione (~600 km², 76 + 14 località)</li>
-      <li>INGV Centro Allerta Tsunami, "Tsu-Memo: 28 dicembre 1908, il maremoto di Reggio Calabria e Messina nelle tavole di Mario Baratta", cat.ingv.it</li>
-      <li>INGVterremoti (28 dicembre 2020), "Il maremoto del 28 dicembre 1908 in Calabria e Sicilia"</li>
-      <li>Dipartimento della Protezione Civile, "The earthquake and tsunami in Messina and Reggio Calabria", protezionecivile.gov.it</li>
-      <li>Encyclopædia Britannica, "Messina earthquake and tsunami of 1908" — altezze d'onda nei porti e tempo di arrivo a Malta</li>
-      <li>Regio Decreto 18 aprile 1909 n. 193 e Regio Decreto 15 luglio 1909 n. 542 — prime norme tecniche antisismiche obbligatorie e prima classificazione sismica del territorio italiano</li>
-      <li>INGVterremoti, "I terremoti del '900: il terremoto del 13 gennaio 1915 nella Piana del Fucino" — 30.519 vittime</li>
-      <li>Archivio Storico Istituto Luce, "L'Irpinia, l'Italia e i terremoti" — 2.914 vittime, 8.848 feriti, ~280.000 sfollati</li>
-      <li>Wikipedia, "Terremoto di Messina del 1908" e "1908 Messina earthquake" (consultati luglio 2026) — sintesi con fonti primarie citate, usata per il soccorso della Marina imperiale russa e per le stime di popolazione</li>
+      <li>INGVterremoti (Istituto Nazionale di Geofisica e Vulcanologia), <em>I terremoti del '900: la «catastrofe sismica» del 28 dicembre 1908</em>: magnitudo 7,1, ora 5:20:27, durata, area di massima distruzione: <a href="https://ingvterremoti.com/">ingvterremoti.com</a></li>
+      <li>INGV Centro Allerta Tsunami, <em>Tsu-Memo: 28 dicembre 1908, il maremoto di Reggio Calabria e Messina nelle tavole di Mario Baratta</em>: <a href="https://cat.ingv.it/">cat.ingv.it</a></li>
+      <li>INGVterremoti, <em>Il maremoto del 28 dicembre 1908 in Calabria e Sicilia</em>, 28 dicembre 2020: <a href="https://ingvterremoti.com/">ingvterremoti.com</a></li>
+      <li>Dipartimento della Protezione Civile, <em>The earthquake and tsunami in Messina and Reggio Calabria</em>: <a href="https://www.protezionecivile.gov.it/">protezionecivile.gov.it</a></li>
+      <li>Encyclopædia Britannica, <em>Messina earthquake and tsunami of 1908</em>: altezze d'onda nei porti e tempo di arrivo a Malta: <a href="https://www.britannica.com/event/Messina-earthquake-and-tsunami-of-1908">britannica.com</a></li>
+      <li>Regio Decreto 18 aprile 1909 n. 193 e Regio Decreto 15 luglio 1909 n. 542: prime norme tecniche antisismiche obbligatorie e prima classificazione sismica del territorio italiano</li>
+      <li>INGVterremoti, <em>I terremoti del '900: il terremoto del 13 gennaio 1915 nella Piana del Fucino</em>: 30.519 vittime: <a href="https://ingvterremoti.com/">ingvterremoti.com</a></li>
+      <li>Archivio Storico Istituto Luce, <em>L'Irpinia, l'Italia e i terremoti</em>: 2.914 vittime: <a href="https://www.archivioluce.com/">archivioluce.com</a></li>
+      <li>Wikipedia, <em>Terremoto di Messina del 1908</em> (consultata luglio 2026), per il soccorso della Marina imperiale russa e le stime di popolazione: <a href="https://it.wikipedia.org/wiki/Terremoto_di_Messina_del_1908">it.wikipedia.org</a></li>
     </ul>
-  </footer>
+  </div>
 
 </div>
 
 <script>
-// ─────────────────────────────────────────────
-// APPLET 1 — Timeline
-// ─────────────────────────────────────────────
-(function() {
-  const events = [
-    { date: '5:20:27', label: 'La scossa: magnitudo 7,1', detail: 'L’epicentro è nello Stretto di Messina. La scossa dura 30-40 secondi e i testimoni la descrivono divisa in due o tre fasi, con l’ultima molto più violenta. È l’alba del 28 dicembre 1908: quasi tutti sono in casa e a letto.' },
-    { date: '5:25-5:30', label: 'Il mare si ritira, poi torna', detail: 'Tra i 5 e i 10 minuti dopo la scossa le prime onde di maremoto colpiscono le coste dello Stretto e la Sicilia orientale. Il run-up massimo, misurato in seguito da Mario Baratta, raggiunge i 13 metri a Pellaro, a sud di Reggio Calabria.' },
-    { date: '7:15 circa', label: 'L’onda arriva a Malta', detail: 'Il maremoto viene registrato a Malta circa 115 minuti dopo la scossa principale: la perturbazione ha attraversato tutto il canale di Sicilia.' },
-    { date: '28 dic, mattina', label: 'Messina è isolata dal mondo', detail: 'Telegrafo, acquedotto e porto sono fuori uso. Le prime notizie certe della distruzione raggiungono Roma solo attraverso navi e treni superstiti: per ore nessuno sa quanto sia grave.' },
-    { date: '29-30 dic', label: 'Arrivano i primi soccorsi via mare', detail: 'Tra i primi a intervenire ci sono le navi della Marina imperiale russa in esercitazione nel Mediterraneo — le corazzate Cesarevič e Slava e gli incrociatori Bogatyr e Ammiraglio Makarov. I marinai russi estraggono dalle macerie circa 2.500 persone e trasportano feriti verso Napoli, Palermo e Siracusa.' },
-    { date: 'Gennaio 1909', label: 'Il bilancio prende forma', detail: 'Le stime convergono su circa 80.000 vittime complessive, di cui la grande maggioranza a Messina. Alcune fonti storiche dell’epoca arrivano a parlare di 100.000-200.000 morti: le cifre più alte includono dispersi, sfollati morti nelle settimane successive e conteggi mai verificati.' },
-    { date: '18 apr 1909', label: 'La prima legge antisismica italiana', detail: 'Il Regio Decreto n. 193 impone norme tecniche obbligatorie per riparare e ricostruire nelle zone colpite: vieta di costruire su terreni franosi o paludosi, limita altezze e numero di piani, fissa larghezze minime delle strade e introduce il calcolo di forze orizzontali proporzionali alle masse. È anche la prima classificazione sismica del territorio italiano.' }
-  ];
-
-  const wrap = document.getElementById('tlWrap');
-  events.forEach((ev) => {
-    const item = document.createElement('div');
-    item.className = 'tl-item';
-    item.innerHTML = '<div class="tl-date">' + ev.date + '</div>' +
-      '<div class="tl-line"><div class="tl-dot"></div></div>' +
-      '<div class="tl-body"><div class="tl-label">' + ev.label + '</div>' +
-      '<div class="tl-detail">' + ev.detail + '</div></div>';
-    item.addEventListener('click', () => item.classList.toggle('open'));
-    wrap.appendChild(item);
-  });
-  wrap.children[0].classList.add('open');
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 2 — Grafico confronto terremoti
-// ─────────────────────────────────────────────
-(function() {
-  const labels = ['Messina e Reggio\n1908', 'Lisbona\n1755', 'Marsica-Avezzano\n1915', 'Irpinia\n1980', "L'Aquila\n2009"];
-  const values = [80000, 75000, 30519, 2914, 309];
-  const colors = ['#b5452f', '#cb7d6d', '#cb7d6d', '#cb7d6d', '#cb7d6d'];
-
-  const chart = new Chart(document.getElementById('quakeChart'), {
-    type: 'bar',
-    data: { labels: labels, datasets: [{
-      label: 'Vittime stimate',
-      data: values,
-      backgroundColor: colors,
-      borderRadius: 4,
-      maxBarThickness: 46
-    }]},
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: (c) => c.parsed.y.toLocaleString('it-IT') + ' vittime stimate' } }
-      },
-      scales: {
-        y: { type: 'linear', beginAtZero: true,
-             ticks: { callback: (v) => v >= 1000 ? (v/1000) + 'k' : v },
-             grid: { color: '#f0ebe6' } },
-        x: { ticks: { font: { size: 10 } }, grid: { display: false } }
-      }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-
-  document.querySelectorAll('#scaleToggle .vg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#scaleToggle .vg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const s = btn.dataset.scale;
-      chart.options.scales.y.type = s;
-      chart.options.scales.y.beginAtZero = (s === 'linear');
-      if (s === 'logarithmic') { chart.options.scales.y.min = 100; } else { delete chart.options.scales.y.min; }
-      chart.update();
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
     });
+    show(0);
   });
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 3 — Griglia 100 abitanti
-// ─────────────────────────────────────────────
-(function() {
-  const data = {
-    messina: { pop: '~140.000', dead: '~70.000', pct: 50 },
-    reggio:  { pop: '~45.000',  dead: '~15.000', pct: 33 }
-  };
-
-  const grid = document.getElementById('grid100');
-  const cells = [];
-  for (let i = 0; i < 100; i++) {
-    const c = document.createElement('div');
-    c.className = 'cell';
-    grid.appendChild(c);
-    cells.push(c);
-  }
-
-  function render(city) {
-    const d = data[city];
-    cells.forEach((c, i) => c.classList.toggle('dead', i < d.pct));
-    document.getElementById('statPop').textContent = d.pop;
-    document.getElementById('statDead').textContent = d.dead;
-    document.getElementById('statPct').textContent = d.pct + '%';
-  }
-
-  document.querySelectorAll('#cityToggle .vg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#cityToggle .vg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      render(btn.dataset.city);
-    });
-  });
-
-  render('messina');
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 4 — Maremoto: run-up per località
-// ─────────────────────────────────────────────
-(function() {
-  const spots = [
-    { name: 'Pellaro (Reggio Calabria)', m: 13, detail: 'Il valore di run-up più alto misurato dopo il maremoto: 13 metri, come un palazzo di quattro piani. La frazione a sud di Reggio fu investita in pieno.' },
-    { name: 'Capo Sant’Alessio (Messina)', m: 11.7, detail: 'Sulla costa ionica messinese l’acqua salì di 11,70 metri. Altezze così diverse a pochi chilometri di distanza sono uno degli indizi che fanno pensare a una frana sottomarina come co-causa dell’onda.' },
-    { name: 'Giardini Naxos (Messina)', m: 9, detail: 'Circa 8-9 metri. Secondo le testimonianze raccolte dal geografo Mario Baratta nel 1910, il tratto tra Giardini Naxos e Taormina fu colpito in meno di cinque minuti dalla scossa.' },
-    { name: 'Porto di Reggio Calabria', m: 4.6, detail: 'Circa 15 piedi (4,6 m) secondo le fonti anglosassoni dell’epoca. L’onda penetrò per circa 200 metri nell’entroterra.' },
-    { name: 'Porto di Messina', m: 2.4, detail: 'Circa 8 piedi (2,4 m): la sponda siciliana dello Stretto fu colpita meno duramente dall’acqua — ma la città era già stata rasa al suolo dalla scossa.' }
-  ];
-
-  const wrap = document.getElementById('waveWrap');
-  const max = 13;
-
-  spots.forEach((s, i) => {
-    const row = document.createElement('div');
-    row.className = 'wave-row';
-    row.innerHTML = '<div class="wave-label"><span>' + s.name + '</span><span>' +
-      String(s.m).replace('.', ',') + ' m</span></div>' +
-      '<div class="wave-track"><div class="wave-fill"></div></div>' +
-      '<div class="wave-detail">' + s.detail + '</div>';
-    row.addEventListener('click', () => row.classList.toggle('open'));
-    wrap.appendChild(row);
-    setTimeout(() => {
-      row.querySelector('.wave-fill').style.width = (s.m / max * 100) + '%';
-    }, 120 + i * 110);
-  });
-
-  wrap.children[0].classList.add('open');
 })();
 </script>
 </body>
