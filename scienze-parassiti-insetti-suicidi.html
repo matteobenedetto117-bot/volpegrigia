@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Esistono parassiti che spingono gli insetti a suicidarsi?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #1f8a7a;
     --accent-light: #ddedeb;
-    --accent-mid: #62ada2;
+    --accent-mid: #79b9af;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -83,11 +83,7 @@
     margin-bottom: 6px;
   }
 
-  .risposta-box p {
-    font-size: 17px;
-    line-height: 1.55;
-    font-weight: 400;
-  }
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
 
   .meta {
     font-size: 13px;
@@ -116,56 +112,65 @@
   .applet-fonte a { color: var(--accent); text-decoration: none; }
   .applet-fonte a:hover { text-decoration: underline; }
 
-  /* SIMULAZIONE STAGNO */
-  .stagno-wrap { position: relative; background: #eef7f3; border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
-  .stagno-svg { display: block; width: 100%; height: auto; }
-  .stagno-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .stagno-btn {
-    flex: 1;
-    min-width: 140px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 10px;
-    cursor: pointer;
-    transition: all 0.15s;
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .stagno-btn.attivo { background: var(--accent); border-color: var(--accent); color: white; }
-  .stagno-esito { font-size: 14px; color: var(--text); text-align: center; padding: 10px; min-height: 40px; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* TOGGLE CONFRONTO */
-  .toggle-wrap { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-  .toggle-btn {
-    flex: 1;
-    min-width: 100px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .toggle-btn.attivo { background: var(--accent); border-color: var(--accent); color: white; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .balance-wrap { display: grid; gap: 14px; margin-bottom: 18px; }
-  .balance-riga { display: grid; gap: 5px; }
-  .balance-label { display: flex; justify-content: space-between; font-size: 13.5px; }
-  .balance-label strong { color: var(--text); }
-  .balance-track { background: #f3f1ec; border-radius: 3px; height: 20px; overflow: hidden; }
-  .balance-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  .toggle-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-  /* CHART */
-  .chart-wrap { position: relative; height: 260px; margin-bottom: 10px; }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -184,8 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .stagno-btn { min-width: 100%; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -198,192 +254,140 @@
     <div class="tag"><img class="icona-tema" src="icone/scienze-parassiti-insetti-suicidi.svg" alt="">Scienze</div>
     <h1>Esistono parassiti che spingono gli insetti a suicidarsi?</h1>
     <div class="risposta-box">
-      <p>Sì, in un certo senso: i vermi gordiani spingono grilli e cavallette a tuffarsi in acqua, dove il verme può uscire e riprodursi. Non è volontà suicida — è manipolazione chimica del sistema nervoso dell'ospite da parte del parassita.</p>
+      <p>Sì, in un certo senso: i vermi gordiani spingono grilli e cavallette a tuffarsi in acqua, dove il verme può uscire e riprodursi. Non è una scelta dell'insetto: è il parassita che altera chimicamente il suo sistema nervoso. Un altro parassita, la piccola douve del fegato, porta le formiche in cima ai fili d'erba per farle mangiare dagli animali al pascolo.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: luglio 2026</div>
+    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Di notte, un grillo salta verso uno stagno illuminato dalla luna, mentre una formica resta aggrappata in cima a un filo d'erba">
+<rect width="680" height="320" fill="#23324a"/><circle cx="560" cy="60" r="30" fill="#fbf3e4"/><path d="M560 30 a30 30 0 0 1 0 60 a22 30 0 0 0 0 -60z" fill="#e6d3b3"/>
+<rect x="0" y="230" width="680" height="90" fill="#2f4a3a"/>
+<ellipse cx="420" cy="260" rx="170" ry="34" fill="#3f6e8f"/><path d="M380 256 h80 M400 266 h50" stroke="#fbf3e4" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(250 200) scale(1.2 1.2)"><ellipse cx="0" cy="0" rx="26" ry="11" fill="#6d4a2a"/><path d="M-26 0 a26 11 0 0 1 52 0z" fill="#8a5f3c"/><circle cx="28" cy="-4" r="9" fill="#5a3a24"/><path d="M34 -10 q30 -30 50 -20 M32 -12 q20 -34 44 -34" stroke="#5a3a24" stroke-width="2" fill="none"/><path d="M-10 8 l-14 16 M6 8 l4 16 M-4 -6 l-30 -24 l-6 34" stroke="#5a3a24" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<path d="M200 220 q60 -70 120 0" stroke="#fbf3e4" stroke-width="2" stroke-dasharray="5 6" fill="none" transform="translate(40 0)"/>
+<path d="M110 300 q-6 -80 10 -160" stroke="#4f8a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M120 140 q14 -10 20 0" stroke="#4f8a3a" stroke-width="4" fill="none"/>
+<ellipse cx="124" cy="132" rx="6" ry="5" fill="#b5452f"/><ellipse cx="134" cy="138" rx="8" ry="6" fill="#953a27"/><circle cx="118" cy="128" r="4" fill="#953a27"/>
+<path d="M60 320 q10 -40 30 -60 M640 320 q-10 -50 -24 -70 M600 320 q0 -30 10 -50" stroke="#4f8a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>In natura esistono parassiti capaci di riscrivere il comportamento del proprio ospite per completare il ciclo vitale. I casi meglio documentati riguardano gli insetti: vermi che spingono grilli e cavallette ad annegarsi, e trematodi che portano le formiche a farsi divorare. Non c'è intenzione né coscienza nell'insetto — solo un sistema nervoso dirottato dall'interno.</p>
+    <p>D'estate, vicino a una piscina o a una fontana, capita di trovare un grillo annegato. Sembra un incidente. A volte, però, accanto al grillo galleggia un verme lungo e sottile, come uno spago. Quel verme è uscito dal grillo, e il tuffo non è stato affatto un caso.</p>
+    <p>È un verme gordiano, Paragordius tricuspidatus. Da piccolissimo finisce dentro un grillo, che lo inghiotte senza accorgersene. Lì cresce fino a 10-15 centimetri, arrotolato, riempiendo quasi tutto il corpo dell'insetto. Per riprodursi, però, deve tornare in acqua. E il grillo l'acqua la evita.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Il grillo e il verme gordiano</div>
-      <div class="applet-istruzione">Scegli se il grillo è sano o infetto e osserva cosa succede vicino all'acqua.</div>
+      <div class="applet-titolo">Il grillo e lo stagno</div>
+      <div class="applet-istruzione">Scegli il grillo e guarda dove va di notte.</div>
     </div>
-    <div class="stagno-controls">
-      <button class="stagno-btn attivo" id="btnSano" onclick="impostaGrillo('sano')">Grillo sano</button>
-      <button class="stagno-btn" id="btnInfetto" onclick="impostaGrillo('infetto')">Grillo infetto dal verme</button>
-    </div>
-    <div class="stagno-wrap">
-      <svg class="stagno-svg" id="stagnoSvg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="400" height="220" fill="#eef7f3"></rect>
-        <rect x="0" y="0" width="240" height="220" fill="#e4f0e8"></rect>
-        <ellipse cx="330" cy="110" rx="62" ry="90" fill="#bfe3d6"></ellipse>
-        <ellipse cx="330" cy="110" rx="62" ry="90" fill="none" stroke="#8fcdb8" stroke-width="2"></ellipse>
-        <path id="traiettoriaGrillo" d="M 70 110 Q 70 110 70 110" fill="none" stroke="#1f8a7a" stroke-width="2" stroke-dasharray="4 3"></path>
-        <circle id="grillo" cx="70" cy="110" r="7" fill="#1c1c2e"></circle>
-      </svg>
-    </div>
-    <div class="stagno-esito" id="stagnoEsito">Il grillo sano resta nel sottobosco, lontano dall'acqua: è il suo comportamento normale.</div>
-    <div class="applet-fonte">
-      Traiettorie illustrative. Il grillo infetto da vermi gordiani come <em>Paragordius tricuspidatus</em> mostra un idrotropismo indotto: cerca attivamente l'acqua, cosa che l'insetto sano evita. Fonte: Ponton, F. et al., <em>Water-seeking behavior in worm-infected crickets and reversibility of parasitic manipulation</em>, Behavioral Ecology 22(2), 392-400 (2011).
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-svg="s1" data-k="0">Grillo sano</button><button class="scelta-btn" data-svg="s1" data-k="1">Grillo infetto</button></div>
+    <svg class="sez-svg" id="s1" viewBox="0 0 620 230" role="img" aria-label="Il grillo e lo stagno"></svg>
+    <p class="barre-nota" id="s1n"></p>
+    <div class="applet-fonte">Traiettorie illustrative. Fonte: F. Ponton et al., «Behavioral Ecology» 22(2), 2011.</div>
   </div>
-
+<script type="application/json" class="spec-svg" data-id="s1">[{"svg": "<rect width=\"620\" height=\"230\" fill=\"#23324a\"/><rect x=\"0\" y=\"150\" width=\"620\" height=\"80\" fill=\"#2f4a3a\"/><ellipse cx=\"480\" cy=\"180\" rx=\"120\" ry=\"26\" fill=\"#3f6e8f\"/><path d=\"M450 176 h60\" stroke=\"#fbf3e4\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"540\" cy=\"40\" r=\"20\" fill=\"#fbf3e4\"/><path d=\"M90 150 q40 -20 80 0 t80 -6 q-40 30 -120 20\" stroke=\"#9fc6a8\" stroke-width=\"4\" stroke-dasharray=\"8 8\" fill=\"none\"/><g transform=\"translate(110 150) scale(0.9 0.9)\"><ellipse cx=\"0\" cy=\"0\" rx=\"26\" ry=\"11\" fill=\"#6d4a2a\"/><path d=\"M-26 0 a26 11 0 0 1 52 0z\" fill=\"#8a5f3c\"/><circle cx=\"28\" cy=\"-4\" r=\"9\" fill=\"#5a3a24\"/><path d=\"M34 -10 q30 -30 50 -20 M32 -12 q20 -34 44 -34\" stroke=\"#5a3a24\" stroke-width=\"2\" fill=\"none\"/><path d=\"M-10 8 l-14 16 M6 8 l4 16 M-4 -6 l-30 -24 l-6 34\" stroke=\"#5a3a24\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></g><text x=\"30\" y=\"40\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"19\" fill=\"#9fc6a8\">Il grillo sano resta nel sottobosco</text>", "nota": "Un grillo sano evita l’acqua: non sa nuotare."}, {"svg": "<rect width=\"620\" height=\"230\" fill=\"#23324a\"/><rect x=\"0\" y=\"150\" width=\"620\" height=\"80\" fill=\"#2f4a3a\"/><ellipse cx=\"480\" cy=\"180\" rx=\"120\" ry=\"26\" fill=\"#3f6e8f\"/><path d=\"M450 176 h60\" stroke=\"#fbf3e4\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"540\" cy=\"40\" r=\"20\" fill=\"#fbf3e4\"/><path d=\"M90 150 Q250 60 450 170\" stroke=\"#f2b33d\" stroke-width=\"4\" stroke-dasharray=\"8 8\" fill=\"none\"/><g transform=\"translate(470 168) scale(0.9 0.9)\"><ellipse cx=\"0\" cy=\"0\" rx=\"26\" ry=\"11\" fill=\"#6d4a2a\"/><path d=\"M-26 0 a26 11 0 0 1 52 0z\" fill=\"#8a5f3c\"/><circle cx=\"28\" cy=\"-4\" r=\"9\" fill=\"#5a3a24\"/><path d=\"M34 -10 q30 -30 50 -20 M32 -12 q20 -34 44 -34\" stroke=\"#5a3a24\" stroke-width=\"2\" fill=\"none\"/><path d=\"M-10 8 l-14 16 M6 8 l4 16 M-4 -6 l-30 -24 l-6 34\" stroke=\"#5a3a24\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></g><text x=\"30\" y=\"40\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"19\" fill=\"#f2b33d\">Il grillo infetto va verso la luce e l’acqua</text>", "nota": "Il grillo con il verme dentro cammina verso la luce, e la luce di notte la riflette l’acqua."}]</script>
   <div class="testo">
-    <p>Il verme cresce arrotolato dentro il grillo fino a riempirne quasi tutta la cavità del corpo: può arrivare a 10-15 cm, più lungo dell'insetto che lo ospita. Quando è maturo, altera neurotrasmettitori e proteine della via Wnt nel sistema nervoso del grillo, che smette di temere l'acqua e comincia a cercarla. Il tuffo spesso è fatale, ma non sempre: alcuni grilli sopravvivono anche mesi dopo l'uscita del parassita.</p>
+    <p>Nel 2011 un gruppo di ricercatori francesi e svizzeri ha messo dei grilli su una sfera che gira sotto le zampe, come un tapis roulant, e ha acceso una luce. I grilli infetti andavano tutti verso la luce. Di notte, vicino al bosco, la luce più forte è quella della luna riflessa sull'acqua. Quando il verme usciva, l'attrazione svaniva in meno di un giorno.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Due parassiti, due strategie</div>
-      <div class="applet-istruzione">Confronta il verme gordiano nel grillo con la piccola douve del fegato nella formica.</div>
+      <div class="applet-titolo">Verso la luce</div>
+      <div class="applet-istruzione">Grilli che, sotto la luce, camminano verso di essa almeno una volta.</div>
     </div>
-    <div class="toggle-wrap">
-      <button class="toggle-btn attivo" id="btnGordiano" onclick="mostraGordiano()">Verme gordiano → grillo</button>
-      <button class="toggle-btn" id="btnDouve" onclick="mostraDouve()">Douve del fegato → formica</button>
-    </div>
-    <div class="balance-wrap">
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Parassiti coinvolti nell'ospite</strong><span id="numVal">1 (cresce da solo)</span></div>
-        <div class="balance-track"><div class="balance-fill" id="numBar" style="width:25%"></div></div>
-      </div>
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Dove agisce nel sistema nervoso</strong><span id="doveVal">Tutto il corpo</span></div>
-        <div class="balance-track"><div class="balance-fill" id="doveBar" style="width:70%"></div></div>
-      </div>
-    </div>
-    <div class="toggle-testo" id="toggleTesto2">Un solo verme gordiano cresce dentro il grillo fino a occupare quasi tutta la cavità corporea, alterando l'insetto dall'interno per settimane prima di spingerlo verso l'acqua.</div>
-    <div class="applet-fonte">
-      Fonti: Thomas, F. et al., <em>Biochemical and histological changes in the brain of the cricket Nemobius sylvestris infected by Paragordius tricuspidatus</em>, International Journal for Parasitology 33(5-6), 435-443 (2003); Gasque, S.N. &amp; Fredensborg, B.L., <em>Expression of trematode-induced zombie-ant behavior is strongly associated with temperature</em>, Behavioral Ecology 34(6), 960-967 (2023).
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonte: F. Ponton et al., Water-seeking behavior in worm-infected crickets and reversibility of parasitic manipulation, «Behavioral Ecology» 22(2), 2011.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Infetti dal verme", 100, "#b5452f"], ["20 ore dopo l’uscita del verme", 79, "#d07a2c"], ["Sani", 48, "#4f8a3a"]], "nota": "Appena il verme esce, il grillo torna quasi normale."}], "max": 100, "dec": 0, "suf": "%", "pre": ""}</script>
   <div class="testo">
-    <p>Nella formica il meccanismo è diverso: centinaia di larve della douve <em>Dicrocoelium dendriticum</em> invadono l'insetto, ma solo una arriva al cervello. Da lì spinge la formica ad arrampicarsi su un filo d'erba all'alba e al tramonto, mandibole serrate, pronta a farsi mangiare da una pecora o una mucca al pascolo — dove il parassita completa il ciclo nel fegato.</p>
+    <p>Come fa un verme a guidare un insetto? Studi sui grilli e sulle cavallette hanno trovato nel loro sistema nervoso proteine alterate, e altre prodotte dal verme che somigliano a quelle dell'insetto. È una manipolazione chimica. E il tuffo non sempre uccide: alcuni grilli sopravvivono mesi dopo l'uscita del verme.</p>
   </div>
-
-  <div class="applet">
+  <div class="cifra">
+    <div class="cifra-num">10-15 cm</div>
+    <div class="cifra-testo">La lunghezza che il verme gordiano raggiunge dentro un grillo, più lungo dell'insetto stesso</div>
+  </div>
+  <div class="testo">
+    <p>Il verme non è l'unico burattinaio. La piccola douve del fegato, Dicrocoelium dendriticum, passa da una lumaca a una formica e poi a un ruminante, come un capriolo o una pecora. Per arrivare all'ultimo ospite deve farsi mangiare insieme alla formica. Una o più larve raggiungono un ganglio nella testa della formica, e la formica la sera sale in cima a un filo d'erba e lo morde, restando lì immobile, proprio dove pascolano gli animali.</p>
+    <p>Nel 2023 due ricercatori hanno osservato 1.264 di queste formiche in un bosco danese. Hanno scoperto che a comandare è la temperatura. Quando fa fresco, all'alba e al tramonto, la formica resta aggrappata. Quando si scalda, molla la presa e torna al nido, così non muore di caldo e il parassita sopravvive.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">11%</div>
+    <div class="cifra-testo">Le formiche infette che mollano il filo d'erba per ogni grado di temperatura in più</div>
+  </div>
+  <div class="applet mappa-larga">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">La formica resta aggrappata solo quando fa fresco</div>
-      <div class="applet-istruzione">La curva mostra la temperatura in una giornata tipica; sotto i 18°C la formica infetta resta aggrappata all'erba, sopra i 18°C si stacca e torna al nido.</div>
+      <div class="applet-titolo">Dove sono stati studiati</div>
+      <div class="applet-istruzione">Tocca un luogo.</div>
     </div>
-    <div class="chart-wrap"><canvas id="tempChart"></canvas></div>
-    <div class="applet-fonte">
-      Curva di temperatura giornaliera illustrativa. Soglia comportamentale reale: sopra i 18°C circa le formiche infette si staccano dal filo d'erba e tornano al nido; sotto quella soglia — soprattutto ad alba e tramonto — restano aggrappate in stato di tetania. Fonte: Gasque, S.N. &amp; Fredensborg, B.L., <em>Expression of trematode-induced zombie-ant behavior is strongly associated with temperature</em>, Behavioral Ecology 34(6), 960-967 (2023), su 1.264 formiche osservate in un bosco danese.
+    <div class="cartina">
+      <svg viewBox="0 0 620 683" role="img" aria-label="Dove sono stati studiati"><rect width="620" height="684" fill="#cfe0ec"/><path d="M119.1 480.2L124.6 486.1L123.6 489.6L119.6 483.6ZM97.6 351.0L102.9 352.4L103.1 354.4L97.2 354.6ZM612.9 608.8L602.7 598.2L597.5 594.4L591.7 587.1L578.5 581.0L571.7 582.5L568.0 582.0L566.8 576.5L555.4 566.3L547.3 555.7L545.7 552.3L549.8 551.0L554.7 551.7L542.0 538.4L539.8 534.3L540.1 523.6L538.7 519.2L530.9 510.5L524.7 508.9L522.8 516.0L515.8 529.1L513.1 529.0L507.1 518.1L504.2 503.1L511.1 497.3L507.1 491.5L505.3 491.5L502.8 493.9L496.2 491.5L491.6 496.8L477.9 503.9L476.2 503.7L478.9 500.6L477.7 500.5L472.1 504.5L470.8 512.8L472.4 514.1L475.1 520.9L478.5 523.8L477.0 528.7L474.9 530.6L472.2 529.2L471.4 533.6L472.9 545.4L475.2 553.7L482.9 562.9L488.4 565.8L498.5 575.3L505.4 579.9L511.6 595.6L516.9 615.3L521.4 622.7L530.6 633.2L539.0 640.9L546.9 645.7L553.0 646.5L567.4 645.5L572.6 647.2L573.2 650.5L572.2 652.7L566.1 658.3L565.8 662.6L568.7 665.7L600.0 683.2L515.5 683.2L513.0 678.0L508.1 673.0L505.2 673.9L497.2 671.6L493.1 673.4L486.9 666.8L481.3 664.3L466.9 645.4L460.0 639.7L455.6 631.5L446.8 626.0L442.8 627.4L441.8 626.3L443.9 624.7L443.5 621.5L437.6 613.3L434.1 610.7L431.6 605.4L426.6 604.1L426.8 594.7L424.9 587.9L421.6 582.2L419.7 568.6L418.2 564.8L414.6 561.9L406.4 558.6L395.0 549.8L381.5 545.7L375.9 548.7L361.8 567.6L342.6 574.9L328.5 587.8L327.0 592.3L324.7 594.8L313.0 599.9L310.8 598.8L305.1 598.9L301.5 595.7L294.7 593.7L292.4 589.0L286.1 588.1L285.7 585.0L276.7 587.8L264.1 583.6L259.7 579.0L256.0 580.2L252.8 584.3L239.2 595.1L233.8 606.3L234.8 619.3L240.4 631.4L236.8 632.7L236.4 636.5L238.7 639.7L238.9 645.3L232.6 652.4L214.7 664.5L208.8 671.7L195.5 675.4L181.7 680.7L179.7 683.2L0.0 683.2L0.0 578.2L4.0 576.9L8.6 579.4L17.7 580.6L38.2 586.1L43.6 586.2L54.5 582.8L57.5 583.6L61.9 582.0L76.3 587.9L80.7 584.6L87.7 586.3L94.6 589.7L103.6 589.0L112.9 585.2L116.6 580.2L120.2 561.8L122.8 540.2L124.8 536.1L127.2 534.9L125.2 531.9L122.8 535.9L124.3 516.0L127.1 501.1L133.7 507.2L135.2 509.8L137.1 518.7L140.8 522.4L138.4 518.8L134.6 503.7L124.1 493.8L123.7 491.5L128.3 492.7L126.5 485.3L125.4 469.8L119.0 468.2L108.8 461.6L100.9 447.5L102.8 440.6L101.2 437.6L98.2 435.5L99.5 433.1L100.5 431.5L102.6 431.1L110.0 433.4L104.0 429.6L94.2 430.9L90.3 429.5L89.6 426.7L92.3 423.2L89.0 420.9L83.4 421.4L82.7 420.5L84.4 417.9L83.0 416.9L78.4 417.9L75.8 417.1L73.4 414.2L66.0 413.5L64.4 411.8L54.2 408.4L43.6 409.0L40.6 403.1L34.1 400.3L35.4 398.4L41.9 396.7L43.2 395.1L38.4 392.7L36.8 390.2L38.0 389.4L45.4 389.7L41.5 387.1L33.1 387.3L32.0 383.8L33.0 380.2L37.9 377.0L50.1 373.5L59.0 373.3L65.3 369.2L71.5 368.1L77.4 370.1L85.4 380.3L91.8 375.8L101.3 376.0L103.2 378.5L105.8 373.9L107.9 376.6L119.4 375.7L116.8 373.9L114.6 369.5L114.1 353.6L108.2 342.0L106.7 337.8L107.0 334.2L114.0 334.9L119.7 333.3L122.5 334.4L123.2 341.8L125.6 346.1L141.5 347.5L150.8 349.8L158.5 345.6L165.8 343.7L166.3 342.7L162.2 343.1L158.3 341.3L157.8 339.3L159.8 333.5L170.9 327.0L178.9 325.1L187.2 321.6L191.4 318.0L196.1 311.4L195.1 309.7L195.8 291.8L198.2 285.9L200.7 283.9L204.4 281.7L218.2 278.7L231.5 270.7L243.5 265.5L247.7 265.3L255.3 267.1L258.6 265.4L261.2 266.8L264.2 265.8L258.5 263.5L253.7 264.9L247.7 263.1L244.1 259.6L246.7 257.7L251.7 257.4L255.4 258.2L262.0 263.0L265.4 262.4L258.5 257.4L263.1 256.8L257.0 248.8L259.0 244.0L270.8 228.7L275.9 208.6L278.2 203.3L281.3 204.6L285.7 202.5L293.4 197.1L297.9 190.1L311.6 184.6L331.1 183.2L335.0 187.8L340.9 189.6L337.2 185.8L338.6 178.6L341.2 174.6L343.2 173.6L352.1 172.9L361.9 173.2L366.0 179.1L364.5 182.2L366.9 183.6L368.0 183.1L370.3 176.6L374.4 180.3L374.5 185.1L375.6 178.6L374.7 174.0L375.3 169.6L377.7 165.8L384.9 167.4L392.8 166.5L395.8 168.3L402.6 176.8L407.8 178.7L403.8 176.8L395.6 166.4L386.9 163.7L385.0 160.7L385.1 150.3L381.8 148.2L378.3 148.9L378.4 144.8L386.3 142.0L386.4 139.1L379.3 128.9L378.8 121.1L376.5 115.2L379.0 114.3L377.6 103.8L365.1 96.5L366.9 81.1L364.8 74.8L365.9 56.0L368.9 55.6L376.0 57.9L379.0 60.5L380.7 55.2L384.6 50.8L389.2 48.5L392.6 52.2L394.1 39.7L390.4 38.4L387.3 39.5L381.6 51.2L377.2 51.8L373.8 53.7L368.6 50.1L368.5 47.6L372.7 40.8L377.6 35.7L398.7 33.2L401.8 30.8L412.4 16.8L420.0 15.4L427.1 10.6L429.1 10.6L425.8 14.1L424.8 17.6L427.2 22.2L426.9 30.4L421.0 40.2L420.6 55.4L426.0 59.5L435.2 59.4L437.3 62.6L436.4 65.9L435.5 68.5L429.4 72.3L427.3 72.3L424.4 69.3L423.0 70.3L421.6 71.8L418.1 85.8L413.8 85.4L410.8 86.7L413.9 90.0L402.8 100.7L404.8 109.9L399.2 119.0L402.3 118.9L405.3 120.6L406.4 121.9L405.7 123.4L406.8 128.3L410.6 129.4L413.9 133.7L414.1 137.4L409.9 141.8L417.0 141.1L418.8 144.3L422.6 143.1L432.2 148.0L439.5 145.5L440.8 149.5L439.4 153.5L434.3 157.7L435.4 160.4L441.9 160.4L449.5 163.0L459.7 154.9L467.9 154.0L479.9 142.0L491.6 144.2L494.6 149.4L502.4 155.1L509.5 154.6L512.1 160.0L513.2 166.7L515.4 168.7L531.7 175.3L531.1 167.9L514.7 165.6L514.6 160.9L512.2 158.4L512.2 155.6L523.1 163.5L526.6 163.8L549.9 155.1L573.1 149.1L582.8 138.5L591.2 136.8L600.9 131.4L620.0 127.4L620.0 614.4L615.4 611.0L609.3 609.4L600.8 604.1L595.3 602.2L599.8 601.8ZM90.1 341.8L89.2 344.5L86.8 343.6L89.3 341.3ZM114.6 294.7L121.1 290.4L127.5 293.8L122.7 297.9ZM250.6 252.8L252.9 251.3L257.0 251.6L260.3 255.3L257.1 256.1L253.7 253.4L251.4 254.1ZM281.2 198.1L278.7 201.0L276.7 199.5L277.4 197.3L281.2 193.6ZM284.9 188.5L287.0 188.6L282.2 191.5L281.8 191.1ZM40.8 193.8L39.5 193.9L37.4 190.5L37.0 185.4L39.7 184.1L43.5 184.2L47.7 188.8L50.4 188.7L49.5 190.3L42.0 195.6ZM292.6 185.4L289.1 185.2L299.2 183.3ZM308.2 182.5L303.1 183.2L301.1 182.2L306.8 181.9ZM49.6 13.0L48.2 17.0L52.0 16.8L67.1 11.7L69.9 11.6L76.6 13.2L101.4 12.0L104.3 13.0L106.8 15.6L109.0 21.1L102.8 29.8L96.6 45.7L90.4 54.8L85.7 59.7L76.3 62.3L69.5 65.8L80.5 64.4L86.5 67.6L85.9 70.2L83.5 72.3L78.0 72.6L72.9 77.2L68.1 79.3L57.1 76.6L61.8 79.7L76.2 82.3L81.7 79.3L87.9 79.3L99.5 84.3L112.2 97.6L118.2 119.5L123.2 132.5L125.2 134.5L137.7 140.5L145.4 149.5L152.8 156.0L149.7 159.9L158.0 176.5L153.1 175.1L148.0 171.3L138.0 171.8L147.4 173.1L158.3 182.1L162.0 187.5L164.2 194.5L162.7 197.7L156.2 204.7L162.2 208.6L164.9 208.0L169.4 202.3L182.3 202.6L187.8 204.0L197.8 210.8L199.3 213.9L200.1 222.3L195.3 237.6L189.0 242.9L186.8 242.3L187.9 247.4L183.4 249.8L179.7 248.9L174.4 252.0L178.2 253.6L179.0 255.3L178.0 258.4L166.0 262.6L168.6 261.9L170.5 262.5L172.7 265.8L178.0 266.9L191.6 266.7L191.1 274.0L182.0 279.4L179.8 284.3L175.0 284.0L172.7 285.9L160.3 290.9L149.7 288.8L134.7 290.8L118.4 285.5L120.5 288.5L115.8 291.5L102.5 292.4L104.3 296.3L102.4 297.3L94.3 295.9L92.1 297.4L83.3 293.2L77.5 292.7L67.0 296.1L65.0 299.5L62.4 308.6L59.9 311.9L57.0 312.3L46.6 305.7L32.9 309.8L25.6 315.1L22.8 320.0L20.0 320.7L17.5 318.2L14.6 317.3L9.8 319.5L8.9 316.2L11.1 313.6L17.0 311.6L25.7 301.6L28.6 300.1L36.6 290.3L38.2 282.2L44.0 280.2L46.8 273.7L55.7 272.0L74.0 273.1L76.4 271.3L92.1 251.6L84.2 258.0L78.1 259.7L69.9 265.6L63.0 264.7L54.5 257.5L45.6 258.5L49.3 254.8L44.5 253.9L41.7 251.5L36.1 251.7L28.4 256.2L22.6 253.0L20.7 246.7L19.1 246.0L23.6 241.3L41.8 233.2L47.8 228.0L52.2 219.4L50.4 218.7L49.6 216.7L50.7 212.8L48.6 208.2L49.0 204.3L42.5 205.1L34.0 208.7L35.2 205.3L41.2 200.4L44.7 195.1L48.8 192.1L57.8 188.6L60.8 189.0L69.1 187.0L75.0 190.5L73.2 185.1L75.8 183.8L79.6 188.7L84.0 188.5L79.7 186.9L75.8 180.3L76.0 177.4L79.4 171.5L76.7 169.9L76.3 167.0L76.8 164.5L80.1 162.3L81.5 155.3L80.9 153.6L73.2 155.6L69.2 151.6L62.8 142.0L62.2 138.1L65.5 129.7L70.6 124.3L76.6 122.5L63.3 122.7L52.8 129.4L48.2 129.4L45.1 126.7L38.3 130.3L30.5 126.8L28.1 133.0L22.3 126.3L21.4 121.1L22.8 120.1L24.4 121.0L34.2 100.4L33.0 96.5L28.6 92.5L29.1 85.4L30.3 83.2L36.6 82.8L29.9 78.3L31.0 74.0L27.7 79.3L23.4 80.9L20.3 84.8L19.5 83.2L20.1 77.7L25.9 71.0L15.9 79.6L15.0 81.4L15.9 89.6L11.5 104.9L9.1 107.4L6.0 106.0L8.2 95.5L12.8 88.3L9.7 87.9L10.1 78.2L12.0 70.3L15.7 59.7L21.0 49.9L9.0 59.0L3.5 57.8L0.0 52.6L0.0 49.5L3.2 49.0L7.0 46.1L3.6 44.1L6.8 41.8L10.6 36.1L11.3 30.8L8.9 26.8L5.3 25.0L4.7 22.7L6.3 20.1L10.8 18.2L8.3 17.2L6.7 14.3L8.6 7.1L10.1 4.8L16.8 4.9L18.3 3.8L21.8 4.8L17.4 0.0L54.4 0.0L51.9 1.6L50.7 5.9L55.4 7.3ZM33.6 151.7L38.5 145.6L40.7 144.4L41.9 145.0L42.9 149.9L41.0 153.3L35.8 158.4L31.4 157.8ZM3.1 133.3L3.1 135.0L6.8 133.7L10.8 134.1L13.7 140.7L13.3 143.0L8.5 138.7L8.9 145.4L11.4 145.8L10.2 149.8L4.5 151.3L1.6 157.2L0.0 158.3L0.0 118.1L3.4 123.9L7.3 127.9L7.5 130.3ZM17.6 92.1L19.3 91.8L21.7 93.8L23.1 97.5L23.1 102.5L19.9 102.6L17.3 101.2L15.7 95.7ZM1.6 78.6L7.1 75.6L0.0 88.2L0.0 82.7L2.3 81.4L0.8 80.7ZM5.7 66.5L0.0 67.8L0.0 57.0L1.4 58.9L6.2 60.7ZM2.2 37.7L0.0 38.3L0.0 29.1L7.6 29.4L8.6 31.1L7.8 32.2ZM369.9 680.7L368.3 683.2L367.0 683.2L368.6 679.2L369.9 678.3ZM394.8 675.1L399.3 677.2L403.5 683.0L384.3 683.2L387.5 678.8L391.7 675.8L392.2 673.5L393.4 672.9ZM398.6 644.1L397.2 655.9L392.3 667.8L384.8 662.5L382.5 659.6L384.6 655.1L380.2 652.6L380.8 646.0L377.7 645.8L379.8 639.2L376.9 636.6L376.3 634.2L379.1 631.6L377.8 629.2L376.3 628.7L380.1 620.9L382.7 618.6L388.6 616.4L391.1 613.6L394.9 615.1L395.6 614.4L396.0 605.1L396.9 602.1L398.2 602.0L399.5 603.6L399.2 616.6L401.1 620.8L401.9 636.6ZM416.7 613.2L416.6 610.5L422.6 610.0L423.5 608.5L424.4 610.1L424.2 614.4L422.0 612.4ZM314.1 181.5L317.5 180.3L318.6 180.4L315.0 181.8ZM326.6 177.7L329.5 175.8L330.7 175.8L329.0 177.5ZM445.2 140.6L446.5 144.0L442.5 144.0L439.5 142.0L441.4 139.3ZM376.5 130.7L376.9 132.1L375.8 133.1L372.0 132.1L373.8 130.3ZM456.7 134.5L454.3 134.1L451.0 135.5L440.1 129.7L440.7 123.0L445.8 122.5L453.1 127.4L458.3 128.3L459.0 133.5ZM418.5 122.1L426.4 126.2L424.1 127.1L422.1 126.2ZM373.3 118.3L371.5 124.6L377.9 124.9L377.2 126.0L370.6 126.7L369.0 129.9L369.3 124.3L372.1 118.2ZM429.4 126.5L437.9 114.3L433.1 128.6L432.3 130.6L431.2 130.8ZM413.3 121.1L414.9 125.1L412.2 125.7L408.3 124.3L407.4 118.2ZM468.1 124.0L472.1 118.0L477.1 119.9L479.2 121.9L474.2 122.1L469.8 124.9ZM433.6 115.2L429.4 118.5L424.8 118.6L413.0 114.0L409.7 106.2L409.7 99.9L420.7 96.0L426.4 98.1L430.0 96.1L434.5 107.6ZM470.6 101.8L472.1 103.9L474.9 105.1L475.7 109.1L473.3 111.0L467.3 113.0L466.3 128.0L461.4 129.7L458.3 124.0L456.1 113.1L446.6 112.4L443.6 107.4L444.1 101.9L442.3 96.4L439.4 94.7L438.6 91.6L447.5 90.3L451.1 85.2L451.4 82.7L455.4 82.1L457.1 84.1L457.0 91.3L460.3 92.5L463.3 84.6L461.5 81.7L470.7 75.6L476.1 76.1L480.7 79.1L478.6 83.7L479.8 93.0L478.1 95.0L473.3 96.9L471.3 99.0ZM427.5 80.7L430.4 85.3L428.6 89.8L426.9 89.1L426.7 82.0ZM443.7 27.2L439.5 31.0L435.9 29.6L437.5 27.8ZM603.1 611.3L609.9 612.1L613.4 614.9ZM593.6 605.7L590.3 607.0L587.4 606.3L585.1 603.0L596.6 604.3L599.0 606.2ZM585.3 594.3L586.3 595.8L599.2 597.8L585.9 597.9L578.1 594.3ZM579.9 587.3L589.9 588.7L591.4 590.2L588.6 592.0L584.5 592.1L579.3 590.1ZM553.8 566.7L550.5 564.2L549.5 562.2L552.1 563.7ZM539.0 555.9L547.4 565.8L547.7 566.8L546.0 566.4ZM548.9 561.6L545.6 558.9L544.2 556.3L548.5 560.1ZM540.2 543.1L535.8 534.6L548.7 548.6L546.7 550.2ZM536.2 528.7L538.1 532.2L538.8 533.9L534.2 531.7L534.5 528.6ZM525.5 523.3L524.1 516.7L525.9 515.7L526.8 521.2L528.7 523.7L529.1 537.7L527.5 535.7L524.7 526.5ZM530.2 516.6L531.4 513.4L537.6 523.4L534.4 524.2L532.5 521.4L529.9 521.0L528.0 518.5ZM495.7 147.7L494.9 144.8L495.4 138.9L497.0 135.1L499.5 132.7L501.8 132.7L503.5 136.0L507.8 138.3L508.2 139.2L505.8 142.1L506.4 143.7L509.2 145.4L509.8 148.1L509.1 149.5L506.2 147.2L503.3 147.2L501.5 150.7L500.2 150.9ZM546.0 117.1L543.8 120.4L534.3 116.5L536.4 108.6L545.9 114.8ZM480.5 93.2L482.2 96.6L479.2 98.2L478.4 95.9ZM585.2 20.1L584.6 22.9L580.6 29.5L582.0 37.5L578.9 47.9L572.2 60.3L568.2 71.4L566.3 73.7L563.9 75.4L558.7 72.9L550.9 74.3L536.9 73.9L535.1 75.0L536.2 79.0L533.6 79.6L531.1 78.4L527.1 81.3L522.2 87.1L521.9 91.3L525.5 99.4L521.2 104.6L511.7 103.3L499.1 106.6L487.9 104.0L489.3 101.2L490.2 90.5L477.2 68.7L483.2 70.9L485.7 69.8L482.0 62.7L487.2 62.2L488.8 59.7L487.8 55.6L483.5 53.7L479.8 47.3L475.9 44.0L468.9 31.1L466.4 22.2L464.0 23.1L461.9 12.9L458.2 11.3L457.3 1.1L453.5 0.0L586.3 0.0L586.3 3.3L583.8 3.5L582.7 7.5ZM587.1 44.1L594.1 27.4L594.8 26.3L596.5 26.8L597.2 27.3L595.5 28.9L595.5 31.8L591.2 40.8L590.0 46.6L588.4 48.0L582.0 68.7L580.7 70.7L579.5 70.6L579.0 57.5L584.6 45.1Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m3" data-k="0" tabindex="0"><circle class="anello" cx="235.1" cy="572.7" r="14"/><circle class="cuore" cx="235.1" cy="572.7" r="9"/><text x="255.1" y="579.7" text-anchor="start" style="font-size:21px">Avène</text></g><g class="pin" data-mappa="m3" data-k="1" tabindex="0"><circle class="anello" cx="334.0" cy="442.5" r="14"/><circle class="cuore" cx="334.0" cy="442.5" r="9"/><text x="354.0" y="449.5" text-anchor="start" style="font-size:21px">Neuchâtel</text></g><g class="pin" data-mappa="m3" data-k="2" tabindex="0"><circle class="anello" cx="461.1" cy="96.5" r="14"/><circle class="cuore" cx="461.1" cy="96.5" r="9"/><text x="481.1" y="103.5" text-anchor="start" style="font-size:21px">Hvalsø</text></g></svg>
+      <div><div class="luogo-scheda" id="m3"></div></div>
     </div>
+    <div class="applet-fonte">Coste: Natural Earth. Fonti: Ponton et al., 2011; Gasque e Fredensborg, 2023.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m3">[{"anno": "2005", "tit": "Avène-les-Bains, Francia", "txt": "Qui, nel luglio 2005, furono raccolti i grilli dello studio. Di 70 grilli trovati sulle zone di cemento vicino al bosco, 69 erano infetti."}, {"anno": "", "tit": "Neuchâtel, Svizzera", "txt": "Nel laboratorio dell'università i grilli furono messi su una grande sfera che misura dove vorrebbero andare."}, {"anno": "2016-2017", "tit": "I boschi di Bidstrup, Danimarca", "txt": "Circa 45 km da Copenaghen: qui sono state osservate 1.264 formiche aggrappate all'erba."}]</script>
+  <div class="testo">
+    <p>Né il grillo né la formica decidono di morire. È il parassita che, dall'interno, riscrive per qualche ora quello che l'ospite sembra volere.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Non è la formica o il grillo a decidere di morire: è un parassita che, dall'interno, riscrive per qualche settimana il senso di ciò che l'ospite crede di volere.</p>
+    <p>La prossima volta che trovi un grillo annegato in piscina, guarda se accanto c'è un verme sottile come uno spago: allora sai chi l'ha portato lì.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Ponton, F., Otálora-Luna, F., Lefèvre, T. et al., <em>Water-seeking behavior in worm-infected crickets and reversibility of parasitic manipulation</em>, Behavioral Ecology 22(2), 392-400 (2011)</li>
-      <li>Thomas, F., Ulitsky, P., Augier, R. et al., <em>Biochemical and histological changes in the brain of the cricket Nemobius sylvestris infected by the manipulative parasite Paragordius tricuspidatus (Nematomorpha)</em>, International Journal for Parasitology 33(5-6), 435-443 (2003)</li>
-      <li>Biron, D.G. et al., <em>Behavioural manipulation in a grasshopper harbouring hairworm: a proteomics approach</em>, Proceedings of the Royal Society B 272 (2005) — alterazioni della via di segnalazione Wnt</li>
-      <li>Gasque, S.N. &amp; Fredensborg, B.L., <em>Expression of trematode-induced zombie-ant behavior is strongly associated with temperature</em>, Behavioral Ecology 34(6), 960-967 (2023)</li>
+      <li>F. Ponton, F. Otálora-Luna, T. Lefèvre et al., <em>Water-seeking behavior in worm-infected crickets and reversibility of parasitic manipulation</em>, «Behavioral Ecology» 22(2), 2011, pp. 392-400: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3071748/">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>F. Thomas et al., <em>Biochemical and histological changes in the brain of the cricket Nemobius sylvestris infected by the manipulative parasite Paragordius tricuspidatus</em>, «International Journal for Parasitology» 33(5-6), 2003: <a href="https://hal-amu.archives-ouvertes.fr/IBDM/hal-00307180v1">hal-amu.archives-ouvertes.fr</a></li>
+      <li>D. G. Biron et al., <em>Behavioural manipulation in a grasshopper harbouring hairworm: a proteomics approach</em>, «Proceedings of the Royal Society B» 272, 2005: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1559948/">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>S. N. Gasque, B. L. Fredensborg, <em>Expression of trematode-induced zombie-ant behavior is strongly associated with temperature</em>, «Behavioral Ecology» 34(6), 2023, pp. 960-967: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10636736/">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>Wikipedia, <em>Paragordius tricuspidatus</em> (lunghezza e ciclo di vita): <a href="https://en.wikipedia.org/wiki/Paragordius_tricuspidatus">en.wikipedia.org</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-const scene = {
-  sano: { path: "M 70 110 Q 90 90 110 105 Q 130 120 90 130 Q 60 140 70 110", esito: "Il grillo sano resta nel sottobosco, lontano dall'acqua: è il suo comportamento normale.", drown: false },
-  infetto: { path: "M 70 110 Q 150 105 220 108 Q 280 110 320 110", esito: "Il grillo infetto si dirige dritto verso lo stagno e si tuffa: spesso annega, e il verme esce a deporre le uova.", drown: true }
-};
-
-function impostaGrillo(tipo) {
-  document.getElementById('btnSano').classList.toggle('attivo', tipo === 'sano');
-  document.getElementById('btnInfetto').classList.toggle('attivo', tipo === 'infetto');
-  const dati = scene[tipo];
-  const path = document.getElementById('traiettoriaGrillo');
-  const grillo = document.getElementById('grillo');
-  path.setAttribute('d', dati.path);
-  document.getElementById('stagnoEsito').textContent = dati.esito;
-
-  const len = path.getTotalLength();
-  let start = null;
-  const durata = 1100;
-  function anima(ts) {
-    if (!start) start = ts;
-    const t = Math.min((ts - start) / durata, 1);
-    const punto = path.getPointAtLength(t * len);
-    grillo.setAttribute('cx', punto.x);
-    grillo.setAttribute('cy', punto.y);
-    grillo.setAttribute('opacity', dati.drown ? (1 - 0.85 * t) : 1);
-    if (t < 1) requestAnimationFrame(anima);
-  }
-  grillo.setAttribute('opacity', 1);
-  requestAnimationFrame(anima);
-}
-
-function mostraGordiano() {
-  document.getElementById('btnGordiano').classList.add('attivo');
-  document.getElementById('btnDouve').classList.remove('attivo');
-  document.getElementById('numVal').textContent = '1 (cresce da solo)';
-  document.getElementById('numBar').style.width = '25%';
-  document.getElementById('doveVal').textContent = 'Tutto il corpo';
-  document.getElementById('doveBar').style.width = '70%';
-  document.getElementById('toggleTesto2').textContent = "Un solo verme gordiano cresce dentro il grillo fino a occupare quasi tutta la cavità corporea, alterando l'insetto dall'interno per settimane prima di spingerlo verso l'acqua.";
-}
-
-function mostraDouve() {
-  document.getElementById('btnDouve').classList.add('attivo');
-  document.getElementById('btnGordiano').classList.remove('attivo');
-  document.getElementById('numVal').textContent = 'Centinaia, ma solo 1 al cervello';
-  document.getElementById('numBar').style.width = '95%';
-  document.getElementById('doveVal').textContent = 'Un ganglio nervoso preciso';
-  document.getElementById('doveBar').style.width = '30%';
-  document.getElementById('toggleTesto2').textContent = "Delle centinaia di larve che invadono la formica, una sola si incista nel ganglio sottoesofageo e ne controlla le mandibole, spingendola ad aggrapparsi all'erba alle ore più fresche.";
-}
-
-const ore = ['00','03','06','09','12','15','18','21','24'];
-const temperatura = [13,11,12,17,24,26,22,16,13];
-const soglia = ore.map(() => 18);
-
-new Chart(document.getElementById('tempChart'), {
-  type: 'line',
-  data: {
-    labels: ore.map(o => o + ':00'),
-    datasets: [
-      {
-        label: 'Temperatura (°C)',
-        data: temperatura,
-        borderColor: '#1f8a7a',
-        backgroundColor: 'rgba(22,160,133,0.12)',
-        fill: true,
-        tension: 0.35,
-        pointRadius: 3
-      },
-      {
-        label: 'Soglia comportamentale (18°C)',
-        data: soglia,
-        borderColor: '#9b2226',
-        borderDash: [6,4],
-        pointRadius: 0,
-        fill: false
-      }
-    ]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { labels: { font: { family: 'Outfit', size: 11 } } } },
-    scales: {
-      y: { title: { display: true, text: '°C' }, grid: { color: '#e8e4de' } },
-      x: { grid: { display: false } }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-  }
-});
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
