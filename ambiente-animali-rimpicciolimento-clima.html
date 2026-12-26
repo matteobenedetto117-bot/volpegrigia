@@ -13,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #4f8a3a;
     --accent-light: #e5ede1;
-    --accent-mid: #84ad75;
+    --accent-mid: #95b989;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -113,112 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · CASSETTO DEL MUSEO ── */
-  .cass-etichette { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
-  .cass-tag {
-    flex: 1;
-    min-width: 62px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 3px 3px 6px 6px;
-    padding: 8px 4px 10px;
-    cursor: pointer;
-    transition: all 0.15s;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .cass-tag.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .cass-scena { display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: stretch; }
-  .cass-vassoio { background: #f6f2ea; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .cass-svg { display: block; width: 100%; height: auto; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .cass-misure { display: grid; gap: 8px; align-content: start; }
-  .cass-misura { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
-  .cass-misura-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .cass-misura-val { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; }
-  .cass-misura-delta { font-size: 11.5px; font-weight: 600; color: var(--accent); }
-  .cass-misura-delta.su { color: #1f4e79; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  .cass-nota { font-size: 13.5px; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px 14px; margin-top: 14px; line-height: 1.55; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-  /* ── APPLET 2 · MECCANISMI ── */
-  .mec-lista { display: grid; gap: 8px; margin-bottom: 18px; }
-  .mec-btn {
-    text-align: left;
-    font-family: 'Outfit', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .mec-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .mec-bilancia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .mec-piatto { border-radius: 5px; padding: 11px 13px; font-size: 13.5px; line-height: 1.5; }
-  .mec-pro { background: var(--accent-light); border-left: 3px solid var(--accent); }
-  .mec-contro { background: #fdeeea; border-left: 3px solid #9b2226; }
-  .mec-piatto-lab { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
-  .mec-pro .mec-piatto-lab { color: var(--accent); }
-  .mec-contro .mec-piatto-lab { color: #9b2226; }
-
-  .mec-verdetto { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 12px; }
-  .mec-verdetto-badge { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 3px; }
-  .mec-verdetto-track { flex: 1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
-  .mec-verdetto-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.4s ease; }
-
-  /* ── APPLET 3 · ACQUA CONTRO TERRA ── */
-  .ris-btns { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .ris-btn {
-    flex: 1;
-    min-width: 72px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 9px 6px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .ris-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .ris-canvas-wrap { position: relative; height: 230px; margin-bottom: 12px; }
-  .ris-sintesi { font-size: 13.5px; line-height: 1.55; color: var(--text); text-align: center; padding: 4px 2px 0; }
-  .ris-sintesi strong { color: var(--accent); }
-
-  /* ── APPLET 4 · CASCATA DEL CHINOOK ── */
-  .chi-pesce { background: #eef4f7; border: 1px solid var(--border); border-radius: 6px; padding: 10px 8px 4px; margin-bottom: 16px; }
-  .chi-svg { display: block; width: 100%; height: auto; }
-
-  .chi-catena { display: grid; gap: 7px; }
-  .chi-anello {
-    display: grid;
-    grid-template-columns: 74px 1fr;
-    gap: 12px;
-    align-items: center;
-    text-align: left;
-    font-family: 'Outfit', sans-serif;
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 9px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .chi-anello.attivo { background: var(--accent-light); border-color: var(--accent); }
-  .chi-cifra { font-family: 'Bricolage Grotesque', serif; font-size: 23px; font-weight: 900; color: var(--muted); line-height: 1; text-align: right; }
-  .chi-anello.attivo .chi-cifra { color: var(--accent); }
-  .chi-lab { font-size: 13.5px; font-weight: 600; color: var(--text); }
-  .chi-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-top: 14px; font-size: 14px; line-height: 1.6; }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -237,11 +189,56 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .cass-scena { grid-template-columns: 1fr; }
-    .mec-bilancia { grid-template-columns: 1fr; }
-    .cass-tag { min-width: 28%; }
-    .chi-anello { grid-template-columns: 60px 1fr; gap: 9px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -254,396 +251,136 @@
     <div class="tag"><img class="icona-tema" src="icone/ambiente-animali-rimpicciolimento-clima.svg" alt="">Ambiente</div>
     <h1>Perché alcune specie animali si stanno rimpicciolendo per il cambiamento climatico?</h1>
     <div class="risposta-box">
-      <p>Perché un corpo piccolo smaltisce calore meglio — ma questa è solo una delle spiegazioni, e forse non la principale. Nei 70.716 uccelli raccolti a Chicago da un unico misuratore fra il 1978 e il 2016 la zampa si è accorciata del 2,4% e l'ala si è allungata dell'1,3%; in acqua il rimpicciolimento corre dieci volte più veloce che sulla terraferma. Però un esperimento del 2025 sulle quaglie mostra che la forma «ottimizzata» quasi non aiuta a disperdere calore: in molti casi gli animali non si stanno adattando, stanno semplicemente crescendo peggio.</p>
+      <p>Perché il caldo cambia il modo in cui crescono. Un corpo piccolo si libera prima del calore, e in acqua calda c'è meno ossigeno per i corpi grandi. Ma spesso non è un adattamento: gli animali crescono meno perché vivono peggio, o si riproducono prima. In 40 anni gli uccelli di Chicago hanno perso il 2,6% del peso, e in acqua l'effetto è dieci volte più forte.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: ottobre 2026</div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un cassetto di museo con uccellini in fila, ognuno con il suo cartellino, e un calibro per misurarli">
+<rect width="680" height="320" fill="#dfe8f3"/>
+<rect x="30" y="40" width="620" height="250" rx="8" fill="#a86f3c"/><rect x="340" y="40" width="310" height="250" fill="#8a5630"/>
+<rect x="46" y="56" width="588" height="218" rx="4" fill="#fbf3e4"/><rect x="340" y="56" width="294" height="218" fill="#f1e6d2"/>
+<g transform="translate(110 120) scale(0.95)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#b5452f"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#963826"/><circle cx="32" cy="-6" r="11" fill="#b5452f"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#963826"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#963826"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(230 126) scale(0.95)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#c4951c"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#a67c14"/><circle cx="32" cy="-6" r="11" fill="#c4951c"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#a67c14"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#a67c14"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(350 120) scale(0.95)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#2f5f9e"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#26507f"/><circle cx="32" cy="-6" r="11" fill="#2f5f9e"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#26507f"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#26507f"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(470 126) scale(0.95)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#4f8a3a"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#3f6e2e"/><circle cx="32" cy="-6" r="11" fill="#4f8a3a"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#3f6e2e"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#3f6e2e"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(590 120) scale(0.95)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#8a5f3c"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#6f4b2f"/><circle cx="32" cy="-6" r="11" fill="#8a5f3c"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#6f4b2f"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#6f4b2f"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(170 210) scale(0.9)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#7458b0"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#5f4794"/><circle cx="32" cy="-6" r="11" fill="#7458b0"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#5f4794"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#5f4794"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(290 210) scale(0.9)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#d07a2c"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#b0641f"/><circle cx="32" cy="-6" r="11" fill="#d07a2c"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#b0641f"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#b0641f"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(410 210) scale(0.9)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#1f8a7a"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#18705f"/><circle cx="32" cy="-6" r="11" fill="#1f8a7a"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#18705f"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#18705f"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g><g transform="translate(530 210) scale(0.9)"><ellipse cx="0" cy="0" rx="34" ry="15" fill="#b2456e"/><path d="M0 -15 a34 15 0 0 1 0 30z" fill="#953858"/><circle cx="32" cy="-6" r="11" fill="#b2456e"/><path d="M42 -8 l12 3 l-12 3z" fill="#d4902a"/><circle cx="35" cy="-8" r="2" fill="#1d2433"/><path d="M-30 -4 l-26 -6 l4 12z" fill="#953858"/><path d="M-6 -6 c10 -4 22 -2 26 4 c-10 4 -20 4 -26 -4z" fill="#953858"/><rect x="-10" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="2" y="13" width="2.5" height="12" fill="#8a5630"/><rect x="-26" y="2" width="16" height="9" rx="1" fill="#fbf3e4"/><line x1="-10" y1="6" x2="-6" y2="8" stroke="#8a5630" stroke-width="1"/></g>
+<rect x="300" y="286" width="80" height="14" rx="4" fill="#5b6475"/>
+<g transform="rotate(-8 560 268)"><rect x="440" y="258" width="220" height="16" rx="2" fill="#aab4c2"/><rect x="550" y="258" width="110" height="16" fill="#8f9aab"/><rect x="452" y="240" width="10" height="34" fill="#aab4c2"/><rect x="520" y="240" width="10" height="34" fill="#8f9aab"/><g fill="#5b6475"><rect x="470" y="260" width="1.5" height="6"/><rect x="482" y="260" width="1.5" height="6"/><rect x="494" y="260" width="1.5" height="6"/><rect x="506" y="260" width="1.5" height="6"/><rect x="518" y="260" width="1.5" height="6"/><rect x="530" y="260" width="1.5" height="6"/><rect x="542" y="260" width="1.5" height="6"/><rect x="554" y="260" width="1.5" height="6"/><rect x="566" y="260" width="1.5" height="6"/><rect x="578" y="260" width="1.5" height="6"/><rect x="590" y="260" width="1.5" height="6"/><rect x="602" y="260" width="1.5" height="6"/><rect x="614" y="260" width="1.5" height="6"/><rect x="626" y="260" width="1.5" height="6"/><rect x="638" y="260" width="1.5" height="6"/></g></g>
+</svg>
+  </figure>
   <div class="testo">
-    <p>L'idea ha 179 anni. Nel 1847 l'anatomista tedesco Carl Bergmann pubblica negli <em>Göttinger Studien</em> un saggio dal titolo <em>Über die Verhältnisse der Wärmeökonomie der Thiere zu ihrer Grösse</em> — «sui rapporti fra l'economia del calore degli animali e la loro taglia» — e nota che le specie grandi vivono più a nord, le piccole più a sud: se due specie differissero solo per le dimensioni, scrive, «la più piccola richiederebbe un clima più caldo». Oggi quella regola è diventata una previsione: se il mondo si scalda, gli animali dovrebbero rimpicciolirsi. E in effetti succede.</p>
+    <p>Chi vive in città prima o poi lo trova: un uccellino immobile sotto una vetrata, ingannato dal riflesso del cielo. A Chicago, dal 1978, uno di questi incidenti ha preso la forma di un archivio. David Willard, del Field Museum, ogni mattina raccoglieva gli uccelli migratori morti contro i vetri del centro congressi McCormick Place, e li misurava uno per uno: la zampa, il peso, l'ala. Lo ha fatto per quasi quarant'anni, sempre lui, sempre con lo stesso calibro.</p>
+    <p>Nel 2020 un gruppo di ricercatori ha messo in fila quei numeri: 70.716 uccelli di 52 specie diverse. Erano diventati tutti un po' più piccoli. Nello stesso periodo le estati di Chicago si erano scaldate. La domanda è se le due cose siano legate, e soprattutto come.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Il cassetto del Field Museum</div>
-      <div class="applet-istruzione">Tira fuori dal cassetto un esemplare di un'annata e guarda come cambiano le tre misure sul tavolo di David Willard.</div>
+      <div class="applet-titolo">Quarant'anni nel cassetto</div>
+      <div class="applet-istruzione">Come sono cambiate le misure medie fra il 1978 e il 2016.</div>
     </div>
-    <div class="cass-etichette" id="cassEtichette"></div>
-    <div class="cass-scena">
-      <div class="cass-vassoio">
-        <svg class="cass-svg" id="cassSvg" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="300" height="170" fill="#f6f2ea"></rect>
-          <line x1="20" y1="148" x2="280" y2="148" stroke="#d8d0c2" stroke-width="1.5"></line>
-          <g id="gCorpo">
-            <ellipse id="corpo" cx="140" cy="86" rx="52" ry="31" fill="#c8a97e"></ellipse>
-            <circle id="testa" cx="196" cy="68" r="19" fill="#d8bd96"></circle>
-            <polygon id="becco" points="214,68 236,72 214,76" fill="#8a7047"></polygon>
-            <circle cx="202" cy="64" r="2.6" fill="#1c1c2e"></circle>
-            <path id="ala" d="M120 78 Q 86 70 44 90 Q 88 98 124 94 Z" fill="#a98c62"></path>
-            <line id="zampa1" x1="132" y1="114" x2="132" y2="148" stroke="#8a7047" stroke-width="3.4"></line>
-            <line id="zampa2" x1="152" y1="114" x2="152" y2="148" stroke="#8a7047" stroke-width="3.4"></line>
-          </g>
-          <line id="calibroSu" x1="104" y1="114" x2="104" y2="114" stroke="#4f8a3a" stroke-width="2"></line>
-          <line id="calibroGiu" x1="104" y1="148" x2="104" y2="148" stroke="#4f8a3a" stroke-width="2"></line>
-          <line id="calibroAsta" x1="104" y1="114" x2="104" y2="148" stroke="#4f8a3a" stroke-width="1.2" stroke-dasharray="3 3"></line>
-          <text id="calibroTxt" x="98" y="134" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4f8a3a">tarso</text>
-          <text id="cassEtic" x="20" y="24" font-family="sans-serif" font-size="11" fill="#9b8f7c">cassetto FMNH — Chicago</text>
-        </svg>
-      </div>
-      <div class="cass-misure">
-        <div class="cass-misura">
-          <div class="cass-misura-lab">Tarso</div>
-          <div class="cass-misura-val" id="valTarso">—</div>
-          <div class="cass-misura-delta" id="delTarso">&nbsp;</div>
-        </div>
-        <div class="cass-misura">
-          <div class="cass-misura-lab">Massa</div>
-          <div class="cass-misura-val" id="valMassa">—</div>
-          <div class="cass-misura-delta" id="delMassa">&nbsp;</div>
-        </div>
-        <div class="cass-misura">
-          <div class="cass-misura-lab">Ala</div>
-          <div class="cass-misura-val" id="valAla">—</div>
-          <div class="cass-misura-delta su" id="delAla">&nbsp;</div>
-        </div>
-      </div>
-    </div>
-    <div class="cass-nota" id="cassNota"></div>
-    <div class="applet-fonte">
-      Dati: Brian C. Weeks, David E. Willard, Marketa Zimova, Aspen A. Ellis, Max L. Witynski, Mary Hennen, Benjamin M. Winger, <em>Shared morphological consequences of global warming in North American migratory birds</em>, «Ecology Letters» 23 (2020), pp. 316–325. Willard, del Field Museum, ha misurato personalmente tutti gli esemplari per trentotto anni: un unico operatore, stesso calibro, nessuna variabilità fra misuratori diversi — è ciò che rende confrontabili dati raccolti a quarant'anni di distanza. Variazioni complessive misurate sul periodo 1978–2016: tarso −2,4%, massa −2,6%, lunghezza dell'ala +1,3%, medie su 52 specie e 70.716 individui. Le cifre assolute mostrate qui sono ricostruite applicando quelle percentuali, in modo lineare, a un esemplare medio di riferimento: servono a rendere leggibile l'ordine di grandezza, non sono misure di singoli esemplari.
-    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonte: B. C. Weeks, D. E. Willard et al., «Ecology Letters» 23, 2020. Medie su 52 specie e 70.716 individui.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Zampa (tarso)", -2.4, "#b5452f", "−2,4%"], ["Peso", -2.6, "#b5452f", "−2,6%"], ["Ala", 1.3, "#4f8a3a", "+1,3%"]], "nota": "Corpo più piccolo, ala più lunga: tutte le 52 specie nella stessa direzione."}], "max": 3, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Quegli uccelli non erano stati raccolti per studiare il clima: si erano schiantati di notte contro i vetri del McCormick Place, a Chicago. E non è un artefatto da grande città: nel cuore della foresta amazzonica intatta, 77 specie misurate su oltre 15.000 individui hanno perso circa il 2% di massa per decennio. Chi negli anni Ottanta pesava 30 grammi oggi ne pesa 27,6.</p>
+    <p>Non è un caso isolato, e non è colpa della città. Nella foresta amazzonica intatta, lontano da strade e vetrate, 77 specie di uccelli hanno perso circa il 2% del peso ogni dieci anni. Le pecore di un'isola scozzese, i salmoni dell'Alaska, i pesci di mezzo mondo raccontano la stessa storia.</p>
   </div>
-
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Dove si sono misurati gli animali</div>
+      <div class="applet-istruzione">Tocca un punto sulla cartina.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 256" role="img" aria-label="Dove si sono misurati gli animali"><rect width="620" height="257" fill="#cfe0ec"/><path d="M156.2 6.9L156.3 4.5L164.2 6.1L162.9 8.3L164.0 10.4L160.4 11.9L155.9 11.6L153.0 15.4L148.2 17.0L146.6 19.3L142.2 21.3L140.2 23.7L139.4 27.9L142.1 28.2L143.8 31.9L146.4 31.4L157.3 35.7L162.4 36.0L162.6 40.0L166.7 44.4L169.2 41.5L166.9 37.0L169.8 36.0L173.0 33.1L171.6 29.8L169.3 28.2L171.5 26.0L170.1 20.7L178.0 20.4L182.5 23.2L185.8 23.4L186.4 27.9L189.4 29.5L192.1 28.3L195.1 24.9L201.0 32.1L200.3 33.5L208.5 37.1L209.3 38.9L211.4 40.0L211.6 42.4L203.5 46.5L191.7 46.5L183.0 53.8L187.6 50.6L194.2 48.7L195.9 49.7L194.1 51.1L195.3 55.1L197.7 56.1L200.8 55.8L202.6 53.4L203.9 55.7L193.7 60.8L192.2 60.7L192.2 58.8L195.4 57.1L190.4 57.4L190.7 58.1L184.9 60.5L183.8 61.9L183.5 63.4L185.1 64.9L178.2 66.4L181.5 66.4L177.8 66.8L176.0 70.7L174.8 69.5L175.7 71.8L174.1 74.3L173.3 70.2L173.4 72.5L172.2 72.2L173.4 72.8L174.5 77.9L164.1 86.7L166.5 96.4L165.9 100.0L164.4 100.0L163.4 98.6L161.1 91.7L159.0 89.6L157.1 90.5L154.7 88.9L149.6 89.1L148.8 89.4L149.5 91.3L147.8 91.6L140.9 90.4L135.9 93.4L134.4 95.4L134.8 98.6L133.5 105.9L134.8 109.8L137.1 113.6L139.9 115.1L146.6 112.7L147.5 109.0L153.5 107.8L153.9 109.3L152.1 114.8L151.2 114.3L151.1 118.5L150.0 119.9L157.3 119.7L160.3 121.2L159.5 130.1L162.5 134.6L164.8 134.9L167.4 133.3L172.4 135.4L174.6 133.7L176.0 130.2L178.8 129.9L181.8 127.3L183.0 128.0L181.5 129.5L181.9 134.5L183.1 132.8L182.5 130.4L184.8 129.6L185.2 127.9L188.4 131.3L192.1 131.1L194.5 132.3L195.6 131.1L200.1 131.0L198.5 131.6L199.2 132.6L202.0 133.8L202.3 135.5L205.2 136.8L208.9 141.1L214.8 141.6L219.7 144.9L221.1 149.8L222.1 150.2L221.4 154.0L224.6 154.4L224.7 156.5L226.1 155.1L231.5 157.2L232.1 159.6L234.3 159.0L240.6 160.0L245.7 164.2L248.7 164.9L250.4 169.6L249.6 173.1L243.1 181.8L242.0 192.1L238.8 200.7L236.9 203.0L232.0 203.8L226.4 207.0L224.9 209.2L224.1 215.1L215.0 227.4L213.0 228.6L210.6 228.4L206.5 226.3L206.4 227.5L208.7 229.3L209.5 232.7L207.7 235.5L205.0 236.6L199.3 236.8L199.6 240.8L198.5 241.5L194.1 241.6L194.4 243.7L196.6 243.7L197.2 244.8L194.0 246.8L193.3 250.1L191.5 250.1L189.6 252.8L193.1 254.8L192.6 256.4L175.2 256.4L177.4 254.2L174.6 253.6L176.4 251.7L177.0 248.1L179.1 248.9L180.0 244.4L178.8 243.9L178.2 246.5L177.1 246.2L179.1 237.8L178.4 233.3L179.2 233.2L182.4 223.1L182.3 215.5L183.4 212.9L184.8 196.1L184.4 193.1L182.4 191.0L174.0 185.2L167.0 169.2L164.3 167.0L164.0 164.0L167.0 159.5L166.6 158.6L165.9 159.6L164.8 158.7L164.8 156.1L166.4 152.2L168.7 150.9L169.5 148.2L171.9 145.6L169.9 136.1L167.4 134.8L165.7 136.6L166.6 137.7L164.9 138.4L164.6 137.2L160.1 135.8L157.4 132.3L157.1 133.4L156.1 132.6L156.0 130.2L152.4 126.3L152.7 125.5L145.8 124.1L139.4 119.2L135.9 120.4L123.1 114.8L119.4 111.2L119.8 108.1L118.4 105.2L106.9 92.0L105.2 87.3L102.2 85.9L102.4 89.4L112.1 104.3L111.0 105.1L107.0 101.0L106.8 98.3L101.7 94.6L103.3 92.8L100.8 90.7L97.5 83.2L95.3 81.1L91.4 79.9L84.4 67.7L85.3 56.6L83.9 50.9L86.8 51.2L87.7 53.2L87.3 49.2L82.1 46.1L78.8 45.2L78.0 42.0L75.6 41.1L75.3 39.4L70.4 35.3L66.5 29.7L61.8 29.5L55.8 26.6L42.4 23.8L40.3 24.2L40.7 25.7L33.8 27.4L34.4 24.1L36.4 23.4L35.9 22.9L29.6 27.0L30.9 28.1L29.2 29.6L21.4 34.2L9.7 37.6L22.7 30.8L24.0 28.0L20.2 29.0L17.8 27.6L14.9 28.5L15.0 26.4L11.4 26.1L7.2 22.4L10.1 18.9L17.1 17.6L15.7 16.2L17.1 15.4L9.3 16.1L3.5 13.5L10.2 11.6L11.7 11.6L11.5 12.7L15.4 12.6L6.0 7.8L7.0 6.7L12.6 5.6L15.0 3.6L24.8 1.4L29.0 2.8L48.9 3.9L62.0 6.6L74.4 3.9L75.7 4.7L77.5 3.2L81.9 5.4L84.3 3.9L84.6 5.6L89.8 4.7L103.8 7.7L101.2 8.8L111.1 8.6L113.1 9.9L115.1 8.8L113.2 7.9L114.4 7.2L118.2 6.8L126.9 9.3L132.4 9.0L132.2 7.7L133.9 7.3L136.7 8.0L136.7 10.1L137.9 8.4L139.4 8.4L140.2 6.3L136.1 4.1L136.2 1.7L138.4 0.2L142.7 1.5L145.2 3.9L143.6 4.9L147.0 5.3L147.0 7.5L149.5 5.9L151.7 7.2L151.2 8.8L153.0 10.3ZM172.3 114.5L173.6 115.6L171.7 116.0L169.6 114.9ZM192.9 114.5L192.8 115.5L190.3 115.5L190.4 114.3ZM183.6 111.4L188.2 114.1L187.5 115.0L183.8 114.5L182.5 116.3L180.7 114.9L176.8 114.7L180.8 114.0L179.2 111.3ZM26.2 110.6L28.1 112.2L26.5 113.4L25.8 111.8ZM169.6 105.8L177.1 111.0L170.7 111.4L172.0 110.2L170.0 109.5L168.9 107.7L163.2 106.4L163.2 105.5L157.4 107.1L160.5 104.8L165.4 104.5L167.9 106.0ZM171.1 103.1L169.5 101.3L169.9 100.0L170.5 100.1ZM77.1 45.4L81.9 46.4L86.0 50.2L82.1 49.5L77.6 47.0ZM68.0 38.8L70.8 38.2L70.2 40.6L71.8 42.4ZM33.1 30.8L29.6 32.6L28.4 31.1L31.0 30.0ZM159.6 21.0L160.6 19.4L163.1 19.4L160.9 21.0ZM155.7 13.4L166.4 17.7L164.7 18.4L160.8 16.9L156.3 19.1L155.7 17.9L153.2 18.1L154.8 17.0ZM190.7 6.0L187.3 7.0L194.6 8.9L197.2 10.8L200.2 11.0L196.3 15.0L191.1 12.0L188.7 12.3L188.5 13.5L193.7 16.3L194.9 18.4L194.3 19.9L187.3 17.6L192.2 21.5L183.2 19.4L176.1 15.6L170.8 16.6L169.2 15.9L170.5 14.3L177.7 14.0L177.8 12.2L180.2 10.1L178.9 8.4L172.4 6.6L173.5 6.1L171.6 4.8L150.5 3.4L149.0 2.6L150.9 1.7L148.3 1.7L147.8 0.0L176.0 0.0L177.5 1.4L180.9 0.9L187.3 3.2ZM174.2 10.4L172.1 10.5L172.5 8.2L175.6 8.5ZM132.8 4.0L137.6 6.2L136.5 6.9L129.9 5.6ZM127.7 4.2L127.5 5.2L124.5 5.3L125.7 6.2L125.1 6.9L118.5 6.0L104.9 7.4L103.9 6.4L99.7 6.1L97.5 4.4L106.6 3.5L96.4 3.1L95.4 2.3L99.7 1.5L93.6 0.9L94.6 0.0L113.9 0.0L114.4 0.7L120.4 0.0L121.3 2.2ZM91.7 1.3L86.8 2.3L81.6 0.3L92.3 0.0ZM135.7 0.0L132.6 1.6L128.0 0.0ZM406.7 189.9L401.8 207.2L398.7 208.6L396.1 207.3L394.7 201.0L396.8 196.8L396.0 191.1L396.9 188.5L400.3 187.6L402.9 185.1L405.7 179.6L408.0 186.4L407.5 188.1L406.9 186.8L406.6 187.4ZM534.8 174.3L536.5 173.9L538.0 175.8L537.3 175.8ZM530.7 173.2L532.8 171.2L535.1 172.5ZM538.0 171.5L542.1 171.2L541.8 172.4L536.6 172.7ZM526.7 172.6L515.0 170.5L509.6 168.5L510.9 166.5L513.1 166.6L515.7 168.4L519.2 168.6L519.6 167.7L528.8 171.8ZM504.5 162.9L497.1 150.0L491.0 142.2L495.0 142.7L500.9 149.4L502.8 149.4L506.8 153.6L506.1 155.4L511.0 160.4L510.5 166.4L508.4 166.4ZM529.3 161.7L527.2 162.6L524.2 160.5L522.0 161.3L521.4 160.3L518.6 160.1L516.3 153.0L517.6 149.6L520.4 149.9L520.7 148.1L523.8 147.2L531.4 139.1L532.4 141.1L535.2 142.3L531.7 147.0L532.8 150.0L534.9 151.9L532.7 152.2L532.1 155.6L530.3 157.0L529.6 162.4ZM466.0 137.8L465.7 140.0L463.3 141.1L462.1 136.3L463.0 132.9ZM536.1 131.3L531.5 136.0L535.8 129.6ZM200.3 132.5L200.5 130.9L201.9 130.7L201.9 132.3ZM539.1 127.8L537.3 125.1L539.5 125.9ZM562.4 1.3L573.5 1.1L572.8 0.0L591.8 0.0L597.7 2.5L608.9 2.4L610.4 3.3L610.2 4.9L612.5 5.5L620.0 5.2L620.0 26.1L617.3 25.9L614.5 29.4L614.5 30.3L616.7 30.7L616.4 33.9L614.7 33.9L613.9 35.7L614.7 36.6L611.4 37.7L610.8 40.2L608.0 40.7L607.5 42.9L604.8 44.9L602.3 35.5L603.2 32.6L604.8 30.3L607.7 29.8L617.5 23.2L619.0 20.2L616.8 20.4L615.7 22.1L611.0 24.5L609.5 21.9L604.7 22.6L600.0 26.2L601.6 27.5L594.6 28.3L594.7 26.7L591.8 26.4L589.5 27.4L577.8 27.7L564.7 36.9L567.6 37.2L570.3 39.0L573.5 38.1L576.2 40.4L576.3 42.2L574.8 44.4L573.8 50.3L570.4 54.9L564.2 61.1L561.8 62.4L559.4 61.4L555.2 64.2L554.7 66.5L550.7 68.9L550.4 70.1L554.2 75.3L553.5 78.9L548.7 80.4L548.0 75.4L549.4 75.0L548.1 73.2L545.4 72.4L546.6 69.3L544.6 68.5L538.7 70.7L540.7 67.5L539.8 66.4L532.2 71.1L536.2 74.5L538.2 72.9L541.1 73.8L541.4 74.9L538.8 75.5L535.1 79.3L537.1 80.4L540.2 86.1L540.2 87.7L539.1 88.3L540.6 90.1L539.8 93.5L538.8 93.7L534.2 101.4L529.1 105.2L519.7 108.1L519.0 110.4L518.0 110.5L518.0 108.1L515.5 107.5L510.6 111.7L510.2 113.1L516.1 121.2L517.0 125.2L516.7 128.9L509.2 135.5L509.1 132.7L506.2 131.1L504.5 127.8L501.2 126.9L501.5 125.2L499.9 125.2L498.3 134.1L499.5 134.2L500.6 138.0L505.2 142.1L507.5 151.1L506.2 151.2L502.3 148.0L499.9 140.1L496.9 136.0L496.6 137.2L497.4 129.4L494.5 117.7L491.1 120.3L488.9 119.6L489.2 114.9L483.8 105.2L482.1 105.1L481.7 107.2L479.4 106.7L475.6 107.9L474.7 110.8L472.1 112.2L466.7 118.5L463.3 119.9L462.4 131.7L458.1 136.8L456.4 134.8L450.7 119.7L449.0 108.2L445.0 109.3L442.6 106.7L443.5 105.9L443.0 105.1L439.4 102.7L437.5 99.5L428.4 100.3L420.9 98.9L419.2 95.9L415.9 97.3L410.0 94.3L407.4 89.4L403.4 89.8L408.7 101.0L409.0 98.3L410.1 98.7L410.5 102.5L414.6 102.3L418.9 97.5L419.8 102.1L423.3 103.5L425.3 106.2L421.6 110.6L421.4 113.4L416.9 117.1L411.6 118.9L411.2 120.5L404.7 123.9L395.1 126.9L393.6 118.0L387.1 108.4L385.9 103.2L384.0 102.0L379.6 93.9L378.7 93.9L379.3 90.8L377.4 94.8L374.4 90.3L380.7 102.7L380.4 104.5L382.9 106.9L384.0 114.1L385.7 115.4L387.3 119.8L394.8 127.4L393.7 128.8L397.2 131.6L409.2 128.2L409.1 131.1L403.0 144.9L389.1 159.4L387.2 163.9L386.4 167.7L387.6 168.5L387.2 172.0L389.5 176.9L390.1 185.3L387.6 189.6L383.9 191.5L379.0 196.1L380.5 204.5L374.9 208.8L375.5 209.9L374.2 215.3L366.9 223.9L362.3 226.4L356.4 226.2L350.9 228.3L348.6 226.8L348.4 221.5L342.8 211.8L341.0 201.1L336.5 192.5L336.4 187.6L339.9 179.6L340.0 176.8L336.7 164.6L330.9 156.2L332.8 147.3L332.0 145.9L330.4 143.7L325.5 144.8L322.6 140.5L318.1 140.7L311.0 143.8L306.0 142.8L300.7 144.6L298.0 143.5L291.6 138.3L287.2 130.6L283.9 127.9L283.7 124.8L282.0 122.4L284.2 119.4L284.7 115.2L283.2 107.1L287.9 97.8L296.9 89.9L297.4 84.3L301.8 81.0L303.7 77.4L310.6 78.7L317.3 75.6L332.2 74.0L333.5 74.3L333.5 75.4L335.2 75.0L333.8 81.7L342.8 84.9L343.7 86.8L350.0 89.2L351.7 87.6L351.9 85.0L354.5 83.7L368.1 87.9L372.0 86.4L373.8 87.8L377.1 87.7L378.6 86.4L381.3 79.8L381.6 75.5L378.9 75.2L377.6 76.5L374.8 76.7L373.3 75.6L369.6 76.6L365.8 75.5L363.3 72.2L364.2 70.6L363.1 69.5L365.1 67.5L368.0 67.4L368.7 65.8L372.3 66.1L376.7 64.1L379.7 64.0L385.6 66.4L389.3 66.2L391.8 64.2L391.3 62.7L382.5 57.2L385.4 55.0L384.4 54.2L387.0 52.9L379.3 55.0L379.4 56.3L382.2 56.7L381.9 57.5L377.3 59.1L376.3 58.6L376.7 57.6L374.7 57.0L376.8 55.9L376.3 55.4L371.5 54.3L369.5 57.6L368.0 57.9L365.8 62.9L367.9 66.1L365.7 66.2L363.4 68.1L362.9 66.6L360.8 66.4L358.5 66.9L359.8 68.1L358.9 68.5L356.5 67.8L359.1 73.4L357.4 72.8L357.5 76.0L356.3 76.1L354.7 75.1L350.5 67.8L350.8 64.7L344.3 60.9L342.2 57.5L340.4 58.1L340.4 56.4L338.9 56.1L337.4 56.9L337.9 59.6L342.7 64.2L344.1 64.2L344.0 65.1L348.8 68.0L348.5 68.8L345.8 67.4L345.1 68.8L346.4 69.6L346.2 70.7L344.4 72.7L343.7 72.9L344.4 70.6L343.2 68.3L337.0 64.7L334.1 62.1L333.5 60.0L331.1 59.1L326.7 61.7L320.4 61.8L320.3 64.3L316.1 66.2L314.1 69.9L314.8 71.1L310.7 75.5L306.5 75.5L304.7 77.0L302.6 74.9L298.2 75.1L298.3 72.1L297.0 71.1L298.4 66.8L297.2 61.9L299.9 60.4L311.1 61.1L312.1 59.8L312.4 55.5L309.1 52.2L306.3 51.4L306.1 49.8L311.6 49.9L311.0 47.5L312.8 48.4L317.1 46.7L317.7 45.0L321.7 43.6L323.3 40.4L329.7 39.5L330.9 38.4L329.7 35.2L330.4 31.8L334.2 30.5L333.6 32.3L334.8 33.2L332.5 35.3L333.0 37.2L334.9 38.4L337.8 37.5L340.8 39.0L347.2 36.6L351.0 37.6L354.0 35.9L353.7 32.5L354.6 31.2L356.3 30.4L357.8 32.0L359.3 32.0L359.8 29.1L358.0 28.6L357.8 27.4L366.4 26.8L368.5 25.6L366.6 24.6L357.0 26.0L354.1 24.1L353.6 20.1L354.5 18.8L361.6 14.7L358.9 12.8L355.7 13.4L353.9 14.9L354.2 16.2L347.7 19.8L346.3 22.8L349.4 25.5L347.7 27.9L345.8 28.4L344.0 34.0L341.8 33.8L340.7 35.5L338.6 35.6L333.8 26.8L330.1 29.2L327.7 29.8L325.1 28.7L323.9 21.4L334.1 16.1L341.9 9.0L350.1 4.7L357.2 3.8L360.1 2.1L366.8 1.7L372.5 3.3L370.2 3.9L372.2 5.2L374.1 4.5L382.2 6.3L390.6 9.7L390.7 11.1L385.7 12.8L376.0 11.5L379.1 13.0L379.3 16.2L383.1 17.4L382.2 15.4L383.4 14.7L387.9 16.0L389.5 15.5L388.2 13.9L392.5 11.8L396.0 12.7L397.0 11.2L395.5 9.9L396.4 8.7L395.0 7.3L400.2 8.0L401.3 9.2L398.9 9.5L399.0 10.7L400.4 11.4L414.0 6.7L415.4 6.8L413.6 8.1L423.5 6.7L425.6 8.0L427.7 6.5L425.7 5.3L426.7 4.6L432.2 5.2L441.4 8.4L442.7 7.2L438.5 5.4L439.1 4.4L438.1 2.1L441.6 0.0L448.9 0.0L447.6 1.3L449.3 3.4L448.9 6.4L451.0 7.7L446.5 12.1L448.7 12.5L453.5 9.1L452.5 7.8L453.3 6.4L451.3 6.3L450.8 5.1L452.3 2.9L449.9 1.2L452.6 0.0L454.5 0.0L454.0 1.4L455.9 1.8L455.1 0.3L456.1 0.0L552.4 0.0L557.6 2.6L559.4 0.3ZM405.1 72.0L405.7 73.6L408.7 75.1L414.2 74.9L414.3 70.6L412.9 69.9L413.4 68.4L412.2 68.3L412.6 66.5L415.9 66.4L414.1 63.8L412.6 64.4L412.4 66.0L411.8 62.4L409.6 61.7L407.7 58.5L409.5 58.7L409.6 57.2L412.8 57.1L412.8 53.7L409.4 53.3L405.5 54.7L401.0 58.5L402.7 60.6L402.5 62.0L407.9 67.8L406.4 68.0ZM519.7 111.0L517.2 115.0L515.7 114.3L516.6 111.5ZM540.0 101.7L538.9 105.2L538.1 106.9L536.9 103.5L539.5 99.8ZM374.3 78.9L375.6 78.2L378.6 77.6L375.7 80.0ZM360.4 79.2L358.1 78.5L358.5 77.6L363.3 78.4ZM337.9 72.4L343.4 72.2L342.6 75.6L337.6 73.5ZM329.7 66.4L331.7 65.8L332.8 67.3L332.5 70.1L330.9 70.7ZM331.7 65.4L330.4 63.6L332.0 62.0L332.3 63.8ZM196.2 53.3L196.8 54.4L199.9 54.6L198.3 55.6L195.9 54.7ZM215.7 48.6L215.1 50.2L216.4 49.8L217.2 52.3L216.4 54.2L214.4 53.8L214.2 51.8L212.1 53.7L211.0 53.6L212.3 52.6L210.5 52.1L204.7 51.5L208.5 45.5L211.2 43.5L212.1 43.6L209.5 47.4L210.7 46.7L212.0 47.2L211.3 47.9ZM304.1 37.3L302.1 42.2L298.8 43.4L296.2 43.1L297.7 40.9L296.7 38.7L300.6 36.0ZM310.8 34.4L313.8 37.5L315.5 40.8L317.7 41.2L316.6 43.2L317.3 44.3L315.6 45.4L303.9 46.7L308.3 44.0L304.9 42.8L306.8 42.1L306.2 39.5L308.9 39.7L309.2 38.5L305.7 36.8L305.3 34.7L304.3 35.7L303.2 32.5L305.4 28.6L309.1 28.6L307.1 30.9L311.0 30.6L308.9 34.2ZM337.0 36.8L334.8 34.7L337.5 34.0L338.1 35.0ZM272.5 17.2L274.3 16.2L270.3 15.2L273.6 14.8L269.6 13.7L270.9 12.3L273.7 11.9L276.5 13.4L279.4 12.2L281.7 12.8L287.8 11.8L287.3 13.2L289.4 14.7L280.1 18.2ZM265.8 3.8L273.3 4.0L263.3 7.5L255.8 8.3L251.3 11.4L240.9 14.0L238.4 18.2L235.4 19.9L236.1 21.6L234.3 25.4L231.7 25.6L229.0 23.8L225.3 23.8L219.1 17.9L217.9 14.6L215.3 12.6L216.0 11.0L214.7 10.3L216.6 7.8L219.4 7.0L220.5 4.4L215.7 5.8L213.4 5.1L214.0 2.5L219.5 3.1L211.3 0.7L212.1 0.0L271.6 0.0L273.7 1.1L274.4 2.9L271.1 3.3L267.4 1.2L268.0 2.7ZM421.1 2.7L414.0 2.6L413.5 1.7L410.1 1.1L409.9 0.0L417.4 0.0ZM588.4 246.2L587.7 245.6L586.4 247.1L584.9 246.9L582.5 240.9L585.5 241.8L589.1 241.2ZM583.7 185.9L585.6 194.4L590.1 197.4L591.6 201.6L593.6 201.7L593.9 204.0L597.5 207.9L598.8 213.9L597.6 221.5L591.2 234.6L589.1 234.7L585.4 237.3L582.8 236.0L583.0 234.9L580.4 236.8L574.9 235.1L572.9 231.1L570.3 230.0L570.4 227.4L567.9 229.2L569.7 224.2L566.3 228.4L564.9 227.6L563.1 223.6L557.7 221.2L548.1 222.7L544.5 224.3L543.5 226.3L536.5 226.5L533.1 228.8L530.5 228.7L527.5 226.9L528.9 222.7L524.4 209.7L525.2 210.6L524.6 208.6L526.0 210.1L524.5 206.0L525.1 201.9L525.9 200.4L526.0 202.0L530.6 198.1L538.3 195.9L542.3 188.9L543.1 190.8L543.9 190.3L543.2 189.3L543.8 188.3L544.6 188.8L547.2 184.3L549.8 183.4L552.2 185.6L554.5 185.9L554.1 184.7L556.4 180.7L560.0 179.8L558.6 178.0L559.6 177.7L565.0 180.0L567.2 179.2L568.1 180.3L566.3 182.3L565.4 185.9L574.1 191.7L576.1 188.9L576.9 180.4L578.4 176.7L581.0 185.0L582.2 184.2ZM544.1 173.7L550.3 171.8L543.1 175.8ZM600.8 164.6L603.4 167.8L602.6 168.7L601.0 166.5ZM569.0 157.5L582.2 162.1L584.8 165.5L587.9 166.9L588.3 168.0L586.6 168.2L587.0 169.7L593.5 176.5L588.4 175.5L584.9 171.1L582.5 170.2L579.8 171.5L580.0 173.1L578.6 173.8L572.1 171.2L569.3 171.8L571.3 169.5L569.9 165.4L562.0 161.4L560.7 162.7L558.9 159.9L562.1 158.6L559.4 158.6L556.2 155.9L559.6 154.7L562.6 155.5L563.4 159.8L565.3 161.1ZM589.1 166.2L592.0 165.6L592.5 164.6L592.7 165.7L593.7 165.5L595.3 164.0L595.1 162.8L596.6 163.1L595.9 165.6L592.7 167.4ZM594.0 159.2L597.8 162.4L597.5 164.1L596.7 162.0L593.5 159.7ZM556.1 160.5L556.8 162.1L551.3 161.1L551.8 159.9ZM538.4 156.9L542.9 155.2L539.5 157.9L542.6 163.9L541.6 165.9L540.9 165.2L541.7 163.4L539.9 164.2L538.4 161.6L538.5 159.5L537.3 160.1L537.5 165.7L535.5 165.4L535.8 161.3L534.4 159.9L536.8 152.7L538.4 151.1L544.3 151.9L546.1 150.4L544.9 153.0L537.1 153.4L536.8 155.0ZM550.4 151.7L551.4 149.2L552.8 151.4L551.7 155.8ZM546.7 141.9L544.5 140.7L544.6 138.1L543.4 137.1L540.3 138.5L543.2 135.3L543.8 136.3L546.8 134.7L546.7 133.0L548.2 134.0L548.8 138.5L548.2 140.5L547.5 138.3L546.6 139.4ZM543.2 130.5L542.9 131.9L544.3 129.9L542.3 134.6L541.1 133.1L542.2 130.6ZM540.2 128.5L542.5 129.1L540.4 131.6L540.5 129.5ZM545.6 132.2L544.7 129.3L545.8 129.5L545.7 128.7L544.6 127.0L546.4 127.1L547.4 130.3L546.0 129.7L546.5 131.7ZM539.5 121.5L539.9 123.2L544.0 124.4L544.3 127.1L542.1 124.9L541.7 125.7L540.5 124.4L537.9 124.3L538.6 122.8L536.8 121.9L536.5 118.9L537.2 119.6L538.0 114.3L541.0 114.9L541.4 117.3ZM560.6 81.1L562.4 80.4L564.0 81.6L563.0 82.9L561.3 82.7L560.8 84.0L559.6 83.4ZM565.9 82.4L564.6 79.9L557.0 81.5L558.9 83.0L556.5 87.6L555.6 86.7L556.1 84.8L554.1 82.7L560.1 78.1L565.7 77.9L567.7 74.1L568.9 75.2L572.7 72.2L573.8 69.6L573.5 67.2L574.3 65.8L576.3 65.4L577.2 70.1L575.5 72.3L574.2 78.8L568.6 79.9ZM573.6 65.0L573.4 62.9L574.3 61.3L576.3 61.1L577.4 56.5L581.0 59.5L583.6 59.0L584.0 61.4L581.2 62.0L579.6 64.1L576.7 62.7L575.7 65.0ZM577.6 55.6L577.8 45.0L576.8 40.0L578.6 39.0L577.8 38.0L578.6 37.7L582.3 49.2L579.6 48.5L578.5 51.6L580.2 55.3L578.8 54.0Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m2" data-k="0" tabindex="0"><circle class="anello" cx="152.5" cy="64.4" r="14"/><circle class="cuore" cx="152.5" cy="64.4" r="9"/><text x="172.5" y="71.4" text-anchor="start" style="font-size:21px">Chicago</text></g><g class="pin" data-mappa="m2" data-k="1" tabindex="0"><circle class="anello" cx="203.8" cy="159.0" r="14"/><circle class="cuore" cx="203.8" cy="159.0" r="9"/><text x="223.8" y="166.0" text-anchor="start" style="font-size:21px">Amazzonia</text></g><g class="pin" data-mappa="m2" data-k="2" tabindex="0"><circle class="anello" cx="298.7" cy="30.3" r="14"/><circle class="cuore" cx="298.7" cy="30.3" r="9"/><text x="278.7" y="37.3" text-anchor="end" style="font-size:21px">St Kilda</text></g><g class="pin" data-mappa="m2" data-k="3" tabindex="0"><circle class="anello" cx="27.8" cy="25.6" r="14"/><circle class="cuore" cx="27.8" cy="25.6" r="9"/><text x="47.8" y="32.6" text-anchor="start" style="font-size:21px">Alaska</text></g><g class="pin" data-mappa="m2" data-k="4" tabindex="0"><circle class="anello" cx="583.0" cy="234.6" r="14"/><circle class="cuore" cx="583.0" cy="234.6" r="9"/><text x="563.0" y="241.6" text-anchor="end" style="font-size:21px">Australia</text></g><g class="pin" data-mappa="m2" data-k="5" tabindex="0"><circle class="anello" cx="339.1" cy="34.8" r="14"/><circle class="cuore" cx="339.1" cy="34.8" r="9"/><text x="359.1" y="35.8" text-anchor="start" style="font-size:21px">Lund</text></g></svg>
+      <div><div class="luogo-scheda" id="m2"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth, scala 1:110 milioni. I punti indicano le aree degli studi citati nelle fonti.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m2">[{"anno": "1978-2016", "tit": "Field Museum, Chicago", "txt": "70.716 uccelli di 52 specie morti contro le vetrate, tutti misurati dalla stessa persona: zampa più corta del 2,4%, peso giù del 2,6%, ala più lunga dell’1,3%."}, {"anno": "dal 1979", "tit": "Foresta amazzonica intatta", "txt": "77 specie e oltre 15.000 uccelli: circa il 2% di peso in meno ogni dieci anni, senza città né vetrate di mezzo."}, {"anno": "1985-2009", "tit": "Le pecore di St Kilda", "txt": "Le pecore Soay hanno perso circa il 5% del peso. Gli inverni miti non uccidono più gli agnelli piccoli."}, {"anno": "1957-2018", "tit": "I salmoni dell’Alaska", "txt": "12,5 milioni di pesci misurati in 60 anni: il salmone reale tornato dopo il 2010 è più corto dell’8% rispetto a prima del 1990."}, {"anno": "dal 1871", "tit": "I pappagalli australiani", "txt": "Nei musei, i becchi di alcune specie sono cresciuti dal 4 al 10%: un becco grande disperde più calore."}, {"anno": "2025", "tit": "Le quaglie di Lund", "txt": "Quaglie allevate a 10, 20 e 30 °C prendono le forme previste dal caldo, ma quelle forme quasi non le aiutano a disperdere calore."}]</script>
+  <div class="testo">
+    <p>L'idea che il caldo faccia animali più piccoli ha quasi due secoli. Nel 1847 l'anatomista tedesco Carl Bergmann notò che, fra specie simili, quelle grandi vivono più a nord e quelle piccole più a sud. Il motivo è geometrico: un corpo piccolo ha più pelle in rapporto al suo volume, e quindi si libera prima del calore. Se il mondo si scalda, ragionano i biologi, gli animali dovrebbero rimpicciolirsi.</p>
+    <p>Il fenomeno è molto più forte in acqua. Mettendo insieme 169 specie, uno studio del 2012 ha trovato che per ogni grado in più gli animali acquatici perdono in media il 5% della taglia, quelli di terra lo 0,5%. L'acqua calda contiene meno ossigeno, e un pesce grande fa più fatica a farne entrare abbastanza dalle branchie.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Quattro spiegazioni, una sola bilancia</div>
-      <div class="applet-istruzione">Scegli un meccanismo e pesa la prova che lo sostiene contro quella che lo smonta: il verdetto cambia parecchio.</div>
-    </div>
-    <div class="mec-lista">
-      <button class="mec-btn attivo" data-mec="0" onclick="mostraMec(0)">1 · Il corpo piccolo si raffredda meglio</button>
-      <button class="mec-btn" data-mec="1" onclick="mostraMec(1)">2 · L'inverno non uccide più i piccoli</button>
-      <button class="mec-btn" data-mec="2" onclick="mostraMec(2)">3 · In acqua manca l'ossigeno</button>
-      <button class="mec-btn" data-mec="3" onclick="mostraMec(3)">4 · Si cresce peggio, non si diventa adatti</button>
-    </div>
-    <div class="mec-bilancia">
-      <div class="mec-piatto mec-pro"><span class="mec-piatto-lab">A favore</span><span id="mecPro"></span></div>
-      <div class="mec-piatto mec-contro"><span class="mec-piatto-lab">Contro</span><span id="mecContro"></span></div>
-    </div>
-    <div class="mec-verdetto">
-      <span class="mec-verdetto-badge" id="mecBadge">—</span>
-      <div class="mec-verdetto-track"><div class="mec-verdetto-fill" id="mecFill" style="width:50%"></div></div>
-    </div>
-    <div class="box-testo" id="mecTesto"></div>
-    <div class="applet-fonte">
-      Fonti dei quattro meccanismi, nell'ordine: Sara Ryding, Marcel Klaassen, Glenn J. Tattersall, Janet L. Gardner, Matthew R. E. Symonds, <em>Shape-shifting: changing animal morphologies as a response to climatic warming</em>, «Trends in Ecology &amp; Evolution» 36 (11), 2021, pp. 1036–1048; Arpat Ozgul, Shripad Tuljapurkar, Tim G. Benton, Josephine M. Pemberton, Tim H. Clutton-Brock, Tim Coulson, <em>The Dynamics of Phenotypic Change and the Shrinking Sheep of St. Kilda</em>, «Science» 325, 2 luglio 2009; Jack Forster, Andrew G. Hirst, David Atkinson, <em>Warming-induced reductions in body size are greater in aquatic than terrestrial species</em>, «PNAS», 5 novembre 2012; Joshua K. R. Tabh, Elin Persson, Maria Correia, Ciarán Ó Cuív, Elisa Thoral, Andreas Nord, <em>Limited evidence that body size shrinking and shape-shifting alleviate thermoregulatory pressures in a warmer world</em>, «Communications Biology», 2025. La barra del verdetto è una valutazione redazionale del sostegno sperimentale disponibile, non una misura.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>La spiegazione più suggestiva non riguarda il corpo ma le sue appendici. Il gruppo di Sara Ryding, a Deakin, ha trovato becchi dei pappagalli australiani cresciuti dal 4 al 10% dal 1871, code più lunghe nei topi selvatici, zampe e code più lunghe nei toporagni: un becco è un radiatore irrorato di sangue, e allargarlo serve a buttare via calore. «Il mondo sta cambiando a una velocità senza precedenti», commenta Ryding: «quello che vediamo sono animali che fanno del loro meglio per stare al passo».</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
       <div class="applet-titolo">Un grado in aria, un grado in acqua</div>
-      <div class="applet-istruzione">Imposta di quanto si scalda l'ambiente e confronta le due curve: lo stesso grado non pesa affatto uguale.</div>
+      <div class="applet-istruzione">Scegli di quanto si scalda l'ambiente.</div>
     </div>
-    <div class="ris-btns" id="risBtns"></div>
-    <div class="ris-canvas-wrap"><canvas id="risChart"></canvas></div>
-    <div class="ris-sintesi" id="risSintesi"></div>
-    <div class="applet-fonte">
-      Dati: Jack Forster, Andrew G. Hirst, David Atkinson, <em>Warming-induced reductions in body size are greater in aquatic than terrestrial species</em>, «PNAS», 5 novembre 2012 — meta-analisi su 169 specie terrestri, d'acqua dolce e marine: in media −5% di taglia per °C nelle specie acquatiche contro −0,5% per °C in quelle terrestri. Come sintetizza Andrew Hirst, «gli animali acquatici si rimpiccioliscono dieci volte più di quelli di terra». La proiezione a più gradi è un'estrapolazione lineare di quei due coefficienti, utile come ordine di grandezza: in natura la risposta non resta lineare indefinitamente.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-barre="b3" data-k="0">+1 °C</button><button class="scelta-btn" data-barre="b3" data-k="1">+2 °C</button><button class="scelta-btn" data-barre="b3" data-k="2">+3 °C</button></div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Fonte: J. Forster, A. G. Hirst, D. Atkinson, «PNAS», 2012, meta-analisi su 169 specie. Oltre 1 °C è una proiezione lineare nostra, solo come ordine di grandezza.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "+1 °C", "rows": [["Animali di terra", 0.5, "#c4951c", "−0,5%"], ["Animali acquatici", 5, "#2f9db5", "−5%"]], "nota": "In acqua la taglia cala dieci volte di più."}, {"label": "+2 °C", "rows": [["Animali di terra", 1.0, "#c4951c", "−1,0%"], ["Animali acquatici", 10, "#2f9db5", "−10%"]], "nota": "In acqua la taglia cala dieci volte di più."}, {"label": "+3 °C", "rows": [["Animali di terra", 1.5, "#c4951c", "−1,5%"], ["Animali acquatici", 15, "#2f9db5", "−15%"]], "nota": "In acqua la taglia cala dieci volte di più."}], "max": 16, "dec": 0, "suf": "", "pre": ""}</script>
+  <div class="cifra">
+    <div class="cifra-num">−8%</div>
+    <div class="cifra-testo">La lunghezza persa dal salmone reale dell'Alaska tra prima del 1990 e dopo il 2010</div>
+  </div>
   <div class="testo">
-    <p>Il motivo di quel fattore dieci è fisico: l'acqua calda contiene meno ossigeno disciolto, e un pesce respira attraverso branchie la cui superficie cresce più lentamente del volume del corpo. Più l'animale è grande, più fatica a far entrare abbastanza ossigeno quando l'acqua si scalda — un vincolo che un uccello, che respira aria, semplicemente non ha.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Otto per cento: la cascata del Chinook</div>
-      <div class="applet-istruzione">Clicca un anello della catena per vedere che cosa comporta, a valle, un salmone reale più corto dell'8%.</div>
-    </div>
-    <div class="chi-pesce">
-      <svg class="chi-svg" id="chiSvg" viewBox="0 0 320 96" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="320" height="96" fill="#eef4f7"></rect>
-        <text x="12" y="18" font-family="sans-serif" font-size="10" fill="#8fa3ad">prima del 1990</text>
-        <g>
-          <path d="M24 38 Q 100 20 236 38 Q 100 56 24 38 Z" fill="#9db9c4"></path>
-          <polygon points="236,38 262,26 262,50" fill="#9db9c4"></polygon>
-          <circle cx="48" cy="36" r="2.4" fill="#2c3e50"></circle>
-        </g>
-        <text x="272" y="42" font-family="sans-serif" font-size="10" fill="#8fa3ad">100%</text>
-        <text x="12" y="70" font-family="sans-serif" font-size="10" fill="#4f8a3a">dopo il 2010</text>
-        <g>
-          <path d="M24 86 Q 94 70 214 86 Q 94 100 24 86 Z" fill="#4f8a3a"></path>
-          <polygon points="214,86 238,75 238,97" fill="#4f8a3a"></polygon>
-          <circle cx="46" cy="84" r="2.3" fill="#1c3b28"></circle>
-        </g>
-        <text x="272" y="90" font-family="sans-serif" font-size="10" fill="#4f8a3a">−8,0%</text>
-      </svg>
-    </div>
-    <div class="chi-catena" id="chiCatena"></div>
-    <div class="chi-dettaglio" id="chiDettaglio"></div>
-    <div class="applet-fonte">
-      Dati: K. B. Oke, C. J. Cunningham, P. A. H. Westley et al., <em>Recent declines in salmon body size impact ecosystems and fisheries</em>, «Nature Communications» 11 (2020), articolo 4155 — 60 anni di misure su 12,5 milioni di pesci in 1.014 siti di campionamento in Alaska. Confronto fra il periodo precedente al 1990 e quello successivo al 2010; le percentuali «a valle» sono le riduzioni per singolo pesce calcolate dagli autori per il salmone reale (Chinook). Il profilo del salmone in alto è una schematizzazione in scala della sola differenza di lunghezza.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Qui il meccanismo non è la termoregolazione, è il calendario. Secondo Oke e colleghi l'88% del rimpicciolimento si spiega con l'età alla maturità e non con una crescita più lenta: i salmoni risalgono il fiume più giovani, e un Chinook che torna un anno prima è semplicemente un Chinook più corto. Il clima c'entra, ma entra dalla porta di servizio.</p>
+    <p>Rimpicciolire, però, non vuol dire per forza adattarsi. Sull'isola di St Kilda le pecore sono diventate più piccole perché gli inverni miti non uccidono più gli agnelli gracili, che prima morivano. In Alaska i salmoni sono più corti soprattutto perché tornano a riprodursi un anno prima. E nel 2025 un esperimento svedese ha allevato quaglie a 10, 20 e 30 gradi: al caldo prendevano proprio le forme osservate in natura, ma quelle forme quasi non le aiutavano a smaltire calore.</p>
+    <p>In molti casi, insomma, l'animale non diventa piccolo per sopportare meglio il caldo. Diventa piccolo perché il caldo gli rende la vita più difficile: meno cibo, più stress, una crescita più corta. E un animale piccolo, spesso, fa anche meno figli. Nel 95% delle specie di pesci marini studiate, le uova crescono più che in proporzione con la taglia della madre.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Un animale che rimpicciolisce non è per forza un animale che si adatta: può essere, molto più banalmente, un animale che non ha avuto il tempo — o il cibo — per diventare grande.</p>
+    <p>La prossima volta che trovi un uccellino sotto una vetrata, pensa che a Chicago uccellini come quello hanno raccontato per quarant'anni come cambia il clima, un millimetro alla volta.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Carl Bergmann, <em>Über die Verhältnisse der Wärmeökonomie der Thiere zu ihrer Grösse</em>, «Göttinger Studien» 3 (1), 1847, pp. 595–708 — formulazione originale della regola di Bergmann</li>
-      <li>Brian C. Weeks, David E. Willard, Marketa Zimova, Aspen A. Ellis, Max L. Witynski, Mary Hennen, Benjamin M. Winger, <em>Shared morphological consequences of global warming in North American migratory birds</em>, «Ecology Letters» 23, 2020, pp. 316–325, DOI 10.1111/ele.13434</li>
-      <li>Vitek Jirinec, Philip C Stouffer et al., <em>Morphological consequences of climate change for resident birds in intact Amazonian rainforest</em>, «Science Advances» 7 (46), 12 novembre 2021, DOI 10.1126/sciadv.abk1743 — oltre 15.000 individui di 77 specie, circa −2% di massa per decennio</li>
-      <li>Sara Ryding, Marcel Klaassen, Glenn J. Tattersall, Janet L. Gardner, Matthew R. E. Symonds, <em>Shape-shifting: changing animal morphologies as a response to climatic warming</em>, «Trends in Ecology &amp; Evolution» 36 (11), 2021, pp. 1036–1048, DOI 10.1016/j.tree.2021.07.006</li>
-      <li>Jack Forster, Andrew G. Hirst, David Atkinson, <em>Warming-induced reductions in body size are greater in aquatic than terrestrial species</em>, «PNAS», 5 novembre 2012, DOI 10.1073/pnas.1210460109 — meta-analisi su 169 specie</li>
-      <li>K. B. Oke, C. J. Cunningham, P. A. H. Westley et al., <em>Recent declines in salmon body size impact ecosystems and fisheries</em>, «Nature Communications» 11, 2020, art. 4155, DOI 10.1038/s41467-020-17726-z</li>
-      <li>Arpat Ozgul, Shripad Tuljapurkar, Tim G. Benton, Josephine M. Pemberton, Tim H. Clutton-Brock, Tim Coulson, <em>The Dynamics of Phenotypic Change and the Shrinking Sheep of St. Kilda</em>, «Science» 325, 2 luglio 2009</li>
-      <li>Joshua K. R. Tabh, Elin Persson, Maria Correia, Ciarán Ó Cuív, Elisa Thoral, Andreas Nord, <em>Limited evidence that body size shrinking and shape-shifting alleviate thermoregulatory pressures in a warmer world</em>, «Communications Biology», 2025 — 237 quaglie giapponesi allevate a 10, 20 e 30 °C</li>
-      <li>Arnaud Sentis, Simon Bazin, David S. Boukal, Robby Stoks, <em>Ecological consequences of body size reduction under warming</em>, «Proceedings of the Royal Society B», 2024 — nel 95% delle specie di pesci marini la produzione di uova cresce più che proporzionalmente con la taglia</li>
+      <li>B. C. Weeks, D. E. Willard et al., «Shared morphological consequences of global warming in North American migratory birds», <em>Ecology Letters</em> 23, 2020, pp. 316-325: <a href="https://doi.org/10.1111/ele.13434">doi.org</a></li>
+      <li>V. Jirinec, P. C. Stouffer et al., «Morphological consequences of climate change for resident birds in intact Amazonian rainforest», <em>Science Advances</em> 7 (46), 2021: <a href="https://doi.org/10.1126/sciadv.abk1743">doi.org</a></li>
+      <li>C. Bergmann, «Über die Verhältnisse der Wärmeökonomie der Thiere zu ihrer Grösse», <em>Göttinger Studien</em> 3 (1), 1847, pp. 595-708</li>
+      <li>S. Ryding, M. Klaassen et al., «Shape-shifting: changing animal morphologies as a response to climatic warming», <em>Trends in Ecology &amp; Evolution</em> 36 (11), 2021: <a href="https://doi.org/10.1016/j.tree.2021.07.006">doi.org</a></li>
+      <li>J. Forster, A. G. Hirst, D. Atkinson, «Warming-induced reductions in body size are greater in aquatic than terrestrial species», <em>PNAS</em>, 2012: <a href="https://doi.org/10.1073/pnas.1210460109">doi.org</a></li>
+      <li>K. B. Oke, C. J. Cunningham, P. A. H. Westley et al., «Recent declines in salmon body size impact ecosystems and fisheries», <em>Nature Communications</em> 11, 2020, art. 4155: <a href="https://doi.org/10.1038/s41467-020-17726-z">doi.org</a></li>
+      <li>A. Ozgul, S. Tuljapurkar et al., «The Dynamics of Phenotypic Change and the Shrinking Sheep of St. Kilda», <em>Science</em> 325, 2009</li>
+      <li>J. K. R. Tabh, E. Persson et al., «Limited evidence that body size shrinking and shape-shifting alleviate thermoregulatory pressures in a warmer world», <em>Communications Biology</em>, 2025</li>
+      <li>A. Sentis, S. Bazin, D. S. Boukal, R. Stoks, «Ecological consequences of body size reduction under warming», <em>Proceedings of the Royal Society B</em>, 2024</li>
+      <li>Natural Earth, dati vettoriali 1:110 milioni, per la cartina: <a href="https://www.naturalearthdata.com/">naturalearthdata.com</a></li>
     </ul>
   </div>
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-/* numeri all'italiana: virgola decimale */
-function it(n, dec) { return n.toFixed(dec).replace('.', ','); }
-
-/* ── APPLET 01 · IL CASSETTO DEL FIELD MUSEUM ── */
-/* Variazioni totali 1978-2016 (Weeks et al. 2020): tarso -2,4%, massa -2,6%, ala +1,3%.
-   Applicate linearmente a un esemplare medio di riferimento per renderle leggibili. */
-var ANNI = [1978, 1988, 1998, 2008, 2016];
-var BASE = { tarso: 21.40, massa: 15.60, ala: 76.00 };
-var VAR = { tarso: -0.024, massa: -0.026, ala: 0.013 };
-var NOTE = [
-  "Primo anno di raccolta. Willard comincia a misurare gli uccelli che di notte urtano i vetri del McCormick Place: nessuno, allora, pensava al clima.",
-  "Dieci anni dopo le differenze sono dentro il rumore di fondo: su un singolo esemplare lo scarto è invisibile, serve la massa dei numeri.",
-  "A metà serie il segnale comincia a emergere. Le specie si rimpiccioliscono tutte insieme, anche quelle senza nulla in comune fra loro.",
-  "Il tarso — l'osso lungo della zampa, il miglior indicatore di taglia scheletrica nei passeriformi — è ormai misurabilmente più corto.",
-  "Ultimo anno della serie: 70.716 individui di 52 specie. Il corpo è più piccolo, ma l'ala è più lunga: un corpo leggero con ali lunghe migra meglio."
-];
-
-function annoFrazione(i) { return (ANNI[i] - 1978) / (2016 - 1978); }
-
-function mostraAnno(i) {
-  var t = annoFrazione(i);
-  var tarso = BASE.tarso * (1 + VAR.tarso * t);
-  var massa = BASE.massa * (1 + VAR.massa * t);
-  var ala = BASE.ala * (1 + VAR.ala * t);
-
-  var tags = document.querySelectorAll('.cass-tag');
-  for (var k = 0; k < tags.length; k++) tags[k].classList.toggle('attivo', k === i);
-
-  document.getElementById('valTarso').textContent = it(tarso, 2) + ' mm';
-  document.getElementById('valMassa').textContent = it(massa, 2) + ' g';
-  document.getElementById('valAla').textContent = it(ala, 2) + ' mm';
-
-  document.getElementById('delTarso').textContent = t === 0 ? 'riferimento 1978' : '−' + it(Math.abs(VAR.tarso * t * 100), 2) + '% sul 1978';
-  document.getElementById('delMassa').textContent = t === 0 ? 'riferimento 1978' : '−' + it(Math.abs(VAR.massa * t * 100), 2) + '% sul 1978';
-  document.getElementById('delAla').textContent = t === 0 ? 'riferimento 1978' : '+' + it(VAR.ala * t * 100, 2) + '% sul 1978';
-
-  /* la scena: il corpo si contrae, l'ala si allunga, la zampa si accorcia — amplificati per leggibilita' */
-  var ampl = 14;
-  var kCorpo = 1 + VAR.massa * t * ampl;
-  var kAla = 1 + VAR.ala * t * ampl;
-  var kZampa = 1 + VAR.tarso * t * ampl;
-
-  document.getElementById('corpo').setAttribute('rx', (52 * kCorpo).toFixed(2));
-  document.getElementById('corpo').setAttribute('ry', (31 * kCorpo).toFixed(2));
-  document.getElementById('testa').setAttribute('r', (19 * kCorpo).toFixed(2));
-
-  var yZampa = 148 - 34 * kZampa;
-  document.getElementById('zampa1').setAttribute('y1', yZampa.toFixed(2));
-  document.getElementById('zampa2').setAttribute('y1', yZampa.toFixed(2));
-
-  var puntaAla = 44 - 42 * (kAla - 1);
-  document.getElementById('ala').setAttribute('d',
-    'M120 78 Q 86 70 ' + puntaAla.toFixed(1) + ' 90 Q 88 98 124 94 Z');
-
-  /* calibro sul tarso */
-  document.getElementById('calibroSu').setAttribute('y1', yZampa.toFixed(2));
-  document.getElementById('calibroSu').setAttribute('y2', yZampa.toFixed(2));
-  document.getElementById('calibroSu').setAttribute('x2', '116');
-  document.getElementById('calibroGiu').setAttribute('x2', '116');
-  document.getElementById('calibroAsta').setAttribute('y1', yZampa.toFixed(2));
-  document.getElementById('calibroTxt').setAttribute('y', ((yZampa + 148) / 2 + 4).toFixed(1));
-  document.getElementById('cassEtic').textContent = 'cassetto FMNH — Chicago, ' + ANNI[i];
-
-  document.getElementById('cassNota').textContent = NOTE[i];
-}
-
-(function costruisciCassetto() {
-  var box = document.getElementById('cassEtichette');
-  for (var i = 0; i < ANNI.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'cass-tag' + (i === 0 ? ' attivo' : '');
-    b.textContent = ANNI[i];
-    b.onclick = (function (k) { return function () { mostraAnno(k); }; })(i);
-    box.appendChild(b);
-  }
-  mostraAnno(0);
-})();
-
-/* ── APPLET 02 · I QUATTRO MECCANISMI ── */
-var meccanismi = [
-  {
-    pro: "Un corpo piccolo ha più superficie per ogni grammo di massa, quindi disperde calore più in fretta: è la regola che Bergmann formula nel 1847. Le appendici seguono: becchi dei pappagalli australiani +4–10% dal 1871, code più lunghe nei topi selvatici e nei toporagni.",
-    contro: "È una regola geografica trasformata in previsione temporale, due cose diverse. E l'esperimento del 2025 sulle quaglie trova che le forme «ottimizzate» danno un vantaggio metabolico reale solo nel 2,5% dei casi.",
-    badge: "Classica, ma in discussione", fill: 55,
-    txt: "È la spiegazione da manuale, e spiega bene perché il cambiamento sia così <strong>coerente fra specie lontanissime</strong> — 52 specie di uccelli di Chicago si accorciano insieme, e non hanno nulla in comune se non il termometro. Quello che non spiega è perché, messa alla prova in laboratorio, la nuova forma non renda davvero più facile sopravvivere al caldo."
-  },
-  {
-    pro: "Sull'isola di Hirta, a St Kilda, le pecore Soay hanno perso circa il 5% del peso corporeo in 24 anni. Non perché il caldo le selezioni: perché gli inverni miti hanno smesso di uccidere gli agnelli piccoli, che prima non ce la facevano.",
-    contro: "È un meccanismo locale e stagionale: funziona dove l'inverno era il filtro principale, e dice poco sulle foreste tropicali amazzoniche, dove gli uccelli si rimpiccioliscono senza alcun inverno da superare.",
-    badge: "Dimostrata, ma locale", fill: 78,
-    txt: "«In passato sopravvivevano all'inverno solo le pecore grandi e sane», spiega Tim Coulson, «ora l'erba c'è per più mesi all'anno e ce la fanno anche gli individui che crescono lentamente». Si aggiunge il <strong>«young mother effect»</strong>: le femmine giovani non riescono a fare figli grandi quanto erano loro alla nascita. Nessuna selezione per il piccolo: solo selezione <em>mancata</em> contro il piccolo."
-  },
-  {
-    pro: "L'acqua calda contiene meno ossigeno disciolto, e la superficie delle branchie cresce più lentamente del volume del corpo: il pesce grande è il primo a restare senza fiato. Nei dati, le specie acquatiche perdono il 5% di taglia per °C, le terrestri lo 0,5%.",
-    contro: "Il legame diretto con l'ossigeno è contestato: in un salmonide d'acqua fredda si è visto il rimpicciolimento con il caldo senza alcun limite branchiale misurabile. Il fattore dieci resta solido, la sua spiegazione no.",
-    badge: "Effetto certo, causa contesa", fill: 70,
-    txt: "Il dato del <strong>fattore dieci</strong> viene da 169 specie analizzate insieme da Forster, Hirst e Atkinson nel 2012, e non è in discussione. Ciò che resta aperto è il perché: l'ipotesi del limite branchiale è elegante, ma gli esperimenti che la mettono alla prova specie per specie non la confermano sempre. Intanto in Alaska i salmoni tornano più corti, e lì il colpevole è un altro ancora."
-  },
-  {
-    pro: "237 quaglie giapponesi allevate a 10, 20 e 30 °C sviluppano esattamente i corpi che si osservano in natura col riscaldamento — ma la respirometria non trova quasi nessun vantaggio termico. Gli autori parlano di «plasticità neutra, o selezione rilassata contro la taglia piccola».",
-    contro: "Resta un esperimento su una sola specie domesticata, in gabbia e con cibo illimitato: non dimostra che in natura l'adattamento termico sia assente, solo che non è necessario per produrre quelle forme.",
-    badge: "Il ribaltone recente", fill: 62,
-    txt: "È la spiegazione più scomoda: l'animale non diventa piccolo <em>per</em> sopportare il caldo, diventa piccolo <strong>perché il caldo gli rovina la crescita</strong> — meno cibo, più stress, sviluppo accorciato. Un rimpicciolimento che sembra adattamento e invece è un sintomo. Distinguere i due casi, specie per specie, è oggi il vero problema aperto."
-  }
-];
-
-function mostraMec(i) {
-  var btns = document.querySelectorAll('.mec-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  document.getElementById('mecPro').innerHTML = meccanismi[i].pro;
-  document.getElementById('mecContro').innerHTML = meccanismi[i].contro;
-  document.getElementById('mecBadge').textContent = meccanismi[i].badge;
-  document.getElementById('mecFill').style.width = meccanismi[i].fill + '%';
-  document.getElementById('mecTesto').innerHTML = meccanismi[i].txt;
-}
-mostraMec(0);
-
-/* ── APPLET 03 · ACQUA CONTRO TERRA ── */
-var GRADI = [1, 2, 3, 4];
-var COEFF_ACQUA = -0.05, COEFF_TERRA = -0.005;
-var risChart = null, gradoAttivo = 2;
-
-function serie(coeff, gMax) {
-  var out = [];
-  for (var g = 0; g <= gMax; g++) out.push(+(100 * Math.pow(1 + coeff, g)).toFixed(2));
-  return out;
-}
-
-function etichette(gMax) {
-  var out = [];
-  for (var g = 0; g <= gMax; g++) out.push('+' + g + ' °C');
-  return out;
-}
-
-function disegnaRis() {
-  if (typeof Chart === 'undefined') return;
-  var acqua = serie(COEFF_ACQUA, gradoAttivo);
-  var terra = serie(COEFF_TERRA, gradoAttivo);
-  var dati = {
-    labels: etichette(gradoAttivo),
-    datasets: [
-      { label: 'Specie acquatiche', data: acqua, borderColor: '#1f4e79', backgroundColor: 'rgba(41,128,185,0.10)', borderWidth: 2.5, tension: 0.25, pointRadius: 4, fill: true },
-      { label: 'Specie terrestri', data: terra, borderColor: '#4f8a3a', backgroundColor: 'rgba(39,174,96,0.10)', borderWidth: 2.5, tension: 0.25, pointRadius: 4, fill: true }
-    ]
-  };
-  if (risChart) { risChart.data = dati; risChart.update(); }
-  else {
-    risChart = new Chart(document.getElementById('risChart'), {
-      type: 'line',
-      data: dati,
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { font: { family: "'Outfit', sans-serif", size: 12 }, boxWidth: 14 } },
-          tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + it(c.parsed.y, 1) + '% della taglia iniziale'; } } }
-        },
-        scales: {
-          y: { min: 78, max: 102, title: { display: true, text: 'taglia (% del valore iniziale)', font: { size: 11 } }, ticks: { font: { size: 11 } } },
-          x: { ticks: { font: { size: 11 } } }
-        }
-      }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / sp.max * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
     });
-  }
-  var a = acqua[acqua.length - 1], t = terra[terra.length - 1];
-  document.getElementById('risSintesi').innerHTML =
-    'Con <strong>+' + gradoAttivo + ' °C</strong> un animale acquatico scende al <strong>' + it(a, 1) + '%</strong> della taglia di partenza, uno terrestre al <strong>' + it(t, 1) + '%</strong>: lo stesso riscaldamento pesa ' +
-    it((100 - a) / (100 - t), 1) + ' volte di più sott\'acqua.';
-}
-
-(function costruisciRis() {
-  var box = document.getElementById('risBtns');
-  for (var i = 0; i < GRADI.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'ris-btn' + (GRADI[i] === gradoAttivo ? ' attivo' : '');
-    b.textContent = '+' + GRADI[i] + ' °C';
-    b.onclick = (function (g, el) {
-      return function () {
-        gradoAttivo = g;
-        var bs = document.querySelectorAll('.ris-btn');
-        for (var k = 0; k < bs.length; k++) bs[k].classList.toggle('attivo', bs[k] === el);
-        disegnaRis();
-      };
-    })(GRADI[i], b);
-    box.appendChild(b);
-  }
-  disegnaRis();
-})();
-
-/* ── APPLET 04 · LA CASCATA DEL CHINOOK ── */
-var catena = [
-  { cifra: '−8,0%', lab: 'Lunghezza del salmone reale',
-    txt: "È il confronto fra i Chinook pescati prima del 1990 e quelli pescati dopo il 2010, su 12,5 milioni di pesci misurati in 1.014 siti dell'Alaska. Le altre tre specie seguono, più piano: coho −3,3%, chum −2,4%, sockeye −2,1%." },
-  { cifra: '−16%', lab: 'Uova per femmina',
-    txt: "Una femmina più corta ha meno spazio per le uova, e il rapporto non è proporzionale: in uno studio del 2024 sulle conseguenze ecologiche del rimpicciolimento, nel 95% delle specie di pesci marini la produzione di uova cresce <em>più che proporzionalmente</em> con la taglia. Perdere l'8% di lunghezza costa molto più dell'8% di figli." },
-  { cifra: '−28%', lab: 'Nutrienti portati dal mare al fiume',
-    txt: "Il salmone che risale e muore è un camion di azoto e fosforo marini scaricato nelle foreste costiere: orsi, aquile e alberi ci campano. Un pesce più piccolo consegna quasi un terzo in meno di quel carico, e il conto lo paga tutto il bacino idrografico." },
-  { cifra: '−21%', lab: 'Valore commerciale per pesce',
-    txt: "Il Chinook si vende a peso, e il peso cala più della lunghezza. Per la pesca commerciale dell'Alaska significa un quinto di ricavo in meno a parità di pesci catturati — senza che il numero di salmoni sia diminuito." },
-  { cifra: '−26%', lab: 'Pasti per le comunità rurali',
-    txt: "È la voce più concreta: nei villaggi dell'Alaska interna il salmone essiccato è cibo d'inverno, non un prodotto di mercato. Lo stesso numero di pesci nella rete oggi sfama un quarto di persone in meno." }
-];
-
-function mostraAnello(i) {
-  var nodi = document.querySelectorAll('.chi-anello');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  document.getElementById('chiDettaglio').innerHTML = catena[i].txt;
-}
-
-(function costruisciCatena() {
-  var box = document.getElementById('chiCatena');
-  for (var i = 0; i < catena.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'chi-anello' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<span class="chi-cifra">' + catena[i].cifra + '</span><span class="chi-lab">' + catena[i].lab + '</span>';
-    b.onclick = (function (k) { return function () { mostraAnello(k); }; })(i);
-    box.appendChild(b);
-  }
-  mostraAnello(0);
+    show(0);
+  });
 })();
 </script>
 </body>
