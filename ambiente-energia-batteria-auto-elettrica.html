@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quanta energia serve per costruire una batteria di auto elettrica?</title>
+<title>Quanta energia serve per costruire una batteria di auto elettrica, prima ancora che parta?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #4f8a3a;
     --accent-light: #e5ede1;
-    --accent-mid: #84ad75;
+    --accent-mid: #95b989;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -113,86 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · LINEA DI PRODUZIONE ── */
-  .linea-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .linea-btn {
-    flex: 1; min-width: 150px;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
     font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 10px; cursor: pointer; transition: all 0.15s;
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .linea-btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .linea-scroll { overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; background: #f7fbf8; border-radius: 6px; }
-  .linea-svg { display: block; min-width: 880px; height: auto; }
-  .linea-svg .staz { cursor: pointer; }
-  .rep-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .rep-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .rep-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .rep-energia { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-  .rep-pallini { display: inline-flex; gap: 4px; }
-  .rep-pallini i { width: 10px; height: 10px; border-radius: 50%; background: #e3ded6; display: block; }
-  .rep-pallini i.on { background: var(--accent); }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* ── APPLET 2 · CONTATORE ── */
-  .calc-riga { margin-bottom: 16px; }
-  .calc-label { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
-  .calc-label strong { color: var(--text); font-size: 15px; }
-  .calc-slider { width: 100%; accent-color: var(--accent); }
-  .fab-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-  .fab-btn {
-    flex: 1; min-width: 100px;
-    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 9px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .fab-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .calc-out { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.1; }
-  .calc-out-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
-  .equiv { display: grid; gap: 8px; }
-  .equiv-riga { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; }
-  .equiv-icona { font-size: 20px; text-align: center; line-height: 1.2; }
-  .equiv-testo { font-size: 14px; line-height: 1.5; }
-  .equiv-testo b { color: var(--accent); }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 3 · DUE LEVE ── */
-  .leva-tit { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
-  .leva-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .leva-btn {
-    flex: 1; min-width: 96px;
-    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 9px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .leva-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .stack { display: flex; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); background: #f3f1ec; margin-bottom: 8px; }
-  .stack-mat { background: #575d66; transition: width 0.4s ease; }
-  .stack-fab { background: var(--accent); transition: width 0.4s ease; }
-  .stack-legenda { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; flex-wrap: wrap; }
-  .stack-legenda span { display: inline-flex; align-items: center; gap: 6px; }
-  .stack-legenda i { width: 11px; height: 11px; border-radius: 2px; display: block; }
-  .tot-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px; background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
-  .tot-num { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; color: var(--accent); }
-  .tot-lab { font-size: 13.5px; color: var(--text); text-align: right; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* ── APPLET 4 · ODOMETRO ── */
-  .scen-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .scen-btn {
-    flex: 1; min-width: 150px;
-    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 10px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .scen-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .odo-svg { display: block; width: 100%; height: auto; background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; }
-  .odo-slider { width: 100%; accent-color: var(--accent); margin: 14px 0 6px; }
-  .odo-letture { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .odo-cell { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
-  .odo-cell .k { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
-  .odo-cell .v { font-family: 'Bricolage Grotesque', serif; font-size: 22px; font-weight: 700; }
-  .odo-cell.bev { border-color: var(--accent); }
-  .odo-cell.bev .k { color: var(--accent); }
-  .odo-cell.ice .k { color: #9b2226; }
-  .odo-esito { font-size: 14.5px; line-height: 1.6; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -211,11 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .linea-btn { min-width: 100%; }
-    .fab-btn, .leva-btn { min-width: 45%; }
-    .scen-btn { min-width: 100%; }
-    .odo-letture { grid-template-columns: 1fr; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -228,168 +254,123 @@
     <div class="tag"><img class="icona-tema" src="icone/ambiente-energia-batteria-auto-elettrica.svg" alt="">Ambiente</div>
     <h1>Quanta energia serve per costruire una batteria di auto elettrica, prima ancora che parta?</h1>
     <div class="risposta-box">
-      <p>Tra 20 e 40 kWh di energia per ogni kWh di cella prodotta, senza contare i materiali: per un pacco da 75 kWh fanno 1.500-3.000 kWh, cioè da mezzo anno a un anno intero di elettricità di una famiglia italiana. Aggiungendo miniere e raffinazione si arriva a 61-106 kg di CO<sub>2</sub> equivalente per kWh di batteria — un debito che, secondo l'ICCT, l'auto ripaga in circa 17.000 km.</p>
+      <p>Tra 20 e 40 kWh per ogni kWh di cella, materiali esclusi: per una batteria da 75 kWh fanno 1.500-3.000 kWh, da mezzo anno a un anno di elettricità di una famiglia. Con miniere e raffinazione si arriva a 61-106 kg di CO₂ per kWh di batteria. È un debito che, secondo l'ICCT, un'auto media ripaga in circa 17.000 km.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un'auto elettrica nuova esce da una grande fabbrica di batterie con le ciminiere, mentre sullo sfondo spuntano pale eoliche">
+<rect width="680" height="320" fill="#e5efdc"/>
+<path d="M480 140 v-70 M480 70 l-30 -20 M480 70 l34 -10 M480 70 l-4 36" stroke="#fbf3e4" stroke-width="5" stroke-linecap="round"/><path d="M580 150 v-60 M580 90 l-26 -16 M580 90 l30 -8 M580 90 l-4 30" stroke="#fbf3e4" stroke-width="4" stroke-linecap="round"/>
+<rect x="40" y="100" width="360" height="160" fill="#a9c0a0"/><rect x="220" y="100" width="180" height="160" fill="#8fa886"/>
+<path d="M40 100 l60 -40 v40 l60 -40 v40 l60 -40 v40 l60 -40 v40 l60 -40 v40 l60 -40 v40z" fill="#7d9a74"/>
+<rect x="320" y="20" width="22" height="60" fill="#8a8a8a"/><path d="M331 20 c-10 -16 12 -20 4 -36" stroke="#cfd6cc" stroke-width="8" fill="none" stroke-linecap="round"/>
+<rect x="70" y="140" width="34" height="34" fill="#f2b33d"/><rect x="87" y="140" width="17" height="34" fill="#d4902a"/><rect x="130" y="140" width="34" height="34" fill="#f2b33d"/><rect x="147" y="140" width="17" height="34" fill="#d4902a"/><rect x="190" y="140" width="34" height="34" fill="#f2b33d"/><rect x="207" y="140" width="17" height="34" fill="#d4902a"/><rect x="250" y="140" width="34" height="34" fill="#f2b33d"/><rect x="267" y="140" width="17" height="34" fill="#d4902a"/><rect x="310" y="140" width="34" height="34" fill="#f2b33d"/><rect x="327" y="140" width="17" height="34" fill="#d4902a"/>
+<rect x="150" y="200" width="120" height="60" fill="#4f6a48"/>
+<rect x="0" y="260" width="680" height="60" fill="#cfdcc2"/><rect x="0" y="276" width="680" height="6" fill="#fbf3e4"/>
+<path d="M380 270 h210 v-24 q0 -10 -10 -12 l-40 -6 l-30 -26 h-80 l-30 30 q-20 4 -20 14z" fill="#4f8a3a"/><path d="M485 270 h105 v-24 q0 -10 -10 -12 l-40 -6 l-30 -26 h-25z" fill="#3f7430"/>
+<path d="M430 232 l24 -24 h40 v24z M502 232 v-24 h18 l24 24z" fill="#cfe6ef"/>
+<circle cx="430" cy="272" r="18" fill="#2c2a3a"/><circle cx="430" cy="272" r="7" fill="#9aa3b2"/><circle cx="550" cy="272" r="18" fill="#2c2a3a"/><circle cx="550" cy="272" r="7" fill="#9aa3b2"/>
+<path d="M474 250 l-6 12 h8 l-4 10 l12 -14 h-8 l4 -8z" fill="#f2b33d"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Un'auto elettrica esce dalla fabbrica con un debito già acceso. Nel 2023 il gruppo di Florian Degen (Fraunhofer FFB e Università di Münster) l'ha quantificato su «Nature Energy»: servono <strong>dai 20 ai 40 kWh di energia per produrre una cella da un kWh</strong>, e questo <em>senza</em> contare i materiali. Se tutte le gigafactory previste nel mondo lavorassero con la tecnologia di oggi, nel 2040 chiederebbero 130.000 GWh l'anno: l'intero consumo elettrico della Norvegia o della Svezia.</p>
+    <p>Il vicino di casa ha appena comprato un'auto elettrica, e alla prima cena lo provochi: «Sì, ma la batteria? Per costruirla si inquina un sacco». Lui ribatte che l'auto non emette nulla. Chi ha ragione? Per capirlo bisogna partire dalla fabbrica.</p>
+    <p>Nel 2023 un gruppo di ricercatori tedeschi guidato da Florian Degen ha fatto i conti su «Nature Energy». Per produrre una cella di batteria capace di contenere un chilowattora servono dai 20 ai 40 chilowattora di energia. E sono esclusi i materiali. Il pacco di un'auto media contiene 75 chilowattora.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">La linea di produzione, reparto per reparto</div>
-      <div class="applet-istruzione">Premi «Avvia la linea» per far scorrere il nastro di elettrodo, oppure clicca direttamente un reparto per vedere cosa succede lì dentro.</div>
+      <div class="applet-titolo">Il contatore della fabbrica</div>
+      <div class="applet-istruzione">Energia per fabbricare le celle di una batteria da 75 kWh, in kWh, materiali esclusi.</div>
     </div>
-    <div class="linea-controls">
-      <button class="linea-btn primario" id="btnLinea" onclick="avviaLinea()">Avvia la linea</button>
-      <button class="linea-btn" onclick="fermaLinea()">Ferma</button>
-    </div>
-    <div class="linea-scroll">
-      <svg class="linea-svg" id="lineaSvg" viewBox="0 0 880 190" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="880" height="190" fill="#f7fbf8"></rect>
-        <line x1="18" y1="122" x2="862" y2="122" stroke="#d8d3ca" stroke-width="3"></line>
-        <g id="stazioni"></g>
-        <rect id="foglio" x="20" y="112" width="26" height="20" rx="2" fill="#1c1c2e" opacity="0.85"></rect>
-      </svg>
-    </div>
-    <div class="rep-dettaglio" id="repDettaglio"></div>
-    <div class="applet-fonte">
-      Sequenza dei reparti e tempi da David L. Wood III, Jianlin Li, Seong Jin An, <em>Formation Challenges of Lithium-Ion Battery Manufacturing</em>, «Joule» 3(12), dicembre 2019, pp. 2884-2888 (bagnatura e formazione 3-7 giorni, invecchiamento fino a due settimane, fino al 25% della superficie di stabilimento). Il peso energetico relativo dei reparti — indicato con i pallini — riflette la gerarchia descritta da F. Degen, M. Winter, D. Bendig, J. Tübke, <em>Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells</em>, «Nature Energy» 8, 28 settembre 2023 (essiccazione, camera secca e riscaldamento come voci dominanti): è una scala qualitativa, non una misura percentuale.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-barre="b1" data-k="0">Fabbrica efficiente</button><button class="scelta-btn" data-barre="b1" data-k="1">Fabbrica tipica</button><button class="scelta-btn" data-barre="b1" data-k="2">Fabbrica energivora</button></div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonti: F. Degen et al., «Nature Energy» 8, 2023 (20-40 kWh per kWh di cella); ARERA, consumo della famiglia tipo (2.700 kWh l'anno).</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "Fabbrica efficiente", "rows": [["Per le celle", 1500, "#4f8a3a"], ["Una famiglia in un anno", 2700, "#9aa3b2"]], "nota": "Anche nella fabbrica migliore, più di metà del consumo annuo di una famiglia."}, {"label": "Fabbrica tipica", "rows": [["Per le celle", 2250, "#4f8a3a"], ["Una famiglia in un anno", 2700, "#9aa3b2"]], "nota": "Quasi un anno di luce, frigorifero e lavatrice di una famiglia."}, {"label": "Fabbrica energivora", "rows": [["Per le celle", 3000, "#4f8a3a"], ["Una famiglia in un anno", 2700, "#9aa3b2"]], "nota": "Più di un anno intero di elettricità di una famiglia."}], "max": 3200, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Il reparto più affamato non è quello che ci si immagina. Non è l'assemblaggio, ma <strong>l'essiccazione degli elettrodi</strong> — forni lunghi decine di metri in cui evapora il solvente NMP, che va poi recuperato — e la <strong>camera secca</strong>, tenuta a un punto di rugiada fino a −40 °C perché il litio reagisce con l'umidità dell'aria. La formazione, cioè le prime cariche lentissime che costruiscono lo strato protettivo SEI, consuma meno energia ma costa tempo e spazio: Wood, Li e An calcolano che bagnatura, formazione e invecchiamento arrivino a occupare <strong>un quarto della superficie dello stabilimento</strong>.</p>
+    <p>Il reparto più affamato non è l'assemblaggio. Sono i forni lunghi decine di metri dove si asciugano gli elettrodi, e le camere secche, tenute senza un filo di umidità perché il litio reagisce con l'acqua dell'aria. Se tutte le fabbriche di batterie previste al mondo lavorassero con la tecnologia di oggi, nel 2040 consumerebbero quanto la Norvegia o la Svezia intere.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">130.000 GWh</div>
+    <div class="cifra-testo">L'energia che chiederebbero ogni anno, nel 2040, tutte le fabbriche di batterie previste nel mondo</div>
+  </div>
+  <div class="testo">
+    <p>E la fabbrica è solo un pezzo del conto. Prima ci sono le miniere e le raffinerie. L'istituto svedese IVL ha calcolato nel 2019 che ogni chilowattora di batteria porta con sé fra 61 e 106 chili di CO₂, e circa 59 nascono a monte, prima che una cella esista. Molto dipende dalla chimica. Le batterie con nichel e cobalto pesano di più di quelle al ferro-fosfato, dette LFP.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Il contatore della batteria</div>
-      <div class="applet-istruzione">Sposta la capacità del pacco e scegli quanto è efficiente la fabbrica: il contatore dice quanta energia è già stata spesa quando l'auto arriva in concessionaria.</div>
+      <div class="applet-titolo">La chimica conta</div>
+      <div class="applet-istruzione">Emissioni per kWh di batteria, in kg di CO₂ equivalente, batterie cinesi.</div>
     </div>
-    <div class="calc-riga">
-      <div class="calc-label"><span>Capacità del pacco batteria</span><strong><span id="capVal">75</span> kWh</strong></div>
-      <input type="range" class="calc-slider" id="capSlider" min="30" max="120" step="5" value="75" oninput="aggiornaCalc()">
-    </div>
-    <div class="leva-tit">Efficienza dello stabilimento</div>
-    <div class="fab-wrap">
-      <button class="fab-btn" data-fab="0" onclick="setFabbrica(0)">Al meglio<br>20 kWh/kWh</button>
-      <button class="fab-btn attivo" data-fab="1" onclick="setFabbrica(1)">Tipica<br>30 kWh/kWh</button>
-      <button class="fab-btn" data-fab="2" onclick="setFabbrica(2)">Energivora<br>40 kWh/kWh</button>
-    </div>
-    <div class="calc-out" id="calcOut">2.250 kWh</div>
-    <div class="calc-out-sub">di energia consumata dallo stabilimento per fabbricare le celle — materiali esclusi.</div>
-    <div class="equiv">
-      <div class="equiv-riga">
-        <div class="equiv-icona">🏠</div>
-        <div class="equiv-testo" id="eqCasa"></div>
-      </div>
-      <div class="equiv-riga">
-        <div class="equiv-icona">🛣️</div>
-        <div class="equiv-testo" id="eqKm"></div>
-      </div>
-      <div class="equiv-riga">
-        <div class="equiv-icona">🔌</div>
-        <div class="equiv-testo" id="eqCicli"></div>
-      </div>
-    </div>
-    <div class="applet-fonte">
-      Intervallo 20-40 kWh per kWh di cella: F. Degen, M. Winter, D. Bendig, J. Tübke, «Nature Energy» 8, 2023 (valore riferito alla sola produzione della cella, materiali esclusi). Consumo della «famiglia tipo» italiana: 2.700 kWh l'anno con 3 kW impegnati, indice di riferimento ARERA. Percorrenza calcolata a 17 kWh/100 km, consumo reale medio di un'elettrica di segmento C. La ricarica completa equivalente considera un pacco pieno pari alla capacità selezionata.
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonte: Y. Wang et al., «World Electric Vehicle Journal» 17(4), 2026.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["LFP, ferro-fosfato", 49.4, "#4f8a3a"], ["NMC 811, nichel", 63.1, "#b5452f"], ["NMC 622, nichel", 64.9, "#b5452f"]], "nota": "Le batterie al nichel pesano circa il 30% in più."}], "max": 70, "dec": 1, "suf": " kg", "pre": ""}</script>
   <div class="testo">
-    <p>L'elettricità dello stabilimento, però, è solo un pezzo del conto. Nel dicembre 2019 Erik Emilsson e Lisbeth Dahllöf, dell'istituto svedese IVL, hanno rifatto i calcoli per l'Agenzia svedese per l'energia: <strong>61-106 kg di CO<sub>2</sub> equivalente per kWh di batteria</strong>, che salgono a 146 includendo i dati meno trasparenti. Due anni prima lo stesso istituto stimava 150-200: il crollo non viene da una tecnologia nuova, ma da fabbriche finalmente grandi e a pieno regime. Di quel totale, circa <strong>59 kg per kWh nascono a monte</strong>, nelle miniere e nelle raffinerie, prima ancora che una cella esista.</p>
+    <p>Il nichel spiega molto. Oggi gran parte di quello per batterie arriva dall'Indonesia, dove viene estratto da rocce povere e lavorato con un processo chimico ad alta pressione, l'HPAL, in parchi industriali che vanno a carbone.</p>
   </div>
-
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Il nichel delle batterie</div>
+      <div class="applet-istruzione">Tocca una regione.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 322" role="img" aria-label="Il nichel delle batterie"><rect width="620" height="323" fill="#cfe0ec"/><path d="M174.7 316.4L174.1 317.2L171.8 315.1L173.6 314.1ZM262.8 308.6L265.2 309.8L265.3 311.4L262.3 315.9L261.4 315.6L261.3 312.2ZM180.8 317.7L180.7 315.8L185.5 315.8L185.1 308.8L190.7 304.2L192.9 303.4L200.2 306.4L198.4 312.8L195.5 317.6L197.2 319.1L192.4 320.0ZM245.0 306.1L246.0 308.2L247.9 305.7L252.3 306.5L253.6 311.6L255.6 314.1L255.0 315.0L252.7 315.9L250.4 314.8L246.8 315.6L248.7 317.8L246.3 317.2L239.4 318.4L238.3 314.2L234.0 318.0L218.8 321.7L201.8 321.7L201.3 320.7L202.2 317.3L201.7 314.0L202.9 310.9L210.5 307.1L214.9 308.5L219.7 308.5L225.2 315.0L228.9 315.4L232.0 313.6L234.4 313.7L235.0 312.3L233.6 310.8L229.1 309.2L224.3 305.1L224.0 302.1L226.6 301.0L232.3 301.5L236.3 306.9L240.9 304.9ZM168.4 312.8L165.2 317.9L162.8 317.8L163.9 316.4L163.2 313.2L157.1 308.5L150.9 306.6L148.8 303.6L148.7 301.4L159.3 303.0L165.1 300.3L173.4 303.5L176.9 308.1ZM221.9 302.1L219.4 307.1L217.9 306.7L217.9 302.9ZM255.7 303.2L253.3 304.2L253.1 303.3L254.8 301.9ZM11.8 263.6L13.9 269.5L15.6 270.9L29.7 272.7L34.5 271.4L41.8 273.5L50.5 273.3L55.7 274.5L59.3 271.3L62.8 263.6L65.1 262.5L68.3 262.8L73.1 268.5L81.3 267.6L85.8 270.5L91.6 271.3L93.9 273.3L104.2 274.0L106.7 280.8L110.1 282.7L110.1 288.4L115.1 290.8L126.2 292.4L139.4 290.3L147.2 293.9L148.0 298.8L146.7 308.0L148.8 312.6L151.4 314.4L151.2 316.4L146.6 314.9L144.1 312.8L136.4 311.8L120.6 305.3L107.4 308.1L94.5 306.1L80.6 305.7L59.9 302.1L46.8 296.2L29.4 291.9L17.0 291.1L13.1 292.0L10.4 294.0L0.0 292.7L0.0 259.0L6.8 258.8ZM146.9 279.7L145.7 279.5L144.6 278.0L146.6 277.6ZM125.6 280.7L109.4 278.9L108.5 277.4L111.8 273.4L116.4 273.0L137.2 272.8L139.7 275.5L135.1 276.8L133.8 278.5L129.9 278.3ZM168.9 272.0L173.3 274.3L167.5 275.4L165.8 274.6L166.3 272.5ZM107.9 249.2L105.7 249.2L106.7 246.6L108.6 247.1ZM186.4 191.6L189.9 189.6L191.0 201.3L190.7 203.8L185.8 208.0L185.1 207.0L185.5 202.6L184.1 199.9ZM191.2 196.2L193.5 193.0L192.6 198.4ZM4.9 176.9L6.7 179.9L4.4 186.2L1.3 189.0L0.0 188.9L0.0 174.2ZM18.5 150.9L22.0 150.8L21.9 152.1L19.2 153.1ZM40.0 138.8L40.4 140.3L39.3 142.0L34.7 144.4L32.8 143.4L33.9 137.5L37.1 137.4ZM241.1 14.7L229.8 17.2L222.7 15.1L217.4 21.2L224.5 30.1L221.1 31.3L218.4 29.2L217.0 31.5L208.0 31.6L210.5 32.4L214.6 36.2L215.5 37.6L214.1 40.4L214.8 41.5L220.7 44.5L221.3 47.1L219.7 47.6L222.7 48.5L221.3 50.0L224.7 51.8L231.2 61.6L230.6 64.0L224.8 68.3L231.5 75.8L244.3 84.6L252.2 92.3L250.1 94.5L241.9 96.2L234.1 94.8L227.6 89.6L229.1 92.7L228.8 94.4L223.8 98.1L218.7 109.5L217.3 122.3L219.3 127.6L219.6 132.6L212.2 136.2L206.7 142.2L204.7 143.0L202.0 142.1L200.7 138.9L201.0 145.4L196.4 148.8L195.6 151.6L190.0 155.9L193.4 155.9L193.4 162.0L190.9 164.1L195.8 165.6L196.3 170.3L195.9 172.6L191.0 173.5L190.8 174.7L192.3 174.1L191.3 181.6L188.9 183.3L187.5 182.3L187.2 183.4L189.6 186.7L185.0 191.8L182.7 197.5L153.7 210.7L152.1 209.4L151.7 200.0L149.8 192.5L148.0 194.9L145.7 194.0L144.7 192.2L145.7 189.2L143.2 192.1L139.7 190.2L136.8 192.9L131.0 194.3L129.4 193.5L128.8 188.3L122.7 189.5L115.6 182.3L114.2 188.1L109.3 191.2L105.6 193.0L98.4 191.2L88.6 196.5L87.8 196.1L87.8 185.1L84.8 181.3L83.3 183.3L77.3 182.3L67.3 185.4L65.0 183.7L66.6 181.7L62.1 184.3L59.1 181.3L51.8 183.0L48.1 160.9L45.0 157.7L46.8 149.9L45.5 144.2L41.0 138.1L33.4 134.8L30.6 135.0L28.9 133.4L29.2 131.7L31.5 129.5L26.6 126.3L25.7 123.9L27.4 115.1L28.9 114.2L21.7 106.7L20.8 96.6L22.0 88.8L26.0 86.1L23.2 86.4L24.7 80.5L29.2 75.7L31.7 70.7L37.4 68.3L39.5 72.2L42.8 74.3L48.5 75.9L53.9 75.4L61.4 79.3L66.5 79.7L71.1 82.7L74.0 82.8L70.2 80.7L69.5 79.1L72.4 74.9L75.0 65.7L73.7 64.4L73.7 60.2L74.5 58.9L77.0 60.6L79.1 60.2L79.1 54.4L80.7 51.9L85.6 49.3L94.6 47.9L114.5 42.2L125.1 28.9L136.0 17.4L138.1 9.8L147.5 7.8L159.6 0.0L161.8 0.0L161.4 2.3L169.3 1.5L171.4 0.0L236.3 0.0L233.9 3.9L243.3 12.4ZM77.6 52.6L77.1 59.7L76.0 58.9L75.8 51.9L76.5 51.3ZM19.9 46.1L20.4 48.1L19.3 49.3L18.1 48.6ZM221.5 40.3L219.5 38.4L219.2 36.0L222.3 36.6ZM2.0 26.4L0.1 22.0L5.7 18.0L9.0 23.3L9.0 26.7L7.3 30.1L4.1 30.9L2.3 29.8L5.6 27.3ZM227.0 18.7L227.9 21.7L223.6 22.9L221.0 20.2L221.9 17.2ZM248.4 0.0L245.1 0.8L239.8 0.0ZM347.6 309.2L345.1 310.1L343.2 312.6L341.9 312.2L344.7 309.0ZM323.6 315.8L313.5 319.4L311.9 317.6L308.0 317.4L306.1 319.8L299.3 320.2L288.2 317.1L282.9 317.5L278.3 316.6L273.5 318.4L271.1 313.0L272.7 308.3L274.7 308.7L283.7 304.6L289.6 304.2L292.8 306.1L298.7 307.1L308.7 312.0L320.7 309.2L328.9 313.1L331.4 312.5L334.2 308.6L341.0 305.7L342.6 303.8L338.9 303.0L339.7 301.6L340.9 300.8L343.9 302.2L344.6 306.3L340.1 309.8L340.3 312.4L332.3 315.4ZM357.1 311.7L355.7 310.9L353.9 312.2L349.7 310.9L355.4 306.1L353.4 305.1L358.2 305.4L362.3 303.1L365.0 304.2L365.7 305.0L362.4 305.6L360.5 308.5L358.9 308.4ZM366.8 306.8L369.0 306.0L369.9 307.1L372.9 303.4L374.4 304.0L374.0 306.3L370.8 310.9L368.9 311.4L367.8 308.9L365.7 309.0ZM352.2 304.9L351.3 307.9L345.0 307.8L345.2 306.5L349.4 304.1ZM392.6 306.8L377.6 308.9L375.6 307.6L377.2 305.5L376.4 304.5L377.3 302.9L379.1 301.8L380.6 301.9L381.2 303.3L384.7 302.4L393.2 303.4ZM402.0 305.0L403.8 302.8L405.2 301.9L403.7 305.9ZM290.3 278.4L290.1 276.1L293.5 277.2L293.3 278.5ZM287.8 250.5L287.7 259.6L286.7 263.4L285.6 256.9L286.5 247.6ZM368.4 253.2L366.8 251.4L366.9 250.0L367.9 250.5ZM358.7 238.3L357.1 237.4L357.3 235.5L358.8 236.0ZM319.5 231.4L320.7 231.5L322.9 234.9L322.5 239.8L321.0 240.4L317.1 235.7ZM345.7 224.0L344.1 228.9L344.0 234.0L345.6 233.4L347.9 234.9L349.1 236.1L348.7 237.4L345.4 239.4L343.7 239.1L340.1 245.2L338.3 244.4L336.3 245.0L334.9 241.0L339.1 234.6L341.1 221.0L343.2 217.0L346.2 215.7L348.6 219.5L348.9 225.7L347.2 223.4ZM328.5 238.5L329.0 232.9L330.6 231.4L329.2 226.2L330.0 224.4L337.6 221.0L338.9 228.3L335.6 233.0L335.7 237.5L334.4 238.7L330.5 237.5L330.0 238.6ZM350.1 207.7L347.8 212.2L344.3 210.2L343.7 207.5L345.0 206.4L349.3 206.7ZM373.8 105.7L356.5 108.0L350.5 107.4L346.3 103.7L344.4 103.5L317.9 104.9L310.4 103.4L298.8 104.7L288.9 102.7L283.6 104.6L280.0 108.7L275.9 119.4L277.0 127.7L281.1 134.8L287.4 138.8L290.9 146.4L299.3 147.2L301.9 145.7L304.9 140.6L311.7 133.9L315.5 136.2L320.8 136.3L327.9 132.3L341.9 132.2L340.5 130.0L348.4 128.0L353.2 129.8L354.4 132.8L353.1 138.0L349.6 137.9L348.0 135.7L345.6 134.9L342.2 135.6L333.1 145.9L327.2 150.6L318.2 153.8L313.5 158.4L307.6 157.0L306.7 158.0L306.5 159.6L311.7 164.3L316.2 166.4L323.4 178.1L328.2 181.7L328.5 185.0L330.6 188.4L328.8 190.1L327.3 198.1L334.8 204.1L337.3 208.7L341.0 208.3L342.1 212.1L341.5 215.8L338.0 214.6L338.1 216.2L332.3 216.5L324.1 219.2L322.7 221.0L323.2 225.0L322.4 225.9L319.6 226.3L312.0 224.2L309.7 220.1L312.7 208.9L305.7 204.9L296.0 195.8L296.4 193.1L299.8 187.7L299.7 178.1L298.3 176.2L295.7 175.7L290.6 176.2L281.5 182.7L281.4 185.0L284.6 191.8L285.6 200.1L283.9 208.8L285.2 221.0L282.0 233.1L285.4 243.3L282.7 242.2L274.4 243.0L269.1 245.7L265.4 243.8L261.2 239.5L260.9 237.0L266.2 218.8L266.9 207.6L263.6 200.6L263.3 195.6L260.9 194.4L252.5 196.2L249.6 193.0L248.3 187.4L249.3 182.2L247.6 177.4L254.7 171.9L256.5 164.1L260.0 159.2L259.7 147.2L264.3 135.7L268.9 130.5L272.0 134.7L269.2 116.9L272.5 114.0L271.2 109.4L273.6 104.7L276.4 101.9L276.9 99.0L280.8 95.1L281.7 92.6L283.0 92.3L285.1 95.4L287.4 96.1L289.4 95.3L295.5 86.1L300.4 84.4L303.3 85.9L307.8 86.3L312.1 90.3L318.4 89.9L331.5 91.5L340.7 95.5L346.0 93.2L365.8 95.3L373.7 91.4L376.8 87.7L379.7 86.6L381.2 82.9L385.5 81.2L389.2 76.5L392.9 76.2L395.7 80.4L393.1 83.2L389.6 90.0L383.4 95.9L377.2 104.1ZM394.9 155.8L397.7 156.5L397.6 158.0L390.5 159.5L386.6 158.4L379.4 161.0L377.0 161.0L375.0 157.6L376.2 153.7L378.5 152.7L382.7 152.5L391.8 154.9L393.7 153.8ZM358.6 152.3L358.2 154.0L355.5 153.5L355.6 150.2L357.0 149.5ZM357.0 145.6L354.7 149.3L352.9 149.5L350.8 147.9L349.9 151.1L348.4 152.0L347.3 150.6L348.6 149.2L347.9 144.9L341.9 151.4L340.1 147.8L340.6 144.4L342.3 142.0L349.3 141.8L349.9 146.8L352.2 143.7L354.4 143.3ZM313.6 127.0L315.7 124.2L318.4 124.2L319.3 125.3L318.8 126.4ZM399.5 54.5L398.6 51.8L399.3 50.4L400.6 51.4ZM401.1 29.1L405.5 35.9L404.9 36.6L402.1 35.4ZM422.1 320.7L417.0 321.7L386.4 321.7L391.0 318.4L394.5 313.6L399.1 311.9L408.8 310.0L427.6 309.3L435.5 306.0L443.1 308.5L434.3 315.1L428.6 316.7ZM454.4 301.5L462.0 302.6L459.8 304.6L455.1 303.1ZM424.2 297.6L414.3 296.1L408.7 298.3L409.7 294.5L412.8 291.0L418.2 292.0L427.3 288.9L431.7 291.1L432.0 292.7L426.6 294.3ZM447.2 287.9L444.5 290.6L444.8 287.5ZM474.6 278.9L473.6 280.5L471.4 278.8L473.7 277.3ZM458.8 201.5L457.6 199.4L459.6 197.6L466.8 195.7L465.0 200.2L462.5 200.7L462.6 199.4ZM469.1 196.2L471.6 196.3L472.2 197.3L468.3 198.5ZM441.6 198.4L430.3 202.5L425.9 201.5L417.4 197.1L414.6 193.5L413.9 187.7L415.4 186.2L418.4 187.2L426.1 185.3L433.1 185.8L436.9 187.6L441.5 192.8ZM450.7 192.1L447.5 190.4L449.0 189.7ZM457.8 184.3L455.5 183.9L459.0 182.4ZM412.5 160.3L412.8 164.7L414.8 169.2L414.2 171.6L412.8 170.4L410.2 162.6ZM399.3 157.2L402.3 156.3L413.9 156.0L421.0 156.8L412.3 158.9L401.4 159.5L400.3 159.4ZM445.3 152.7L446.8 148.3L451.1 145.5L457.1 148.0L462.7 151.7L462.8 153.0L460.7 154.2L457.3 153.6L449.2 154.6ZM442.9 133.3L439.9 132.4L441.1 129.1L442.2 129.2ZM456.5 133.5L453.8 135.2L450.6 132.5L446.9 133.4L447.1 129.7L443.2 126.4L443.8 122.6L446.7 124.2L448.4 121.9L449.3 122.2L452.0 125.6L450.2 128.9L451.4 130.7L455.5 131.5ZM443.0 121.4L442.0 126.3L439.0 126.8L439.2 121.3ZM446.6 115.7L445.4 114.5L446.2 111.6L446.6 113.3ZM463.0 88.3L462.9 84.6L464.4 82.7L469.0 80.0L475.1 78.8L475.4 89.5L466.1 94.7L465.2 98.0L473.3 102.2L475.1 106.6L479.9 109.9L469.5 105.9L458.9 104.0L457.5 104.8L456.7 108.0L456.7 113.7L458.8 120.6L465.1 131.7L469.0 135.4L465.6 134.9L464.6 133.0L460.3 131.1L456.7 124.6L452.2 120.4L452.6 108.3L449.0 103.6L448.6 100.8L450.3 95.4L448.2 93.7L446.1 88.7L445.9 86.1L448.6 81.2L450.8 72.5L457.0 65.8L460.1 64.4L456.7 72.8L459.5 75.8L459.5 84.3L456.6 88.2L451.3 91.6L450.9 93.4L453.1 95.4L456.5 95.8L458.5 90.9ZM446.5 99.2L444.9 100.3L445.1 97.8L446.5 98.0ZM444.1 97.5L442.9 96.2L443.6 95.1L444.9 96.7ZM475.1 58.0L471.8 66.7L466.1 68.1L464.3 62.1L466.8 58.1L470.1 55.8L473.1 55.2ZM429.9 26.8L428.0 22.0L430.3 24.9ZM429.9 15.1L430.7 10.4L432.0 10.6L434.5 16.3L431.2 22.7L429.7 22.5L429.5 21.3L432.0 17.0ZM532.2 301.7L523.0 306.7L528.6 300.8ZM501.6 296.2L500.1 299.8L498.6 299.6L495.8 296.8L496.2 294.2L497.3 294.0L500.9 294.6ZM532.5 291.2L534.1 286.5L540.4 280.8L540.3 279.5L542.9 278.3L544.2 278.9L545.1 280.3L542.9 281.9L544.0 285.8L542.5 290.1L536.8 295.7L535.2 298.9L530.8 298.6L530.1 295.6L531.3 291.5ZM549.3 278.1L550.4 281.5L545.4 278.4ZM612.5 270.0L611.5 269.1L613.9 267.1L613.7 268.1ZM598.4 270.4L599.5 263.6L601.5 263.3L599.9 262.5L599.7 257.1L600.9 256.8L609.4 262.9L608.6 266.3L604.4 272.2L601.6 273.6ZM611.6 263.7L612.6 263.2L613.5 265.4L612.2 265.6ZM614.1 257.4L611.7 261.1L607.2 260.4L600.6 254.2L600.6 253.2L604.0 253.0L604.9 248.9L601.8 246.0L604.9 246.1L608.3 241.8L608.7 239.8L611.2 239.8L611.9 243.1L614.2 246.0L614.4 250.1L613.4 251.6ZM567.1 243.8L569.6 247.9L568.2 251.5L566.8 250.7L565.6 243.7ZM576.8 243.0L573.4 246.7L572.4 250.5L570.5 252.5L576.7 236.9L578.0 237.8ZM588.4 213.7L581.7 210.7L581.4 209.3ZM472.7 195.6L475.8 196.4L475.6 197.7L473.5 197.3ZM520.6 192.8L522.9 193.4L524.9 196.9L523.7 203.5L505.6 194.7L501.6 191.3L494.0 191.4L494.2 193.8L493.0 194.2L481.5 191.3L481.3 189.4L479.1 189.2L473.9 193.8L471.1 194.1L468.9 193.4L465.7 189.3L462.3 187.4L457.4 195.4L457.6 191.7L456.5 188.9L463.8 180.7L482.0 179.9L483.5 180.1L484.9 182.4L486.2 182.3L493.3 178.9L504.8 183.3L513.9 183.6L518.3 186.8ZM598.7 137.9L603.0 146.2L599.5 154.4L601.5 167.9L607.6 180.0L608.1 174.2L610.1 172.6L611.4 173.2L613.2 182.3L616.4 181.7L617.4 188.6L620.0 190.9L620.0 214.5L614.4 211.3L612.6 208.6L613.3 205.8L617.4 205.4L614.5 205.0L609.6 206.3L606.0 204.7L603.2 205.5L600.4 202.1L596.4 202.6L590.7 197.1L589.7 194.8L590.1 189.5L593.4 185.1L591.7 184.8L589.5 186.8L589.1 192.2L587.8 193.4L586.0 193.3L586.5 195.7L583.6 200.6L583.3 204.5L579.8 208.2L573.4 209.0L570.3 205.6L568.4 200.0L571.1 196.5L568.4 190.6L559.1 183.2L552.3 181.9L550.4 179.0L556.4 176.5L567.8 179.0L574.8 172.0L578.5 170.9L588.1 173.4L590.2 175.2L591.4 171.2L594.9 169.8L594.7 167.8L592.2 167.6L595.2 163.2L590.4 165.2L573.2 167.1L562.7 165.9L558.2 166.4L551.6 160.6L549.5 150.7L544.9 150.3L534.9 146.9L530.9 148.3L528.1 147.6L529.2 144.4L532.5 141.7L534.1 134.5L546.6 131.1L554.1 125.3L560.2 123.1L570.8 124.5L584.9 131.6L596.5 132.0L599.6 134.3ZM605.6 163.7L604.7 163.0L605.5 161.5L606.7 162.0ZM514.8 160.2L508.3 162.3L502.6 160.5L499.2 157.8L505.0 155.3L513.3 153.7L514.9 156.3L513.9 158.6ZM520.6 136.9L525.8 135.3L528.9 136.0L529.8 137.1L528.2 145.1L524.6 145.2L523.1 143.7ZM617.5 136.4L619.9 138.6L618.1 140.9L615.6 138.7ZM517.8 133.9L523.9 133.6L523.7 132.5L526.0 132.7L524.3 134.7L514.4 136.1ZM520.9 125.7L519.6 127.0L515.9 126.1L518.9 124.5ZM534.1 123.3L526.9 122.6L520.9 116.7L519.5 116.9L519.8 118.2L522.7 121.6L525.8 122.8L525.8 124.4L522.4 125.1L521.0 121.7L517.8 123.3L516.6 121.0L510.6 119.7L513.5 116.6L515.1 117.1L523.9 115.0L534.5 118.3L535.9 121.6ZM494.8 119.2L490.7 116.4L489.3 113.8Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m3" data-k="0" tabindex="0"><circle class="anello" cx="305.4" cy="156.2" r="14"/><circle class="cuore" cx="305.4" cy="156.2" r="9"/><text x="285.4" y="163.2" text-anchor="end" style="font-size:21px">Sulawesi</text></g><g class="pin" data-mappa="m3" data-k="1" tabindex="0"><circle class="anello" cx="457.0" cy="101.1" r="14"/><circle class="cuore" cx="457.0" cy="101.1" r="9"/><text x="437.0" y="88.1" text-anchor="end" style="font-size:21px">Maluku settentrionale</text></g></svg>
+      <div><div class="luogo-scheda" id="m3"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Dati: AEER, Nickel End of Year Report 2025.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m3">[{"anno": "", "tit": "Sulawesi", "txt": "Qui si trovano grandi parchi industriali del nichel, alimentati da centrali a carbone costruite apposta. Tra Sulawesi e Maluku settentrionale ce ne sono 72, per oltre 15.000 MW."}, {"anno": "", "tit": "Maluku settentrionale", "txt": "L'altra regione del nichel indonesiano, dove sorgono altri parchi industriali del nichel."}]</script>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Due leve, non una</div>
-      <div class="applet-istruzione">Cambia la chimica della cella e la presa di corrente della fabbrica: la barra si ricompone e mostra quanto pesa ciascuna delle due scelte.</div>
+      <div class="applet-titolo">Quanto pesa una tonnellata di nichel</div>
+      <div class="applet-istruzione">Tonnellate di CO₂ emesse per produrre una tonnellata di nichel, secondo il metodo.</div>
     </div>
-    <div class="leva-tit">Leva 1 · Chimica della cella</div>
-    <div class="leva-wrap">
-      <button class="leva-btn" data-chim="0" onclick="setChimica(0)">LFP<br>ferro-fosfato</button>
-      <button class="leva-btn attivo" data-chim="1" onclick="setChimica(1)">NMC 622</button>
-      <button class="leva-btn" data-chim="2" onclick="setChimica(2)">NMC 811</button>
-    </div>
-    <div class="leva-tit">Leva 2 · Elettricità della fabbrica</div>
-    <div class="leva-wrap">
-      <button class="leva-btn" data-luogo="0" onclick="setLuogo(0)">Rete a carbone</button>
-      <button class="leva-btn attivo" data-luogo="1" onclick="setLuogo(1)">Mix europeo</button>
-      <button class="leva-btn" data-luogo="2" onclick="setLuogo(2)">Quasi<br>fossil-free</button>
-    </div>
-    <div class="stack">
-      <div class="stack-mat" id="stackMat" style="width:60%"></div>
-      <div class="stack-fab" id="stackFab" style="width:25%"></div>
-    </div>
-    <div class="stack-legenda">
-      <span><i style="background:#575d66"></i> Materiali a monte: <strong id="valMat">59</strong>&nbsp;kg/kWh</span>
-      <span><i style="background:#4f8a3a"></i> Produzione della cella: <strong id="valFab">25</strong>&nbsp;kg/kWh</span>
-    </div>
-    <div class="tot-riga">
-      <div class="tot-num" id="totNum">84</div>
-      <div class="tot-lab">kg CO<sub>2</sub>e per kWh di batteria<br><span id="totPacco"></span></div>
-    </div>
-    <div class="box-testo" id="boxLeve" style="margin-top:14px;"></div>
-    <div class="applet-fonte">
-      Ancoraggi: E. Emilsson, L. Dahllöf, <em>Lithium-Ion Vehicle Battery Production</em>, IVL Svenska Miljöinstitutet, rapporto C 444 per la Swedish Energy Agency, dicembre 2019 — totale 61-106 kg CO<sub>2</sub>e/kWh, di cui circa 59 dai materiali a monte e 0-60 dalla produzione della cella a seconda dell'elettricità usata. Differenze fra chimiche da Y. Wang et al., <em>Carbon Footprint of China's Typical Electric Vehicle Batteries: A Data-Driven Approach</em>, «World Electric Vehicle Journal» 17(4), 2026: LFP 49,4 — NMC 811 63,1 — NMC 622 64,9 kg CO<sub>2</sub>e/kWh. La scomposizione fra le due leve è una ricostruzione redazionale a partire da questi due studi: i valori intermedi (mix europeo, quasi fossil-free) sono interpolazioni all'interno dell'intervallo dichiarato da IVL, non misure dirette.
-    </div>
+    <div class="barre" id="b4"></div>
+    <p class="barre-nota" id="b4n"></p>
+    <div class="applet-fonte">Fonte: AEER, Decarbonization of the Nickel Industry, 2025.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b4">{"stati": [{"label": "", "rows": [["Minerale solforoso, metodo tradizionale", 10, "#9aa3b2"], ["Lateriti indonesiane, HPAL", 19, "#d07a2c"], ["Lateriti indonesiane, forno RKEF", 59, "#b5452f"]], "nota": "La via indonesiana più usata per le batterie emette da due a sei volte di più."}], "max": 62, "dec": 0, "suf": " t", "pre": ""}</script>
   <div class="testo">
-    <p>Il nichel spiega bene perché la prima leva conti tanto. Gran parte del nichel «di classe 1» per batterie arriva oggi dalle lateriti indonesiane, lavorate con il processo HPAL dentro parchi industriali alimentati da centrali a carbone <em>captive</em>: 72 unità per 15.405 MW installati fra Sulawesi e Maluku settentrionale. L'HPAL emette circa <strong>19 tonnellate di CO<sub>2</sub> per tonnellata di nichel</strong>, la via RKEF verso la matte arriva a 59, contro le 10 del vecchio minerale solforoso. È anche per questo che l'LFP, che di nichel e cobalto non ne contiene, nel 2025 ha superato il <strong>55% delle batterie per auto elettriche vendute nel mondo</strong>.</p>
+    <p>Anche per questo le batterie LFP, che non contengono né nichel né cobalto, nel 2025 hanno superato metà del mercato mondiale delle auto elettriche, secondo l'Agenzia internazionale dell'energia.</p>
+    <p>E allora, chi ha ragione a cena? Tutti e due, a metà. L'auto elettrica esce dalla fabbrica con un debito di CO₂ più alto di un'auto a benzina. Poi, chilometro dopo chilometro, lo ripaga. La domanda è quando.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">04</div>
       <div class="applet-titolo">Quando il debito è ripagato</div>
-      <div class="applet-istruzione">Trascina l'odometro e guarda le due curve accumularsi: il sorpasso è il momento in cui l'elettrica ha restituito tutta l'energia spesa per costruirla.</div>
+      <div class="applet-istruzione">Chilometri dopo i quali l'elettrica ha emesso in totale meno di un'auto a benzina.</div>
     </div>
-    <div class="scen-wrap">
-      <button class="scen-btn attivo" data-scen="0" onclick="setScenario(0)">ICCT 2025<br>auto media in UE</button>
-      <button class="scen-btn" data-scen="1" onclick="setScenario(1)">Polestar 2 vs Volvo XC40<br>a benzina</button>
-    </div>
-    <svg class="odo-svg" id="odoSvg" viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg"></svg>
-    <input type="range" class="odo-slider" id="odoSlider" min="0" max="200000" step="1000" value="60000" oninput="aggiornaOdo()">
-    <div class="odo-letture">
-      <div class="odo-cell bev"><div class="k">Elettrica</div><div class="v" id="odoBev">—</div></div>
-      <div class="odo-cell ice"><div class="k">Benzina</div><div class="v" id="odoIce">—</div></div>
-    </div>
-    <div class="odo-esito" id="odoEsito"></div>
-    <div class="applet-fonte">
-      Scenario 1: ICCT, <em>Life-cycle greenhouse gas emissions from passenger cars in the European Union: A 2025 update and key factors to consider</em>, luglio 2025 — elettrica 63 g CO<sub>2</sub>e/km e benzina 235 g CO<sub>2</sub>e/km sull'intero ciclo di vita, emissioni di produzione dell'elettrica superiori di circa il 40%, pareggio «dopo circa 17.000 km». Scenario 2: Polestar, <em>Life cycle assessment — Carbon footprint of Polestar 2</em>, settembre 2020 — 26,2 tonnellate di CO<sub>2</sub>e alla fabbrica per la Polestar 2 Long range Dual motor contro circa 14 della Volvo XC40 a benzina, pareggio a 78.000 km con il mix elettrico europeo. Le curve sono ricostruite dai due dati pubblicati (emissioni di produzione e chilometraggio di pareggio) su una vita utile di 200.000 km; i valori intermedi sono interpolazioni lineari nostre, non dati degli autori.
-    </div>
+    <div class="barre" id="b5"></div>
+    <p class="barre-nota" id="b5n"></p>
+    <div class="applet-fonte">Fonti: ICCT, Life-cycle greenhouse gas emissions from passenger cars in the European Union, luglio 2025; Polestar, Life cycle assessment, settembre 2020.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b5">{"stati": [{"label": "", "rows": [["Auto media europea (ICCT, 2025)", 17000, "#4f8a3a", "17.000 km"], ["Polestar 2 contro Volvo XC40 (2020)", 78000, "#2f9db5", "78.000 km"]], "nota": "Il risultato cambia molto con il modello e con la corrente usata per ricaricare."}], "max": 85000, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Che i due scenari diano 17.000 e 78.000 km non è una contraddizione: è la prova che in queste analisi <strong>conta più il metodo del risultato</strong>. L'ICCT calcola su un'auto media di segmento C, su vent'anni di vita e su una rete elettrica europea che nel frattempo si decarbonizza; Polestar confronta un SUV elettrico bimotore con un SUV a benzina su 200.000 km e a mix elettrico fermo. Dal 2025 il conto smette comunque di essere un'opinione: il regolamento europeo 2023/1542 impone la <strong>dichiarazione dell'impronta di carbonio in kg CO<sub>2</sub>e per kWh</strong>, con risoluzione al grammo, per ogni modello di batteria e per ogni stabilimento che lo produce.</p>
+    <p>Dal 2025 il conto smette di essere un'opinione: un regolamento europeo obbliga a dichiarare l'impronta di carbonio di ogni modello di batteria, in chili di CO₂ per chilowattora, fabbrica per fabbrica.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Un'auto elettrica non parte da zero: parte da qualche migliaio di chilowattora già bruciati. La domanda utile non è se quel debito esista — esiste — ma quanti chilometri servano a estinguerlo, e con quale corrente.</p>
+    <p>La prossima volta che a cena si parla di auto elettriche, chiedi quanti chilometri servono a ripagare la batteria: è la domanda giusta.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Florian Degen, Martin Winter, David Bendig, Jens Tübke, <em>Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells</em>, «Nature Energy» 8, 28 settembre 2023, pp. 1284-1295 — <a href="https://www.nature.com/articles/s41560-023-01355-z">nature.com</a></li>
-      <li>Fraunhofer FFB, comunicato stampa <em>Nature Study Takes a Close Look at the Optimization of the Energy Consumption of Battery Cell Factories</em>, 28 settembre 2023 (20-40 kWh per kWh di cella; 130.000 GWh l'anno nel 2040; risparmio potenziale fino al 66%) — <a href="https://www.ffb.fraunhofer.de/en/press/news/nature_study_energy_consumption_of_battery_cell_factories.html">ffb.fraunhofer.de</a></li>
-      <li>Erik Emilsson, Lisbeth Dahllöf, <em>Lithium-Ion Vehicle Battery Production. Status 2019 on Energy Use, CO<sub>2</sub> Emissions, Use of Metals, Products Environmental Footprint, and Recycling</em>, rapporto C 444, IVL Svenska Miljöinstitutet per la Swedish Energy Agency, dicembre 2019 — <a href="https://www.ivl.se/english/ivl/press/press-releases/2019-12-04-new-report-on-climate-impact-of-electric-car-batteries.html">ivl.se</a></li>
+      <li>Florian Degen, Martin Winter, David Bendig, Jens Tübke, <em>Energy consumption of current and future production of lithium-ion and post lithium-ion battery cells</em>, «Nature Energy» 8, 28 settembre 2023, pp. 1284-1295: <a href="https://www.nature.com/articles/s41560-023-01355-z">nature.com</a></li>
+      <li>Fraunhofer FFB, comunicato stampa <em>Nature Study Takes a Close Look at the Optimization of the Energy Consumption of Battery Cell Factories</em>, 28 settembre 2023 (20-40 kWh per kWh di cella; 130.000 GWh l'anno nel 2040; risparmio potenziale fino al 66%): <a href="https://www.ffb.fraunhofer.de/en/press/news/nature_study_energy_consumption_of_battery_cell_factories.html">ffb.fraunhofer.de</a></li>
+      <li>Erik Emilsson, Lisbeth Dahllöf, <em>Lithium-Ion Vehicle Battery Production. Status 2019 on Energy Use, CO<sub>2</sub> Emissions, Use of Metals, Products Environmental Footprint, and Recycling</em>, rapporto C 444, IVL Svenska Miljöinstitutet per la Swedish Energy Agency, dicembre 2019: <a href="https://www.ivl.se/english/ivl/press/press-releases/2019-12-04-new-report-on-climate-impact-of-electric-car-batteries.html">ivl.se</a></li>
       <li>Mia Romare, Lisbeth Dahllöf, <em>The Life Cycle Energy Consumption and Greenhouse Gas Emissions from Lithium-Ion Batteries</em>, rapporto C 243, IVL, maggio 2017 (la stima precedente di 150-200 kg CO<sub>2</sub>e/kWh)</li>
-      <li>David L. Wood III, Jianlin Li, Seong Jin An, <em>Formation Challenges of Lithium-Ion Battery Manufacturing</em>, «Joule» 3(12), dicembre 2019, pp. 2884-2888 — <a href="https://www.cell.com/joule/fulltext/S2542-4351(19)30532-X">cell.com</a></li>
+      <li>David L. Wood III, Jianlin Li, Seong Jin An, <em>Formation Challenges of Lithium-Ion Battery Manufacturing</em>, «Joule» 3(12), dicembre 2019, pp. 2884-2888: <a href="https://www.cell.com/joule/fulltext/S2542-4351(19)30532-X">cell.com</a></li>
       <li>Qiang Dai, Jarod C. Kelly, Linda Gaines, Michael Wang, <em>Life Cycle Analysis of Lithium-Ion Batteries for Automotive Applications</em>, «Batteries» 5(2), 2019 (170 MJ, cioè 47 kWh, per kWh di cella in impianti cinesi da circa 2 GWh l'anno; dati recepiti nel modello GREET di Argonne)</li>
-      <li>ICCT, <em>Life-cycle greenhouse gas emissions from passenger cars in the European Union: A 2025 update and key factors to consider</em>, luglio 2025 — <a href="https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/">theicct.org</a></li>
-      <li>Polestar, <em>Life cycle assessment — Carbon footprint of Polestar 2</em>, 15 settembre 2020 — <a href="https://www.polestar.com/dato-assets/11286/1600176185-20200915polestarlcafinala.pdf">polestar.com</a></li>
-      <li>Asosiasi Energi dan Ekonomi Rakyat (AEER), <em>Decarbonization of the Nickel Industry — Nickel End of Year Report 2025</em> (HPAL 19 tCO<sub>2</sub>/tNi, RKEF-matte 59, solforoso 10; 72 unità di carbone captive per 15.405 MW nei parchi del nichel indonesiani)</li>
-      <li>IEA, <em>Global EV Outlook 2025 — Electric vehicle batteries</em> (LFP oltre il 55% delle batterie EV immesse sul mercato mondiale nel 2025) — <a href="https://www.iea.org/reports/global-ev-outlook-2025/electric-vehicle-batteries">iea.org</a></li>
-      <li>Regolamento (UE) 2023/1542 relativo alle batterie e ai rifiuti di batterie, art. 7 e allegato II (dichiarazione dell'impronta di carbonio in kg CO<sub>2</sub>e per kWh, con risoluzione di 0,001 kg, per modello e per stabilimento) — <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng">eur-lex.europa.eu</a></li>
+      <li>ICCT, <em>Life-cycle greenhouse gas emissions from passenger cars in the European Union: A 2025 update and key factors to consider</em>, luglio 2025: <a href="https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/">theicct.org</a></li>
+      <li>Polestar, <em>Life cycle assessment: Carbon footprint of Polestar 2</em>, 15 settembre 2020: <a href="https://www.polestar.com/dato-assets/11286/1600176185-20200915polestarlcafinala.pdf">polestar.com</a></li>
+      <li>Asosiasi Energi dan Ekonomi Rakyat (AEER), <em>Decarbonization of the Nickel Industry: Nickel End of Year Report 2025</em> (HPAL 19 tCO<sub>2</sub>/tNi, RKEF-matte 59, solforoso 10; 72 unità di carbone captive per 15.405 MW nei parchi del nichel indonesiani)</li>
+      <li>IEA, <em>Global EV Outlook 2025: Electric vehicle batteries</em> (LFP oltre il 55% delle batterie EV immesse sul mercato mondiale nel 2025): <a href="https://www.iea.org/reports/global-ev-outlook-2025/electric-vehicle-batteries">iea.org</a></li>
+      <li>Regolamento (UE) 2023/1542 relativo alle batterie e ai rifiuti di batterie, art. 7 e allegato II (dichiarazione dell'impronta di carbonio in kg CO<sub>2</sub>e per kWh, con risoluzione di 0,001 kg, per modello e per stabilimento): <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng">eur-lex.europa.eu</a></li>
       <li>ARERA, indice di riferimento della «famiglia tipo»: 2.700 kWh l'anno con 3 kW di potenza impegnata</li>
     </ul>
   </div>
@@ -397,273 +378,46 @@
 </div>
 
 <script>
-/* ══ APPLET 01 · LINEA DI PRODUZIONE ══ */
-var reparti = [
-  { nome: 'Miscelazione', breve: 'Impasto',
-    txt: "Le polveri del materiale attivo, il carbone conduttivo e il legante vengono impastati in un solvente — per il catodo quasi sempre NMP — fino a ottenere una pasta densa e omogenea. Un grumo di pochi micron basta a creare un punto debole nella cella.", lvl: 2 },
-  { nome: 'Rivestimento', breve: 'Coating',
-    txt: "La pasta viene stesa in strato sottilissimo su fogli metallici che scorrono in continuo: alluminio per il catodo, rame per l'anodo. La tolleranza sullo spessore è di pochi micron su nastri larghi quasi un metro.", lvl: 2 },
-  { nome: 'Essiccazione', breve: 'Forni',
-    txt: "Il nastro entra in forni lunghi decine di metri dove il solvente evapora e viene poi recuperato per condensazione. È il reparto più energivoro dell'intera fabbrica: è qui che si concentra la ricerca su essiccazione laser e rivestimento a secco.", lvl: 4 },
-  { nome: 'Calandratura', breve: 'Rulli',
-    txt: "Rulli in acciaio comprimono l'elettrodo per portarlo alla densità voluta: più il materiale è compatto, più energia entra nello stesso volume, ma se si esagera l'elettrolita non riesce più a bagnare i pori.", lvl: 1 },
-  { nome: 'Taglio', breve: 'Slitting',
-    txt: "Il nastro viene rifilato e tagliato nelle dimensioni dell'elettrodo finito. Ogni bava metallica sul bordo è un potenziale cortocircuito interno, quindi il taglio è controllato otticamente pezzo per pezzo.", lvl: 1 },
-  { nome: 'Camera secca', breve: 'Dry room',
-    txt: "L'assemblaggio avviene in ambienti tenuti a un punto di rugiada che può arrivare a −40 °C, perché il litio reagisce con l'umidità dell'aria. Deumidificare quel volume 24 ore su 24 è la seconda voce energetica dello stabilimento.", lvl: 4 },
-  { nome: 'Elettrolita', breve: 'Riempimento',
-    txt: "La cella viene riempita di elettrolita e lasciata bagnare: il liquido deve penetrare in tutti i pori dell'elettrodo compattato. Bagnatura e formazione insieme richiedono da tre a sette giorni.", lvl: 2 },
-  { nome: 'Formazione', breve: 'Prime cariche',
-    txt: "Le prime cariche e scariche, lentissime, costruiscono sull'anodo lo strato protettivo chiamato SEI: senza di esso la cella si degraderebbe in poche settimane. Consuma meno energia dei forni, ma immobilizza migliaia di cicler in parallelo.", lvl: 2 },
-  { nome: 'Invecchiamento', breve: 'Aging',
-    txt: "Le celle restano in sosta anche due settimane mentre si misurano le correnti di dispersione: chi perde tensione viene scartato. Formazione e invecchiamento insieme possono occupare fino a un quarto della superficie della fabbrica.", lvl: 1 }
-];
-
-var LX0 = 40, LDX = 92, repAttivo = 0, animId = null, timerLinea = null, fogliox = 20;
-
-function costruisciLinea() {
-  var g = document.getElementById('stazioni');
-  var ns = 'http://www.w3.org/2000/svg';
-  for (var i = 0; i < reparti.length; i++) {
-    var x = LX0 + i * LDX;
-    var grp = document.createElementNS(ns, 'g');
-    grp.setAttribute('class', 'staz');
-    grp.setAttribute('data-i', i);
-    var r = document.createElementNS(ns, 'rect');
-    r.setAttribute('x', x - 34); r.setAttribute('y', 46);
-    r.setAttribute('width', 68); r.setAttribute('height', 52);
-    r.setAttribute('rx', 5);
-    r.setAttribute('fill', '#ffffff');
-    r.setAttribute('stroke', '#d8d3ca');
-    r.setAttribute('stroke-width', '1.5');
-    r.setAttribute('id', 'box' + i);
-    var n = document.createElementNS(ns, 'text');
-    n.setAttribute('x', x); n.setAttribute('y', 68);
-    n.setAttribute('text-anchor', 'middle');
-    n.setAttribute('font-family', 'sans-serif'); n.setAttribute('font-size', '13');
-    n.setAttribute('font-weight', 'bold'); n.setAttribute('fill', '#575d66');
-    n.setAttribute('id', 'num' + i);
-    n.textContent = (i + 1);
-    var l = document.createElementNS(ns, 'text');
-    l.setAttribute('x', x); l.setAttribute('y', 87);
-    l.setAttribute('text-anchor', 'middle');
-    l.setAttribute('font-family', 'sans-serif'); l.setAttribute('font-size', '10.5');
-    l.setAttribute('fill', '#575d66');
-    l.setAttribute('id', 'lab' + i);
-    l.textContent = reparti[i].breve;
-    var st = document.createElementNS(ns, 'line');
-    st.setAttribute('x1', x); st.setAttribute('y1', 98);
-    st.setAttribute('x2', x); st.setAttribute('y2', 122);
-    st.setAttribute('stroke', '#d8d3ca'); st.setAttribute('stroke-width', '1.5');
-    var nm = document.createElementNS(ns, 'text');
-    nm.setAttribute('x', x); nm.setAttribute('y', 148);
-    nm.setAttribute('text-anchor', 'middle');
-    nm.setAttribute('font-family', 'sans-serif'); nm.setAttribute('font-size', '11');
-    nm.setAttribute('fill', '#9a938a');
-    nm.textContent = reparti[i].nome;
-    grp.appendChild(r); grp.appendChild(n); grp.appendChild(l);
-    grp.appendChild(st); grp.appendChild(nm);
-    grp.onclick = (function (k) { return function () { fermaLinea(); mostraReparto(k); }; })(i);
-    g.appendChild(grp);
-  }
-  mostraReparto(0);
-}
-
-function mostraReparto(i) {
-  repAttivo = i;
-  for (var k = 0; k < reparti.length; k++) {
-    var attivo = (k === i);
-    document.getElementById('box' + k).setAttribute('fill', attivo ? '#4f8a3a' : '#ffffff');
-    document.getElementById('box' + k).setAttribute('stroke', attivo ? '#4f8a3a' : '#d8d3ca');
-    document.getElementById('num' + k).setAttribute('fill', attivo ? '#ffffff' : '#575d66');
-    document.getElementById('lab' + k).setAttribute('fill', attivo ? '#ffffff' : '#575d66');
-  }
-  muoviFoglio(LX0 + i * LDX - 13);
-  var r = reparti[i];
-  var pall = '';
-  for (var p = 1; p <= 4; p++) pall += '<i class="' + (p <= r.lvl ? 'on' : '') + '"></i>';
-  var etichette = { 1: 'basso', 2: 'medio', 3: 'alto', 4: 'molto alto' };
-  document.getElementById('repDettaglio').innerHTML =
-    '<h4>' + (i + 1) + '. ' + r.nome + '</h4><p>' + r.txt + '</p>' +
-    '<div class="rep-energia"><span>Peso energetico nel reparto:</span><span class="rep-pallini">' + pall + '</span><span>' + etichette[r.lvl] + '</span></div>';
-}
-
-function muoviFoglio(target) {
-  if (animId) cancelAnimationFrame(animId);
-  function step() {
-    var d = target - fogliox;
-    if (Math.abs(d) < 0.8) { fogliox = target; document.getElementById('foglio').setAttribute('x', fogliox); return; }
-    fogliox += d * 0.18;
-    document.getElementById('foglio').setAttribute('x', fogliox);
-    animId = requestAnimationFrame(step);
-  }
-  step();
-}
-
-function avviaLinea() {
-  fermaLinea();
-  document.getElementById('btnLinea').textContent = 'Linea in funzione…';
-  var i = repAttivo;
-  timerLinea = setInterval(function () {
-    i = (i + 1) % reparti.length;
-    mostraReparto(i);
-  }, 2600);
-}
-
-function fermaLinea() {
-  if (timerLinea) { clearInterval(timerLinea); timerLinea = null; }
-  document.getElementById('btnLinea').textContent = 'Avvia la linea';
-}
-
-/* ══ APPLET 02 · CONTATORE ══ */
-var fabbriche = [20, 30, 40], fabSel = 1;
-
-function setFabbrica(i) {
-  fabSel = i;
-  var b = document.querySelectorAll('.fab-btn');
-  for (var k = 0; k < b.length; k++) b[k].classList.toggle('attivo', k === i);
-  aggiornaCalc();
-}
-
-function fmt(n) { return Math.round(n).toLocaleString('it-IT'); }
-
-function aggiornaCalc() {
-  var cap = parseInt(document.getElementById('capSlider').value, 10);
-  document.getElementById('capVal').textContent = cap;
-  var kwh = cap * fabbriche[fabSel];
-  document.getElementById('calcOut').textContent = fmt(kwh) + ' kWh';
-  var anni = kwh / 2700;
-  var testoAnni = anni < 1
-    ? '<b>' + Math.round(anni * 12) + ' mesi</b> di consumo elettrico della «famiglia tipo» ARERA (2.700 kWh l’anno).'
-    : '<b>' + anni.toFixed(1).replace('.', ',') + ' anni</b> di consumo elettrico della «famiglia tipo» ARERA (2.700 kWh l’anno).';
-  document.getElementById('eqCasa').innerHTML = testoAnni;
-  var km = kwh / 0.17;
-  document.getElementById('eqKm').innerHTML = 'Con la stessa energia, quell’auto percorrerebbe <b>' + fmt(km) + ' km</b> — a 17 kWh ogni 100 km.';
-  document.getElementById('eqCicli').innerHTML = 'Equivale a <b>' + fmt(kwh / cap) + ' ricariche complete</b> dello stesso pacco: la fabbrica ne ha «bruciate» tante prima ancora della prima.';
-}
-
-/* ══ APPLET 03 · DUE LEVE ══ */
-var chimiche = [
-  { nome: 'LFP', mat: 35, nota: "Il ferro-fosfato non contiene né nichel né cobalto: sparisce l’anello più pesante della catena, quello dell’estrazione e della raffinazione dei metalli. In cambio serve più volume e più peso per la stessa autonomia." },
-  { nome: 'NMC 622', mat: 59, nota: "È la chimica su cui l’IVL ha costruito la stima dei 59 kg per kWh dai materiali a monte: sei parti di nichel, due di manganese, due di cobalto. Il cobalto pesa poco in massa e moltissimo nel dibattito sulle miniere." },
-  { nome: 'NMC 811', mat: 55, nota: "Otto parti di nichel su dieci: meno cobalto, più densità di energia, ma anche più dipendenza dal nichel di classe 1 — che oggi arriva in larga parte da laterite indonesiana lavorata con elettricità da carbone." }
-];
-var luoghi = [
-  { nome: 'rete a carbone', fab: 60, nota: "Con una rete quasi interamente a carbone la sola produzione della cella può pesare quanto tutti i materiali messi insieme: è il limite superiore dell’intervallo IVL." },
-  { nome: 'mix elettrico europeo', fab: 25, nota: "Con il mix medio europeo la fabbrica pesa circa un terzo del totale: contano molto il paese e persino la provincia in cui sorge lo stabilimento." },
-  { nome: 'elettricità quasi fossil-free', fab: 3, nota: "Con idroelettrico ed eolico la voce «fabbrica» quasi sparisce, e resta il pavimento dei materiali: sotto i 60 kg per kWh, avvertono gli autori IVL, non si scende senza intervenire su miniere e riciclo." }
-];
-var chimSel = 1, luogoSel = 1;
-
-function setChimica(i) {
-  chimSel = i;
-  var b = document.querySelectorAll('.leva-btn[data-chim]');
-  for (var k = 0; k < b.length; k++) b[k].classList.toggle('attivo', k === i);
-  aggiornaLeve();
-}
-function setLuogo(i) {
-  luogoSel = i;
-  var b = document.querySelectorAll('.leva-btn[data-luogo]');
-  for (var k = 0; k < b.length; k++) b[k].classList.toggle('attivo', k === i);
-  aggiornaLeve();
-}
-function aggiornaLeve() {
-  var m = chimiche[chimSel].mat, f = luoghi[luogoSel].fab, tot = m + f;
-  var scala = 125;
-  document.getElementById('stackMat').style.width = (m / scala * 100) + '%';
-  document.getElementById('stackFab').style.width = (f / scala * 100) + '%';
-  document.getElementById('valMat').textContent = m;
-  document.getElementById('valFab').textContent = f;
-  document.getElementById('totNum').textContent = tot;
-  document.getElementById('totPacco').textContent = 'ossia ' + (tot * 75 / 1000).toFixed(1).replace('.', ',') + ' tonnellate per un pacco da 75 kWh';
-  document.getElementById('boxLeve').innerHTML =
-    '<strong>' + chimiche[chimSel].nome + ', ' + luoghi[luogoSel].nome + '.</strong> ' +
-    chimiche[chimSel].nota + ' ' + luoghi[luogoSel].nota;
-}
-
-/* ══ APPLET 04 · ODOMETRO ══ */
-var scenari = [
-  { nome: 'ICCT 2025 — auto media in UE',
-    prodBev: 9.5, prodIce: 6.8, useBev: 0.026, useIce: 0.207,
-    coda: "L’ICCT arriva a un pareggio dichiarato di «circa 17.000 km»: la ricostruzione qui sopra, che parte dalle stesse emissioni di produzione, cade nello stesso ordine di grandezza." },
-  { nome: 'Polestar 2 vs Volvo XC40 benzina',
-    prodBev: 26.2, prodIce: 14.0, useBev: 0.049, useIce: 0.205,
-    coda: "Polestar dichiara il pareggio a 78.000 km con il mix elettrico europeo: un SUV bimotore contro un SUV a benzina, con la rete elettrica congelata ai valori del 2020." }
-];
-var scenSel = 0;
-
-function setScenario(i) {
-  scenSel = i;
-  var b = document.querySelectorAll('.scen-btn');
-  for (var k = 0; k < b.length; k++) b[k].classList.toggle('attivo', k === i);
-  disegnaOdo();
-  aggiornaOdo();
-}
-
-function cum(s, tipo, km) {
-  return tipo === 'bev' ? s.prodBev + s.useBev * km / 1000 : s.prodIce + s.useIce * km / 1000;
-}
-
-function disegnaOdo() {
-  var s = scenari[scenSel];
-  var W = 620, H = 300, ml = 46, mr = 16, mt = 18, mb = 42;
-  var KMAX = 200000;
-  var ymax = Math.max(cum(s, 'bev', KMAX), cum(s, 'ice', KMAX)) * 1.08;
-  var px = function (km) { return ml + (km / KMAX) * (W - ml - mr); };
-  var py = function (t) { return H - mb - (t / ymax) * (H - mt - mb); };
-  var h = '';
-  for (var g = 0; g <= 4; g++) {
-    var tv = ymax * g / 4, y = py(tv);
-    h += '<line x1="' + ml + '" y1="' + y + '" x2="' + (W - mr) + '" y2="' + y + '" stroke="#e8e4de" stroke-width="1"></line>';
-    h += '<text x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-family="sans-serif" font-size="10.5" fill="#9a938a">' + tv.toFixed(0) + ' t</text>';
-  }
-  for (var k = 0; k <= 200000; k += 50000) {
-    h += '<text x="' + px(k) + '" y="' + (H - mb + 18) + '" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#9a938a">' + (k / 1000) + 'k</text>';
-  }
-  h += '<line x1="' + ml + '" y1="' + py(0) + '" x2="' + (W - mr) + '" y2="' + py(0) + '" stroke="#d8d3ca" stroke-width="1.5"></line>';
-  h += '<line x1="' + px(0) + '" y1="' + py(cum(s, 'ice', 0)) + '" x2="' + px(KMAX) + '" y2="' + py(cum(s, 'ice', KMAX)) + '" stroke="#9b2226" stroke-width="2.5"></line>';
-  h += '<line x1="' + px(0) + '" y1="' + py(cum(s, 'bev', 0)) + '" x2="' + px(KMAX) + '" y2="' + py(cum(s, 'bev', KMAX)) + '" stroke="#4f8a3a" stroke-width="2.5"></line>';
-  var kbe = (s.prodBev - s.prodIce) / (s.useIce - s.useBev) * 1000;
-  h += '<line x1="' + px(kbe) + '" y1="' + py(0) + '" x2="' + px(kbe) + '" y2="' + mt + '" stroke="#1c1c2e" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"></line>';
-  h += '<circle cx="' + px(kbe) + '" cy="' + py(cum(s, 'bev', kbe)) + '" r="5" fill="#1c1c2e"></circle>';
-  h += '<text x="' + Math.min(px(kbe) + 9, W - mr - 130) + '" y="' + (mt + 12) + '" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1c1c2e">sorpasso: ' + Math.round(kbe / 1000) + '.000 km</text>';
-  h += '<line id="odoMark" x1="0" y1="' + mt + '" x2="0" y2="' + py(0) + '" stroke="#4f8a3a" stroke-width="1.5" opacity="0.55"></line>';
-  h += '<circle id="odoPtBev" cx="0" cy="0" r="4.5" fill="#4f8a3a"></circle>';
-  h += '<circle id="odoPtIce" cx="0" cy="0" r="4.5" fill="#9b2226"></circle>';
-  h += '<text x="' + (W - mr) + '" y="' + (H - 6) + '" text-anchor="end" font-family="sans-serif" font-size="10.5" fill="#9a938a">chilometri percorsi — tonnellate di CO2e accumulate</text>';
-  document.getElementById('odoSvg').innerHTML = h;
-  document.getElementById('odoSvg')._geo = { px: px, py: py };
-}
-
-function aggiornaOdo() {
-  var s = scenari[scenSel];
-  var km = parseInt(document.getElementById('odoSlider').value, 10);
-  var geo = document.getElementById('odoSvg')._geo;
-  var bev = cum(s, 'bev', km), ice = cum(s, 'ice', km);
-  document.getElementById('odoMark').setAttribute('x1', geo.px(km));
-  document.getElementById('odoMark').setAttribute('x2', geo.px(km));
-  document.getElementById('odoPtBev').setAttribute('cx', geo.px(km));
-  document.getElementById('odoPtBev').setAttribute('cy', geo.py(bev));
-  document.getElementById('odoPtIce').setAttribute('cx', geo.px(km));
-  document.getElementById('odoPtIce').setAttribute('cy', geo.py(ice));
-  document.getElementById('odoBev').textContent = bev.toFixed(1).replace('.', ',') + ' t';
-  document.getElementById('odoIce').textContent = ice.toFixed(1).replace('.', ',') + ' t';
-  var kbe = (s.prodBev - s.prodIce) / (s.useIce - s.useBev) * 1000;
-  var testo;
-  if (km < kbe) {
-    testo = 'A <strong>' + fmt(km) + ' km</strong> l’elettrica è ancora in debito di <strong>' + (bev - ice).toFixed(1).replace('.', ',') + ' tonnellate</strong>. Il sorpasso arriva a ' + fmt(Math.round(kbe / 1000) * 1000) + ' km.';
-  } else {
-    testo = 'A <strong>' + fmt(km) + ' km</strong> il debito è estinto: l’elettrica ha già evitato <strong>' + (ice - bev).toFixed(1).replace('.', ',') + ' tonnellate</strong> rispetto alla benzina.';
-  }
-  document.getElementById('odoEsito').innerHTML = testo + ' ' + s.coda;
-}
-
-/* ══ AVVIO ══ */
-costruisciLinea();
-aggiornaCalc();
-aggiornaLeve();
-disegnaOdo();
-aggiornaOdo();
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>

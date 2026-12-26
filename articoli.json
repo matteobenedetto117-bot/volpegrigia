@@ -138,7 +138,7 @@
   {
     "file": "ambiente-energia-batteria-auto-elettrica.html",
     "domanda": "Quanta energia serve per costruire una batteria di auto elettrica, prima ancora che parta?",
-    "risposta_breve": "Tra 20 e 40 kWh di energia per ogni kWh di cella prodotta, senza contare i materiali: per un pacco da 75 kWh fanno 1.500-3.000 kWh, cioè da mezzo anno a un anno intero di elettricità di una famiglia italiana. Aggiungendo miniere e raffinazione si arriva a 61-106 kg di CO2 equivalente per kWh di batteria — un debito che, secondo l'ICCT, l'auto ripaga in circa 17.000 km.",
+    "risposta_breve": "Tra 20 e 40 kWh per ogni kWh di cella, materiali esclusi: per una batteria da 75 kWh fanno 1.500-3.000 kWh, da mezzo anno a un anno di elettricità di una famiglia. Con miniere e raffinazione si arriva a 61-106 kg di CO₂ per kWh di batteria. È un debito che, secondo l'ICCT, un'auto media ripaga in circa 17.000 km.",
     "sommario": "Per una batteria media, da mezzo anno a un anno di elettricità di una famiglia: un debito ripagato in circa 17.000 km.",
     "categoria": "Ambiente",
     "data": "Agosto 2026"
