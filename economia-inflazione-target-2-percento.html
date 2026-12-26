@@ -13,12 +13,11 @@
     --text: #1c1c2e;
     --accent: #2f5f9e;
     --accent-light: #e0e7f0;
-    --accent-mid: #6d8fbb;
-    --rosso: #9b2226;
-    --rosso-light: #f7e3e0;
+    --accent-mid: #829fc5;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -115,132 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 01 · LINEA DEL TEMPO ── */
-  .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo {
-    flex: 1 0 auto;
-    min-width: 92px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: 'Outfit', sans-serif;
-    padding: 0;
-    position: relative;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
-  .tl-nodo:last-child::after { display: none; }
-  .tl-punto {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: #fff; border: 2.5px solid var(--border);
-    margin: 8px auto 8px; position: relative; z-index: 1;
-    transition: all 0.15s;
-  }
-  .tl-nodo.attivo .tl-punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
-  .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
-  .tl-nodo.attivo .tl-anno { color: var(--accent); }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 02 · CONFRONTO BANCHE CENTRALI ── */
-  .cb-wrap { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .cb-btn {
-    flex: 1;
-    min-width: 96px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 9px 8px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .cb-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .cb-scheda { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .cb-riga { display: grid; grid-template-columns: 108px 1fr; gap: 0; border-bottom: 1px solid var(--border); }
-  .cb-riga:last-child { border-bottom: none; }
-  .cb-k { background: #faf8f4; padding: 9px 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-  .cb-v { padding: 9px 12px; font-size: 14.5px; line-height: 1.55; }
-  .cb-v strong { color: var(--accent); }
-  .cb-cit { display: block; margin-top: 6px; padding-left: 10px; border-left: 3px solid var(--accent-mid); font-size: 13.5px; font-style: italic; color: var(--muted); line-height: 1.5; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* ── APPLET 03 · IL PAVIMENTO DELLO ZERO ── */
-  .zlb-controls { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .zlb-btn {
-    flex: 1;
-    min-width: 56px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 9px 4px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .zlb-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .zlb-azione {
-    width: 100%;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px; font-weight: 600; color: #fff;
-    background: var(--rosso); border: 1.5px solid var(--rosso);
-    border-radius: 4px; padding: 11px; cursor: pointer; margin-bottom: 18px;
-    transition: opacity 0.15s;
-  }
-  .zlb-azione:disabled { opacity: 0.45; cursor: default; }
-  .zlb-scena { display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: stretch; }
-  .zlb-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; }
-  .zlb-numeri { display: grid; align-content: start; gap: 8px; }
-  .zlb-num { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
-  .zlb-num span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .zlb-num strong { font-family: 'Bricolage Grotesque', serif; font-size: 21px; font-weight: 700; color: var(--text); }
-  .zlb-num.critico { background: var(--rosso-light); border-color: #e8c9c4; }
-  .zlb-num.critico strong { color: var(--rosso); }
-  .zlb-esito { font-size: 14px; line-height: 1.55; color: var(--text); text-align: left; padding: 14px 2px 2px; min-height: 22px; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-  /* ── APPLET 04 · IL MURO DELLO ZERO ── */
-  .rig-wrap { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-  .rig-btn {
-    flex: 1; min-width: 56px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px; font-weight: 600; color: var(--muted);
-    background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 9px 4px; cursor: pointer; transition: all 0.15s;
-  }
-  .rig-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .rig-chart { display: flex; align-items: flex-end; gap: 2px; height: 190px; padding: 0 2px; border-bottom: 2px solid var(--text); }
-  .rig-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
-  .rig-ghost { width: 100%; background: #eceef0; border-radius: 2px 2px 0 0; position: absolute; bottom: 0; transition: height 0.45s ease; }
-  .rig-bar { width: 100%; background: var(--accent); position: relative; z-index: 1; transition: height 0.45s ease; }
-  .rig-extra { width: 100%; background: var(--rosso); border-radius: 2px 2px 0 0; position: relative; z-index: 1; transition: height 0.45s ease; }
-  .rig-col:not(.muro) .rig-bar { border-radius: 2px 2px 0 0; }
-  .rig-assex { display: flex; gap: 2px; padding: 6px 2px 0; }
-  .rig-tick { flex: 1; text-align: center; font-size: 10.5px; color: var(--muted); }
-  .rig-legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 12px; }
-  .rig-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
-  .rig-esito { margin-top: 14px; }
-
-  /* ── APPLET 05 · LA BILANCIA ── */
-  .bil-slider-wrap { display: grid; gap: 6px; margin-bottom: 16px; }
-  .bil-valore { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); }
-  .bil-valore strong { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 700; color: var(--accent); }
-  .bil-slider { width: 100%; accent-color: var(--accent); height: 22px; }
-  .bil-svg { display: block; width: 100%; height: auto; margin-bottom: 4px; }
-  .bil-pannelli { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .bil-pannello { border: 1px solid var(--border); border-radius: 6px; padding: 12px 13px; background: #faf8f4; }
-  .bil-pannello h5 { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
-  .bil-voce { font-size: 13.5px; line-height: 1.45; margin-bottom: 8px; color: var(--text); }
-  .bil-voce:last-child { margin-bottom: 0; }
-  .bil-voce b { display: block; font-family: 'Bricolage Grotesque', serif; font-size: 19px; font-weight: 700; color: var(--text); }
-  .bil-pannello.freddo .bil-voce b { color: var(--accent); }
-  .bil-pannello.caldo .bil-voce b { color: var(--rosso); }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -259,15 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .cb-btn { min-width: 44%; }
-    .cb-riga { grid-template-columns: 84px 1fr; }
-    .cb-k { padding: 8px 8px; font-size: 11px; }
-    .zlb-scena { grid-template-columns: 1fr; }
-    .zlb-numeri { grid-template-columns: 1fr 1fr; }
-    .rig-chart { height: 150px; }
-    .rig-tick { font-size: 9px; }
-    .bil-pannelli { grid-template-columns: 1fr; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -280,490 +254,162 @@
     <div class="tag"><img class="icona-tema" src="icone/economia-inflazione-target-2-percento.svg" alt="">Economia</div>
     <h1>Perché le banche centrali puntano al 2% di inflazione invece che a 0%?</h1>
     <div class="risposta-box">
-      <p>Perché lo zero non lascia margine: se l'inflazione è nulla i tassi d'interesse partono così bassi che alla prima recessione la banca centrale finisce contro il pavimento dello zero, e i salari — che nessuna azienda taglia volentieri in busta paga — non riescono più ad aggiustarsi. Il 2% è un cuscinetto, non un obiettivo di prezzi alti. E non nasce da un modello: nasce da un'intervista televisiva neozelandese del 1988.</p>
+      <p>Perché lo zero non lascia margine. Con l'inflazione a zero i tassi d'interesse partono così bassi che, alla prima crisi, la banca centrale non ha quasi niente da tagliare; e gli stipendi, che nessuno taglia volentieri, non riescono più ad aggiustarsi. Il 2% è un cuscinetto. E non nasce da un modello, ma da un'intervista televisiva neozelandese del 1988.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un salvadanaio accanto a un grande termometro che segna il 2, con monete e cartellini dei prezzi">
+<rect width="680" height="320" fill="#dfe7f3"/>
+<rect x="0" y="260" width="680" height="60" fill="#c8d4e8"/>
+<rect x="420" y="30" width="44" height="210" rx="22" fill="#fbf3e4"/><rect x="442" y="30" width="22" height="210" fill="#e6d3b3"/>
+<circle cx="442" cy="244" r="34" fill="#b5452f"/><path d="M442 210 a34 34 0 0 1 0 68z" fill="#953a27"/><rect x="432" y="150" width="20" height="90" fill="#b5452f"/>
+<rect x="470" y="50" width="18" height="4" fill="#2f5f9e"/><rect x="470" y="68" width="10" height="4" fill="#2f5f9e"/><rect x="470" y="86" width="18" height="4" fill="#2f5f9e"/><rect x="470" y="104" width="10" height="4" fill="#2f5f9e"/><rect x="470" y="122" width="18" height="4" fill="#2f5f9e"/><rect x="470" y="140" width="10" height="4" fill="#2f5f9e"/><rect x="470" y="158" width="18" height="4" fill="#2f5f9e"/><rect x="470" y="176" width="10" height="4" fill="#2f5f9e"/><rect x="470" y="194" width="18" height="4" fill="#2f5f9e"/><rect x="470" y="212" width="10" height="4" fill="#2f5f9e"/>
+<text x="500" y="160" font-family="Bricolage Grotesque" font-weight="700" font-size="40" fill="#2f5f9e">2%</text>
+<ellipse cx="220" cy="200" rx="110" ry="74" fill="#d07a2c"/><path d="M220 126 a110 74 0 0 1 0 148z" fill="#b5652a"/>
+<circle cx="320" cy="190" r="28" fill="#d07a2c"/><ellipse cx="330" cy="192" rx="10" ry="8" fill="#b5652a"/>
+<path d="M160 136 l14 -34 l26 28z" fill="#b5652a"/><circle cx="270" cy="168" r="6" fill="#2c2a3a"/>
+<rect x="190" y="124" width="50" height="10" rx="5" fill="#8a4a1f"/>
+<rect x="150" y="262" width="22" height="20" fill="#b5652a"/><rect x="260" y="262" width="22" height="20" fill="#b5652a"/>
+<circle cx="214" cy="104" r="18" fill="#f2b33d"/><path d="M214 86 a18 18 0 0 1 0 36z" fill="#d4902a"/>
+<circle cx="80" cy="262" r="16" fill="#f2b33d"/><path d="M80 246 a16 16 0 0 1 0 32z" fill="#d4902a"/><circle cx="104" cy="272" r="14" fill="#f2b33d"/><path d="M104 258 a14 14 0 0 1 0 28z" fill="#d4902a"/>
+<path d="M560 230 l60 -20 l20 40 l-60 20z" fill="#fbf3e4"/><circle cx="574" cy="236" r="5" fill="#dfe7f3"/><path d="M590 238 l30 -10 M594 248 l24 -8" stroke="#2f5f9e" stroke-width="4"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Federal Reserve, BCE, Bank of England, Banca del Giappone, Bank of Canada: tutte puntano al 2%. Nessuna equazione ha mai prodotto quel numero. Il primo a pronunciarlo in pubblico fu Roger Douglas, ministro delle Finanze neozelandese, che il 1º aprile 1988 annunciò in diretta televisiva che l'inflazione sarebbe scesa «around 0, or 0 to 1 percent» — e colse di sorpresa la sua stessa banca centrale, che lo apprese dal telegiornale.</p>
+    <p>Al telegiornale dicono che l'inflazione è scesa al 2% e che la Banca centrale europea è soddisfatta. Ma come, soddisfatta? I prezzi continuano a salire. Perché non puntare allo zero, con la spesa che costa oggi quanto costava l'anno scorso?</p>
+    <p>La prima sorpresa è che quel 2% non viene da nessuna formula. Il 1º aprile 1988 il ministro delle Finanze neozelandese, Roger Douglas, annunciò in diretta televisiva che l'inflazione sarebbe scesa «intorno allo zero, o tra 0 e 1%». La sua stessa banca centrale lo scoprì dal telegiornale. Da lì nacque il primo obiettivo d'inflazione al mondo, e poi tutti gli altri.</p>
   </div>
-
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Il 2% fa il giro del mondo</div>
+      <div class="applet-istruzione">Tocca un paese per vedere quando ha adottato il suo obiettivo.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 244" role="img" aria-label="Il 2% fa il giro del mondo"><rect width="620" height="245" fill="#cfe0ec"/><path d="M167.3 123.7L165.4 123.8L165.9 122.4L167.4 122.3ZM121.0 6.4L121.1 4.2L129.1 5.7L127.8 7.7L128.9 9.8L125.2 11.2L120.7 10.9L117.8 14.4L112.9 15.9L111.3 18.1L106.8 19.9L104.8 22.2L103.9 26.1L106.7 26.4L108.4 29.8L111.0 29.4L122.1 33.4L127.2 33.7L127.5 37.4L131.7 41.6L134.1 38.9L131.8 34.7L134.8 33.7L138.0 30.9L136.6 27.9L134.3 26.4L136.5 24.3L135.1 19.4L143.1 19.1L147.7 21.7L151.1 21.9L151.6 26.1L154.7 27.6L157.4 26.5L160.5 23.3L166.5 30.1L165.7 31.3L174.1 34.7L174.8 36.4L177.1 37.4L177.2 39.7L169.0 43.5L157.1 43.5L148.2 50.3L152.8 47.4L159.6 45.5L161.3 46.5L159.5 47.8L160.7 51.5L163.1 52.5L166.2 52.2L168.1 50.0L169.5 52.1L159.0 56.9L157.6 56.7L157.5 55.1L160.8 53.4L155.7 53.7L156.0 54.4L149.0 57.9L148.8 59.3L150.4 60.7L143.3 62.1L146.6 62.1L142.9 62.5L141.1 66.1L139.9 65.0L140.8 67.2L139.1 69.5L138.4 65.7L138.4 67.8L137.2 67.5L138.5 68.1L139.5 72.9L129.0 81.1L131.4 90.2L130.8 93.6L129.3 93.6L128.3 92.2L126.0 85.8L123.8 83.8L121.9 84.7L119.5 83.2L114.3 83.3L113.5 83.6L114.2 85.4L112.4 85.7L105.5 84.5L98.9 89.2L99.3 92.2L97.9 99.1L99.2 102.7L101.6 106.3L104.4 107.7L111.3 105.4L112.2 102.0L118.3 100.9L118.7 102.3L116.8 107.4L115.9 107.0L115.8 110.9L114.7 112.2L122.2 112.0L125.1 113.4L124.4 121.8L127.4 126.0L129.7 126.2L132.3 124.7L137.5 126.7L139.6 125.1L141.1 121.8L143.9 121.5L147.0 119.1L148.2 119.7L146.6 121.1L147.1 125.8L148.3 124.2L147.7 122.0L150.0 121.2L150.4 119.6L153.7 122.9L157.4 122.7L159.9 123.8L161.0 122.7L165.6 122.5L164.0 123.1L164.6 124.1L167.5 125.2L167.8 126.8L170.8 128.0L174.5 132.0L180.4 132.4L185.4 135.5L186.9 140.2L187.9 140.5L187.1 144.1L190.5 144.4L190.5 146.4L192.0 145.1L197.4 147.1L198.1 149.3L200.2 148.7L206.7 149.7L211.9 153.6L214.9 154.2L216.6 158.6L215.8 161.9L209.2 170.1L208.0 179.7L204.9 187.8L202.9 189.9L197.9 190.6L192.3 193.7L190.7 195.7L190.0 201.3L180.7 212.7L176.2 213.7L172.0 211.8L171.9 212.8L174.3 214.5L175.1 217.7L173.3 220.3L170.5 221.4L164.7 221.6L165.1 225.3L163.9 226.0L159.5 226.1L159.7 228.0L162.0 228.0L162.6 229.1L159.4 230.9L158.6 234.0L155.4 235.0L154.8 236.5L158.5 238.4L153.8 243.9L140.0 243.9L140.6 239.3L142.6 237.8L139.7 237.2L141.5 235.5L142.1 232.1L144.2 232.8L145.2 228.7L143.9 228.2L143.3 230.7L142.2 230.4L144.3 222.4L143.6 218.2L144.4 218.2L147.6 208.8L147.5 201.7L148.6 199.2L150.0 183.5L149.6 180.6L147.6 178.7L139.0 173.2L132.0 158.3L129.2 156.2L129.8 155.3L128.9 153.4L131.9 149.3L129.7 148.4L129.8 146.1L131.3 142.4L133.7 141.2L134.5 138.7L136.9 136.3L134.9 127.3L132.3 126.1L130.6 127.8L131.5 128.9L129.8 129.5L129.5 128.3L124.9 127.1L122.2 123.8L121.9 124.8L120.9 124.1L120.8 121.8L117.1 118.1L117.4 117.4L110.4 116.1L103.9 111.6L100.4 112.7L87.4 107.4L83.6 104.1L84.0 101.1L82.6 98.4L71.0 86.1L69.2 81.6L66.2 80.4L66.4 83.6L76.2 97.6L75.1 98.3L71.1 94.5L70.8 91.9L65.7 88.5L67.3 86.8L64.8 84.9L61.4 77.9L59.1 75.9L55.2 74.8L48.1 63.4L49.0 52.9L47.6 47.6L50.5 47.9L51.5 49.8L51.0 46.0L45.8 43.2L42.4 42.3L41.6 39.3L39.2 38.5L38.9 36.9L33.9 33.0L29.9 27.7L25.1 27.6L19.0 24.9L5.4 22.2L3.3 22.6L3.7 24.0L0.0 24.8L0.0 3.0L12.0 3.7L25.4 6.2L38.0 3.6L39.3 4.4L41.1 3.0L45.5 5.0L48.1 3.7L48.3 5.2L53.6 4.4L65.3 6.2L67.8 7.2L65.2 8.2L68.6 8.6L75.3 8.0L77.3 9.2L79.3 8.2L77.4 7.4L78.6 6.7L82.4 6.4L91.2 8.7L96.9 8.4L96.6 7.2L98.3 6.8L101.2 7.5L101.2 9.4L102.4 7.8L103.9 7.9L104.8 5.9L100.6 3.8L100.7 1.6L102.9 0.2L107.3 1.4L109.9 3.6L108.2 4.6L111.7 5.0L111.7 7.0L114.2 5.5L116.4 6.8L115.9 8.3L117.7 9.6ZM158.6 107.5L155.6 108.1L155.5 107.2L157.3 106.9ZM148.8 104.2L153.5 106.7L152.8 107.6L149.0 107.1L147.7 108.8L145.8 107.5L141.9 107.3L145.9 106.6L144.3 104.1ZM130.4 97.8L142.2 103.9L135.7 104.3L137.0 103.1L133.9 100.8L127.4 99.2L128.1 98.7L122.2 100.2L125.4 98.0ZM136.1 96.4L134.5 94.8L134.9 93.5L135.5 93.6ZM297.1 62.1L299.1 61.6L300.2 63.0L300.0 65.6L298.4 66.2ZM161.5 49.9L162.2 50.9L165.3 51.1L163.7 52.0L161.3 51.2ZM181.3 45.5L180.8 47.0L182.1 46.6L182.9 48.9L182.1 50.7L180.0 50.4L179.9 48.5L177.7 50.2L176.6 50.1L177.9 49.2L176.1 48.7L170.2 48.2L174.1 42.5L176.8 40.7L177.7 40.8L175.1 44.4L176.3 43.7L177.6 44.1L176.9 44.8ZM165.7 45.8L162.3 45.2L160.6 44.2L163.7 44.6ZM40.7 42.4L45.6 43.4L49.8 47.0L45.7 46.3L41.2 44.0ZM31.5 36.3L34.3 35.7L33.7 38.0L35.4 39.6ZM269.2 33.6L271.2 34.9L269.1 39.5L263.1 40.3L264.6 38.3L263.6 36.2ZM277.9 32.2L281.0 35.1L282.7 38.1L285.0 38.5L283.8 40.4L284.5 41.4L282.9 42.5L271.0 43.7L275.4 41.1L271.9 40.0L273.9 39.4L273.2 37.0L276.0 37.2L276.3 36.0L272.7 34.4L272.3 32.4L271.3 33.4L270.3 30.4L272.4 26.7L276.2 26.7L274.2 28.9L278.1 28.6L276.0 32.0ZM124.4 19.6L125.4 18.2L128.0 18.2L125.7 19.7ZM131.3 16.5L129.7 17.2L125.7 15.8L121.1 17.9L120.5 16.7L117.9 16.9L119.6 15.9L120.5 12.5ZM239.1 16.1L240.9 15.2L236.8 14.2L240.1 13.8L236.1 12.8L237.4 11.5L240.2 11.2L243.2 12.5L246.0 11.4L254.6 11.1L254.1 12.4L256.2 13.7L246.8 17.0ZM232.3 3.5L239.8 3.7L229.7 7.1L222.1 7.8L217.6 10.6L207.0 13.1L204.4 17.0L201.4 18.6L202.1 20.2L200.3 23.8L197.7 23.9L194.9 22.3L191.1 22.3L184.8 16.7L180.4 9.6L182.3 7.3L185.1 6.5L186.2 4.1L181.4 5.4L179.1 4.8L179.7 2.4L185.3 2.9L176.9 0.7L238.1 0.0L240.9 2.7L237.6 3.1L233.8 1.1L234.5 2.5ZM156.0 5.6L152.5 6.6L165.6 10.3L161.7 14.0L156.5 11.2L154.0 11.5L153.8 12.6L159.1 15.2L160.3 17.2L159.7 18.6L152.6 16.5L157.5 20.1L148.4 18.2L141.2 14.6L135.8 15.5L134.2 14.8L135.5 13.4L142.9 13.1L142.9 11.4L145.3 9.4L144.1 7.9L137.4 6.2L138.6 5.7L136.6 4.5L115.2 3.2L113.6 2.5L115.6 1.6L112.9 1.6L112.5 0.0L141.1 0.0L142.6 1.3L146.1 0.9L152.6 2.9ZM139.3 9.7L137.2 9.8L136.7 8.8L137.5 7.7L140.7 8.0ZM97.3 3.7L102.1 5.8L100.9 6.5L94.3 5.2ZM92.1 4.0L91.9 4.8L88.8 5.0L90.0 5.8L89.4 6.5L82.7 5.6L68.9 6.9L61.4 4.1L70.6 3.3L60.3 2.9L59.3 2.2L63.7 1.4L57.5 0.9L58.4 0.0L84.6 0.0L85.6 2.0ZM55.5 1.2L50.6 2.2L45.2 0.3L56.1 0.0ZM100.2 0.0L97.0 1.5L92.3 0.0ZM413.9 243.3L411.0 243.5L411.3 241.2L414.3 242.1ZM375.3 177.7L370.3 193.8L367.1 195.1L364.6 193.9L363.1 188.1L365.2 184.1L364.4 178.8L365.3 176.4L368.8 175.5L371.4 173.1L374.2 168.0L376.7 174.4L376.1 175.9L375.1 175.4ZM507.8 164.5L505.3 163.1L507.1 162.7L508.7 163.9ZM514.8 162.5L521.1 160.7L513.8 164.4ZM501.1 162.0L503.3 160.1L505.6 161.4ZM512.7 160.1L512.5 161.2L507.1 161.6L508.6 160.4ZM497.1 161.5L485.2 159.5L479.8 157.7L481.1 155.7L485.9 157.5L489.5 157.7L489.9 156.9L499.2 160.7ZM509.0 146.8L513.5 145.2L510.1 147.8L513.2 154.6L511.5 154.5L512.4 152.9L510.1 153.1L509.1 149.2L507.8 149.8L508.1 155.0L506.9 155.3L506.1 154.7L506.3 150.9L505.0 149.6L507.3 142.8L508.9 141.3L512.8 142.2L517.1 141.1L514.2 143.5L507.6 143.5L507.3 145.0ZM474.6 152.4L467.1 140.3L460.9 133.0L465.0 133.5L470.9 139.8L472.8 139.8L476.9 143.7L476.2 145.4L481.2 150.1L480.6 155.7L478.5 155.7ZM500.0 152.0L499.8 151.3L497.6 152.2L494.6 150.2L492.4 150.9L491.7 149.9L488.9 149.8L486.5 143.1L487.9 139.9L490.7 140.3L491.1 138.6L494.1 137.8L501.9 130.1L502.9 132.0L505.7 133.1L502.2 137.5L503.3 140.3L505.4 142.2L503.2 142.4L502.6 145.6L500.8 146.9ZM515.2 131.6L515.2 129.2L514.1 128.3L510.9 129.6L513.8 126.6L514.5 127.5L517.6 126.0L517.4 124.4L519.0 125.4L519.6 129.6L518.9 131.4L518.2 129.4L517.4 130.4L517.4 132.8ZM435.2 131.0L432.8 132.0L431.9 130.4L432.4 124.3L435.5 128.9ZM506.7 122.9L504.5 125.3L502.0 127.2L506.4 121.2ZM512.8 122.2L513.8 122.1L513.5 123.4L514.9 121.5L512.9 125.9L511.7 124.5ZM511.0 123.1L510.8 120.2L513.1 120.8ZM515.4 121.0L516.5 121.1L515.3 118.8L517.1 118.9L518.1 121.9L516.7 121.3L517.2 123.2L516.3 123.7ZM507.9 117.0L510.1 117.8L509.6 119.6L508.8 118.6ZM510.4 112.1L510.5 115.3L514.7 116.4L514.9 118.9L512.8 116.9L512.3 117.6L511.1 116.4L508.5 116.2L509.1 114.9L507.4 114.0L507.1 111.2L507.8 111.9L508.6 107.0L511.5 107.0L512.0 109.8ZM530.3 0.3L544.6 1.0L543.9 0.0L563.2 0.0L569.2 2.3L580.5 2.3L582.1 3.1L581.9 4.6L584.2 5.1L597.1 4.8L600.4 6.6L602.7 6.0L601.2 4.7L602.1 3.8L612.0 4.2L620.0 6.1L620.0 14.0L615.1 14.8L618.8 18.0L618.6 19.4L615.0 19.0L608.1 20.7L601.8 24.2L599.1 22.8L594.3 24.4L593.4 23.7L589.1 24.3L586.2 27.5L588.4 28.8L588.2 31.7L586.4 31.7L585.6 33.4L586.4 34.3L583.1 35.3L582.5 37.6L579.7 38.1L579.1 40.1L576.4 42.0L573.8 33.2L574.7 30.5L576.4 28.3L579.4 27.9L589.3 21.7L590.8 18.9L588.5 19.1L587.4 20.7L582.7 22.9L581.1 20.4L576.3 21.1L571.6 24.5L573.1 25.7L566.0 26.4L566.2 25.0L563.2 24.7L560.9 25.7L549.0 25.9L535.7 34.5L538.7 34.8L541.4 36.5L544.7 35.6L547.4 37.8L547.4 39.5L546.0 41.5L545.0 47.1L541.5 51.4L535.2 57.2L532.7 58.4L530.3 57.4L526.0 60.1L525.5 62.2L521.4 64.5L521.1 65.6L525.0 70.4L524.4 73.8L519.5 75.2L518.8 70.5L520.2 70.2L518.9 68.5L516.1 67.8L517.3 64.9L515.3 64.1L509.3 66.2L511.3 63.1L510.4 62.1L505.4 65.5L503.6 65.6L502.6 66.5L505.2 69.1L506.7 69.7L508.8 68.2L511.7 69.1L512.0 70.1L509.3 70.7L505.7 74.2L507.7 75.3L510.9 80.6L510.8 82.1L509.6 82.6L511.2 84.3L510.4 87.5L509.4 87.7L504.7 94.9L499.6 98.4L490.0 101.2L489.3 103.3L488.3 103.4L488.2 101.2L485.7 100.5L480.7 104.5L480.3 105.8L486.4 113.4L487.2 117.1L487.0 120.6L479.4 126.8L479.2 124.1L476.3 122.7L474.6 119.6L471.3 118.7L471.5 117.1L469.9 117.1L468.2 125.5L469.5 125.5L470.6 129.1L475.3 132.9L477.6 141.4L476.3 141.5L472.3 138.4L469.9 131.0L466.9 127.2L466.6 128.4L467.4 121.1L464.4 110.1L461.0 112.5L458.8 111.9L459.0 107.5L453.6 98.4L451.8 98.4L451.4 100.3L445.2 101.0L444.3 103.7L441.6 105.0L436.2 110.9L432.7 112.2L431.9 123.2L427.5 128.0L425.7 126.2L420.0 112.0L418.3 101.3L414.2 102.2L411.8 99.8L412.7 99.1L412.1 98.3L408.5 96.1L406.5 93.1L397.4 93.8L389.7 92.5L388.0 89.7L384.6 91.0L378.6 88.2L376.0 83.7L372.0 84.0L377.3 94.5L377.7 92.0L378.7 92.4L379.1 95.9L383.3 95.7L387.7 91.2L388.6 95.5L392.2 96.8L394.2 99.3L390.5 103.5L390.2 106.1L385.7 109.5L380.2 111.2L379.8 112.8L373.3 116.0L363.5 118.7L361.9 110.4L355.4 101.4L354.1 96.6L352.2 95.4L347.8 87.8L346.9 87.9L347.4 85.0L345.5 88.7L342.5 84.5L348.9 96.1L348.6 97.8L351.1 100.0L352.2 106.7L354.0 108.0L355.6 112.1L363.2 119.2L362.1 120.5L365.6 123.1L377.8 119.9L377.7 122.7L371.5 135.5L357.5 149.1L355.5 153.3L354.6 155.8L355.9 157.6L355.4 160.9L357.9 165.5L358.4 173.3L357.1 176.1L347.2 183.5L348.6 188.1L348.4 192.2L343.0 195.4L342.8 200.5L338.3 206.2L334.8 209.5L330.3 211.8L324.2 211.7L318.7 213.6L316.3 212.2L316.1 207.3L310.4 198.1L308.6 188.2L304.0 180.1L303.7 177.3L305.3 171.0L307.4 168.0L307.5 165.4L306.0 162.3L306.7 161.1L304.2 154.0L298.3 146.2L300.2 137.8L297.8 134.4L292.9 135.4L289.9 131.4L286.9 131.4L278.1 134.5L273.1 133.6L266.8 135.2L258.5 129.4L253.9 122.2L250.6 119.6L250.4 116.8L248.7 114.5L250.9 111.7L251.5 107.7L249.9 100.2L254.7 91.5L263.8 84.1L263.4 81.6L264.3 78.8L268.8 75.8L270.7 72.5L277.7 73.6L284.6 70.8L299.7 69.3L301.0 69.5L300.9 70.5L302.7 70.2L301.2 76.4L310.5 79.4L311.3 81.2L317.7 83.4L319.5 82.0L319.6 79.5L322.3 78.3L336.1 82.2L340.0 80.9L341.9 82.1L345.3 82.0L346.7 80.9L349.5 74.7L349.8 70.7L347.0 70.4L342.9 71.8L341.4 70.7L337.6 71.7L333.8 70.7L331.3 67.6L332.2 66.0L331.0 65.1L333.1 63.1L336.0 63.1L336.8 61.5L340.3 61.8L344.8 59.9L347.9 59.9L353.9 62.1L359.9 60.9L359.7 58.7L350.7 53.5L353.7 51.5L352.6 50.7L355.3 49.5L347.5 51.4L347.6 52.7L350.5 53.0L350.1 53.8L345.5 55.3L344.4 54.9L344.8 53.9L342.8 53.3L344.9 52.3L344.4 51.8L339.6 50.8L337.5 53.9L336.0 54.2L333.8 58.8L335.9 61.9L333.7 62.0L331.3 63.7L330.8 62.3L328.6 62.1L326.4 62.6L327.7 63.7L326.7 64.1L324.3 63.5L327.0 68.7L325.2 68.1L325.3 71.1L324.1 71.2L322.5 70.3L318.3 63.5L318.5 60.5L311.9 57.0L309.8 53.8L308.0 54.4L308.0 52.8L306.5 52.5L305.0 53.2L305.5 55.8L310.3 60.1L311.7 60.1L311.7 60.9L316.5 63.6L316.2 64.4L313.5 63.1L312.7 64.4L314.1 65.1L313.9 66.2L312.1 68.0L311.3 68.2L312.1 66.1L310.8 63.9L304.6 60.6L301.6 58.1L301.0 56.1L298.5 55.2L294.1 57.7L287.6 57.8L287.5 60.2L283.3 62.0L281.3 65.4L282.0 66.5L277.8 70.6L273.6 70.6L271.7 72.1L269.6 70.1L265.1 70.2L265.2 67.4L263.9 66.5L265.3 62.5L264.2 57.9L266.8 56.5L278.2 57.1L279.2 55.9L279.6 52.0L276.3 48.8L273.4 48.1L273.2 46.6L278.8 46.7L278.2 44.4L280.0 45.3L284.3 43.7L284.9 42.1L289.0 40.7L290.7 37.8L297.1 36.9L298.4 35.9L297.1 33.0L297.9 29.8L301.7 28.5L301.1 30.2L302.3 31.1L299.9 33.0L302.4 36.0L305.3 35.0L308.3 36.5L314.9 34.3L318.8 35.1L321.8 33.6L321.4 30.4L322.4 29.2L324.1 28.5L327.1 29.9L327.7 27.2L325.8 26.8L325.7 25.6L334.4 25.0L336.5 23.9L334.6 23.0L324.8 24.3L321.9 22.6L321.4 18.8L322.3 17.6L329.5 13.8L326.7 12.0L323.5 12.5L321.7 13.9L322.0 15.2L315.4 18.5L314.0 21.3L317.1 23.8L315.4 26.1L313.4 26.6L311.7 31.8L309.4 31.6L308.3 33.2L306.1 33.3L301.3 25.1L297.6 27.4L295.1 27.8L292.5 26.8L291.2 20.1L301.6 15.0L309.6 8.4L317.9 4.4L325.1 3.6L327.9 1.9L334.7 1.6L340.6 3.1L338.2 3.6L340.3 4.9L342.2 4.2L350.4 5.9L359.0 9.1L359.1 10.4L353.9 12.0L344.2 10.7L347.2 12.2L347.5 15.2L351.4 16.3L350.4 14.4L351.7 13.7L356.2 15.0L357.8 14.5L356.5 13.0L360.9 11.0L364.4 11.9L365.5 10.5L363.9 9.3L364.8 8.1L363.5 6.9L368.7 7.5L369.8 8.6L367.4 8.9L367.4 10.0L368.9 10.7L382.7 6.3L384.2 6.4L382.3 7.6L392.3 6.2L394.4 7.4L396.6 6.1L394.6 5.0L395.6 4.3L410.5 7.8L411.8 6.8L407.6 5.1L408.2 4.1L407.1 1.9L410.7 0.0L418.1 0.0L416.8 1.2L418.6 3.2L418.2 6.0L420.2 7.2L415.7 11.4L417.9 11.7L422.8 8.5L421.7 7.3L422.6 6.0L420.6 5.9L420.1 4.7L421.6 2.7L419.2 1.1L421.9 0.0L423.8 0.0L423.3 1.3L425.3 1.7L424.4 0.3L425.4 0.0L523.2 0.0L528.5 2.4ZM373.6 66.3L374.3 68.8L377.3 70.2L382.9 70.0L383.0 66.1L381.6 65.4L382.1 64.0L380.8 63.9L381.2 62.2L384.7 62.1L382.7 59.7L381.2 60.2L381.0 61.7L380.5 58.4L378.3 57.7L376.3 54.8L378.2 55.0L378.2 53.5L381.5 53.5L381.5 50.3L378.0 49.9L374.1 51.2L369.5 54.8L371.2 56.7L371.0 58.0L376.5 63.5L374.9 63.6ZM490.4 104.6L487.5 107.6L486.0 107.0L486.8 104.3L490.0 103.8ZM510.9 94.0L508.7 100.0L507.5 96.9L510.1 93.4ZM342.4 73.8L343.7 73.2L346.8 72.6L343.8 74.8ZM328.3 74.1L326.0 73.4L326.3 72.6L331.2 73.4ZM305.4 67.7L311.0 67.5L310.2 70.7L305.2 68.8ZM299.2 61.2L297.9 59.5L299.5 58.0L299.8 59.7ZM302.3 32.4L305.1 31.8L305.7 32.8L304.5 34.4ZM389.9 2.6L382.7 2.5L378.8 1.1L378.5 0.0L386.1 0.0ZM606.3 230.7L607.0 231.6L603.9 232.4L602.4 235.7L600.0 237.2L595.0 236.4L595.7 234.1L602.2 230.0L606.5 224.9L607.3 226.6L608.6 225.8L609.2 227.5ZM559.7 230.3L556.2 231.0L553.8 225.3L556.8 226.2L560.4 225.7ZM613.9 219.7L617.2 219.3L616.2 222.3L614.8 222.2L612.5 226.5L611.1 227.3L610.0 226.5L611.0 224.8L610.4 223.7L608.4 222.9L609.8 221.5L610.0 218.7L606.2 213.0L609.3 214.5L611.2 218.3L611.3 217.0ZM554.9 173.9L556.8 181.9L561.5 184.7L563.0 188.6L565.0 188.7L565.3 190.9L569.0 194.5L570.3 200.2L569.1 207.2L562.6 219.5L560.5 219.5L556.7 222.0L554.0 220.8L554.3 219.7L551.6 221.5L546.0 220.0L544.0 216.2L541.3 215.2L541.5 212.7L538.9 214.5L540.7 209.7L537.3 213.7L535.8 212.9L534.1 209.2L528.6 206.9L518.8 208.4L515.2 209.9L514.1 211.7L507.1 211.9L503.6 214.1L497.9 212.3L499.4 208.3L494.8 196.2L495.6 197.0L494.9 195.2L496.4 196.5L494.9 192.7L495.5 188.9L496.3 187.5L496.4 189.0L501.1 185.3L508.9 183.3L512.9 176.8L513.7 178.5L514.5 178.1L513.9 177.1L515.3 176.6L518.0 172.4L520.5 171.6L523.0 173.7L525.3 173.9L525.0 172.8L527.2 169.0L530.9 168.2L529.5 166.5L530.5 166.2L536.0 168.4L538.3 167.7L539.1 168.7L537.3 170.6L536.4 173.9L545.3 179.4L547.2 176.7L548.0 168.8L549.6 165.3L552.2 173.0L553.4 172.3ZM590.0 184.2L594.8 187.3L595.8 188.3L592.7 187.3ZM615.6 178.7L617.6 179.2L617.3 180.2L615.1 180.3ZM572.1 154.2L574.9 157.0L574.7 157.6L573.3 157.0ZM540.0 147.4L553.5 151.7L556.1 154.9L559.2 156.1L559.7 157.2L557.9 157.4L558.4 158.7L564.9 165.1L559.7 164.2L556.2 160.1L553.8 159.2L551.0 160.4L551.3 161.9L549.8 162.6L543.2 160.1L540.4 160.8L542.3 158.6L541.0 154.7L532.9 151.0L531.7 152.2L529.8 149.6L533.0 148.4L530.3 148.4L527.0 145.8L530.5 144.7L533.5 145.5L534.4 149.5L536.3 150.7ZM560.5 155.4L563.3 155.0L563.9 154.0L564.1 155.0L565.2 154.9L566.7 153.5L566.5 152.3L568.0 152.6L567.4 154.9L564.1 156.6ZM526.9 150.1L527.6 151.7L522.1 150.7L522.6 149.6ZM521.2 141.9L522.2 139.6L523.6 141.7L522.5 145.8ZM531.6 75.9L533.4 75.2L535.0 76.4L531.7 78.6L530.5 78.0ZM535.6 74.8L527.9 76.2L529.8 77.7L528.6 81.1L527.4 81.9L526.4 81.1L526.9 79.3L524.9 77.4L531.0 73.1L536.7 72.9L538.7 69.4L539.9 70.3L543.8 67.5L545.0 65.1L544.6 62.9L547.4 61.2L548.4 65.6L546.7 67.6L545.3 73.7L539.6 74.8L536.9 77.0ZM546.9 60.8L544.8 60.8L544.5 58.9L545.4 57.3L547.4 57.2L548.5 52.9L552.2 55.6L554.8 55.2L555.3 57.5L552.5 58.0L550.8 60.0L547.9 58.6ZM548.8 52.0L548.9 42.1L548.0 37.4L549.7 36.5L549.0 35.5L549.8 35.3L553.6 46.0L550.8 45.4L549.7 48.3L551.4 51.7L550.0 50.5ZM620.0 2.3L617.9 2.4L617.6 1.8L620.0 1.0Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m1" data-k="0" tabindex="0"><circle class="anello" cx="610.2" cy="226.5" r="14"/><circle class="cuore" cx="610.2" cy="226.5" r="9"/><text x="590.2" y="233.5" text-anchor="end" style="font-size:21px">Nuova Zelanda</text></g><g class="pin" data-mappa="m1" data-k="1" tabindex="0"><circle class="anello" cx="139.6" cy="53.1" r="14"/><circle class="cuore" cx="139.6" cy="53.1" r="9"/><text x="119.6" y="48.1" text-anchor="end" style="font-size:21px">Canada</text></g><g class="pin" data-mappa="m1" data-k="2" tabindex="0"><circle class="anello" cx="281.6" cy="41.0" r="14"/><circle class="cuore" cx="281.6" cy="41.0" r="9"/><text x="261.6" y="30.0" text-anchor="end" style="font-size:21px">Regno Unito</text></g><g class="pin" data-mappa="m1" data-k="3" tabindex="0"><circle class="anello" cx="137.1" cy="66.2" r="14"/><circle class="cuore" cx="137.1" cy="66.2" r="9"/><text x="117.1" y="91.2" text-anchor="end" style="font-size:21px">Stati Uniti</text></g><g class="pin" data-mappa="m1" data-k="4" tabindex="0"><circle class="anello" cx="544.3" cy="72.6" r="14"/><circle class="cuore" cx="544.3" cy="72.6" r="9"/><text x="524.3" y="79.6" text-anchor="end" style="font-size:21px">Giappone</text></g><g class="pin" data-mappa="m1" data-k="5" tabindex="0"><circle class="anello" cx="298.1" cy="43.8" r="14"/><circle class="cuore" cx="298.1" cy="43.8" r="9"/><text x="318.1" y="50.8" text-anchor="start" style="font-size:21px">BCE</text></g></svg>
+      <div><div class="luogo-scheda" id="m1"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Fonti: Reserve Bank of New Zealand; Bank of Canada; House of Lords (2023); FOMC (2012); Bank of Japan (2013); BCE (2021).</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m1">[{"anno": "1990", "tit": "Il primo obiettivo", "txt": "Dopo l'annuncio televisivo del ministro Roger Douglas nel 1988, nel 1990 la banca centrale neozelandese riceve il primo obiettivo: inflazione tra 0 e 2% entro la fine del 1992."}, {"anno": "1991", "tit": "Canada", "txt": "Il primo accordo arriva nel 1991: 3% nel 1992, poi 2% dal 1995, con un punto di tolleranza per lato."}, {"anno": "2003", "tit": "Regno Unito", "txt": "Nel dicembre 2003 l'obiettivo passa dal 2,5% su un vecchio indice al 2% sull'indice europeo dei prezzi. Se si sbaglia di oltre un punto, il governatore scrive una lettera aperta al governo."}, {"anno": "2012", "tit": "Federal Reserve", "txt": "La Fed scrive ufficialmente il suo 2% solo il 25 gennaio 2012, anche se lo usava in privato dal 1996."}, {"anno": "2013", "tit": "Banca del Giappone", "txt": "Il 22 gennaio 2013 adotta il 2% con un comunicato insieme al governo intitolato al superamento della deflazione."}, {"anno": "2021", "tit": "Banca centrale europea", "txt": "L'8 luglio 2021 la BCE fissa un obiettivo simmetrico del 2%: sbagliare sotto è grave quanto sbagliare sopra."}]</script>
+  <div class="testo">
+    <p>Allora perché proprio il 2 e non lo 0? I motivi sono tre. Il primo è che il termometro sbaglia. Nel 1996 una commissione americana, guidata da Michael Boskin, concluse che l'indice dei prezzi esagerava l'aumento del costo della vita di circa un punto l'anno. Uno 0% misurato poteva essere, in realtà, un calo dei prezzi.</p>
+    <p>Il secondo motivo è il più importante. Quando arriva una crisi, la banca centrale taglia i tassi d'interesse per aiutare l'economia. Nelle ultime recessioni americane li ha tagliati di circa 5 punti. Ma i tassi partono, all'incirca, dall'inflazione più mezzo punto. E sotto lo zero è difficile andare.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Da un'intervista in TV a mezzo mondo</div>
-      <div class="applet-istruzione">Clicca una tappa per vedere come una frase detta a braccio è diventata la regola di quasi tutte le banche centrali.</div>
-    </div>
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-dettaglio" id="tlDettaglio"></div>
-    <div class="applet-fonte">
-      Fonti: Reserve Bank of New Zealand, <em>History of the Remit and policy targets agreement</em> (aggiornato 30 aprile 2026); John McDermott e Rebecca Williams, <em>Inflation Targeting in New Zealand: An Experience in Evolution</em>, RBNZ / RBA Conference 2018; Matthew Wells, <em>The Origins of the 2 Percent Inflation Target</em>, «Econ Focus», Federal Reserve Bank of Richmond, I-II trimestre 2024, che riporta le citazioni dai verbali FOMC.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Il primo motivo per non puntare a zero è che il termometro sbaglia. Il 4 dicembre 1996 la commissione presieduta da Michael Boskin consegnò al Senato americano <em>Toward a More Accurate Measure of the Cost of Living</em>: l'indice dei prezzi al consumo, concluse, sovrastimava il costo della vita di circa 1,1 punti percentuali l'anno (in una forchetta tra 0,8 e 1,6). Un 2% misurato può quindi essere un 1% reale — e uno 0% misurato sarebbe deflazione vera.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Lo stesso numero, sei regole diverse</div>
-      <div class="applet-istruzione">Scegli una banca centrale: il 2% è lo stesso, ma cambia l'indice, la banda, la scadenza e persino chi decide.</div>
-    </div>
-    <div class="cb-wrap">
-      <button class="cb-btn attivo" data-cb="0" onclick="mostraBanca(0)">Fed</button>
-      <button class="cb-btn" data-cb="1" onclick="mostraBanca(1)">BCE</button>
-      <button class="cb-btn" data-cb="2" onclick="mostraBanca(2)">Regno Unito</button>
-      <button class="cb-btn" data-cb="3" onclick="mostraBanca(3)">Giappone</button>
-      <button class="cb-btn" data-cb="4" onclick="mostraBanca(4)">Canada</button>
-      <button class="cb-btn" data-cb="5" onclick="mostraBanca(5)">Nuova Zelanda</button>
-    </div>
-    <div class="cb-scheda" id="cbScheda"></div>
-    <div class="applet-fonte">
-      Fonti puntuali per ciascuna scheda: FOMC, <em>Statement on Longer-Run Goals and Monetary Policy Strategy</em>, 25 gennaio 2012 e revisione dell'agosto 2020; BCE, <em>The ECB's monetary policy strategy statement</em>, 8 luglio 2021; House of Lords, Economic Affairs Committee, <em>Making an independent Bank of England work better</em> (2023), per il passaggio da RPIX 2,5% a CPI 2% del dicembre 2003 e per la regola della lettera aperta; Bank of Japan, <em>The "Price Stability Target" under the Framework for the Conduct of Monetary Policy</em>, 22 gennaio 2013; Bank of Canada, <em>Agreements on the Monetary Policy Framework</em>; Reserve Bank of New Zealand, <em>Monetary Policy Committee Remit</em>, dicembre 2023.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Il secondo motivo è aritmetica pura. Il tasso d'interesse che una banca centrale può fissare è nominale: vale grosso modo il tasso reale d'equilibrio più l'inflazione attesa. Con un obiettivo dello 0% si parte da quasi zero e non c'è nulla da tagliare. È l'argomento con cui Ben Bernanke, il 17 ottobre 2003 a St. Louis, difese proprio il 2%: il tasso più basso «for which the risk of the funds rate hitting the lower bound appears to be "acceptably small"».</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
       <div class="applet-titolo">Il pavimento dello zero</div>
-      <div class="applet-istruzione">Scegli l'obiettivo d'inflazione, poi fai arrivare la recessione: guarda quanto della manovra necessaria resta sotto il pavimento.</div>
+      <div class="applet-istruzione">Scegli l'obiettivo d'inflazione: quanti punti può tagliare la banca centrale quando arriva una recessione?</div>
     </div>
-    <div class="zlb-controls">
-      <button class="zlb-btn" data-zlb="0" onclick="scegliTarget(0)">0%</button>
-      <button class="zlb-btn" data-zlb="1" onclick="scegliTarget(1)">1%</button>
-      <button class="zlb-btn attivo" data-zlb="2" onclick="scegliTarget(2)">2%</button>
-      <button class="zlb-btn" data-zlb="3" onclick="scegliTarget(3)">3%</button>
-      <button class="zlb-btn" data-zlb="4" onclick="scegliTarget(4)">4%</button>
-    </div>
-    <button class="zlb-azione" id="zlbGo" onclick="avviaRecessione()">Arriva la recessione (serve un taglio di 5 punti)</button>
-    <div class="zlb-scena">
-      <svg class="zlb-svg" id="zlbSvg" viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="0" x2="0" y2="7" stroke="#9b2226" stroke-width="2.5" opacity="0.35"></line>
-          </pattern>
-        </defs>
-        <rect x="0" y="0" width="300" height="250" fill="#f7fafd"></rect>
-        <g id="zlbGriglia"></g>
-        <rect x="0" y="156.3" width="300" height="93.7" fill="#efe4e2"></rect>
-        <rect x="0" y="156.3" width="300" height="93.7" fill="url(#hatch)"></rect>
-        <rect id="zlbMancante" x="96" y="156.3" width="86" height="0" fill="#9b2226" opacity="0.55"></rect>
-        <rect id="zlbColonna" x="96" y="60" width="86" height="96" fill="#2f5f9e" opacity="0.85"></rect>
-        <line x1="0" y1="156.3" x2="300" y2="156.3" stroke="#9b2226" stroke-width="2.5"></line>
-        <text x="190" y="152" font-family="sans-serif" font-size="11" font-weight="bold" fill="#9b2226">pavimento 0%</text>
-        <line id="zlbMarker" x1="88" y1="60" x2="196" y2="60" stroke="#1c1c2e" stroke-width="3"></line>
-        <text id="zlbMarkerLab" x="202" y="64" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1c1c2e">2,5%</text>
-        <text id="zlbNeutraleLab" x="202" y="44" font-family="sans-serif" font-size="10" fill="#575d66">tasso neutrale</text>
-        <line id="zlbNeutraleLine" x1="88" y1="56" x2="196" y2="56" stroke="#575d66" stroke-width="1" stroke-dasharray="4 3"></line>
-      </svg>
-      <div class="zlb-numeri">
-        <div class="zlb-num"><span>Tasso di partenza</span><strong id="numPartenza">2,5%</strong></div>
-        <div class="zlb-num"><span>Taglio possibile</span><strong id="numPossibile">2,5 pt</strong></div>
-        <div class="zlb-num critico"><span>Manovra mancante</span><strong id="numMancante">2,5 pt</strong></div>
-      </div>
-    </div>
-    <div class="zlb-esito" id="zlbEsito">Con un obiettivo del 2% la banca centrale parte da un tasso nominale del 2,5%: può tagliare 2,5 punti sui 5 che servono. Il resto va cercato altrove — acquisti di titoli, promesse sui tassi futuri, politica di bilancio.</div>
-    <div class="applet-fonte">
-      Il taglio di 5 punti è l'ordine di grandezza documentato da Michael T. Kiley, <em>Monetary Policy Space in a Recession: Some Simple Interest Rate Arithmetic</em>, FEDS Notes, Federal Reserve Board, 8 gennaio 2020: nelle recessioni del 1990, 2001 e 2008-09 il tasso sui federal funds è sceso in media di 4,4 punti dal picco del ciclo e di 5,1 punti contando i sei mesi precedenti. Il tasso reale d'equilibrio è fissato qui allo 0,5%, un valore coerente con le stime Holston-Laubach-Williams pubblicate dalla Fed di New York; è un'ipotesi della simulazione, non un dato misurato.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-barre="b2" data-k="0">Obiettivo 0%</button><button class="scelta-btn" data-barre="b2" data-k="1">Obiettivo 2%</button><button class="scelta-btn" data-barre="b2" data-k="2">Obiettivo 4%</button></div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Taglio necessario: M. T. Kiley, FEDS Notes, Federal Reserve, 2020 (circa 5 punti nelle recessioni recenti). Tasso di partenza: obiettivo più un tasso reale di equilibrio dello 0,5%, ipotesi nostra.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "Obiettivo 0%", "rows": [["Taglio che serve", 5, "#9aa3b2", "5 punti"], ["Taglio possibile", 0.5, "#b5452f", "0,5 punti"]], "nota": "Con lo 0% la banca centrale ha appena mezzo punto da tagliare: quasi niente."}, {"label": "Obiettivo 2%", "rows": [["Taglio che serve", 5, "#9aa3b2", "5 punti"], ["Taglio possibile", 2.5, "#2f5f9e", "2,5 punti"]], "nota": "Con il 2% può tagliare 2,5 punti: metà di quello che serve."}, {"label": "Obiettivo 4%", "rows": [["Taglio che serve", 5, "#9aa3b2", "5 punti"], ["Taglio possibile", 4.5, "#2f5f9e", "4,5 punti"]], "nota": "Con il 4% avrebbe quasi tutto il margine, ma i prezzi correrebbero di più."}], "max": 5.5, "dec": 1, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Il terzo motivo sta nelle buste paga. Nessuna azienda taglia lo stipendio nominale: licenzia, semmai. Lo mostrarono George Akerlof, William Dickens e George Perry in <em>The Macroeconomics of Low Inflation</em> (Brookings, 1996), sostenendo che un po' d'inflazione «ingrassa gli ingranaggi» del mercato del lavoro. I dati confermano la rigidità: la quota di lavoratori americani con lo stesso identico stipendio da un anno all'altro salì dall'11,2% del 2007 a circa il 16% di fine 2011.</p>
+    <p>Il terzo motivo è nella busta paga. Nessuna azienda taglia volentieri lo stipendio: piuttosto licenzia. Con un po' di inflazione, un'azienda in difficoltà può lasciare lo stipendio fermo, e in pratica il suo costo scende. Con l'inflazione a zero questo aggiustamento sparisce. Lo si è visto dopo la crisi del 2008, quando molti stipendi americani si sono fermati.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Il muro dello zero in busta paga</div>
-      <div class="applet-istruzione">Cambia il regime d'inflazione e guarda la torre rossa: ogni barra è una classe di un punto di aumento salariale annuo, le barre grigie sono gli aggiustamenti che le imprese vorrebbero fare, quelle colorate ciò che riescono davvero a fare.</div>
+      <div class="applet-titolo">Stipendi bloccati</div>
+      <div class="applet-istruzione">Lavoratori americani con lo stesso identico stipendio dell'anno prima.</div>
     </div>
-    <div class="rig-wrap">
-      <button class="rig-btn" data-rig="0" onclick="scegliRegime(0)">0%</button>
-      <button class="rig-btn" data-rig="1" onclick="scegliRegime(1)">1%</button>
-      <button class="rig-btn attivo" data-rig="2" onclick="scegliRegime(2)">2%</button>
-      <button class="rig-btn" data-rig="3" onclick="scegliRegime(3)">3%</button>
-      <button class="rig-btn" data-rig="4" onclick="scegliRegime(4)">4%</button>
-    </div>
-    <div class="rig-chart" id="rigChart"></div>
-    <div class="rig-assex" id="rigAsse"></div>
-    <div class="rig-legenda">
-      <span><i style="background:#eceef0"></i>variazione desiderata dall'impresa</span>
-      <span><i style="background:#2f5f9e"></i>variazione effettiva</span>
-      <span><i style="background:#9b2226"></i>massa respinta dal muro dello zero</span>
-    </div>
-    <div class="rig-esito box-testo" id="rigEsito"></div>
-    <div class="applet-fonte">
-      La distribuzione è illustrativa: una normale con deviazione standard di 2 punti, centrata sul tasso d'inflazione scelto, con tutte le variazioni negative spinte a zero dal muro. È calibrata in modo che a inflazione 2% la quota bloccata sia circa il 16%, il valore che il <em>Wage Rigidity Meter</em> della Federal Reserve Bank of San Francisco misura a fine 2011 (era l'11,2% nel 2007). Il meccanismo — l'accumulo di massa esattamente a zero — è quello descritto in George A. Akerlof, William T. Dickens e George L. Perry, <em>The Macroeconomics of Low Inflation</em>, «Brookings Papers on Economic Activity», 1996:1, pp. 1-76.
-    </div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Fonte: Federal Reserve Bank of San Francisco, Wage Rigidity Meter; M. Daly, B. Hobijn, B. Lucking, FRBSF Economic Letter, aprile 2012.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "", "rows": [["Nel 2007", 11.2, "#9aa3b2"], ["A fine 2011", 16, "#b5452f"]], "nota": "Dopo la crisi, uno su sei aveva lo stipendio congelato."}], "max": 20, "dec": 1, "suf": "%", "pre": ""}</script>
   <div class="testo">
-    <p>Che succede quando si sbaglia dal lato basso lo ha mostrato il Giappone: il 22 gennaio 2013 la Banca del Giappone ha adottato il target del 2% con un comunicato congiunto col governo intitolato, senza giri di parole, «sul superamento della deflazione». Anche la BCE ha sbagliato in quella direzione: tra il 2013 e il 2019 l'inflazione dell'area euro ha viaggiato in media all'1,1%, molto sotto l'obiettivo.</p>
+    <p>E allora perché non il 4%, per stare più tranquilli? Perché l'inflazione ha anche un costo, e lo paga chi tiene i soldi fermi. Ecco quanto potere d'acquisto perde in trent'anni chi lascia i risparmi sotto il materasso.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">05</div>
-      <div class="applet-titolo">Perché proprio 2, e non 1 o 4</div>
-      <div class="applet-istruzione">Sposta il cursore: il piatto sinistro pesa il costo di stare troppo bassi, il destro quello di stare troppo alti. Cerca il punto in cui la bilancia si ferma in piano.</div>
+      <div class="applet-titolo">Trent'anni di materasso</div>
+      <div class="applet-istruzione">Potere d'acquisto perso in 30 anni, secondo l'inflazione annua.</div>
     </div>
-    <div class="bil-slider-wrap">
-      <div class="bil-valore"><span>Obiettivo d'inflazione</span><strong id="bilVal">2,0%</strong></div>
-      <input class="bil-slider" id="bilSlider" type="range" min="0" max="5" step="0.5" value="2" oninput="aggiornaBilancia(this.value)">
-    </div>
-    <svg class="bil-svg" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
-      <g id="bilTrave">
-        <line x1="45" y1="46" x2="275" y2="46" stroke="#1c1c2e" stroke-width="4" stroke-linecap="round"></line>
-        <line x1="60" y1="46" x2="60" y2="74" stroke="#575d66" stroke-width="1.5"></line>
-        <line x1="260" y1="46" x2="260" y2="74" stroke="#575d66" stroke-width="1.5"></line>
-        <path d="M32 74 h56 l-10 20 h-36 z" fill="#2f5f9e" opacity="0.85"></path>
-        <path d="M232 74 h56 l-10 20 h-36 z" fill="#9b2226" opacity="0.85"></path>
-        <text x="60" y="112" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#575d66">troppo bassa</text>
-        <text x="260" y="112" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#575d66">troppo alta</text>
-      </g>
-      <line x1="160" y1="46" x2="160" y2="118" stroke="#1c1c2e" stroke-width="3"></line>
-      <path d="M148 122 h24 l-12 -14 z" fill="#1c1c2e"></path>
-      <circle cx="160" cy="46" r="5" fill="#1c1c2e"></circle>
-    </svg>
-    <div class="bil-pannelli">
-      <div class="bil-pannello freddo">
-        <h5>Costo di stare bassi</h5>
-        <div class="bil-voce"><b id="bilManovra">2,5 pt</b>margine di taglio dei tassi prima del pavimento (ne servono 5)</div>
-        <div class="bil-voce"><b id="bilBloccati">16%</b>lavoratori con stipendio bloccato allo stesso identico livello</div>
-      </div>
-      <div class="bil-pannello caldo">
-        <h5>Costo di stare alti</h5>
-        <div class="bil-voce"><b id="bilRaddoppio">35 anni</b>per il raddoppio del livello dei prezzi</div>
-        <div class="bil-voce"><b id="bilPotere">45%</b>del potere d'acquisto perso in 30 anni da chi tiene i soldi fermi</div>
-      </div>
-    </div>
-    <div class="box-testo" id="bilVerdetto"></div>
-    <div class="applet-fonte">
-      Raddoppio dei prezzi e perdita di potere d'acquisto sono calcolati esattamente per capitalizzazione composta. Il margine di manovra usa lo stesso schema dell'applet 03 (tasso reale d'equilibrio 0,5%, taglio necessario 5 punti; Kiley, FEDS Notes, 2020). L'inclinazione della bilancia è una sintesi redazionale dei due costi, non una grandezza misurata. Per il dibattito su obiettivi più alti: Olivier Blanchard, Giovanni Dell'Ariccia e Paolo Mauro, <em>Rethinking Macroeconomic Policy</em>, IMF Staff Position Note SPN/10/03, 12 febbraio 2010, che discute con favore un obiettivo del 4%; e la stima di un ottimo tra l'1,5% e il 4% in Akerlof, Dickens e Perry (2000).
-    </div>
+    <div class="barre" id="b4"></div>
+    <p class="barre-nota" id="b4n"></p>
+    <div class="applet-fonte">Calcolo nostro, a interesse composto.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b4">{"stati": [{"label": "", "rows": [["Inflazione all’1%", 26, "#c4951c"], ["Inflazione al 2%", 45, "#d07a2c"], ["Inflazione al 4%", 69, "#b5452f"]], "nota": "Al 4% in trent’anni si perdono più di due terzi del valore."}], "max": 100, "dec": 0, "suf": "%", "pre": ""}</script>
+  <div class="cifra">
+    <div class="cifra-num">1988</div>
+    <div class="cifra-testo">L'anno dell'intervista televisiva neozelandese da cui è nato il primo obiettivo d'inflazione</div>
+  </div>
   <div class="testo">
-    <p>Nessuno oggi vuole spostare quel numero, e il motivo non è tecnico. Un bersaglio funziona finché tutti credono che resterà fermo: cambiarlo proprio mentre lo si sta mancando equivarrebbe ad ammettere che si sposta quando fa comodo. Nemmeno l'ondata inflazionistica del 2021-2023 ha scardinato le attese: secondo la Fed di Cleveland le aspettative d'inflazione a lungo termine non sono mai salite sopra il 2,5%.</p>
+    <p>Sbagliare dal lato basso non è un rischio teorico. Il Giappone ha passato anni con i prezzi fermi o in calo, e nel 2013 ha adottato il 2% proprio per uscirne. Anche la BCE ha mancato l'obiettivo verso il basso: tra il 2013 e il 2019 l'inflazione dell'area euro è stata in media dell'1,1%. Il 2%, insomma, non è un numero magico. È un compromesso: abbastanza alto da lasciare margine nelle crisi, abbastanza basso da non mangiarsi i risparmi.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Il 2% non è una legge di natura: è una cifra buttata lì in diretta televisiva da un ministro neozelandese e poi tenuta in vita da tre generazioni di banchieri centrali — perché a un bersaglio, per funzionare davvero, serve soprattutto che nessuno sospetti che verrà spostato.</p>
+    <p>La prossima volta che senti dire che l'inflazione è tornata al 2%, pensa a un cuscinetto: è lì apposta perché la prossima crisi trovi spazio per atterrare.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Reserve Bank of New Zealand, <em>History of the Remit and policy targets agreement</em>, aggiornato al 30 aprile 2026 — primo Policy Targets Agreement del 1990 (0-2% entro dicembre 1992), banda 0-3% nel 1996, 1-3% nel 2002, punto centrale del 2% dal 2012 — <a href="https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/history-of-the-remit-and-policy-targets-agreement">rbnz.govt.nz</a></li>
-      <li>John McDermott e Rebecca Williams, <em>Inflation Targeting in New Zealand: An Experience in Evolution</em>, Reserve Bank of New Zealand, relazione alla conferenza della Reserve Bank of Australia, 12 aprile 2018 — per l'annuncio televisivo di Roger Douglas del 1º aprile 1988 e il suo effetto sulle aspettative</li>
-      <li>Matthew Wells, <em>The Origins of the 2 Percent Inflation Target</em>, «Econ Focus», Federal Reserve Bank of Richmond, I-II trimestre 2024 — per il consenso interno del FOMC del luglio 1996, la frase di Alan Greenspan sul segreto del 2%, le posizioni di Al Broaddus, Janet Yellen, Marvin Goodfriend e Jeffrey Lacker — <a href="https://www.richmondfed.org/publications/research/econ_focus/2024/q1_q2_federal_reserve">richmondfed.org</a></li>
-      <li>Federal Open Market Committee, <em>Statement on Longer-Run Goals and Monetary Policy Strategy</em>, 25 gennaio 2012 (rivisto nell'agosto 2020) — <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals_201201.pdf">federalreserve.gov</a></li>
-      <li>Advisory Commission to Study the Consumer Price Index (commissione Boskin), <em>Toward a More Accurate Measure of the Cost of Living</em>, rapporto finale al Senate Finance Committee, 4 dicembre 1996 — sovrastima del costo della vita di 1,1 punti l'anno, forchetta 0,8-1,6 — <a href="https://www.ssa.gov/history/reports/boskinrpt.html">ssa.gov</a></li>
-      <li>Ben S. Bernanke, <em>Panel Discussion</em>, 28ª conferenza annuale «Inflation Targeting: Prospects and Problems», Federal Reserve Bank of St. Louis, 17 ottobre 2003 — il 2% come tasso più basso con un rischio «acceptably small» di toccare il limite inferiore</li>
-      <li>Michael T. Kiley, <em>Monetary Policy Space in a Recession: Some Simple Interest Rate Arithmetic</em>, FEDS Notes, Board of Governors of the Federal Reserve System, 8 gennaio 2020 — <a href="https://www.federalreserve.gov/econres/notes/feds-notes/monetary-policy-space-in-a-recession-20200108.html">federalreserve.gov</a></li>
+      <li>Reserve Bank of New Zealand, <em>History of the Remit and policy targets agreement</em>, aggiornato al 30 aprile 2026: primo Policy Targets Agreement del 1990 (0-2% entro dicembre 1992), banda 0-3% nel 1996, 1-3% nel 2002, punto centrale del 2% dal 2012: <a href="https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/history-of-the-remit-and-policy-targets-agreement">rbnz.govt.nz</a></li>
+      <li>John McDermott e Rebecca Williams, <em>Inflation Targeting in New Zealand: An Experience in Evolution</em>, Reserve Bank of New Zealand, relazione alla conferenza della Reserve Bank of Australia, 12 aprile 2018: per l'annuncio televisivo di Roger Douglas del 1º aprile 1988 e il suo effetto sulle aspettative</li>
+      <li>Matthew Wells, <em>The Origins of the 2 Percent Inflation Target</em>, «Econ Focus», Federal Reserve Bank of Richmond, I-II trimestre 2024: per il consenso interno del FOMC del luglio 1996, la frase di Alan Greenspan sul segreto del 2%, le posizioni di Al Broaddus, Janet Yellen, Marvin Goodfriend e Jeffrey Lacker: <a href="https://www.richmondfed.org/publications/research/econ_focus/2024/q1_q2_federal_reserve">richmondfed.org</a></li>
+      <li>Federal Open Market Committee, <em>Statement on Longer-Run Goals and Monetary Policy Strategy</em>, 25 gennaio 2012 (rivisto nell'agosto 2020): <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals_201201.pdf">federalreserve.gov</a></li>
+      <li>Advisory Commission to Study the Consumer Price Index (commissione Boskin), <em>Toward a More Accurate Measure of the Cost of Living</em>, rapporto finale al Senate Finance Committee, 4 dicembre 1996: sovrastima del costo della vita di 1,1 punti l'anno, forchetta 0,8-1,6: <a href="https://www.ssa.gov/history/reports/boskinrpt.html">ssa.gov</a></li>
+      <li>Ben S. Bernanke, <em>Panel Discussion</em>, 28ª conferenza annuale «Inflation Targeting: Prospects and Problems», Federal Reserve Bank of St. Louis, 17 ottobre 2003: il 2% come tasso più basso con un rischio «acceptably small» di toccare il limite inferiore</li>
+      <li>Michael T. Kiley, <em>Monetary Policy Space in a Recession: Some Simple Interest Rate Arithmetic</em>, FEDS Notes, Board of Governors of the Federal Reserve System, 8 gennaio 2020: <a href="https://www.federalreserve.gov/econres/notes/feds-notes/monetary-policy-space-in-a-recession-20200108.html">federalreserve.gov</a></li>
       <li>George A. Akerlof, William T. Dickens e George L. Perry, <em>The Macroeconomics of Low Inflation</em>, «Brookings Papers on Economic Activity», 1996:1, pp. 1-76</li>
-      <li>Federal Reserve Bank of San Francisco, <em>Wage Rigidity Meter</em>, e Mary Daly, Bart Hobijn, Brian Lucking, <em>Why Has Wage Growth Stayed Strong?</em>, «FRBSF Economic Letter» 2012-10, 2 aprile 2012 — quota di lavoratori con variazione salariale nulla dall'11,2% del 2007 al 16% di fine 2011</li>
-      <li>Banca centrale europea, <em>The ECB's monetary policy strategy statement</em> e comunicato stampa dell'8 luglio 2021 — obiettivo simmetrico del 2% a medio termine; inflazione media dell'1,1% tra il 2013 e il 2019 — <a href="https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.pr210708~dc78cc4b0d.en.html">ecb.europa.eu</a></li>
-      <li>Bank of Japan, <em>The "Price Stability Target" under the Framework for the Conduct of Monetary Policy</em> e <em>Joint Statement of the Government and the Bank of Japan on Overcoming Deflation and Achieving Sustainable Economic Growth</em>, 22 gennaio 2013 — <a href="https://www.boj.or.jp/en/mopo/outline/target.htm">boj.or.jp</a></li>
-      <li>Bank of Canada, <em>Agreements on the Monetary Policy Framework</em> — primo accordo del 1991 (3% nel 1992, 2% dal 1995, banda di un punto per lato), rinnovato di norma ogni cinque anni — <a href="https://www.bankofcanada.ca/core-functions/monetary-policy/agreement-inflation-control-target/">bankofcanada.ca</a></li>
-      <li>House of Lords, Economic Affairs Committee, <em>Making an independent Bank of England work better</em>, 1º rapporto, sessione 2023-24, cap. 2 — passaggio dal 2,5% sull'RPIX al 2% sul CPI annunciato il 10 dicembre 2003 e regola della lettera aperta oltre il punto di scostamento — <a href="https://publications.parliament.uk/pa/ld5804/ldselect/ldeconaf/10/1005.htm">parliament.uk</a></li>
-      <li>Olivier Blanchard, Giovanni Dell'Ariccia e Paolo Mauro, <em>Rethinking Macroeconomic Policy</em>, IMF Staff Position Note SPN/10/03, 12 febbraio 2010 — <a href="https://www.imf.org/external/pubs/ft/spn/2010/spn1003.PDF">imf.org</a></li>
-      <li>Federal Reserve Bank of Cleveland, <em>Inflation Expectations</em> — aspettative a lungo termine mai salite sopra il 2,5% durante l'ondata inflazionistica del 2021-2023, come riportato in Wells (2024)</li>
+      <li>Federal Reserve Bank of San Francisco, <em>Wage Rigidity Meter</em>, e Mary Daly, Bart Hobijn, Brian Lucking, <em>Why Has Wage Growth Stayed Strong?</em>, «FRBSF Economic Letter» 2012-10, 2 aprile 2012: quota di lavoratori con variazione salariale nulla dall'11,2% del 2007 al 16% di fine 2011</li>
+      <li>Banca centrale europea, <em>The ECB's monetary policy strategy statement</em> e comunicato stampa dell'8 luglio 2021: obiettivo simmetrico del 2% a medio termine; inflazione media dell'1,1% tra il 2013 e il 2019: <a href="https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.pr210708~dc78cc4b0d.en.html">ecb.europa.eu</a></li>
+      <li>Bank of Japan, <em>The "Price Stability Target" under the Framework for the Conduct of Monetary Policy</em> e <em>Joint Statement of the Government and the Bank of Japan on Overcoming Deflation and Achieving Sustainable Economic Growth</em>, 22 gennaio 2013: <a href="https://www.boj.or.jp/en/mopo/outline/target.htm">boj.or.jp</a></li>
+      <li>Bank of Canada, <em>Agreements on the Monetary Policy Framework</em>: primo accordo del 1991 (3% nel 1992, 2% dal 1995, banda di un punto per lato), rinnovato di norma ogni cinque anni: <a href="https://www.bankofcanada.ca/core-functions/monetary-policy/agreement-inflation-control-target/">bankofcanada.ca</a></li>
+      <li>House of Lords, Economic Affairs Committee, <em>Making an independent Bank of England work better</em>, 1º rapporto, sessione 2023-24, cap. 2: passaggio dal 2,5% sull'RPIX al 2% sul CPI annunciato il 10 dicembre 2003 e regola della lettera aperta oltre il punto di scostamento: <a href="https://publications.parliament.uk/pa/ld5804/ldselect/ldeconaf/10/1005.htm">parliament.uk</a></li>
+      <li>Olivier Blanchard, Giovanni Dell'Ariccia e Paolo Mauro, <em>Rethinking Macroeconomic Policy</em>, IMF Staff Position Note SPN/10/03, 12 febbraio 2010: <a href="https://www.imf.org/external/pubs/ft/spn/2010/spn1003.PDF">imf.org</a></li>
+      <li>Federal Reserve Bank of Cleveland, <em>Inflation Expectations</em>: aspettative a lungo termine mai salite sopra il 2,5% durante l'ondata inflazionistica del 2021-2023, come riportato in Wells (2024)</li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ══════════ APPLET 01 · LINEA DEL TEMPO ══════════ */
-var tappe = [
-  { anno: '1º apr. 1988', tit: 'Un ministro parla alla TV neozelandese',
-    txt: "Roger Douglas, ministro delle Finanze della Nuova Zelanda, annuncia in diretta che nel giro di un paio d'anni l'inflazione — allora ancora a due cifre in molti anni recenti — sarà portata quasi a zero. Non era una politica concordata: la Reserve Bank of New Zealand lo scopre insieme a tutti gli altri. L'obiettivo di Douglas era proprio quello, colpire le aspettative per abbassare il costo della disinflazione.",
-    cit: "«around 0, or 0 to 1 percent»" },
-  { anno: '1989-90', tit: 'La frase diventa legge',
-    txt: "Il Reserve Bank of New Zealand Act del 1989 rende la banca centrale indipendente e le assegna un obiettivo scritto di stabilità dei prezzi. Nelle settimane di lavoro tecnico i funzionari aggiungono un margine per gli errori di misura dell'indice dei prezzi, e lo «zero» di Douglas diventa una forchetta. Nel marzo 1990 il primo Policy Targets Agreement, firmato dal governatore Don Brash, fissa l'inflazione tra lo 0% e il 2% entro dicembre 1992: obiettivo centrato, dal 1991 la Nuova Zelanda viaggia intorno al 2%." },
-  { anno: '1991-92', tit: 'Canada e Regno Unito copiano',
-    txt: "Nel 1991 il Canada è il secondo paese al mondo ad adottare un obiettivo d'inflazione: 3% per il 1992, in discesa al 2% nel 1995, con una banda di un punto per lato. L'anno dopo tocca a Londra, ma per necessità: il 16 settembre 1992 la sterlina è espulsa dal meccanismo di cambio europeo e tre settimane più tardi il governo annuncia che la politica monetaria britannica si baserà su un obiettivo esplicito d'inflazione, per ricostruire da zero la credibilità perduta." },
-  { anno: 'lug. 1996', tit: 'Il FOMC sceglie il 2% e lo tiene segreto',
-    txt: "Nella riunione del luglio 1996 il comitato di politica monetaria della Fed converge su un obiettivo del 2%, dopo un dibattito iniziato nel 1994 tra Al Broaddus (a favore) e Janet Yellen (allora contraria, perché temeva che l'obiettivo d'inflazione schiacciasse quello sull'occupazione). Alan Greenspan chiude la discussione ricordando ai presenti l'obbligo di riservatezza. Passeranno sedici anni prima che quel numero sia reso pubblico.",
-    cit: "«I will tell you that if the 2 percent inflation figure gets out of this room, it is going to create more problems for us than I think any of you might anticipate.» — Alan Greenspan, verbale FOMC, luglio 1996" },
-  { anno: 'dic. 1996', tit: 'Il termometro è tarato male',
-    txt: "Il 4 dicembre 1996 la commissione presieduta dall'economista Michael Boskin consegna al Senate Finance Committee il rapporto <em>Toward a More Accurate Measure of the Cost of Living</em>: l'indice dei prezzi al consumo americano sovrastima il vero aumento del costo della vita di circa 1,1 punti percentuali l'anno (forchetta 0,8-1,6), e di circa 1,3 punti prima del 1996. È l'argomento che trasforma il cuscinetto tecnico dei neozelandesi in una tesi economica: un obiettivo di zero misurato sarebbe deflazione vera." },
-  { anno: '1998-2003', tit: 'La BCE e il «sotto, ma vicino»',
-    txt: "Alla nascita, nel 1998, la BCE definisce la stabilità dei prezzi come un aumento dell'indice armonizzato «inferiore al 2%»: un tetto, non un bersaglio. Nel riesame della strategia del 2003 il Consiglio direttivo mantiene la definizione ma precisa di mirare a un'inflazione «below, but close to, 2%» — una formula ambigua che per quasi vent'anni lascia il dubbio se un'inflazione all'1,1% sia un successo o un fallimento." },
-  { anno: 'gen. 2012', tit: 'La Fed lo dice ad alta voce',
-    txt: "Il 25 gennaio 2012 il FOMC pubblica per la prima volta la sua <em>Statement on Longer-Run Goals and Monetary Policy Strategy</em>, redatta da un sottocomitato guidato da Janet Yellen — la stessa che nel 1995 aveva argomentato contro. Il documento sceglie un punto singolo e non una banda: si temeva che una forchetta suggerisse che qualunque valore al suo interno andasse bene. Solo il governatore Daniel Tarullo si astiene.",
-    cit: "«The Committee judges that inflation at the rate of 2 percent, as measured by the annual change in the price index for personal consumption expenditures, is most consistent over the longer run with the Federal Reserve's statutory mandate.»" },
-  { anno: '2013-2021', tit: 'Tokyo e Francoforte chiudono il cerchio',
-    txt: "Il 22 gennaio 2013 la Banca del Giappone adotta un «price stability target» del 2%, annunciato in un comunicato congiunto col governo intitolato <em>Joint Statement… on Overcoming Deflation</em>: è l'unico caso in cui il 2% nasce per far salire l'inflazione, non per abbassarla. L'8 luglio 2021 la BCE chiude la partita adottando un obiettivo del 2% dichiaratamente <em>simmetrico</em>: scostamenti in su e in giù sono «altrettanto indesiderabili»." }
-];
-
-function costruisciTimeline() {
-  var track = document.getElementById('tlTrack');
-  for (var i = 0; i < tappe.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'tl-nodo' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<div class="tl-punto"></div><span class="tl-anno">' + tappe[i].anno + '</span>';
-    b.onclick = (function (k) { return function () { mostraTappa(k); }; })(i);
-    track.appendChild(b);
-  }
-  mostraTappa(0);
-}
-
-function mostraTappa(i) {
-  var nodi = document.querySelectorAll('.tl-nodo');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  var t = tappe[i];
-  var html = '<h4>' + t.tit + '</h4><p>' + t.txt + '</p>';
-  if (t.cit) html += '<em class="cit">' + t.cit + '</em>';
-  document.getElementById('tlDettaglio').innerHTML = html;
-}
-
-/* ══════════ APPLET 02 · CONFRONTO BANCHE CENTRALI ══════════ */
-var banche = [
-  { nome: 'Federal Reserve', indice: 'Indice PCE (spesa per consumi personali), <strong>non</strong> l’indice dei prezzi al consumo: un paniere i cui pesi si aggiornano molto più in fretta, e che storicamente cresce un po’ meno del CPI.',
-    forma: 'Punto singolo, <strong>nessuna banda</strong>. Fu una scelta deliberata: una forchetta avrebbe suggerito che qualunque valore al suo interno andasse bene.',
-    data: 'Pubblico dal <strong>25 gennaio 2012</strong>, ma deciso in privato già nel luglio 1996.',
-    extra: 'Dall’agosto 2020 il documento aggiunge che, dopo periodi sotto il 2%, l’inflazione potrà stare «moderatamente sopra il 2% per un certo tempo».',
-    cit: '«inflation at the rate of 2 percent, as measured by the annual change in the price index for personal consumption expenditures»' },
-  { nome: 'Banca centrale europea', indice: 'Indice armonizzato dei prezzi al consumo (IPCA/HICP), lo stesso per tutti i paesi dell’area euro.',
-    forma: 'Punto singolo <strong>simmetrico</strong>: scostamenti in su e in giù sono dichiarati «altrettanto indesiderabili». Nessuna banda e nessuna scadenza — «a medio termine» non è definito in mesi.',
-    data: '<strong>8 luglio 2021</strong>. Prima: «below, but close to, 2%» dal 2003, e semplicemente «inferiore al 2%» dal 1998.',
-    extra: 'Il cambio del 2021 nasce da un dato preciso: tra il 2013 e il 2019 l’inflazione dell’area euro è stata in media dell’1,1%, e la vecchia formula non chiariva se fosse un problema.',
-    cit: '«a symmetric 2% inflation target over the medium term»' },
-  { nome: 'Bank of England', indice: 'Indice dei prezzi al consumo (CPI). Fino al <strong>10 dicembre 2003</strong> l’obiettivo era il 2,5% sull’RPIX: il numero fu abbassato di mezzo punto proprio perché i due indici si misurano in modo diverso.',
-    forma: 'Punto singolo, ma con una sanzione reputazionale esplicita: se l’inflazione si scosta di <strong>più di un punto</strong> in su o in giù, il governatore deve scrivere una lettera aperta al Cancelliere per spiegare perché.',
-    data: 'Obiettivo d’inflazione dall’ottobre 1992, tre settimane dopo l’uscita della sterlina dallo SME.',
-    extra: 'È l’unico dei sei in cui il numero <strong>non lo sceglie la banca centrale</strong>: glielo scrive ogni anno il Cancelliere dello Scacchiere nella lettera di mandato.' },
-  { nome: 'Bank of Japan', indice: 'Indice dei prezzi al consumo <em>headline</em>, quello completo, senza esclusioni di alimentari ed energia.',
-    forma: 'Punto singolo, con l’impegno a raggiungerlo «al più presto possibile».',
-    data: '<strong>22 gennaio 2013</strong>, dopo quindici anni di prezzi sostanzialmente fermi o in calo.',
-    extra: 'È l’unico dei sei nato per <strong>far salire</strong> l’inflazione: fu annunciato con un comunicato congiunto col governo intitolato «sul superamento della deflazione e il conseguimento di una crescita sostenibile».',
-    cit: '«Joint Statement of the Government and the Bank of Japan on Overcoming Deflation and Achieving Sustainable Economic Growth»' },
-  { nome: 'Bank of Canada', indice: 'Indice dei prezzi al consumo complessivo.',
-    forma: '2% definito come <strong>punto centrale di una banda 1-3%</strong>: la banda non è un’alternativa al punto, è il margine di tolleranza intorno ad esso.',
-    data: 'Dal <strong>1991</strong>: 3% per il 1992, in discesa al 2% nel 1995. Il Canada fu il secondo paese al mondo, dopo la Nuova Zelanda.',
-    extra: 'Peculiarità istituzionale: non è una legge ma un <strong>accordo con il governo che scade</strong> e va rinnovato, di norma ogni cinque anni. Ogni rinnovo riapre formalmente la discussione sul numero — e ogni volta il 2% è stato confermato.' },
-  { nome: 'Reserve Bank of New Zealand', indice: 'Indice dei prezzi al consumo.',
-    forma: 'Banda <strong>1-3% a medio termine, «with a focus on the 2% mid-point»</strong>: il punto centrale fu aggiunto nel 2012 perché senza di esso le aspettative rischiavano di scivolare verso un estremo o l’altro della forchetta.',
-    data: 'La prima al mondo, dal <strong>marzo 1990</strong>.',
-    extra: 'È anche quella che ha cambiato bersaglio più volte: 0-2% nel 1990, 0-3% nel 1996, 1-3% nel 2002, punto centrale del 2% dal 2012. Nel dicembre 2023 l’obiettivo sull’occupazione, aggiunto nel 2018, è stato tolto.' }
-];
-
-function mostraBanca(i) {
-  var btns = document.querySelectorAll('.cb-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var b = banche[i];
-  var html = '';
-  html += '<div class="cb-riga"><div class="cb-k">Banca</div><div class="cb-v"><strong>' + b.nome + '</strong></div></div>';
-  html += '<div class="cb-riga"><div class="cb-k">Su quale indice</div><div class="cb-v">' + b.indice + '</div></div>';
-  html += '<div class="cb-riga"><div class="cb-k">Che forma ha</div><div class="cb-v">' + b.forma + '</div></div>';
-  html += '<div class="cb-riga"><div class="cb-k">Da quando</div><div class="cb-v">' + b.data + '</div></div>';
-  html += '<div class="cb-riga"><div class="cb-k">Il dettaglio</div><div class="cb-v">' + b.extra + (b.cit ? '<em class="cb-cit">' + b.cit + '</em>' : '') + '</div></div>';
-  document.getElementById('cbScheda').innerHTML = html;
-}
-
-/* ══════════ APPLET 03 · IL PAVIMENTO DELLO ZERO ══════════ */
-var R_STAR = 0.5, TAGLIO = 5.0;
-var targetSel = 2, animId = null;
-
-function yDi(r) { return 30 + (6 - r) * (200 / 9.5); }
-var Y_ZERO = yDi(0);
-
-function costruisciGriglia() {
-  var g = document.getElementById('zlbGriglia'), h = '';
-  var livelli = [6, 4, 2, 0, -2];
-  for (var i = 0; i < livelli.length; i++) {
-    var y = yDi(livelli[i]);
-    h += '<line x1="26" y1="' + y.toFixed(1) + '" x2="300" y2="' + y.toFixed(1) + '" stroke="#dfe6ec" stroke-width="1"></line>';
-    h += '<text x="22" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="sans-serif" font-size="10" fill="#575d66">' + livelli[i] + '%</text>';
-  }
-  g.innerHTML = h;
-}
-
-function fmt(x) { return x.toFixed(1).replace('.', ','); }
-
-function disegnaZlb(tassoOra, mostraMancante) {
-  var neutrale = R_STAR + targetSel;
-  var yN = yDi(neutrale), yO = yDi(tassoOra);
-  var col = document.getElementById('zlbColonna');
-  col.setAttribute('y', yN);
-  col.setAttribute('height', Math.max(yO - yN, 0));
-  document.getElementById('zlbMarker').setAttribute('y1', yO);
-  document.getElementById('zlbMarker').setAttribute('y2', yO);
-  document.getElementById('zlbMarkerLab').setAttribute('y', yO + 4);
-  document.getElementById('zlbMarkerLab').textContent = fmt(tassoOra) + '%';
-  document.getElementById('zlbNeutraleLine').setAttribute('y1', yN);
-  document.getElementById('zlbNeutraleLine').setAttribute('y2', yN);
-  document.getElementById('zlbNeutraleLab').setAttribute('y', yN - 6);
-  var manc = document.getElementById('zlbMancante');
-  if (mostraMancante) {
-    var yFondo = yDi(neutrale - TAGLIO);
-    manc.setAttribute('y', Y_ZERO);
-    manc.setAttribute('height', Math.max(yFondo - Y_ZERO, 0));
-  } else {
-    manc.setAttribute('height', 0);
-  }
-}
-
-function aggiornaNumeri(possibile, mancante) {
-  document.getElementById('numPartenza').textContent = fmt(R_STAR + targetSel) + '%';
-  document.getElementById('numPossibile').textContent = fmt(possibile) + ' pt';
-  document.getElementById('numMancante').textContent = fmt(mancante) + ' pt';
-}
-
-var esiti = [
-  "Con obiettivo zero il tasso nominale di partenza è appena lo 0,5%: la banca centrale esaurisce le munizioni al primo colpo e 4,5 punti di manovra su 5 semplicemente non esistono. È la situazione in cui il Giappone si è trovato per decenni.",
-  "All'1% il margine resta minimo: 1,5 punti su 5. Ogni recessione anche moderata finisce contro il pavimento, e la politica monetaria deve affidarsi a strumenti d'emergenza fin dal primo giorno.",
-  "Con un obiettivo del 2% si parte da un tasso nominale del 2,5%: la metà della manovra necessaria è disponibile con lo strumento ordinario. Il resto va cercato altrove — acquisti di titoli, promesse sui tassi futuri, politica di bilancio. È il compromesso scelto da tutte le grandi banche centrali.",
-  "Al 3% restano scoperti 1,5 punti su 5: il pavimento si tocca solo nelle recessioni gravi. In cambio, però, i prezzi raddoppiano in poco più di vent'anni e l'inflazione smette di essere un rumore di fondo ignorabile.",
-  "Al 4% la manovra ordinaria copre quasi tutto il taglio necessario. È l'obiettivo che Blanchard, Dell'Ariccia e Mauro discussero con favore nel 2010 — e che nessuna banca centrale ha adottato, perché cambiare bersaglio significa ammettere che il bersaglio si può cambiare."
-];
-
-function scegliTarget(t) {
-  if (animId) { cancelAnimationFrame(animId); animId = null; }
-  targetSel = t;
-  var btns = document.querySelectorAll('.zlb-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === t);
-  var neutrale = R_STAR + t;
-  disegnaZlb(neutrale, false);
-  aggiornaNumeri(Math.min(TAGLIO, neutrale), Math.max(0, TAGLIO - neutrale));
-  document.getElementById('zlbGo').disabled = false;
-  document.getElementById('zlbGo').textContent = 'Arriva la recessione (serve un taglio di 5 punti)';
-  document.getElementById('zlbEsito').textContent = esiti[t];
-}
-
-function avviaRecessione() {
-  if (animId) cancelAnimationFrame(animId);
-  var neutrale = R_STAR + targetSel;
-  var arrivo = Math.max(0, neutrale - TAGLIO);
-  var t0 = performance.now(), durata = 1500;
-  document.getElementById('zlbGo').disabled = true;
-  document.getElementById('zlbGo').textContent = 'Taglio in corso…';
-  function passo(ts) {
-    var p = Math.min((ts - t0) / durata, 1);
-    var e = 1 - Math.pow(1 - p, 3);
-    disegnaZlb(neutrale + (arrivo - neutrale) * e, false);
-    if (p < 1) { animId = requestAnimationFrame(passo); }
-    else {
-      animId = null;
-      disegnaZlb(arrivo, true);
-      document.getElementById('zlbGo').disabled = false;
-      document.getElementById('zlbGo').textContent = 'Ripeti la recessione';
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-  }
-  animId = requestAnimationFrame(passo);
-}
-
-/* ══════════ APPLET 04 · IL MURO DELLO ZERO ══════════ */
-var BUCKETS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8];
-var SD = 2, SCALA = 0.72, regimeSel = 2;
-
-function cdfNorm(x, mu) { return 0.5 * (1 + erf((x - mu) / (SD * Math.SQRT2))); }
-
-function costruisciIstogramma() {
-  var ch = document.getElementById('rigChart'), ax = document.getElementById('rigAsse'), h = '', a = '';
-  for (var i = 0; i < BUCKETS.length; i++) {
-    h += '<div class="rig-col" data-b="' + i + '"><div class="rig-ghost"></div><div class="rig-extra"></div><div class="rig-bar"></div></div>';
-    a += '<div class="rig-tick">' + (BUCKETS[i] > 0 ? '+' : '') + BUCKETS[i] + '</div>';
-  }
-  ch.innerHTML = h; ax.innerHTML = a;
-  scegliRegime(2);
-}
-
-function scegliRegime(pi) {
-  regimeSel = pi;
-  var btns = document.querySelectorAll('.rig-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === pi);
-
-  var desid = [], somma = 0, i;
-  for (i = 0; i < BUCKETS.length; i++) {
-    desid[i] = cdfNorm(BUCKETS[i] + 1, pi) - cdfNorm(BUCKETS[i], pi);
-    somma += desid[i];
-  }
-  for (i = 0; i < BUCKETS.length; i++) desid[i] = desid[i] / somma;
-
-  var iZero = BUCKETS.indexOf(0), bloccati = 0;
-  for (i = 0; i < iZero; i++) bloccati += desid[i];
-
-  var cols = document.querySelectorAll('.rig-col');
-  for (i = 0; i < cols.length; i++) {
-    var negativa = BUCKETS[i] < 0;
-    var hBlu = negativa ? 0 : desid[i];
-    var hRosso = (i === iZero) ? bloccati : 0;
-    cols[i].classList.toggle('muro', i === iZero && bloccati > 0.02);
-    cols[i].querySelector('.rig-ghost').style.height = (Math.min(desid[i] / SCALA, 1) * 100) + '%';
-    cols[i].querySelector('.rig-bar').style.height = (Math.min(hBlu / SCALA, 1) * 100) + '%';
-    cols[i].querySelector('.rig-extra').style.height = (Math.min(hRosso / SCALA, 1) * 100) + '%';
-  }
-
-  var pct = Math.round(bloccati * 100);
-  var testi = [
-    "Con prezzi fermi met\u00e0 delle imprese vorrebbe ridurre il salario reale, e l\u2019unico modo sarebbe tagliare la cifra scritta in busta paga. Quasi nessuna lo fa: la massa si accumula tutta sullo zero, e l\u2019aggiustamento che non passa dai salari passa dai licenziamenti.",
-    "All\u20191% il muro \u00e8 ancora altissimo: circa un lavoratore su tre resta inchiodato allo stesso identico stipendio, e per l\u2019impresa l\u2019unica leva rimasta \u00e8 ridurre le ore o il numero di dipendenti.",
-    "Al 2% la quota bloccata scende intorno al 16% \u2014 esattamente il valore che la Fed di San Francisco misurava a fine 2011, dopo la crisi. Le imprese che devono risparmiare congelano lo stipendio: il numero in busta paga non si muove, il potere d\u2019acquisto scende di due punti, e nessuno deve firmare un taglio.",
-    "Al 3% il muro quasi sparisce: meno di un lavoratore su dieci resta fermo, e l\u2019aggiustamento dei salari reali avviene quasi tutto in silenzio, senza licenziamenti.",
-    "Al 4% il muro non morde pi\u00f9: praticamente ogni impresa pu\u00f2 ridurre il costo reale del lavoro semplicemente non aumentando gli stipendi. Ma \u00e8 anche il livello a cui i lavoratori cominciano a chiedere l\u2019indicizzazione, e il trucco smette di funzionare."
-  ];
-  document.getElementById('rigEsito').innerHTML = '<strong>' + pct + '% dei lavoratori senza alcun aumento nominale.</strong> ' + testi[pi];
-}
-
-/* ══════════ APPLET 05 · LA BILANCIA ══════════ */
-function aggiornaBilancia(v) {
-  var pi = parseFloat(v);
-  document.getElementById('bilVal').textContent = pi.toFixed(1).replace('.', ',') + '%';
-
-  var neutrale = R_STAR + pi;
-  var manovra = Math.min(TAGLIO, neutrale);
-  document.getElementById('bilManovra').textContent = manovra.toFixed(1).replace('.', ',') + ' pt';
-
-  var bloc = 0.5 * (1 - erf(pi / (SD * Math.SQRT2)));
-  document.getElementById('bilBloccati').textContent = Math.round(bloc * 100) + '%';
-
-  var radd = pi > 0.05 ? Math.round(Math.log(2) / Math.log(1 + pi / 100)) : null;
-  document.getElementById('bilRaddoppio').textContent = radd ? (radd + ' anni') : 'mai';
-
-  var perso = 1 - Math.pow(1 + pi / 100, -30);
-  document.getElementById('bilPotere').textContent = Math.round(perso * 100) + '%';
-
-  var cFreddo = 100 * Math.pow(Math.max(0, Math.min(1, (3 - pi) / 3)), 1.3);
-  var cCaldo = 100 * Math.pow(Math.max(0, Math.min(1, (pi - 1) / 4)), 1.3);
-  var ang = Math.max(-16, Math.min(16, (cCaldo - cFreddo) * 0.16));
-  document.getElementById('bilTrave').setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' 160 46)');
-
-  var v2;
-  if (pi < 1) v2 = "<strong>Zona di pericolo.</strong> Sotto l’1% il pavimento dei tassi è a un passo, il muro dei salari blocca un lavoratore su tre o più, e — visto che l’indice sovrastima il costo della vita di circa un punto (commissione Boskin, 1996) — quello che si misura come inflazione quasi nulla è probabilmente già deflazione.";
-  else if (pi < 1.75) v2 = "<strong>Ancora stretto.</strong> Il cuscinetto esiste ma è sottile. È la zona in cui l’area euro ha viaggiato dal 2013 al 2019, con una media dell’1,1%: nessuna catastrofe, ma anche nessuna munizione quando è arrivata la pandemia.";
-  else if (pi <= 2.5) v2 = "<strong>Il compromesso scelto da tutti.</strong> Abbastanza alto da lasciare margine ai tassi e da far scivolare i salari reali senza tagli nominali; abbastanza basso perché nessuno pensi ogni giorno all’inflazione. Non è un ottimo dimostrato: è il punto in cui i due costi diventano entrambi sopportabili.";
-  else if (pi <= 4) v2 = "<strong>La proposta eretica.</strong> Blanchard, Dell’Ariccia e Mauro discussero con favore un obiettivo del 4% nel 2010, e Akerlof, Dickens e Perry stimarono l’ottimo tra l’1,5% e il 4%. Il problema non è il numero: è che spostarlo insegnerebbe a tutti che si può spostare.";
-  else v2 = "<strong>Troppo.</strong> Oltre il 4-5% i prezzi raddoppiano in meno di quindici anni, i contratti cominciano a indicizzarsi e l’inflazione smette di essere ignorabile: il vantaggio sui salari svanisce, perché nessuno accetta più un aumento nominale sotto l’inflazione senza accorgersene.";
-  document.getElementById('bilVerdetto').innerHTML = v2;
-}
-
-/* approssimazione di Abramowitz-Stegun 7.1.26 per la funzione errore */
-function erf(x) {
-  var s = x < 0 ? -1 : 1; x = Math.abs(x);
-  var t = 1 / (1 + 0.3275911 * x);
-  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
-  return s * y;
-}
-
-/* ══════════ AVVIO ══════════ */
-costruisciTimeline();
-mostraBanca(0);
-costruisciGriglia();
-scegliTarget(2);
-costruisciIstogramma();
-aggiornaBilancia(2);
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
