@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Si può risolvere la crisi ambientale riducendo l'agricoltura meccanizzata?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #4f8a3a;
     --accent-light: #e5ede1;
-    --accent-mid: #84ad75;
+    --accent-mid: #95b989;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -83,11 +83,7 @@
     margin-bottom: 6px;
   }
 
-  .risposta-box p {
-    font-size: 17px;
-    line-height: 1.55;
-    font-weight: 400;
-  }
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
 
   .meta {
     font-size: 13px;
@@ -116,36 +112,65 @@
   .applet-fonte a { color: var(--accent); text-decoration: none; }
   .applet-fonte a:hover { text-decoration: underline; }
 
-  .chart-wrap { position: relative; height: 260px; }
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* CONFRONTO DI SCALA */
-  .scala-wrap { display: grid; gap: 16px; }
-  .scala-riga { display: grid; gap: 6px; }
-  .scala-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; }
-  .scala-label strong { font-family: 'Bricolage Grotesque', serif; font-size: 15px; color: var(--text); }
-  .scala-val { font-size: 12.5px; color: var(--muted); }
-  .scala-bar-track { background: #f3f1ec; border-radius: 3px; height: 22px; overflow: hidden; }
-  .scala-bar-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
-  .scala-bar-fill.mid { background: var(--accent-mid); }
-  .scala-bar-fill.small { background: #145a32; }
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* CALCOLATORE */
-  .calc-grid { display: grid; gap: 16px; margin-bottom: 20px; }
-  .calc-label { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-  .calc-row { display: flex; align-items: center; gap: 14px; }
-  input[type="range"] { -webkit-appearance: none; flex: 1; height: 4px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
-  .range-val { font-size: 14px; font-weight: 600; color: var(--accent); min-width: 80px; text-align: right; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .calc-result { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 16px 18px; border-radius: 0 4px 4px 0; margin-top: 8px; }
-  .calc-result .risultato-num { font-family: 'Bricolage Grotesque', serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
-  .calc-result .risultato-txt { font-size: 14px; color: var(--text); line-height: 1.45; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  .calc-comparativo { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .comp-card { background: white; border: 1px solid var(--border); border-radius: 4px; padding: 10px; text-align: center; }
-  .comp-card .c-emoji { font-size: 20px; margin-bottom: 3px; }
-  .comp-card .c-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
-  .comp-card .c-val { font-size: 15px; font-weight: 700; color: var(--text); }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -164,9 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .calc-comparativo { grid-template-columns: 1fr; }
-    .chart-wrap { height: 220px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -179,150 +254,124 @@
     <div class="tag"><img class="icona-tema" src="icone/ambiente-meccanizzazione-agricola.svg" alt="">Ambiente</div>
     <h1>Si può risolvere la crisi ambientale riducendo l'agricoltura meccanizzata?</h1>
     <div class="risposta-box">
-      <p>No, non in modo decisivo: i macchinari agricoli valgono solo circa l'1-2% delle emissioni globali. Il grosso del problema è altrove — bestiame, uso del suolo e fertilizzanti pesano molto di più.</p>
+      <p>No. Tutta l'energia usata nelle aziende agricole, trattori, pompe e serre compresi, vale circa il 2% delle emissioni mondiali di gas serra. Pesano molto di più gli allevamenti, le foreste tagliate per fare spazio ai campi e la filiera che porta il cibo in negozio.</p>
     </div>
-    <div class="meta">Lettura: 3 minuti &nbsp;·&nbsp; Aggiornato: luglio 2026</div>
+    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un trattore rosso in un campo, con alle spalle una stalla con mucche e un bosco tagliato">
+<rect width="680" height="320" fill="#f3e3c6"/><circle cx="590" cy="70" r="34" fill="#f2b33d"/>
+<rect y="200" width="680" height="120" fill="#c4951c"/><g fill="#b3871a"><rect x="0" y="212" width="680" height="8"/><rect x="0" y="234" width="680" height="8"/><rect x="0" y="256" width="680" height="8"/><rect x="0" y="278" width="680" height="8"/><rect x="0" y="300" width="680" height="8"/></g>
+<g transform="translate(430 110)"><rect width="170" height="90" fill="#b5452f"/><path d="M-10 0 l95 -50 l95 50z" fill="#953a27"/><rect x="65" y="40" width="40" height="50" fill="#fbf3e4"/>
+<g transform="translate(-60 70)"><ellipse cx="0" cy="0" rx="26" ry="14" fill="#fbf3e4"/><circle cx="-8" cy="-2" r="5" fill="#23324a"/><circle cx="24" cy="-8" r="9" fill="#fbf3e4"/><rect x="-18" y="10" width="5" height="12" fill="#23324a"/><rect x="12" y="10" width="5" height="12" fill="#23324a"/></g></g>
+<g transform="translate(20 140)"><rect x="0" y="40" width="14" height="22" fill="#6d4a2a"/><rect x="30" y="44" width="14" height="18" fill="#6d4a2a"/><rect x="60" y="38" width="14" height="24" fill="#6d4a2a"/><circle cx="7" cy="40" r="6" fill="#8a5f3c"/><circle cx="37" cy="44" r="6" fill="#8a5f3c"/><circle cx="67" cy="38" r="6" fill="#8a5f3c"/></g>
+<g transform="translate(150 150)"><rect x="40" y="10" width="110" height="60" rx="8" fill="#b5452f"/><rect x="100" y="-30" width="60" height="50" rx="6" fill="#953a27"/><rect x="108" y="-22" width="44" height="30" fill="#d8eef3"/><rect x="30" y="-20" width="8" height="34" fill="#23324a"/>
+<circle cx="130" cy="72" r="34" fill="#23324a"/><circle cx="130" cy="72" r="14" fill="#c4951c"/><circle cx="50" cy="80" r="22" fill="#23324a"/><circle cx="50" cy="80" r="9" fill="#c4951c"/>
+<circle cx="34" cy="-34" r="8" fill="#d9d2c4"/><circle cx="24" cy="-50" r="11" fill="#d9d2c4"/></g>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Trattori, mietitrebbie, pompe per l'irrigazione: quando pensiamo all'impatto ambientale dell'agricoltura, la mente corre subito ai motori diesel nei campi. È un'intuizione ragionevole — e in gran parte sbagliata. La macchina agricola più inquinante non è il problema principale: lo sono gli animali, i terreni disboscati e i fertilizzanti.</p>
+    <p>Un trattore che ara un campo, il fumo nero che esce dal tubo di scappamento. Se si pensa all'inquinamento dell'agricoltura, viene in mente questa scena. Da qui l'idea: meno macchine nei campi, più lavoro a mano, e l'ambiente respira. Funzionerebbe?</p>
+    <p>Per rispondere bisogna mettere in fila tutto ciò che il cibo produce in gas serra, dal campo alla tavola, e vedere quanto pesa il trattore in quella fila.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Da dove vengono le emissioni del cibo</div>
-      <div class="applet-istruzione">Il grafico mostra le quattro grandi fonti delle emissioni legate al sistema alimentare globale.</div>
+      <div class="applet-titolo">Da dove vengono i gas serra del cibo</div>
+      <div class="applet-istruzione">Quota delle emissioni del sistema alimentare mondiale.</div>
     </div>
-    <div class="chart-wrap"><canvas id="chartFonti"></canvas></div>
-    <div class="applet-fonte">
-      Fonte: <a href="https://ourworldindata.org/food-ghg-emissions" target="_blank">Poore &amp; Nemecek (2018), Science, via Our World in Data</a>. Il cibo nel suo complesso vale il 26% delle emissioni globali; qui sotto la scomposizione di quel 26%.
-    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonte: J. Poore e T. Nemecek, «Science» 360, 2018, rielaborato da Our World in Data.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Allevamenti e pesca", 31, "#b5452f"], ["Coltivazioni", 27, "#c4951c"], ["Uso del suolo (foreste tagliate, suoli drenati)", 24, "#4f8a3a"], ["Filiera: trasporto, imballaggi, negozi", 18, "#2f5f9e"]], "nota": "Il cibo nel suo insieme vale circa un quarto delle emissioni mondiali."}], "max": 35, "dec": 0, "suf": "%", "pre": ""}</script>
   <div class="testo">
-    <p>I macchinari agricoli non hanno una loro fetta separata in questo grafico: sono nascosti dentro "Produzione colture" (27%), insieme ai fertilizzanti azotati e al metano del riso. Per isolarli serve un'altra fonte, più tecnica ma più precisa.</p>
+    <p>I trattori stanno dentro la voce «coltivazioni», insieme ai fertilizzanti e al metano delle risaie. Il pezzo più grosso, però, è un altro: gli animali. Una mucca digerisce l'erba facendola fermentare nello stomaco e libera metano, un gas serra molto potente. Poi c'è il letame. Poi ci sono le foreste abbattute per fare posto a pascoli e campi, che rilasciano il carbonio che avevano accumulato.</p>
+    <p>Per isolare le macchine serve un conto più fine. La FAO, l'agenzia dell'ONU per l'agricoltura, ha separato l'energia consumata nelle aziende agricole: il gasolio di trattori e mietitrebbie, l'elettricità delle pompe per irrigare, il riscaldamento delle serre.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Il confronto di scala</div>
-      <div class="applet-istruzione">Tre livelli, dallo stesso ordine di grandezza globale fino ai soli trattori e mietitrebbie.</div>
+      <div class="applet-titolo">Tre voci a confronto</div>
+      <div class="applet-istruzione">Miliardi di tonnellate di CO₂ equivalente all'anno, nel mondo.</div>
     </div>
-    <div class="scala-wrap">
-      <div class="scala-riga">
-        <div class="scala-label"><strong>Emissioni globali totali</strong><span class="scala-val">~55 Gt CO₂eq/anno</span></div>
-        <div class="scala-bar-track"><div class="scala-bar-fill" style="width:100%"></div></div>
-      </div>
-      <div class="scala-riga">
-        <div class="scala-label"><strong>Sistemi agroalimentari</strong><span class="scala-val">17 Gt CO₂eq/anno · 31%</span></div>
-        <div class="scala-bar-track"><div class="scala-bar-fill mid" style="width:31%"></div></div>
-      </div>
-      <div class="scala-riga">
-        <div class="scala-label"><strong>Energia in azienda agricola</strong><span class="scala-val">~0,95 Gt CO₂eq/anno · ~1,7%</span></div>
-        <div class="scala-bar-track"><div class="scala-bar-fill small" style="width:3%"></div></div>
-      </div>
-    </div>
-    <div class="applet-fonte">
-      Fonte: <a href="https://openknowledge.fao.org/" target="_blank">FAO, Greenhouse gas emissions from agrifood systems: global, regional and country trends, 2000–2022</a> (totale ed emissioni agroalimentari); dato sull'energia in azienda agricola (trattori, mietitrebbie, irrigazione) riferito al 2018, stessa serie FAO. Anni di riferimento leggermente diversi, ma il divario di scala resta valido. L'ultima barra ha una larghezza minima per restare leggibile: il valore reale è ~1,7%, non 3%.
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonti: FAO, Greenhouse gas emissions from agrifood systems 2000-2023 (allevamenti e uso del suolo, dati 2023); F. N. Tubiello et al., «Earth System Science Data» 14, 2022 (energia in azienda, dato 2019).</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Allevamenti (fermentazione e letame)", 4.3, "#b5452f", "4,3"], ["Foreste e suoli convertiti a uso agricolo", 3.2, "#4f8a3a", "3,2"], ["Energia in azienda: trattori, pompe, serre", 1.0, "#c4951c", "1,0"]], "nota": "Tutta l’energia usata nei campi pesa meno di un quarto degli allevamenti."}], "max": 4.5, "dec": 1, "suf": "", "pre": ""}</script>
+  <div class="cifra">
+    <div class="cifra-num">2%</div>
+    <div class="cifra-testo">Il peso di tutta l'energia usata nelle aziende agricole sulle emissioni mondiali di gas serra: 1 miliardo di tonnellate su circa 52</div>
+  </div>
   <div class="testo">
-    <p>Anche azzerando del tutto i motori nei campi, il termometro globale si muoverebbe appena. Per capire quanto vale davvero questa leva rispetto ad altre, prova il calcolatore.</p>
+    <p>Il conto è chiaro. Anche spegnendo ogni trattore del pianeta, le emissioni mondiali scenderebbero di un paio di punti percentuali al massimo.</p>
+    <p>C'è anche un dato curioso. Secondo la FAO, la parte che cresce più in fretta non è nei campi ma dopo: trasformare, imballare, refrigerare, vendere. Fra 2000 e 2022 queste emissioni sono aumentate del 52%, mentre quelle dovute ai disboscamenti per l'agricoltura sono calate del 30%.</p>
   </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Quanto conta ridurre la meccanizzazione?</div>
-      <div class="applet-istruzione">Sposta lo slider per simulare una riduzione della meccanizzazione agricola globale.</div>
-    </div>
-
-    <div class="calc-grid">
-      <div>
-        <div class="calc-label">Riduzione della meccanizzazione agricola globale</div>
-        <div class="calc-row">
-          <input type="range" id="sliderMecc" min="0" max="100" step="5" value="50" oninput="aggiornaCalc()">
-          <span class="range-val" id="valMecc">50%</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="calc-result">
-      <div class="risultato-num" id="risultatoPP">—</div>
-      <div class="risultato-txt">punti percentuali di riduzione sulle emissioni globali totali</div>
-    </div>
-
-    <div class="calc-comparativo">
-      <div class="comp-card">
-        <div class="c-emoji">🚜</div>
-        <div class="c-label">Azzerare la meccanizzazione</div>
-        <div class="c-val">1,7 punti %</div>
-      </div>
-      <div class="comp-card">
-        <div class="c-emoji">🥩</div>
-        <div class="c-label">Dimezzare il consumo di carne</div>
-        <div class="c-val">~4 punti %</div>
-      </div>
-    </div>
-
-    <div class="applet-fonte">
-      Calcolo: la riduzione massima (100% di meccanizzazione azzerata) equivale a 1,7 punti percentuali delle emissioni globali, in base al dato FAO sull'energia in azienda agricola. Il confronto "dimezzare il consumo di carne" è una stima costruita sui dati di Poore &amp; Nemecek/OWID (bestiame e pesca = 31% del 26% del totale globale attribuito al cibo, dimezzato ≈ 4 punti percentuali). Sono ordini di grandezza illustrativi, non previsioni esatte.
-    </div>
+  <div class="cifra">
+    <div class="cifra-num">+52%</div>
+    <div class="cifra-testo">La crescita fra 2000 e 2022 delle emissioni della filiera dopo il campo: industria alimentare, imballaggi, refrigerazione, negozi</div>
+  </div>
+  <div class="testo">
+    <p>Il trattore è la parte rumorosa del problema. Quella grande è silenziosa: è nello stomaco di una mucca e nel bosco che non c'è più.</p>
   </div>
 
   <div class="frase-finale">
-    <p>La meccanizzazione è la parte visibile del problema — il rumore del trattore, il fumo dal tubo di scarico. Ma la crisi ambientale dell'agricoltura si gioca soprattutto altrove: negli animali che alleviamo, nelle foreste che tagliamo, nell'azoto che spargiamo. Guardare al posto giusto conta più che guardare al posto rumoroso.</p>
+    <p>La prossima volta che vedi un trattore fumare in un campo, ricordati che nel mondo gli allevamenti pesano sul clima più di quattro volte tutti i motori dei campi.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Poore, J. &amp; Nemecek, T. (2018), <em>Reducing food's environmental impacts through producers and consumers</em>, Science 360(6392). Dati via Our World in Data: ourworldindata.org/food-ghg-emissions</li>
-      <li>FAO, <em>Greenhouse gas emissions from agrifood systems: global, regional and country trends, 2000–2022</em>, FAOSTAT Analytical Briefs. openknowledge.fao.org</li>
+      <li>J. Poore, T. Nemecek, <em>Reducing food's environmental impacts through producers and consumers</em>, «Science» 360(6392), 2018, rielaborato da Our World in Data, <em>Food production is responsible for one-quarter of the world's greenhouse gas emissions</em>: <a href="https://ourworldindata.org/food-ghg-emissions">ourworldindata.org</a></li>
+      <li>FAO, <em>Greenhouse gas emissions from agrifood systems. Global, regional and country trends, 2000-2022</em>, 14 novembre 2024: <a href="https://www.fao.org/statistics/highlights-archive/highlights-detail/greenhouse-gas-emissions-from-agrifood-systems.-global--regional-and-country-trends--2000-2022/en">fao.org</a></li>
+      <li>FAO, <em>Greenhouse gas emissions from agrifood systems. Global, regional and country trends, 2000-2023</em>, FAOSTAT Analytical Brief: <a href="https://openknowledge.fao.org/server/api/core/bitstreams/7278290b-334e-457e-a589-439a971ecc84/content">openknowledge.fao.org</a></li>
+      <li>F. N. Tubiello et al., <em>Pre- and post-production processes increasingly dominate greenhouse gas emissions from agri-food systems</em>, «Earth System Science Data» 14, 2022, pp. 1795-1809: <a href="https://essd.copernicus.org/articles/14/1795/2022/">essd.copernicus.org</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-const ctxFonti = document.getElementById('chartFonti').getContext('2d');
-new Chart(ctxFonti, {
-  type: 'bar',
-  data: {
-    labels: ['Bestiame e pesca', 'Produzione colture', 'Uso del suolo', 'Filiera (trasporto, packaging, ecc.)'],
-    datasets: [{
-      data: [31, 27, 24, 18],
-      backgroundColor: ['#4f8a3a','#84ad75','#145a32','#82e0aa'],
-      borderRadius: 4,
-      borderSkipped: false
-    }]
-  },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x}% delle emissioni del cibo` } }
-    },
-    scales: {
-      x: { beginAtZero: true, max: 35, grid: { color: '#f0ece4' }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#575d66', callback: v => v + '%' } },
-      y: { grid: { display: false }, ticks: { font: { family: "'Outfit', sans-serif", size: 12.5 }, color: '#1c1c2e' } }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-  }
-});
-
-function aggiornaCalc() {
-  const pct = parseInt(document.getElementById('sliderMecc').value);
-  document.getElementById('valMecc').textContent = pct + '%';
-  const risultato = (pct / 100) * 1.7;
-  document.getElementById('risultatoPP').textContent = risultato.toFixed(2).replace('.', ',');
-}
-
-document.addEventListener('DOMContentLoaded', aggiornaCalc);
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
