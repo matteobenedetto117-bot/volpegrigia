@@ -17,6 +17,7 @@
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -113,78 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · BATTIPALO ── */
-  .palo-modi { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-  .palo-modo {
-    flex: 1; min-width: 140px;
-    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 9px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .palo-modo.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .palo-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .palo-btn {
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
     flex: 1; min-width: 130px;
     font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 10px 8px; cursor: pointer; transition: all 0.15s;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .palo-btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .palo-btn:disabled { opacity: 0.4; cursor: default; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .palo-scena { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: start; }
-  .palo-svg { display: block; width: 100%; height: auto; background: #f4f7f8; border-radius: 6px; }
-  .palo-dati { display: grid; gap: 8px; }
-  .dato { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
-  .dato span { display: block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .dato strong { font-family: 'Bricolage Grotesque', serif; font-size: 20px; color: var(--accent); font-weight: 700; }
-  .palo-esito { font-size: 13.5px; line-height: 1.5; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 10px 11px; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 2 · METRO QUADRO ── */
-  .mq-controls { margin-bottom: 16px; }
-  .mq-label { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
-  .mq-label strong { color: var(--text); }
-  .mq-label span { color: var(--accent); font-weight: 700; }
-  .mq-range { width: 100%; accent-color: var(--accent); }
-  .mq-scena { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; }
-  .mq-svg { display: block; width: 100%; height: auto; }
-  .mq-out { display: grid; gap: 8px; }
-  .mq-riga { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 9px 11px; font-size: 13px; color: var(--muted); line-height: 1.4; }
-  .mq-riga b { display: block; font-family: 'Bricolage Grotesque', serif; font-size: 21px; color: var(--accent); font-weight: 700; line-height: 1.2; }
-  .mq-verdetto { margin-top: 14px; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* ── APPLET 3 · LIVELLO DELL'ACQUA ── */
-  .acq-scena { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-  .acq-svg { display: block; width: 100%; height: auto; background: #f7f5f0; border-radius: 6px; }
-  .acq-legenda { display: grid; gap: 6px; margin-top: 14px; }
-  .acq-riga { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-  .acq-pallino { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
   /* ── APPLET 4 · LINEA DEL TEMPO ── */
-  .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo {
-    flex: 1 0 auto; min-width: 92px;
-    background: none; border: none; cursor: pointer;
-    font-family: 'Outfit', sans-serif; padding: 0; position: relative;
-  }
-  .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
-  .tl-nodo:last-child::after { display: none; }
-  .tl-punto {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: #fff; border: 2.5px solid var(--border);
-    margin: 8px auto 8px; position: relative; z-index: 1; transition: all 0.15s;
-  }
-  .tl-nodo.attivo .tl-punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
-  .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
-  .tl-nodo.attivo .tl-anno { color: var(--accent); }
-
-  .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -203,11 +189,53 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .palo-scena { grid-template-columns: 1fr; }
-    .mq-scena { grid-template-columns: 1fr; }
-    .acq-scena { grid-template-columns: 1fr; }
-    .palo-btn, .palo-modo { min-width: 100%; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -220,386 +248,289 @@
     <div class="tag"><img class="icona-tema" src="icone/storia-venezia-pali-legno.svg" alt="">Storia</div>
     <h1>Perché Venezia è costruita su pali di legno che reggono da secoli?</h1>
     <div class="risposta-box">
-      <p>Perché stanno sempre sott'acqua — ma non nel modo che si racconta di solito. Il primo studio interdisciplinare sulle fondazioni veneziane ha smontato l'idea che senza ossigeno il legno sia intoccabile: i batteri anaerobi lo mangiano davvero. Regge il sistema, non il singolo palo: acqua e fango riempiono i vuoti che si aprono, e la maggior parte dei tronchi non sostiene per la punta, comprime il fango attorno a sé.</p>
+      <p>Perché il fango della laguna è troppo molle per reggere una casa, e i pali lo rendono solido. Durano perché stanno sempre sott'acqua, nel fango, dove manca l'ossigeno che serve ai funghi per far marcire il legno. Qualche batterio lo intacca lo stesso, ma acqua e fango riempiono i vuoti e l'insieme tiene. Il pericolo arriva quando l'acqua scende o si muove troppo.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-label="Il Ponte di Rialto visto di lato e, sotto l'acqua e il fango, le file di pali di legno su cui poggiano le sue spalle">
+<rect width="680" height="340" fill="#dfe8f3"/>
+<!-- palazzi sullo sfondo -->
+<g><rect x="0" y="70" width="90" height="110" fill="#e9b98f"/><rect x="45" y="70" width="45" height="110" fill="#d9a477"/>
+<rect x="590" y="60" width="90" height="120" fill="#e0a982"/><rect x="635" y="60" width="45" height="120" fill="#c98f68"/>
+<g fill="#5b6475"><rect x="14" y="90" width="12" height="22" rx="6"/><rect x="38" y="90" width="12" height="22" rx="6"/><rect x="62" y="90" width="12" height="22" rx="6"/><rect x="14" y="130" width="12" height="22" rx="6"/><rect x="38" y="130" width="12" height="22" rx="6"/><rect x="62" y="130" width="12" height="22" rx="6"/>
+<rect x="604" y="80" width="12" height="22" rx="6"/><rect x="628" y="80" width="12" height="22" rx="6"/><rect x="652" y="80" width="12" height="22" rx="6"/><rect x="604" y="122" width="12" height="22" rx="6"/><rect x="628" y="122" width="12" height="22" rx="6"/><rect x="652" y="122" width="12" height="22" rx="6"/></g></g>
+<rect y="196" width="680" height="36" fill="#3f7fa3"/>
+<g fill="#2f6a8c"><rect x="250" y="214" width="60" height="3" rx="1.5"/><rect x="560" y="222" width="80" height="3" rx="1.5"/></g>
+<!-- ponte -->
+<path d="M34 176 L300 108 H380 L646 176 V232 H480 C470 160 410 128 340 128 C270 128 210 160 200 232 H34Z" fill="#fbf3e4"/>
+<path d="M340 108 H380 L646 176 V232 H480 C470 160 410 128 340 128Z" fill="#e6d3b3"/>
+<path d="M28 172 L300 102 H380 L652 172 V182 L380 112 H300 L28 182Z" fill="#b5452f"/>
+<path d="M340 102 H380 L652 172 V182 L380 112 H340Z" fill="#963826"/>
+<rect x="120" y="161" width="16" height="18" rx="8" fill="#5b6475"/><rect x="546" y="161" width="16" height="18" rx="8" fill="#4a5263"/><rect x="154" y="151" width="16" height="18" rx="8" fill="#5b6475"/><rect x="512" y="151" width="16" height="18" rx="8" fill="#4a5263"/><rect x="188" y="141" width="16" height="18" rx="8" fill="#5b6475"/><rect x="478" y="141" width="16" height="18" rx="8" fill="#4a5263"/><rect x="222" y="131" width="16" height="18" rx="8" fill="#5b6475"/><rect x="444" y="131" width="16" height="18" rx="8" fill="#4a5263"/><rect x="256" y="121" width="16" height="18" rx="8" fill="#5b6475"/><rect x="410" y="121" width="16" height="18" rx="8" fill="#4a5263"/>
+<rect x="298" y="66" width="84" height="42" fill="#fbf3e4"/><rect x="340" y="66" width="42" height="42" fill="#e6d3b3"/>
+<path d="M290 68 L340 42 L390 68Z" fill="#b5452f"/><path d="M340 42 L390 68 H340Z" fill="#963826"/>
+<rect x="312" y="78" width="20" height="30" rx="10" fill="#5b6475"/><rect x="348" y="78" width="20" height="30" rx="10" fill="#4a5263"/>
+<!-- gondola -->
+<path d="M262 206 H412 C404 214 392 218 342 218 C292 218 274 214 262 206Z" fill="#22324f"/>
+<path d="M412 206 C422 198 424 190 420 184" stroke="#22324f" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="416" y="180" width="9" height="6" fill="#d4902a"/>
+<circle cx="394" cy="176" r="7" fill="#e0a982"/><rect x="388" y="183" width="13" height="22" rx="5" fill="#fbf3e4"/><g fill="#b5452f"><rect x="388" y="188" width="13" height="3"/><rect x="388" y="195" width="13" height="3"/></g>
+<line x1="384" y1="184" x2="364" y2="222" stroke="#8a5630" stroke-width="3"/>
+<!-- fango -->
+<rect y="232" width="680" height="108" fill="#8a6f4e"/>
+<rect y="300" width="680" height="40" fill="#b39a6b"/>
+<g fill="#735a3d"><rect x="0" y="232" width="680" height="6"/></g>
+<!-- zatteroni -->
+<rect x="34" y="226" width="186" height="8" fill="#a86f3c"/><rect x="464" y="226" width="186" height="8" fill="#a86f3c"/>
+<rect x="40" y="232" width="9" height="74" fill="#c08550"/><rect x="45" y="232" width="4" height="74" fill="#a86f3c"/><path d="M40 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="59" y="232" width="9" height="74" fill="#c08550"/><rect x="64" y="232" width="4" height="74" fill="#a86f3c"/><path d="M59 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="78" y="232" width="9" height="74" fill="#c08550"/><rect x="83" y="232" width="4" height="74" fill="#a86f3c"/><path d="M78 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="97" y="232" width="9" height="74" fill="#c08550"/><rect x="102" y="232" width="4" height="74" fill="#a86f3c"/><path d="M97 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="116" y="232" width="9" height="74" fill="#c08550"/><rect x="121" y="232" width="4" height="74" fill="#a86f3c"/><path d="M116 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="135" y="232" width="9" height="74" fill="#c08550"/><rect x="140" y="232" width="4" height="74" fill="#a86f3c"/><path d="M135 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="154" y="232" width="9" height="74" fill="#c08550"/><rect x="159" y="232" width="4" height="74" fill="#a86f3c"/><path d="M154 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="173" y="232" width="9" height="74" fill="#c08550"/><rect x="178" y="232" width="4" height="74" fill="#a86f3c"/><path d="M173 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="192" y="232" width="9" height="74" fill="#c08550"/><rect x="197" y="232" width="4" height="74" fill="#a86f3c"/><path d="M192 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="470" y="232" width="9" height="74" fill="#c08550"/><rect x="475" y="232" width="4" height="74" fill="#a86f3c"/><path d="M470 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="489" y="232" width="9" height="74" fill="#c08550"/><rect x="494" y="232" width="4" height="74" fill="#a86f3c"/><path d="M489 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="508" y="232" width="9" height="74" fill="#c08550"/><rect x="513" y="232" width="4" height="74" fill="#a86f3c"/><path d="M508 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="527" y="232" width="9" height="74" fill="#c08550"/><rect x="532" y="232" width="4" height="74" fill="#a86f3c"/><path d="M527 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="546" y="232" width="9" height="74" fill="#c08550"/><rect x="551" y="232" width="4" height="74" fill="#a86f3c"/><path d="M546 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="565" y="232" width="9" height="74" fill="#c08550"/><rect x="570" y="232" width="4" height="74" fill="#a86f3c"/><path d="M565 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="584" y="232" width="9" height="74" fill="#c08550"/><rect x="589" y="232" width="4" height="74" fill="#a86f3c"/><path d="M584 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="603" y="232" width="9" height="74" fill="#c08550"/><rect x="608" y="232" width="4" height="74" fill="#a86f3c"/><path d="M603 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/><rect x="622" y="232" width="9" height="74" fill="#c08550"/><rect x="627" y="232" width="4" height="74" fill="#a86f3c"/><path d="M622 306 l4.5 10 l4.5 -10z" fill="#a86f3c"/>
+<text x="230" y="330" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#3b2a20">caranto</text>
+</svg>
+  </figure>
+
   <div class="testo">
-    <p>«Palafitte» è la parola sbagliata: sotto Venezia non ci sono case su trampoli, c'è una foresta rovesciata e sepolta nel fango. Sotto le fondazioni del Ponte di Rialto sono stati contati 6.000 pali lunghi 10 piedi veneti — 3,47 metri — con diametro fra 11 e 23 centimetri, infissi in ragione di circa 25 al metro quadrato.</p>
+    <p>Sul Ponte di Rialto c'è sempre folla: gente che fa foto al Canal Grande, che compra souvenir nelle botteghe, che si ferma a guardare le gondole. Quasi nessuno pensa che sotto i piedi, sotto l'acqua e sotto il fango, ci sono seimila tronchi d'albero piantati in verticale più di quattro secoli fa.</p>
+    <p>Eppure chiunque abbia piantato un paletto di legno in giardino sa come va a finire. Dopo qualche anno, proprio dove entra nella terra, il legno diventa molle e si spezza. Come fanno allora i pali di Venezia, che stanno nell'acqua da secoli, a reggere ancora palazzi di pietra?</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">6.000</div>
+    <div class="cifra-testo">I pali sotto le fondazioni del Ponte di Rialto, lunghi 3,47 metri e fitti come 25 per metro quadrato</div>
+  </div>
+
+  <div class="testo">
+    <p>Per capirlo bisogna partire dal perché ci siano. La laguna è fatta di fango: sabbia, limo e argilla molle depositati dai fiumi. Una casa appoggiata lì sopra affonderebbe un po' alla volta, e magari di traverso. Qualche metro più giù, però, il terreno cambia. Nel centro storico, a quattro o cinque metri di profondità, c'è quasi ovunque uno strato duro che i veneziani chiamano caranto, un'argilla seccata e compattata quando la laguna era ancora terraferma. Sotto si trovano sabbie resistenti.</p>
+    <p>I costruttori veneziani piantavano i pali a colpi di maglio, fitti, uno accanto all'altro. Sopra le teste stendevano un tavolato di larice, lo zatterone, e sopra il tavolato alzavano i muri di mattoni e pietra d'Istria. Non tutti i pali, però, facevano lo stesso lavoro.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Batti il palo e senti dove si ferma</div>
-      <div class="applet-istruzione">Scegli quale muro stai fondando, poi dai colpi di maglio: guarda di quanti centimetri scende il palo a ogni colpo, e dove smette di scendere.</div>
+      <div class="applet-titolo">Due muri, due modi di reggere</div>
+      <div class="applet-istruzione">Scegli quale muro guardare.</div>
     </div>
-    <div class="palo-modi">
-      <button class="palo-modo attivo" id="modoA" onclick="setModo(0)">Facciata sul Canal Grande</button>
-      <button class="palo-modo" id="modoB" onclick="setModo(1)">Muro portante interno</button>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-muro="fac">Facciata sul canale</button>
+      <button class="scelta-btn" data-muro="int">Muro interno</button>
     </div>
-    <div class="palo-controls">
-      <button class="palo-btn primario" id="btnColpo" onclick="colpo()">Colpo di maglio</button>
-      <button class="palo-btn" id="btnFino" onclick="finoInFondo()">Batti fino in fondo</button>
-      <button class="palo-btn" id="btnReset" onclick="resetPalo()">Ricomincia</button>
-    </div>
-    <div class="palo-scena">
-      <svg class="palo-svg" id="paloSvg" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="300" height="40" fill="#dceaf0"></rect>
-        <rect x="0" y="40" width="300" height="90" fill="#d9cdb8"></rect>
-        <rect x="0" y="130" width="300" height="108" fill="#a8a08c"></rect>
-        <rect x="0" y="238" width="300" height="92" fill="#e0cf9a"></rect>
-        <line x1="0" y1="40" x2="300" y2="40" stroke="#b7c9d1" stroke-width="1.5"></line>
-        <line x1="0" y1="130" x2="300" y2="130" stroke="#8d8674" stroke-width="1"></line>
-        <line x1="0" y1="238" x2="300" y2="238" stroke="#b8a672" stroke-width="1.5"></line>
-        <text x="8" y="26" font-family="sans-serif" font-size="10" fill="#5b7480">acqua del canale · quota 0</text>
-        <text x="8" y="60" font-family="sans-serif" font-size="10" fill="#6b5f47">riporto (sabbia, limo, cotto) · 0 / −2,5 m</text>
-        <text x="8" y="150" font-family="sans-serif" font-size="10" fill="#3d3a31">limo argilloso e argilla molle · −2,5 / −5,5 m</text>
-        <text x="8" y="258" font-family="sans-serif" font-size="10" fill="#6b5a2a">sabbia media e fine, resistente · da −5,5 m</text>
-        <g id="tavolatoG" opacity="0">
-          <rect id="tav1" x="96" y="120" width="108" height="5" fill="#c8a06a"></rect>
-          <rect id="tav2" x="96" y="126" width="108" height="5" fill="#b58c58"></rect>
-          <rect id="murD" x="104" y="96" width="92" height="24" fill="#cfc7ba" stroke="#a89f90" stroke-width="1"></rect>
-        </g>
-        <rect id="palo" x="145" y="-108" width="10" height="108" rx="1" fill="#9a6b3f"></rect>
-        <polygon id="punta" points="145,0 155,0 150,12" fill="#7d5430"></polygon>
-        <rect id="maglio" x="132" y="-150" width="36" height="26" rx="3" fill="#5b5f66"></rect>
-        <line id="fune" x1="150" y1="-150" x2="150" y2="-170" stroke="#5b5f66" stroke-width="2"></line>
-      </svg>
-      <div class="palo-dati">
-        <div class="dato"><span>Punta del palo</span><strong id="datoProf">0,0 m</strong></div>
-        <div class="dato"><span>Colpi di maglio</span><strong id="datoColpi">0</strong></div>
-        <div class="dato"><span>Ultimo avanzamento</span><strong id="datoAvanz">—</strong></div>
-      </div>
-    </div>
-    <div class="palo-esito" id="paloEsito" style="margin-top:12px;">Il palo è appoggiato sul fondo. Comincia a battere.</div>
-    <div class="applet-fonte">
-      Stratigrafia e quote reali rilevate sotto Ca' Foscari e Ca' Giustinian dei Vescovi sul Canal Grande: F. Colleselli, <em>Le fondazioni delle costruzioni storiche in Venezia: indagini e verifiche dello stato di conservazione</em>, Università di Brescia — DICATAM (atti CIAS). I pali hanno diametro di circa 20 cm, interasse 40÷60 cm e lunghezza circa 3 m; il tavolato di facciata è impostato a −2,20/−2,30 e le punte arrivano a −5/−5,50, mentre sotto i muri interni i pali «non raggiungono lo strato sabbioso resistente: si tratta quindi di pali flottanti detti anche di costipamento». L'avanzamento per colpo è una resa illustrativa: le fonti danno le quote, non il numero di colpi.
-    </div>
+    <svg class="sez-svg" id="sezione" viewBox="0 0 620 300" role="img" aria-label="Sezione del terreno sotto un palazzo veneziano"></svg>
+    <p class="barre-nota" id="notaMuro"></p>
+    <div class="applet-fonte">Quote rilevate sotto Ca' Foscari e Ca' Giustinian dei Vescovi sul Canal Grande: F. Colleselli, <em>Le fondazioni delle costruzioni storiche in Venezia</em>, Università di Brescia. Disegno in scala sulle profondità, non sulle larghezze.</div>
   </div>
 
   <div class="testo">
-    <p>Dove c'è, i pali si fermano sul <strong>caranto</strong>: un limo argilloso sovraconsolidato, essiccato quando la laguna era ancora terraferma, presente nel centro storico quasi ovunque a 4-5 metri con spessore da 1 a 3. L'ingegnere Eugenio Miozzi lo scriveva nel 1969: «nel caranto possono contare per l'appoggio degli edifici, ed arrestano generalmente le palificazioni al primo strato».</p>
+    <p>Sotto le facciate, dove il peso è maggiore, i pali scendevano fino a toccare la sabbia, a cinque metri e mezzo, e lì si fermavano: reggevano appoggiandosi sulla punta. Sotto i muri interni spesso non ci arrivavano. Restavano nell'argilla molle, e reggevano lo stesso perché, piantati così fitti, la schiacciavano e la rendevano compatta. Gli ingegneri li chiamano pali di costipamento.</p>
+    <p>Servivano quindi tantissimi tronchi, e in laguna di alberi non ce n'erano. Il legno arrivava dalle montagne, soprattutto dal Cadore, e scendeva fino a Venezia lungo il Piave.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Un milione e centocinquantaseimila pali: fai il conto</div>
-      <div class="applet-istruzione">Muovi il diametro dei pali e guarda quanti ne entrano davvero in un metro quadrato — poi confronta il risultato con la cifra tramandata per la Salute.</div>
+      <div class="applet-titolo">Dal bosco alla laguna</div>
+      <div class="applet-istruzione">Tocca un punto sulla cartina.</div>
     </div>
-    <div class="mq-controls">
-      <div class="mq-label"><strong>Diametro del palo</strong><span id="mqDiam">20 cm</span></div>
-      <input class="mq-range" id="mqRange" type="range" min="10" max="30" step="1" value="20" oninput="aggiornaMq()">
-    </div>
-    <div class="mq-scena">
-      <svg class="mq-svg" id="mqSvg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="mq-out">
-        <div class="mq-riga"><b id="mqPali">25</b>pali affiancati in un metro quadrato (massimo geometrico)</div>
-        <div class="mq-riga"><b id="mqArea">46.266 m²</b>la superficie che servirebbe per 1.156.657 pali</div>
-        <div class="mq-riga"><b id="mqVolte">29 volte</b>l'area di consolidamento che Longhena stesso aveva previsto: 522 passi quadri, cioè 1.576 m²</div>
-      </div>
-    </div>
-    <div class="box-testo mq-verdetto" id="mqVerdetto"></div>
-    <div class="applet-fonte">
-      La cifra di 1.156.657 pali per Santa Maria della Salute compare nel 1663 in Giustiniano Martinioni, aggiunte a Francesco Sansovino, <em>Venetia città nobilissima et singolare</em>, senza indicazione di fonte. Il calcolo di Longhena del 1631 (522 passi quadri di consolidamento, pali lunghi almeno 4,20 m e di diametro 20÷26 cm) e la ricostruzione dell'errore sono in Antonio Lazzarini, <em>Palificate di fondazione a Venezia. La chiesa della Salute</em>, «Archivio veneto», s. V, CXXXIX (2008), 206, pp. 33-60; la densità di 25 pali al metro quadrato è quella misurata a Rialto (A. De Svaldi, A. Mazzucato, <em>Foundation analysis of the Rialto Bridge in Venice</em>, Antalya 2007). Il massimo geometrico qui mostrato assume pali affiancati a maglia quadrata.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Il legno arrivava dalle montagne per fiume: larice, abete e pino dal Cadore, dalla Valsugana e dal Cansiglio; ontano, olmo, frassino e acacia per i paletti di costipamento. Sotto il Ponte di Rialto l'analisi al microscopio ha riconosciuto larice (<em>Larix decidua</em>) e ontano, e il radiocarbonio ha restituito due fasi: 1570 ± 85 — il ponte di Antonio da Ponte — e 960 ± 59, legno di sei secoli più antico rimasto lì sotto.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Abbassa l'acqua e guarda cosa succede al legno</div>
-      <div class="applet-istruzione">Sposta il livello medio dell'acqua: finché copre il tavolato non succede niente, quando scende sotto comincia il guaio.</div>
-    </div>
-    <div class="mq-controls">
-      <div class="mq-label"><strong>Livello medio dell'acqua</strong><span id="acqVal">−1,60 m</span></div>
-      <input class="mq-range" id="acqRange" type="range" min="50" max="350" step="5" value="160" oninput="aggiornaAcqua()">
-    </div>
-    <div class="acq-scena">
-      <svg class="acq-svg" id="acqSvg" viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="300" height="350" fill="#f7f5f0"></rect>
-        <rect id="acqBanda" x="0" y="118" width="300" height="232" fill="#dbeaf1"></rect>
-        <rect x="100" y="25" width="100" height="123" fill="#cfc7ba" stroke="#a89f90" stroke-width="1"></rect>
-        <text x="106" y="60" font-family="sans-serif" font-size="10" fill="#6d6659">muratura</text>
-        <text x="106" y="74" font-family="sans-serif" font-size="10" fill="#6d6659">e pietra d'Istria</text>
-        <rect id="acqTav1" x="94" y="148" width="112" height="7" fill="#c8a06a"></rect>
-        <rect id="acqTav2" x="94" y="156" width="112" height="7" fill="#b58c58"></rect>
-        <text x="212" y="158" font-family="sans-serif" font-size="10" fill="#8a7b5f">tavolato</text>
-        <text x="212" y="170" font-family="sans-serif" font-size="10" fill="#8a7b5f">−2,25 m</text>
-        <g id="paliG"></g>
-        <line id="acqLinea" x1="0" y1="118" x2="300" y2="118" stroke="#3d7f9c" stroke-width="2.5"></line>
-        <text id="acqEtichetta" x="6" y="112" font-family="sans-serif" font-size="10" fill="#2c6a86">livello medio dell'acqua</text>
-      </svg>
+    <div class="cartina">
+      <svg viewBox="0 0 520 802" role="img" aria-label="Cartina del Veneto: il Piave dal Cadore alla laguna di Venezia">
+<rect width="520" height="802" fill="#cfe0ec"/>
+<path d="M291.8 646.6L300.8 654.9L295.9 652.3L290.7 651.3L279.7 651.1L258.6 692.3L258.1 689.0L261.1 678.9L270.4 660.6L278.0 649.8L284.7 645.1ZM274.3 642.5L264.7 648.4L258.3 647.1L256.8 639.8L261.9 631.1L268.5 631.1L274.9 636.1ZM292.3 632.3L283.2 638.3L279.3 633.8L287.9 630.4L294.3 623.2L296.0 625.6ZM435.6 578.7L370.4 610.4L332.3 624.6L322.7 632.2L308.7 635.7L298.0 642.6L292.9 643.6L295.9 635.3L302.7 622.2L300.8 617.1L304.5 617.7L307.1 617.0L308.5 614.4L308.7 609.3L311.3 609.3L314.7 616.3L316.6 616.1L319.2 613.4L313.9 605.8L322.5 606.0L326.4 604.6L330.0 609.3L324.7 609.3L324.7 613.4L333.2 612.3L335.3 605.5L335.7 597.8L339.1 594.2L345.9 593.4L351.5 590.8L355.7 586.2L358.9 579.1L354.2 581.0L344.4 588.1L341.8 588.5L334.5 580.7L331.5 575.6L330.0 567.8L321.7 572.3L311.4 581.6L305.0 591.5L308.7 598.3L308.7 601.7L302.3 601.5L295.7 595.3L292.9 598.3L290.3 598.3L287.6 586.6L282.8 595.6L285.2 600.6L298.1 605.8L298.1 609.3L293.4 612.0L286.3 612.9L281.4 611.2L282.4 605.8L269.8 605.6L254.1 614.4L239.9 628.4L232.1 643.6L232.1 647.0L234.6 647.0L231.1 652.1L229.6 657.3L230.6 662.2L234.6 666.2L230.8 671.6L229.3 685.1L226.4 687.0L222.7 687.1L221.0 689.1L224.3 696.5L219.9 703.9L218.1 709.9L215.2 713.9L207.0 715.3L197.6 709.9L194.3 711.5L192.2 723.2L196.4 728.2L199.8 739.8L204.4 742.1L208.6 739.4L211.6 732.9L212.6 725.4L210.9 719.1L218.5 722.3L220.1 728.1L219.8 736.2L221.4 745.9L217.2 747.6L216.1 750.4L217.7 753.8L221.4 757.2L220.1 765.2L223.6 771.8L230.1 775.9L237.4 776.1L234.6 772.6L248.9 759.5L253.2 757.2L249.6 765.7L251.9 773.8L256.2 781.7L258.5 789.5L258.7 801.8L0.0 801.8L0.0 0.0L520.0 0.0L520.0 533.5L513.0 533.7L498.4 537.2Z" fill="#e9e0c8" fill-rule="evenodd"/>
+<path d="M4 53 L25 21 L46 53Z" fill="#c9bb9c"/><path d="M25 21 L46 53 H25Z" fill="#b8a888"/><path d="M74 52 L95 20 L116 52Z" fill="#c9bb9c"/><path d="M95 20 L116 52 H95Z" fill="#b8a888"/><path d="M158 67 L182 30 L206 67Z" fill="#c9bb9c"/><path d="M182 30 L206 67 H182Z" fill="#b8a888"/><path d="M220 59 L240 28 L261 59Z" fill="#c9bb9c"/><path d="M240 28 L261 59 H240Z" fill="#b8a888"/><path d="M292 51 L311 22 L331 51Z" fill="#c9bb9c"/><path d="M311 22 L331 51 H311Z" fill="#b8a888"/><path d="M374 67 L399 31 L423 67Z" fill="#c9bb9c"/><path d="M399 31 L423 67 H399Z" fill="#b8a888"/><path d="M448 54 L468 23 L488 54Z" fill="#c9bb9c"/><path d="M468 23 L488 54 H468Z" fill="#b8a888"/><path d="M44 114 L69 77 L93 114Z" fill="#c9bb9c"/><path d="M69 77 L93 114 H69Z" fill="#b8a888"/><path d="M123 102 L146 68 L168 102Z" fill="#c9bb9c"/><path d="M146 68 L168 102 H146Z" fill="#b8a888"/><path d="M194 106 L213 76 L233 106Z" fill="#c9bb9c"/><path d="M213 76 L233 106 H213Z" fill="#b8a888"/><path d="M256 104 L281 66 L307 104Z" fill="#c9bb9c"/><path d="M281 66 L307 104 H281Z" fill="#b8a888"/><path d="M341 107 L361 77 L382 107Z" fill="#c9bb9c"/><path d="M361 77 L382 107 H361Z" fill="#b8a888"/><path d="M409 112 L434 74 L459 112Z" fill="#c9bb9c"/><path d="M434 74 L459 112 H434Z" fill="#b8a888"/><path d="M484 107 L505 75 L526 107Z" fill="#c9bb9c"/><path d="M505 75 L526 107 H505Z" fill="#b8a888"/><path d="M13 152 L32 123 L51 152Z" fill="#c9bb9c"/><path d="M32 123 L51 152 H32Z" fill="#b8a888"/><path d="M80 158 L98 130 L116 158Z" fill="#c9bb9c"/><path d="M98 130 L116 158 H98Z" fill="#b8a888"/><path d="M145 156 L165 126 L185 156Z" fill="#c9bb9c"/><path d="M165 126 L185 156 H165Z" fill="#b8a888"/><path d="M226 154 L247 123 L267 154Z" fill="#c9bb9c"/><path d="M247 123 L267 154 H247Z" fill="#b8a888"/><path d="M307 150 L328 118 L349 150Z" fill="#c9bb9c"/><path d="M328 118 L349 150 H328Z" fill="#b8a888"/><path d="M364 156 L384 126 L404 156Z" fill="#c9bb9c"/><path d="M384 126 L404 156 H384Z" fill="#b8a888"/><path d="M439 158 L459 128 L480 158Z" fill="#c9bb9c"/><path d="M459 128 L480 158 H459Z" fill="#b8a888"/><path d="M48 207 L67 179 L86 207Z" fill="#c9bb9c"/><path d="M67 179 L86 207 H67Z" fill="#b8a888"/><path d="M105 201 L129 165 L153 201Z" fill="#c9bb9c"/><path d="M129 165 L153 201 H129Z" fill="#b8a888"/><path d="M192 198 L212 167 L233 198Z" fill="#c9bb9c"/><path d="M212 167 L233 198 H212Z" fill="#b8a888"/><path d="M257 200 L276 172 L294 200Z" fill="#c9bb9c"/><path d="M276 172 L294 200 H276Z" fill="#b8a888"/><path d="M332 213 L358 175 L384 213Z" fill="#c9bb9c"/><path d="M358 175 L384 213 H358Z" fill="#b8a888"/><path d="M413 208 L431 180 L449 208Z" fill="#c9bb9c"/><path d="M431 180 L449 208 H431Z" fill="#b8a888"/><path d="M470 213 L494 177 L518 213Z" fill="#c9bb9c"/><path d="M494 177 L518 213 H494Z" fill="#b8a888"/><path d="M5 260 L28 225 L51 260Z" fill="#c9bb9c"/><path d="M28 225 L51 260 H28Z" fill="#b8a888"/><path d="M89 246 L108 217 L128 246Z" fill="#c9bb9c"/><path d="M108 217 L128 246 H108Z" fill="#b8a888"/><path d="M152 245 L173 214 L194 245Z" fill="#c9bb9c"/><path d="M173 214 L194 245 H173Z" fill="#b8a888"/><path d="M237 246 L255 218 L273 246Z" fill="#c9bb9c"/><path d="M255 218 L273 246 H255Z" fill="#b8a888"/><path d="M285 249 L309 212 L333 249Z" fill="#c9bb9c"/><path d="M309 212 L333 249 H309Z" fill="#b8a888"/><path d="M368 246 L387 217 L406 246Z" fill="#c9bb9c"/><path d="M387 217 L406 246 H387Z" fill="#b8a888"/><path d="M452 248 L472 219 L491 248Z" fill="#c9bb9c"/><path d="M472 219 L491 248 H472Z" fill="#b8a888"/><path d="M38 290 L57 261 L77 290Z" fill="#c9bb9c"/><path d="M57 261 L77 290 H57Z" fill="#b8a888"/><path d="M123 291 L142 263 L160 291Z" fill="#c9bb9c"/><path d="M142 263 L160 291 H142Z" fill="#b8a888"/><path d="M184 299 L210 260 L236 299Z" fill="#c9bb9c"/><path d="M210 260 L236 299 H210Z" fill="#b8a888"/><path d="M250 302 L274 266 L299 302Z" fill="#c9bb9c"/><path d="M274 266 L299 302 H274Z" fill="#b8a888"/><path d="M330 307 L352 275 L374 307Z" fill="#c9bb9c"/><path d="M352 275 L374 307 H352Z" fill="#b8a888"/><path d="M403 295 L421 268 L439 295Z" fill="#c9bb9c"/><path d="M421 268 L439 295 H421Z" fill="#b8a888"/><path d="M471 299 L496 261 L522 299Z" fill="#c9bb9c"/><path d="M496 261 L522 299 H496Z" fill="#b8a888"/>
+<path d="M-4487.4 25769.7L-4487.4 25769.7L-4487.4 25769.7Z" fill="#cfe0ec"/>
+<path d="M411.6 0.0L410.1 7.4L403.0 13.2L393.2 13.9L384.7 10.9L370.7 11.3L348.1 20.3L326.2 34.4L314.2 47.3L307.0 59.8L286.3 86.0L278.2 98.0L273.7 107.8L269.9 124.7L259.0 152.7L252.9 188.5L248.0 208.3L246.5 224.9L243.9 228.7L238.3 233.0L210.7 261.8L199.8 269.0L175.8 279.4L159.1 291.7L147.0 296.4L135.6 304.1L129.0 317.2L124.4 330.6L117.8 338.9L111.4 344.6L107.4 351.8L107.0 358.8L113.3 369.6L116.3 385.1L120.2 392.2L129.7 399.2L144.9 406.9L160.6 413.0L171.5 416.0L178.5 414.9L184.9 411.1L194.5 409.5L209.0 413.9L226.3 424.4L257.1 449.1L279.8 463.2L295.9 480.4L311.0 487.8L319.7 493.4L327.1 501.6L336.8 520.9L345.2 530.3L361.5 541.6L406.5 569.7L420.1 586.2" fill="none" stroke="#2f6a8c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M248.5 801.8L258.6 793.6" fill="none" stroke="#8fb3cf" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="380" font-family="Outfit, sans-serif" font-style="italic" font-weight="600" font-size="24" fill="#2f6a8c">Piave</text>
+<text x="300" y="740" font-family="Outfit, sans-serif" font-weight="700" font-size="22" fill="#2f6a8c">Mare Adriatico</text>
+<g class="pin" data-luogo="perarolo" tabindex="0"><circle class="anello" cx="271.6" cy="114.5" r="15"/><circle class="cuore" cx="271.6" cy="114.5" r="10"/><text x="293.6" y="122.5" text-anchor="start" dy="0">Perarolo</text></g><g class="pin" data-luogo="venezia" tabindex="0"><circle class="anello" cx="264.2" cy="642.6" r="15"/><circle class="cuore" cx="264.2" cy="642.6" r="10"/><text x="242.2" y="650.6" text-anchor="end" dy="14">Rialto</text></g><g class="pin" data-luogo="torcello" tabindex="0"><circle class="anello" cx="295.8" cy="610.0" r="15"/><circle class="cuore" cx="295.8" cy="610.0" r="10"/><text x="317.8" y="618.0" text-anchor="start" dy="0">Torcello</text></g><g class="pin" data-luogo="marghera" tabindex="0"><circle class="anello" cx="230.0" cy="627.7" r="15"/><circle class="cuore" cx="230.0" cy="627.7" r="10"/><text x="208.0" y="635.7" text-anchor="end" dy="-12">Marghera</text></g>
+</svg>
       <div>
-        <div class="box-testo" id="acqTesto"></div>
-        <div class="acq-legenda">
-          <div class="acq-riga"><span class="acq-pallino" style="background:#7a8a92;"></span><span>Sempre sommerso nel fango: agiscono solo batteri anaerobi, lentissimi. Il legno si degrada, ma acqua e fango riempiono i vuoti.</span></div>
-          <div class="acq-riga"><span class="acq-pallino" style="background:#e08a2e;"></span><span>Fascia di oscillazione: bagnata e asciutta a ogni marea, è la condizione peggiore per il legno.</span></div>
-          <div class="acq-riga"><span class="acq-pallino" style="background:#a8551f;"></span><span>Fuori dall'acqua: arriva l'ossigeno, e con l'ossigeno gli organismi che decompongono il legno.</span></div>
-        </div>
+        <div class="luogo-scheda" id="luogoScheda"></div>
       </div>
     </div>
-    <div class="applet-fonte">
-      La regola costruttiva è riportata da F. Colleselli (atti CIAS, Università di Brescia): «Gli zatteroni di legname a più strati sono posti a 2÷3 metri di profondità sotto il piano campagna in modo da rimanere sempre immersi in acqua per garantirne la conservazione», e i tavolati e i pali «posizionati sempre al di sotto del livello minimo di marea, si presentano in buono stato di conservazione, tranne quelli lungo i canali direttamente soggetti all'azione di erosione e scalzamento». Sul degrado batterico in ambiente anossico: F. C. Izzo, G. Biscontin, E. Rinaldi, <em>Il sistema delle fondazioni lignee a Venezia</em>, Corila, e comunicato Ca' Foscari del 30 giugno 2016. Le quote della scena sono quelle rilevate a Ca' Foscari; il livello dell'acqua è manipolabile solo in questa simulazione.
-    </div>
+    <div class="applet-fonte">Cartina: Natural Earth (coste, laghi e fiumi, scala 1:10 milioni). I triangoli segnano le Dolomiti in modo indicativo, non sono un rilievo misurato.</div>
   </div>
 
   <div class="testo">
-    <p>Il luogo comune dice che senza ossigeno il legno è intoccabile. Il primo studio interdisciplinare sulle fondazioni veneziane, coordinato da Guido Biscontin di Ca' Foscari con Corila, CNR-Ivalsa e l'Università di Padova, lo ha smontato: «la forte presenza di materiale organico nell'acqua e nel terreno favorisce la presenza di batteri anaerobi che degradano il legno — tuttavia acqua e fango vanno a riempire i vuoti che si creano, garantendo il sostegno», spiega la ricercatrice Francesca Caterina Izzo.</p>
+    <p>A portarlo erano gli zattieri. Nei boschi i tronchi venivano tagliati e lasciati scendere lungo i torrenti fino a Perarolo di Cadore, che chiamavano il porto della Piave. Lì si legavano insieme in zattere, e ogni giorno ne partiva una dozzina. Per arrivare a Venezia servivano cinque tappe, con un cambio di equipaggio a ogni tappa. Il mestiere è durato secoli ed è finito con la ferrovia, arrivata a Perarolo nel 1913. Nel 2022 l'UNESCO lo ha riconosciuto patrimonio culturale immateriale dell'umanità.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" role="img" aria-label="Una zattera di tronchi legati scende il Piave con due zattieri ai remi">
+<rect width="680" height="230" rx="14" fill="#dfe8f3"/>
+<path d="M0 70 L90 20 L170 62 L250 14 L360 66 L450 24 L560 64 L640 30 L680 50 V120 H0Z" fill="#8f9aab"/>
+<path d="M90 20 L120 120 H40Z M250 14 L290 120 H210Z M450 24 L490 120 H410Z M640 30 L680 90 V120 H610Z" fill="#7a8597"/>
+<path d="M0 90 C80 70 160 86 240 80 C330 74 420 88 520 78 C600 72 650 80 680 84 V130 H0Z" fill="#4f8a3a"/>
+<g fill="#3f6e2e"><path d="M40 92 l10 -26 l10 26z"/><path d="M70 96 l9 -22 l9 22z"/><path d="M600 88 l10 -26 l10 26z"/><path d="M630 92 l9 -22 l9 22z"/></g>
+<path d="M0 120 H680 V216 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14Z" fill="#5a93b5"/>
+<g fill="#3f7fa3"><rect x="40" y="150" width="70" height="3" rx="1.5"/><rect x="560" y="190" width="80" height="3" rx="1.5"/><rect x="90" y="200" width="60" height="3" rx="1.5"/></g>
+<g transform="translate(0 46)"><rect x="150" y="92" width="380" height="7" rx="3.5" fill="#c08550"/><rect x="150" y="100" width="380" height="7" rx="3.5" fill="#b07642"/><rect x="150" y="108" width="380" height="7" rx="3.5" fill="#c08550"/><rect x="150" y="116" width="380" height="7" rx="3.5" fill="#b07642"/><rect x="150" y="124" width="380" height="7" rx="3.5" fill="#c08550"/><rect x="150" y="132" width="380" height="7" rx="3.5" fill="#b07642"/><rect x="150" y="140" width="380" height="7" rx="3.5" fill="#c08550"/><rect x="150" y="148" width="380" height="7" rx="3.5" fill="#b07642"/><rect x="150" y="156" width="380" height="7" rx="3.5" fill="#c08550"/><rect x="150" y="164" width="380" height="7" rx="3.5" fill="#b07642"/><rect x="150" y="172" width="380" height="7" rx="3.5" fill="#c08550"/></g>
+<g><circle cx="230" cy="112" r="8" fill="#e0a982"/><rect x="223" y="120" width="15" height="24" rx="6" fill="#2f5f9e"/><line x1="236" y1="126" x2="180" y2="170" stroke="#8a5630" stroke-width="4"/></g>
+<g><circle cx="460" cy="112" r="8" fill="#e0a982"/><rect x="453" y="120" width="15" height="24" rx="6" fill="#b5452f"/><line x1="456" y1="126" x2="520" y2="170" stroke="#8a5630" stroke-width="4"/></g>
+<path d="M222 108 a8 8 0 0 1 16 0z" fill="#3b2a20"/><path d="M452 108 a8 8 0 0 1 16 0z" fill="#3b2a20"/>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>Di quanti tronchi parliamo? Qui nasce una leggenda. Per la basilica della Salute, costruita dopo la peste del 1630, molte guide ripetono che sotto ci sono 1.156.657 pali. La cifra compare nel 1663 in un libro di Giustiniano Martinioni, senza dire da dove venga. Ma l'architetto Baldassarre Longhena aveva messo per iscritto la superficie da consolidare, 1.576 metri quadrati. Con i pali fitti come sotto Rialto ce ne stanno meno di quarantamila, e le stime moderne, allargando il conto a tutto lo spiazzo, arrivano a circa centomila.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Mille anni di legno sotto la città</div>
-      <div class="applet-istruzione">Clicca una tappa: sono tutte datazioni o misure fatte davvero, sotto edifici che stanno ancora in piedi.</div>
+      <div class="applet-titolo">Quanti pali sotto la Salute</div>
+      <div class="applet-istruzione">La cifra della leggenda e i conti fatti sul progetto.</div>
     </div>
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-dettaglio" id="tlDettaglio"></div>
-    <div class="applet-fonte">
-      Fonti delle singole tappe: F. Colleselli (atti CIAS) per Torcello e per la stratigrafia; M. Bernabei, N. Macchioni, B. Pizzo et al., <em>The wooden foundations of Rialto Bridge (Ponte di Rialto) in Venice: technological characterisation and dating</em>, «Journal of Cultural Heritage», 2019, per le datazioni al radiocarbonio; A. Lazzarini, «Archivio veneto», 2008, per la Salute; Comune di Venezia — Centro Previsioni e Segnalazioni Maree per subsidenza ed eustatismo; comunicato Ca' Foscari, 30 giugno 2016, per lo studio Corila.
-    </div>
+    <div class="barre" id="barreSalute"></div>
+    <p class="barre-nota">La cifra del 1663 è dieci volte troppo grande.</p>
+    <div class="applet-fonte">Fonti: A. Lazzarini, «Archivio veneto», 2008 (superficie di Longhena, 1.576 m², e stime moderne); densità di 25 pali al m² misurata a Rialto (De Svaldi, Mazzucato, 2007). Calcolo nostro: 1.576 × 25.</div>
   </div>
 
   <div class="testo">
-    <p>A minacciare i pali oggi non è la marcescenza ma l'acqua che si muove: lungo i canali il moto ondoso scalza le fondazioni, e fra il 1950 e il 1970 l'emungimento delle falde ha abbassato il suolo veneziano di circa 12 centimetri. La livellazione di precisione a Ca' Foscari — mille giorni di misure a partire dal 1996 — ha registrato movimenti dell'ordine del millimetro, in sincrono con le maree: la città respira.</p>
+    <p>Torniamo al paletto del giardino. Marcisce perché alla base trova insieme acqua e aria, e con l'aria arrivano i funghi che si mangiano il legno. Sotto Venezia l'aria non arriva: i pali e il tavolato stanno sempre sotto il livello della bassa marea, chiusi nel fango. Era una regola precisa dei costruttori: le fondazioni andavano messe abbastanza in basso da restare sempre bagnate.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Dove sta l'acqua, il legno dura</div>
+      <div class="applet-istruzione">Sposta il livello dell'acqua.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-acqua="sotto">Sempre coperti</button>
+      <button class="scelta-btn" data-acqua="marea">Tra alta e bassa marea</button>
+      <button class="scelta-btn" data-acqua="secco">All'asciutto</button>
+    </div>
+    <svg class="sez-svg" id="acqua" viewBox="0 0 620 260" role="img" aria-label="Pali di fondazione e livello dell'acqua"></svg>
+    <p class="barre-nota" id="notaAcqua"></p>
+    <div class="applet-fonte">Fonti: F. Colleselli, Università di Brescia; studio Ca' Foscari, Corila, CNR-Ivalsa e Università di Padova, comunicato del 30 giugno 2016.</div>
+  </div>
+
+  <div class="testo">
+    <p>Per molto tempo si è detto che così il legno diventa eterno. Non è proprio vero. Nel 2016 il primo studio che ha messo insieme chimici, biologi e ingegneri, coordinato da Guido Biscontin di Ca' Foscari, ha trovato che nel fango vivono batteri capaci di mangiare il legno anche senza ossigeno. Lavorano molto lentamente, e i vuoti che lasciano si riempiono subito di acqua e fango, che continuano a fare da sostegno. La ricercatrice Francesca Caterina Izzo l'ha riassunto così: la chiave è l'equilibrio tra legno, terra e acqua.</p>
+    <p>Le prove di quanto regga quell'equilibrio sono ancora lì. Sotto il campanile di Torcello è stato datato un palo dell'anno 970. Sotto Rialto, insieme al legno del ponte di pietra del 1591, c'è legno di circa sei secoli prima. E quando nel 1902 crollò il campanile di San Marco, i pali della fondazione medievale furono trovati in buono stato e bastò rinforzarli.</p>
+    <p>I guai veri arrivano quando l'acqua si muove o se ne va. Lungo i canali il moto ondoso dei motoscafi scava sotto le fondazioni. E tra il 1950 e il 1970 le industrie di Marghera pomparono così tanta acqua dalle falde sotterranee che il suolo di Venezia si abbassò di circa dodici centimetri.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">12 cm</div>
+    <div class="cifra-testo">Quanto si è abbassata Venezia tra il 1950 e il 1970 per l'acqua pompata dalle falde</div>
+  </div>
+
+  <div class="testo">
+    <p>Il paletto del giardino e i pali di Rialto sono fatti dello stesso legno. Cambia solo il posto: uno sta a metà tra terra e aria, gli altri sempre dentro l'acqua e il fango. Venezia è stata costruita perché restasse così.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Venezia non sta in piedi sul legno: sta in piedi su un equilibrio fra legno, fango e acqua. E quell'equilibrio non si rompe quando l'acqua arriva — si rompe quando se ne va.</p>
+    <p>La prossima volta che attraversi Rialto in mezzo alla folla, pensa che ti reggono seimila alberi del Cadore, arrivati in zattera e rimasti a bagno da più di quattrocento anni.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Francesco Colleselli, <em>Le fondazioni delle costruzioni storiche in Venezia: indagini e verifiche dello stato di conservazione</em>, Università di Brescia — DICATAM, atti CIAS — <a href="https://www.cias-italia.it/uploads/15.%20Colleselli.pdf">cias-italia.it</a></li>
-      <li>Eugenio Miozzi, <em>Venezia nei secoli</em>, Ed. Libeccio, vol. III, 1969 (definizione e uso del caranto, citato da Colleselli)</li>
-      <li>P. Gatto, P. Previatello, <em>Significato stratigrafico, comportamento meccanico e distribuzione nella laguna di Venezia di una argilla sovraconsolidata nota come «caranto»</em>, CNR — Laboratorio per lo studio della Dinamica delle Grandi Masse, rapporto tecnico n. 70, 1974</li>
-      <li>A. De Svaldi, A. Mazzucato, <em>Foundation analysis of the Rialto Bridge in Venice</em>, International Symposium on Studies on Historical Heritage, Antalya 2007 (6.000 pali, 3,47 m, Ø 11÷23 cm, ~25 al m²)</li>
-      <li>Mauro Bernabei, Nicola Macchioni, Benedetto Pizzo et al., <em>The wooden foundations of Rialto Bridge (Ponte di Rialto) in Venice: technological characterisation and dating</em>, «Journal of Cultural Heritage», 2019 — <a href="https://www.sciencedirect.com/science/article/abs/pii/S1296207418303868">sciencedirect.com</a></li>
-      <li>Antonio Lazzarini, <em>Palificate di fondazione a Venezia. La chiesa della Salute</em>, «Archivio veneto», s. V, CXXXIX (2008), 206, pp. 33-60</li>
-      <li>Giustiniano Martinioni, aggiunte a Francesco Sansovino, <em>Venetia città nobilissima et singolare</em>, Venezia 1663 (la cifra di 1.156.657 pali)</li>
-      <li>Guido Biscontin, Francesca Caterina Izzo, Enrico Rinaldi, <em>Il sistema delle fondazioni lignee a Venezia</em>, Corila; e <em>Legno, terra e acqua: ricerca di Ca' Foscari sulle fondazioni di Venezia</em>, cafoscariNEWS, 30 giugno 2016 — <a href="https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=923">unive.it</a></li>
-      <li>Comune di Venezia, Centro Previsioni e Segnalazioni Maree, <em>La subsidenza e l'eustatismo</em> (12 cm di abbassamento 1950-1970; livello medio odierno ~32 cm sopra lo zero mareografico di Punta Salute del 1897) — <a href="https://www.comune.venezia.it/it/content/la-subsidenza-e-leustatismo">comune.venezia.it</a></li>
-      <li>Daniele Donghi, <em>La ricostruzione del campanile di S. Marco a Venezia</em>, «Giornale del Genio Civile», 1913 (rilievo della fondazione del vecchio campanile)</li>
-      <li>Giustina Renier Michiel, <em>Origine delle feste Veneziane</em>, Venezia, Gaetano Longo, 1852, p. 69 (le vittime della peste del 1630-31)</li>
+      <li>F. Colleselli, <em>Le fondazioni delle costruzioni storiche in Venezia: indagini e verifiche dello stato di conservazione</em>, Università di Brescia, DICATAM, atti CIAS (stratigrafia, quote dei pali sotto Ca' Foscari, pali di costipamento, campanile di Torcello): <a href="https://www.cias-italia.it/uploads/15.%20Colleselli.pdf">cias-italia.it</a></li>
+      <li>E. Miozzi, <em>Venezia nei secoli</em>, Libeccio, vol. III, 1969 (il caranto), citato da Colleselli</li>
+      <li>A. De Svaldi, A. Mazzucato, <em>Foundation analysis of the Rialto Bridge in Venice</em>, International Symposium on Studies on Historical Heritage, Antalya 2007 (6.000 pali, 3,47 m, circa 25 al m²)</li>
+      <li>M. Bernabei, N. Macchioni, B. Pizzo et al., «The wooden foundations of Rialto Bridge (Ponte di Rialto) in Venice: technological characterisation and dating», <em>Journal of Cultural Heritage</em>, 2019 (larice e ontano; datazioni 1570 ± 85 e 960 ± 59): <a href="https://www.sciencedirect.com/science/article/abs/pii/S1296207418303868">sciencedirect.com</a></li>
+      <li>M. Spampani, <em>Dalle Dolomiti fino a Venezia, l'epopea degli zattieri del Piave</em>, Montagna.TV, 3 maggio 2025 (Perarolo porto della Piave, una dozzina di zattere al giorno, cinque tappe, ferrovia nel 1913, legname per le fondamenta): <a href="https://www.montagna.tv/255945/dalle-dolomiti-fino-a-venezia-lepopea-degli-zattieri-del-piave/">montagna.tv</a></li>
+      <li><em>Gli zattieri del Piave patrimonio Unesco</em>, l'Adige, 4 dicembre 2022: <a href="https://www.ladige.it/territori/dolomiti/gli-zattieri-del-piave-patrimonio-unesco-sigillo-per-la-storia-bellunese-di-foreste-legno-e-navigazione-tl0524fc">ladige.it</a></li>
+      <li>A. Lazzarini, «Palificate di fondazione a Venezia. La chiesa della Salute», <em>Archivio veneto</em>, s. V, CXXXIX (2008), 206, pp. 33-60 (superficie prevista da Longhena e ricostruzione dell'errore)</li>
+      <li>G. Martinioni, aggiunte a F. Sansovino, <em>Venetia città nobilissima et singolare</em>, Venezia 1663 (la cifra di 1.156.657 pali)</li>
+      <li><em>Legno, terra e acqua: ricerca di Ca' Foscari sulle fondazioni di Venezia</em>, cafoscariNEWS, 30 giugno 2016, e G. Biscontin, F. C. Izzo, E. Rinaldi, <em>Il sistema delle fondazioni lignee a Venezia</em>, Corila: <a href="https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=923">unive.it</a></li>
+      <li>D. Donghi, «La ricostruzione del campanile di S. Marco a Venezia», <em>Giornale del Genio Civile</em>, 1913 (stato della fondazione dopo il crollo del 1902)</li>
+      <li>Comune di Venezia, Centro Previsioni e Segnalazioni Maree, <em>La subsidenza e l'eustatismo</em> (circa 12 cm di abbassamento fra il 1950 e il 1970): <a href="https://www.comune.venezia.it/it/content/la-subsidenza-e-leustatismo">comune.venezia.it</a></li>
+      <li>Natural Earth, dati vettoriali 1:10 milioni (coste, laghi, fiumi), usati per la cartina: <a href="https://www.naturalearthdata.com/">naturalearthdata.com</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ══ APPLET 01 · BATTIPALO ══ */
-var Y0 = 40, PXM = 36, LPALO = 108;
-var modo = 0, tip = 0, colpi = 0, finito = false, autoId = null;
-var MODI = [
-  { target: 5.5, testa: 2.5,
-    fine: "Rifiuto: la punta ha trovato la sabbia media e fine a −5,5 m e non scende più. Sopra le teste si posa il doppio tavolato di larice a −2,25 m, e sul tavolato la muratura rivestita di pietra d'Istria. Questo palo porta per la punta." },
-  { target: 4.2, testa: 1.2,
-    fine: "Il palo è dentro, ma la punta è ferma nell'argilla molle: non ha trovato niente di solido. È un palo flottante, «di costipamento»: non regge appoggiandosi al fondo, regge perché comprime il fango attorno a sé — e perché è uno di decine, fitti a 40÷60 cm l'uno dall'altro." }
-];
-
-function avanzo(t) {
-  if (t < 2.5) return 0.30;
-  if (modo === 0 && t >= 5.2) return 0.05;
-  return 0.20;
-}
-
-function disegnaPalo() {
-  var apice = Y0 + tip * PXM;
-  var fondo = apice - 12;
-  var testa = fondo - LPALO;
-  var p = document.getElementById('palo');
-  p.setAttribute('y', testa);
-  document.getElementById('punta').setAttribute('points', '145,' + fondo + ' 155,' + fondo + ' 150,' + apice);
-  document.getElementById('maglio').setAttribute('y', testa - 34);
-  document.getElementById('fune').setAttribute('y1', testa - 34);
-  document.getElementById('fune').setAttribute('y2', testa - 56);
-  document.getElementById('datoProf').textContent = '−' + tip.toFixed(2).replace('.', ',') + ' m';
-  document.getElementById('datoColpi').textContent = colpi;
-}
-
-function mostraTavolato() {
-  var testa = Y0 + tip * PXM - 12 - LPALO;
-  document.getElementById('tav1').setAttribute('y', testa - 11);
-  document.getElementById('tav2').setAttribute('y', testa - 5);
-  document.getElementById('murD').setAttribute('y', testa - 35);
-  document.getElementById('tavolatoG').setAttribute('opacity', 1);
-}
-
-function colpo() {
-  if (finito) return;
-  var a = avanzo(tip);
-  tip = Math.min(tip + a, MODI[modo].target);
-  colpi++;
-  document.getElementById('datoAvanz').textContent = Math.round(a * 100) + ' cm';
-  disegnaPalo();
-  var m = document.getElementById('maglio');
-  m.setAttribute('y', parseFloat(m.getAttribute('y')) + 9);
-  setTimeout(disegnaPalo, 90);
-  if (tip >= MODI[modo].target - 0.001) {
-    finito = true;
-    if (autoId) { clearInterval(autoId); autoId = null; }
-    mostraTavolato();
-    document.getElementById('paloEsito').textContent = MODI[modo].fine;
-    document.getElementById('btnColpo').disabled = true;
-    document.getElementById('btnFino').disabled = true;
-  } else if (tip >= 2.5) {
-    document.getElementById('paloEsito').textContent = 'La punta è nell’argilla molle: il palo scende ancora, ma di meno. Qui il terreno non porta, si limita a stringere il tronco.';
-  } else {
-    document.getElementById('paloEsito').textContent = 'Il palo attraversa il terreno di riporto: sabbia, limo argilloso, frammenti di cotto. Scende come nel burro.';
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
   }
-}
+  function r(x, y, w, h, f) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"/>'; }
+  function t(x, y, s, f, a) { return '<text x="' + x + '" y="' + y + '" font-family="Outfit, sans-serif" font-size="15" font-weight="' + (a || 600) + '" fill="' + (f || '#1d2433') + '">' + s + '</text>'; }
 
-function finoInFondo() {
-  if (finito || autoId) return;
-  autoId = setInterval(function () { colpo(); }, 130);
-}
-
-function resetPalo() {
-  if (autoId) { clearInterval(autoId); autoId = null; }
-  tip = 0; colpi = 0; finito = false;
-  document.getElementById('tavolatoG').setAttribute('opacity', 0);
-  document.getElementById('datoAvanz').textContent = '—';
-  document.getElementById('btnColpo').disabled = false;
-  document.getElementById('btnFino').disabled = false;
-  document.getElementById('paloEsito').textContent = 'Il palo è appoggiato sul fondo. Comincia a battere.';
-  disegnaPalo();
-}
-
-function setModo(i) {
-  modo = i;
-  document.getElementById('modoA').classList.toggle('attivo', i === 0);
-  document.getElementById('modoB').classList.toggle('attivo', i === 1);
-  resetPalo();
-}
-
-/* ══ APPLET 02 · QUANTI PALI IN UN METRO QUADRO ══ */
-function aggiornaMq() {
-  var d = parseInt(document.getElementById('mqRange').value, 10);
-  var n = Math.floor(100 / d);
-  var tot = n * n;
-  var area = Math.round(1156657 / tot);
-  var volte = area / 1576;
-
-  document.getElementById('mqDiam').textContent = d + ' cm';
-  document.getElementById('mqPali').textContent = tot;
-  document.getElementById('mqArea').textContent = area.toLocaleString('it-IT') + ' m²';
-  document.getElementById('mqVolte').textContent = (volte >= 10 ? Math.round(volte) : volte.toFixed(1).replace('.', ',')) + ' volte';
-
-  var svg = document.getElementById('mqSvg');
-  var s = '<rect x="0" y="0" width="220" height="220" fill="#faf8f4" stroke="#b5452f" stroke-width="2"></rect>';
-  var cella = 220 / n, r = d * 1.1;
-  for (var i = 0; i < n; i++) {
-    for (var j = 0; j < n; j++) {
-      s += '<circle cx="' + (cella * (i + 0.5)).toFixed(1) + '" cy="' + (cella * (j + 0.5)).toFixed(1) +
-           '" r="' + r.toFixed(1) + '" fill="#c8a06a" stroke="#8d6a3c" stroke-width="0.8"></circle>';
+  /* sezione dei muri: 0 m a y=30, 36 px al metro */
+  function Y(m) { return 30 + m * 36; }
+  function muro(k) {
+    var s = '';
+    s += r(0, Y(0), 620, Y(2.5) - Y(0), '#c9b28a');
+    s += r(0, Y(2.5), 620, Y(5.5) - Y(2.5), '#8a6f4e');
+    s += r(0, Y(5.5), 620, 300 - Y(5.5), '#d8c08a');
+    s += r(0, 0, 620, Y(0), '#dfe8f3');
+    var fac = k === 'fac';
+    var fondo = fac ? 5.5 : 4.2, n = fac ? 7 : 11, x0 = 90, larg = 250;
+    s += r(x0 - 10, 0, larg + 20, Y(2.25) - 6, '#e6d3b3') + r(x0 - 10 + (larg + 20) / 2, 0, (larg + 20) / 2, Y(2.25) - 6, '#d8c3a0');
+    s += r(x0 - 16, Y(2.25) - 6, larg + 32, 8, '#a86f3c');
+    for (var i = 0; i < n; i++) {
+      var x = x0 + i * (larg - 10) / (n - 1);
+      s += r(x, Y(2.25) + 2, 10, Y(fondo) - Y(2.25) - 8, '#c08550') + r(x + 5, Y(2.25) + 2, 5, Y(fondo) - Y(2.25) - 8, '#a86f3c');
+      s += '<path d="M' + x + ' ' + (Y(fondo) - 6) + ' l5 8 l5 -8z" fill="#a86f3c"/>';
     }
+    s += t(400, Y(1.3), 'riporto: sabbia, limo, cocci', '#3b2a20');
+    s += t(400, Y(4), 'argilla molle', '#fbf3e4');
+    s += t(400, Y(5.5) + 30, 'sabbia resistente, da \u22125,5 m', '#3b2a20');
+    s += t(400, Y(2.25) + 4, 'tavolato a \u22122,25 m', '#3b2a20', 700);
+    document.getElementById('sezione').innerHTML = s;
+    document.getElementById('notaMuro').textContent = fac
+      ? 'I pali arrivano alla sabbia e reggono appoggiandosi sulla punta.'
+      : 'I pali si fermano nell\u2019argilla: reggono perché, fitti, la stringono.';
   }
-  svg.innerHTML = s;
+  scelta('muro', muro); muro('fac');
 
-  document.getElementById('mqVerdetto').innerHTML =
-    'Con pali da <strong>' + d + ' cm</strong> in un metro quadrato ne entrano <strong>' + tot + '</strong>. ' +
-    'Per infiggerne 1.156.657 servirebbero <strong>' + area.toLocaleString('it-IT') + ' m²</strong>: ' +
-    (volte >= 10 ? Math.round(volte) : volte.toFixed(1).replace('.', ',')) + ' volte l’area che Longhena aveva calcolato nel 1631. ' +
-    'Alla densità di 25 pali al metro quadrato misurata a Rialto, sui 1.576 m² previsti dall’architetto i pali sarebbero circa 39.400; ' +
-    'le stime moderne, allargando la superficie a tutto lo spiazzo, si fermano intorno ai 100.000. La cifra del 1663 è fuori scala di un fattore dieci.';
-}
-
-/* ══ APPLET 03 · LIVELLO DELL'ACQUA ══ */
-var AY0 = 25, APXM = 55, PALO_TOP = 157, PALO_FONDO = 322;
-var XPALI = [112, 145, 178];
-
-function aggiornaAcqua() {
-  var L = parseInt(document.getElementById('acqRange').value, 10) / 100;
-  var yW = AY0 + L * APXM;
-  document.getElementById('acqVal').textContent = '−' + L.toFixed(2).replace('.', ',') + ' m';
-  document.getElementById('acqLinea').setAttribute('y1', yW);
-  document.getElementById('acqLinea').setAttribute('y2', yW);
-  document.getElementById('acqEtichetta').setAttribute('y', yW - 6);
-  document.getElementById('acqBanda').setAttribute('y', yW);
-  document.getElementById('acqBanda').setAttribute('height', 350 - yW);
-
-  var espostoFino = Math.max(PALO_TOP, Math.min(yW - 8, PALO_FONDO));
-  var osciFino = Math.max(PALO_TOP, Math.min(yW + 8, PALO_FONDO));
-  var s = '';
-  for (var i = 0; i < XPALI.length; i++) {
-    var x = XPALI[i];
-    if (espostoFino > PALO_TOP) s += '<rect x="' + x + '" y="' + PALO_TOP + '" width="11" height="' + (espostoFino - PALO_TOP) + '" fill="#a8551f"></rect>';
-    if (osciFino > espostoFino) s += '<rect x="' + x + '" y="' + espostoFino + '" width="11" height="' + (osciFino - espostoFino) + '" fill="#e08a2e"></rect>';
-    if (PALO_FONDO > osciFino) s += '<rect x="' + x + '" y="' + osciFino + '" width="11" height="' + (PALO_FONDO - osciFino) + '" fill="#7a8a92"></rect>';
-    s += '<polygon points="' + x + ',' + PALO_FONDO + ' ' + (x + 11) + ',' + PALO_FONDO + ' ' + (x + 5.5) + ',' + (PALO_FONDO + 12) + '" fill="#66737a"></polygon>';
+  /* livello dell'acqua */
+  function acqua(k) {
+    var s = r(0, 0, 620, 260, '#dfe8f3');
+    var liv = { sotto: 88, marea: 128, secco: 205 }[k];
+    s += r(0, 66, 620, 194, '#b39a6b');
+    s += r(0, liv, 620, 260 - liv, '#7a6650');
+    if (k === 'marea') s += r(0, liv - 22, 620, 44, '#93805f');
+    s += r(150, 10, 320, 94, '#e6d3b3') + r(310, 10, 160, 94, '#d8c3a0');
+    s += r(140, 104, 340, 8, k === 'sotto' ? '#a86f3c' : '#7a6a5a');
+    [180, 240, 300, 360, 420].forEach(function (x) {
+      var top = 112, bot = 248, a = top, b = top;
+      if (k === 'marea') { b = Math.min(liv + 22, bot); s += r(x, top, 14, b - top, '#6b4a2c') + r(x + 4, top + 12, 2, 18, '#3b2a20'); }
+      if (k === 'secco') { b = liv; s += r(x, top, 14, b - top, '#6f6355') + r(x + 3, 130, 2, 40, '#4a4038') + r(x + 9, 150, 2, 30, '#4a4038'); }
+      s += r(x, b, 14, bot - b, '#c08550') + r(x + 7, b, 7, bot - b, '#a86f3c');
+    });
+    s += '<line x1="0" x2="620" y1="' + liv + '" y2="' + liv + '" stroke="#2f9db5" stroke-width="4"/>';
+    s += t(20, liv - 8, 'livello dell\u2019acqua nel terreno', '#1d3a4f', 700);
+    document.getElementById('acqua').innerHTML = s;
+    document.getElementById('notaAcqua').textContent = {
+      sotto: 'Sempre sott\u2019acqua e nel fango: niente ossigeno, solo batteri lentissimi.',
+      marea: 'Bagnato e asciutto a ogni marea: per il legno è la condizione peggiore.',
+      secco: 'All\u2019aria arrivano i funghi, e il legno marcisce come un paletto in giardino.'
+    }[k];
   }
-  document.getElementById('paliG').innerHTML = s;
+  scelta('acqua', acqua); acqua('sotto');
 
-  var tavEsposto = L > 2.25;
-  document.getElementById('acqTav1').setAttribute('fill', tavEsposto ? '#b4703a' : '#c8a06a');
-  document.getElementById('acqTav2').setAttribute('fill', tavEsposto ? '#a8551f' : '#b58c58');
-
-  var t;
-  if (L <= 2.10) {
-    t = 'Condizione normale. Tavolato e teste dei pali stanno sotto il livello minimo di marea: nessun ossigeno, nessun fungo. Lavorano solo i batteri anaerobi, e i vuoti che aprono si riempiono di acqua e fango. È la ragione per cui gli zatteroni si posano apposta a 2÷3 metri di profondità.';
-  } else if (L <= 2.45) {
-    t = 'Il tavolato è entrato nella fascia di oscillazione: bagnato e asciutto a ogni marea. È la condizione peggiore, perché alterna ossigeno e umidità — esattamente quella che la regola costruttiva veneziana era fatta per evitare.';
-  } else {
-    t = 'Tavolato e teste dei pali sono all’asciutto. Arriva l’ossigeno e con l’ossigeno gli organismi che decompongono il legno. Non è uno scenario di fantasia: fra il 1950 e il 1970 l’emungimento delle falde, soprattutto a Marghera, ha abbassato il suolo veneziano di circa 12 centimetri.';
+  /* cartina */
+  var luoghi = {
+    perarolo: { nome: 'Perarolo di Cadore', anno: 'per secoli, fino al 1913', txt: 'Il porto della Piave: qui i tronchi scesi dai boschi diventavano zattere. Ne partiva una dozzina al giorno.' },
+    venezia: { nome: 'Ponte di Rialto', anno: '1588-1591', txt: 'Le spalle del ponte di pietra poggiano su 6.000 pali di larice e ontano, lunghi 3,47 metri.' },
+    torcello: { nome: 'Torcello', anno: '970', txt: 'Sotto il campanile di Santa Maria Assunta c\u2019è il palo più antico datato: un tronco dell\u2019anno 970.' },
+    marghera: { nome: 'Marghera', anno: '1950-1970', txt: 'Le industrie pompano acqua dalle falde e il suolo di Venezia si abbassa di circa 12 centimetri.' }
+  };
+  var pins = document.querySelectorAll('.pin');
+  function luogo(k) {
+    pins.forEach(function (p) { p.classList.toggle('attivo', p.getAttribute('data-luogo') === k); });
+    var l = luoghi[k];
+    document.getElementById('luogoScheda').innerHTML = '<div class="luogo-anno">' + l.anno + '</div><h4>' + l.nome + '</h4><p>' + l.txt + '</p>';
   }
-  document.getElementById('acqTesto').innerHTML = t;
-}
+  pins.forEach(function (p) {
+    p.addEventListener('click', function () { luogo(p.getAttribute('data-luogo')); });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter') luogo(p.getAttribute('data-luogo')); });
+  });
+  luogo('perarolo');
 
-/* ══ APPLET 04 · LINEA DEL TEMPO ══ */
-var tappe = [
-  { anno: '970', tit: 'Torcello, il palo più vecchio datato',
-    txt: 'Il campanile di Santa Maria Assunta, antica sede patriarcale, poggia su uno zatterone di tavoloni sostenuto da una palificata alta circa due metri. Le indagini del 2010 hanno trovato pali lunghi 1,3÷1,5 metri: l’analisi dendrocronologica (olmo e faggio) ha datato un elemento all’anno 970, confermato dal radiocarbonio.',
-    cit: '«Il tavolato e i pali si presentano in un buono stato di conservazione. I pali della lunghezza di circa 1,3÷1,5 m sono risultati integri.»' },
-  { anno: '960 ± 59', tit: 'Sotto Rialto c’è un ponte più antico',
-    txt: 'I campioni prelevati dalle fondazioni del Ponte di Rialto sono stati identificati al microscopio come larice (Larix decidua) e ontano. Il radiocarbonio ha restituito due fasi costruttive distinte: 1570 ± 85, il ponte di pietra, e 960 ± 59 — legno rimasto lì da prima dell’anno Mille.' },
-  { anno: '1587-91', tit: 'Antonio da Ponte conta i suoi pali',
-    txt: 'Per fondare l’unico arco di pietra d’Istria che scavalca il Canal Grande vengono infissi 6.000 pali lunghi 10 piedi veneti (3,47 m), di diametro fra 11 e 23 centimetri, disposti a circa 25 al metro quadrato. Sopra, un doppio strato di tavoloni di larice.' },
-  { anno: '1631', tit: 'Longhena mette per iscritto la superficie',
-    txt: 'Dopo la peste che uccise 80.000 veneziani, il voto della città diventa la basilica della Salute. Per il consolidamento del terreno Longhena prevede 522 passi quadri — 1.576 metri quadrati — e specifica lunghezza, diametro ed essenza dei tolpi: almeno 4,20 metri, fra 20 e 26 centimetri.' },
-  { anno: '1663', tit: 'Nasce la cifra che tutti ripetono',
-    txt: 'Giustiniano Martinioni, nelle sue aggiunte al Sansovino, scrive che sotto la Salute ci sono 1.156.657 pali. Non indica da dove venga il numero. Da lì passa alle guide, ai giornali e ai depliant per tre secoli e mezzo.' },
-  { anno: '1902', tit: 'Il campanile cade, la fondazione no',
-    txt: 'Il 14 luglio, alle 9.47, il campanile di San Marco si accartoccia su sé stesso senza fare vittime. Ispezionati, i pali della fondazione medievale risultano in buono stato e richiedono solo un rinforzo moderato: la torre viene ricostruita «dov’era e com’era» e inaugurata il 25 aprile 1912.' },
-  { anno: '1950-70', tit: 'La città si abbassa',
-    txt: 'L’emungimento delle falde acquifere, cospicuo nella zona industriale di Marghera, abbassa il suolo veneziano di circa 12 centimetri in vent’anni. Sommato all’innalzamento del mare, porta il livello medio odierno a circa 32 centimetri sopra lo zero mareografico fissato a Punta Salute nel 1897.' },
-  { anno: '2008-16', tit: 'I conti tornano, il legno un po’ meno',
-    txt: 'Antonio Lazzarini ricostruisce sull’«Archivio veneto» l’errore di calcolo dietro il milione di pali. Nello stesso periodo lo studio coordinato da Guido Biscontin con Corila, CNR-Ivalsa e Padova conclude che la chiave non è il legno da solo.',
-    cit: '«La chiave è l’equilibrio fisico, chimico e meccanico tra legno, terra e acqua.»' }
-];
-
-function costruisciTimeline() {
-  var track = document.getElementById('tlTrack');
-  for (var i = 0; i < tappe.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'tl-nodo' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<div class="tl-punto"></div><span class="tl-anno">' + tappe[i].anno + '</span>';
-    b.onclick = (function (k) { return function () { mostraTappa(k); }; })(i);
-    track.appendChild(b);
-  }
-  mostraTappa(0);
-}
-
-function mostraTappa(i) {
-  var nodi = document.querySelectorAll('.tl-nodo');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  var t = tappe[i];
-  var html = '<h4>' + t.tit + '</h4><p>' + t.txt + '</p>';
-  if (t.cit) html += '<em class="cit">' + t.cit + '</em>';
-  document.getElementById('tlDettaglio').innerHTML = html;
-}
-
-resetPalo();
-aggiornaMq();
-aggiornaAcqua();
-costruisciTimeline();
+  /* Salute */
+  document.getElementById('barreSalute').innerHTML = [['La leggenda del 1663', 1156657, '#9aa3b2'], ['Stime moderne', 100000, '#b5452f'], ['Progetto di Longhena', 39400, '#c4951c']].map(function (q) {
+    return '<div class="barra-riga"><span class="barra-nome">' + q[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + (q[1] / 1156657 * 100) + '%;background:' + q[2] + '"></span></span><span class="barra-valore">' + q[1].toLocaleString('it-IT') + '</span></div>';
+  }).join('');
+})();
 </script>
 </body>
 </html>
