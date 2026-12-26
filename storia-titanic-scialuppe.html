@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perché il Titanic non aveva scialuppe per tutti?</title>
+<title>Perché il Titanic non aveva scialuppe a sufficienza per tutti i passeggeri?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #b5452f;
     --accent-light: #f4e3e0;
-    --accent-mid: #cb7d6d;
+    --accent-mid: #d38f82;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -26,7 +26,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: ’Outfit’, sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -42,7 +42,7 @@
 
   .tag {
     display: inline-block;
-    font-family: ’Outfit’, sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -55,7 +55,7 @@
   }
 
   h1 {
-    font-family: ’Bricolage Grotesque’, serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -106,7 +106,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: ’Bricolage Grotesque’, serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -114,98 +114,69 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · IL RIGHELLO DEL 1894 ── */
-  .rig-svg { display: block; width: 100%; height: auto; background: #fbf7f5; border-radius: 6px; }
-  .rig-slider { width: 100%; margin: 16px 0 4px; accent-color: var(--accent); }
-  .rig-scala { position: relative; height: 34px; font-size: 11px; color: var(--muted); margin-bottom: 14px; }
-  .rig-scala b { position: absolute; top: 0; transform: translateX(-50%); font-weight: 400; text-align: center; line-height: 1.25; white-space: nowrap; }
-  .rig-scala b::before { content: ""; display: block; width: 1px; height: 5px; background: #cfc9bf; margin: 0 auto 3px; }
-  .rig-scala b:first-child { transform: none; text-align: left; }
-  .rig-scala b:first-child::before { margin-left: 0; }
-  .rig-scala b:last-child { transform: translateX(-100%); text-align: right; }
-  .rig-scala b:last-child::before { margin-right: 0; }
-  .rig-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .rig-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
-  .rig-cella .et { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); display: block; }
-  .rig-cella .vl { font-family: ’Bricolage Grotesque’, serif; font-size: 24px; font-weight: 700; color: var(--text); line-height: 1.2; }
-  .rig-cella.fissa .vl { color: var(--accent); }
-  .rig-cella .nt { font-size: 12px; color: var(--muted); line-height: 1.4; }
-
-  /* ── APPLET 2 · IL PONTE LANCE ── */
-  .pont-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-  .pont-btn {
-    flex: 1; min-width: 84px;
-    font-family: ’Outfit’, sans-serif; font-size: 12.5px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 8px 6px; cursor: pointer; transition: all 0.15s; line-height: 1.25;
-  }
-  .pont-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .pont-btn small { display: block; font-weight: 400; font-size: 11px; opacity: 0.85; }
-  .pont-svg { display: block; width: 100%; height: auto; background: #f4f7f9; border-radius: 6px; }
-  .pont-barra { margin-top: 14px; }
-  .pont-riga { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-  .pont-riga span { color: var(--accent); font-weight: 700; }
-  .pont-track { background: #f3f1ec; border-radius: 3px; height: 18px; overflow: hidden; position: relative; }
-  .pont-fill { height: 100%; background: var(--accent); transition: width 0.45s ease; }
-  .pont-soglia { position: absolute; top: 0; bottom: 0; width: 2px; background: #1c1c2e; }
-  .pont-soglia-lab { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
-
-  /* ── APPLET 3 · EVACUAZIONE ── */
-  .evac-top { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
-  .evac-btn {
-    font-family: ’Outfit’, sans-serif; font-size: 13px; font-weight: 600;
-    background: var(--accent); border: 1.5px solid var(--accent); color: #fff;
-    border-radius: 4px; padding: 9px 16px; cursor: pointer; transition: all 0.15s;
-  }
-  .evac-btn.sec { background: #f3f1ec; border-color: var(--border); color: var(--muted); }
-  .evac-orologio { font-family: ’Bricolage Grotesque’, serif; font-size: 30px; font-weight: 700; color: var(--text); margin-left: auto; letter-spacing: 0.02em; }
-  .evac-conta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .evac-conta div { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; text-align: center; }
-  .evac-conta .n { font-family: ’Bricolage Grotesque’, serif; font-size: 22px; font-weight: 700; display: block; line-height: 1.2; }
-  .evac-conta .l { font-size: 11px; color: var(--muted); line-height: 1.3; display: block; }
-  .evac-vuoti .n { color: var(--accent); }
-  .evac-griglia { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-  .evac-cella { background: #f3f1ec; border: 1px solid var(--border); border-radius: 4px; padding: 5px 3px 6px; text-align: center; opacity: 0.35; transition: opacity 0.3s; }
-  .evac-cella.uscita { opacity: 1; }
-  .evac-nome { font-size: 12px; font-weight: 700; color: var(--text); }
-  .evac-mini { height: 6px; background: #ddd8d0; border-radius: 2px; overflow: hidden; margin: 3px 2px 2px; }
-  .evac-mini i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
-  .evac-num { font-size: 10.5px; color: var(--muted); }
-  .evac-esito { margin-top: 16px; }
-
-  /* ── APPLET 4 · CHI SI SALVO ── */
-  .surv-btns { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .surv-btn {
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
     flex: 1; min-width: 130px;
-    font-family: ’Outfit’, sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .surv-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .surv-canvas-wrap { position: relative; height: 300px; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* ── APPLET 5 · IPOTESI ── */
-  .ipo-lista { display: grid; gap: 8px; margin-bottom: 18px; }
-  .ipo-btn {
-    text-align: left;
-    font-family: ’Outfit’, sans-serif; font-size: 14px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 10px 14px; cursor: pointer; transition: all 0.15s;
-  }
-  .ipo-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .solidita-riga { display: grid; gap: 5px; margin-bottom: 14px; }
-  .solidita-label { display: flex; justify-content: space-between; font-size: 13px; }
-  .solidita-label strong { color: var(--text); }
-  .solidita-label span { color: var(--accent); font-weight: 700; }
-  .solidita-track { background: #f3f1ec; border-radius: 3px; height: 16px; overflow: hidden; }
-  .solidita-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
-  .ipo-cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 13.5px; color: var(--muted); line-height: 1.55; font-style: italic; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
+
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: ’Bricolage Grotesque’, serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: ’Outfit’, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -218,12 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .rig-griglia { grid-template-columns: 1fr; }
-    .pont-btn { min-width: 46%; }
-    .surv-btn { min-width: 100%; }
-    .evac-griglia { grid-template-columns: repeat(3, 1fr); }
-    .evac-orologio { font-size: 26px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -236,432 +254,159 @@
     <div class="tag"><img class="icona-tema" src="icone/storia-titanic-scialuppe.svg" alt="">Storia</div>
     <h1>Perché il Titanic non aveva scialuppe a sufficienza per tutti i passeggeri?</h1>
     <div class="risposta-box">
-      <p>Perché la legge non contava le persone: contava le tonnellate, e la sua tabella si fermava a 10.000. Il Titanic ne stazzava 46.328, ma la norma del Board of Trade — datata 9 marzo 1894 e mai più aggiornata — chiedeva 16 scialuppe e basta. La White Star ne imbarcò 20, quattro più del minimo: 1.178 posti per 2.201 persone. E quella notte nemmeno quei 1.178 posti furono usati.</p>
+      <p>Perché la legge non contava le persone ma le tonnellate, e la sua tabella si fermava a 10.000. Il Titanic ne stazzava 46.328, ma la norma del 1894, mai aggiornata, chiedeva 16 scialuppe e basta. La White Star ne imbarcò 20: 1.178 posti per 2.201 persone. E quella notte nemmeno quei posti furono usati tutti.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Il Titanic di profilo con quattro fumaioli, poche scialuppe appese sul ponte e un iceberg sullo sfondo">
+<rect width="680" height="320" fill="#1d2a44"/><circle cx="40" cy="30" r="1.6" fill="#fbf3e4"/><circle cx="120" cy="60" r="1.6" fill="#fbf3e4"/><circle cx="200" cy="24" r="1.6" fill="#fbf3e4"/><circle cx="300" cy="40" r="1.6" fill="#fbf3e4"/><circle cx="380" cy="20" r="1.6" fill="#fbf3e4"/><circle cx="470" cy="50" r="1.6" fill="#fbf3e4"/><circle cx="560" cy="28" r="1.6" fill="#fbf3e4"/><circle cx="640" cy="60" r="1.6" fill="#fbf3e4"/><circle cx="90" cy="110" r="1.6" fill="#fbf3e4"/><circle cx="610" cy="110" r="1.6" fill="#fbf3e4"/>
+<path d="M560 230 l40 -90 l30 40 l20 50z" fill="#dfeaf2"/><path d="M600 140 l30 40 l20 50 h-50z" fill="#b8cbd9"/>
+<rect x="0" y="230" width="680" height="90" fill="#24375a"/>
+<rect x="250" y="70" width="34" height="70" fill="#d9a441"/><rect x="267" y="70" width="17" height="70" fill="#b8862f"/><rect x="250" y="70" width="34" height="14" fill="#2c2a3a"/><rect x="320" y="70" width="34" height="70" fill="#d9a441"/><rect x="337" y="70" width="17" height="70" fill="#b8862f"/><rect x="320" y="70" width="34" height="14" fill="#2c2a3a"/><rect x="390" y="70" width="34" height="70" fill="#d9a441"/><rect x="407" y="70" width="17" height="70" fill="#b8862f"/><rect x="390" y="70" width="34" height="14" fill="#2c2a3a"/><rect x="460" y="70" width="34" height="70" fill="#d9a441"/><rect x="477" y="70" width="17" height="70" fill="#b8862f"/><rect x="460" y="70" width="34" height="14" fill="#2c2a3a"/>
+<path d="M170 140 h380 v40 h-380z" fill="#fbf3e4"/><path d="M360 140 h190 v40 h-190z" fill="#e6d3b3"/>
+<path d="M224 166 h26 l-4 8 h-18z" fill="#fbf3e4"/><path d="M262 166 h26 l-4 8 h-18z" fill="#fbf3e4"/><path d="M300 166 h26 l-4 8 h-18z" fill="#fbf3e4"/><path d="M420 166 h26 l-4 8 h-18z" fill="#fbf3e4"/><path d="M458 166 h26 l-4 8 h-18z" fill="#fbf3e4"/><path d="M496 166 h26 l-4 8 h-18z" fill="#fbf3e4"/>
+<path d="M80 180 h500 l-30 60 h-420z" fill="#2c2a3a"/><path d="M80 180 h500 l-4 8 h-492z" fill="#fbf3e4"/><path d="M130 240 h420 l-8 -14 h-404z" fill="#b5452f"/>
+<circle cx="120" cy="204" r="3" fill="#f2b33d"/><circle cx="142" cy="204" r="3" fill="#f2b33d"/><circle cx="164" cy="204" r="3" fill="#f2b33d"/><circle cx="186" cy="204" r="3" fill="#f2b33d"/><circle cx="208" cy="204" r="3" fill="#f2b33d"/><circle cx="230" cy="204" r="3" fill="#f2b33d"/><circle cx="252" cy="204" r="3" fill="#f2b33d"/><circle cx="274" cy="204" r="3" fill="#f2b33d"/><circle cx="296" cy="204" r="3" fill="#f2b33d"/><circle cx="318" cy="204" r="3" fill="#f2b33d"/><circle cx="340" cy="204" r="3" fill="#f2b33d"/><circle cx="362" cy="204" r="3" fill="#f2b33d"/><circle cx="384" cy="204" r="3" fill="#f2b33d"/><circle cx="406" cy="204" r="3" fill="#f2b33d"/><circle cx="428" cy="204" r="3" fill="#f2b33d"/><circle cx="450" cy="204" r="3" fill="#f2b33d"/><circle cx="472" cy="204" r="3" fill="#f2b33d"/><circle cx="494" cy="204" r="3" fill="#f2b33d"/><circle cx="516" cy="204" r="3" fill="#f2b33d"/><circle cx="538" cy="204" r="3" fill="#f2b33d"/>
+<path d="M0 250 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#3b5480" stroke-width="4" fill="none"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Il fatto più scomodo di tutta la vicenda è che il Titanic partì perfettamente in regola, anzi in eccesso: la legge ne pretendeva 16, di scialuppe, e a bordo ce n’erano 20. Il problema non era la nave. Era il righello con cui la si misurava, una tabella del Board of Trade entrata in vigore il 1º giugno 1894 che contava le tonnellate di stazza e non le teste dei passeggeri.</p>
+    <p>Tutti conoscono la scena: le scialuppe che si allontanano mezze vuote, la gente rimasta sul ponte. E tutti conoscono la spiegazione: sul Titanic non c'erano scialuppe per tutti. Ma perché la nave più moderna del mondo partì così? Fu avarizia, distrazione, o qualcuno violò la legge?</p>
+    <p>La risposta sorprende: il Titanic era perfettamente in regola. Anzi, aveva più scialuppe di quante la legge ne chiedesse. Il problema era la legge. La tabella del Board of Trade britannico era del 1894 e calcolava le scialuppe in base alla stazza, cioè alle dimensioni della nave, non al numero di persone a bordo. E si fermava a 10.000 tonnellate: da lì in su, sempre 16 scialuppe.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">46.328 t</div>
+    <div class="cifra-testo">La stazza del Titanic: più di quattro volte il limite della tabella del 1894, ferma a 10.000 tonnellate</div>
+  </div>
+  <div class="testo">
+    <p>Quando la tabella fu scritta, la nave per emigranti più grande in mare era il Lucania: meno di 13.000 tonnellate. Nessuno pensò di allungare la scala, e per diciotto anni nessuno la toccò. Le navi intanto quadruplicavano.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Il righello del 1894</div>
-      <div class="applet-istruzione">Trascina il cursore e fai crescere la nave da 10.000 a 52.000 tonnellate: guarda che cosa succede a ciò che la legge pretende.</div>
+      <div class="applet-titolo">Il ponte delle scialuppe</div>
+      <div class="applet-istruzione">Scegli quante scialuppe mettere sotto le 16 gru della nave.</div>
     </div>
-    <svg class="rig-svg" id="rigSvg" viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
-      <line x1="20" y1="86" x2="580" y2="86" stroke="#d8d2c8" stroke-width="1"></line>
-      <path id="rigNave" d="M20 60 L200 60 L226 73 L200 86 L20 86 Z" fill="#b5452f" opacity="0.85"></path>
-      <text id="rigStazzaTxt" x="20" y="48" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#1c1c2e">46.328 tonnellate</text>
-      <text x="20" y="112" font-family="sans-serif" font-size="11" letter-spacing="1" fill="#575d66">SCIALUPPE RICHIESTE SOTTO LE GRU</text>
-      <g id="rigBarche"></g>
-      <text x="20" y="176" font-family="sans-serif" font-size="12" fill="#b5452f" font-weight="bold">16 — sempre, qualunque sia la stazza</text>
-    </svg>
-    <input class="rig-slider" id="rigSlider" type="range" min="10000" max="52000" step="100" value="46328" oninput="aggiornaRighello(this.value)">
-    <div class="rig-scala">
-      <b style="left:0%">10.000 t</b>
-      <b style="left:7%">Lucania<br>12.952</b>
-      <b style="left:86.5%">Titanic<br>46.328</b>
-      <b style="left:100%">52.000 t</b>
-    </div>
-    <div class="rig-griglia">
-      <div class="rig-cella fissa">
-        <span class="et">Capacità minima di legge</span>
-        <div class="vl">9.625 <small style="font-size:13px;font-weight:400">piedi cubi</small></div>
-        <div class="nt">5.500 sotto le gru, più tre quarti per le navi che trasportano emigranti.</div>
-      </div>
-      <div class="rig-cella fissa">
-        <span class="et">Cioè, in persone</span>
-        <div class="vl">962</div>
-        <div class="nt">A 10 piedi cubi a testa. Non cambia mai: né a 12.000 né a 52.000 tonnellate.</div>
-      </div>
-    </div>
-    <div class="box-testo" id="rigNota">Il Titanic stazzava 46.328 tonnellate: tre volte e mezzo il tetto della tabella. Poteva imbarcare legalmente fino a 3.547 persone — con l’obbligo di posti in scialuppa per 962.</div>
-    <div class="applet-fonte">
-      Fonte: Lord Mersey, <em>Report on the Loss of the S.S. «Titanic»</em>, British Wreck Commissioner’s Inquiry, 30 luglio 1912, capitolo «Board of Trade’s Administration»: la tabella allegata al Merchant Shipping Act 1894 è datata 9 marzo 1894, entra in vigore il 1º giugno e «si ferma al punto in cui la stazza lorda raggiunge le 10.000 tonnellate e oltre», fissando 16 imbarcazioni sotto le gru e 5.500 piedi cubi complessivi. La sagoma della nave nel disegno è illustrativa; le cifre sono quelle del rapporto.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-svg="s1" data-k="0">16, la legge</button><button class="scelta-btn" data-svg="s1" data-k="1">20, la partenza</button><button class="scelta-btn" data-svg="s1" data-k="2">64, il progetto</button></div>
+    <svg class="sez-svg" id="s1" viewBox="0 0 620 240" role="img" aria-label="Il ponte delle scialuppe"></svg>
+    <p class="barre-nota" id="s1n"></p>
+    <div class="applet-fonte">Fonte: rapporto Mersey, 1912, e deposizione di Alexander Carlisle (Giorno 20, 10 giugno 1912). Disegno schematico, visto dall'alto.</div>
   </div>
-
+<script type="application/json" class="spec-svg" data-id="s1">[{"svg": "<rect width=\"620\" height=\"240\" fill=\"#e9eef4\"/><path d=\"M30 70 h500 q60 0 80 35 q-20 35 -80 35 h-500z\" fill=\"#2c2a3a\"/><path d=\"M44 82 h486 q40 0 56 23 q-16 23 -56 23 h-486z\" fill=\"#fbf3e4\"/><rect x=\"150\" y=\"92\" width=\"300\" height=\"26\" fill=\"#e6d3b3\"/><rect x=\"70\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><text x=\"30\" y=\"226\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"18\" fill=\"#b5452f\">16 scialuppe: quanto chiedeva la legge</text>", "nota": "La tabella del 1894 chiedeva 16 scialuppe a ogni nave sopra le 10.000 tonnellate."}, {"svg": "<rect width=\"620\" height=\"240\" fill=\"#e9eef4\"/><path d=\"M30 70 h500 q60 0 80 35 q-20 35 -80 35 h-500z\" fill=\"#2c2a3a\"/><path d=\"M44 82 h486 q40 0 56 23 q-16 23 -56 23 h-486z\" fill=\"#fbf3e4\"/><rect x=\"150\" y=\"92\" width=\"300\" height=\"26\" fill=\"#e6d3b3\"/><rect x=\"70\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><text x=\"30\" y=\"226\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"18\" fill=\"#b5452f\">20 imbarcazioni: 1.178 posti</text>", "nota": "La White Star ne imbarcò quattro in più del minimo: posti per poco più di metà delle persone a bordo."}, {"svg": "<rect width=\"620\" height=\"240\" fill=\"#e9eef4\"/><path d=\"M30 70 h500 q60 0 80 35 q-20 35 -80 35 h-500z\" fill=\"#2c2a3a\"/><path d=\"M44 82 h486 q40 0 56 23 q-16 23 -56 23 h-486z\" fill=\"#fbf3e4\"/><rect x=\"150\" y=\"92\" width=\"300\" height=\"26\" fill=\"#e6d3b3\"/><rect x=\"70\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"70\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"128\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"186\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"244\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"302\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"360\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"418\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"60\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"50\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"40\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"30\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"142\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"152\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"162\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><rect x=\"476\" y=\"172\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#c4951c\"/><text x=\"30\" y=\"226\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"18\" fill=\"#b5452f\">64 scialuppe: il massimo delle gru Welin</text>", "nota": "Le gru installate potevano reggere quattro scialuppe ciascuna. Ma quel piano non fu mai realizzato."}]</script>
   <div class="testo">
-    <p>Quando quella tabella fu scritta, la più grande nave per emigranti in mare era il <em>Lucania</em> della Cunard: 12.952 tonnellate. Nessuno pensò di prolungare la scala verso l’alto, e per diciotto anni non la toccò nessuno. Il conto, per una nave come il Titanic, faceva 9.625 piedi cubi di scialuppe: a dieci piedi cubi a testa, posti per 962 persone su una capienza autorizzata di 3.547.</p>
+    <p>Chi aveva progettato la nave lo sapeva. Alexander Carlisle, direttore dei cantieri Harland & Wolff, aveva fatto montare gru capaci di reggere fino a quattro scialuppe ciascuna. Mostrò il piano ai dirigenti della White Star in due riunioni tra il 1909 e il 1910. All'inchiesta raccontò che la prima riunione era durata un giorno intero, e che alle scialuppe erano stati dedicati «probabilmente non più di cinque o dieci minuti».</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Sedici gru, quattro scialuppe ciascuna</div>
-      <div class="applet-istruzione">Le gru Welin montate sul Titanic potevano impilare fino a quattro scialuppe per postazione. Cambia configurazione e guarda il ponte lance riempirsi.</div>
+      <div class="applet-titolo">Posti e persone</div>
+      <div class="applet-istruzione">Numero di persone, la notte del 14 aprile 1912.</div>
     </div>
-    <div class="pont-btns">
-      <button class="pont-btn" data-cfg="0" onclick="mostraPonte(0)">16<small>minimo di legge</small></button>
-      <button class="pont-btn attivo" data-cfg="1" onclick="mostraPonte(1)">20<small>come partì</small></button>
-      <button class="pont-btn" data-cfg="2" onclick="mostraPonte(2)">32<small>piano C1</small></button>
-      <button class="pont-btn" data-cfg="3" onclick="mostraPonte(3)">48<small>l’idea di Carlisle</small></button>
-      <button class="pont-btn" data-cfg="4" onclick="mostraPonte(4)">64<small>piano C2, il massimo</small></button>
-    </div>
-    <svg class="pont-svg" id="pontSvg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg">
-      <path d="M40 40 L470 40 Q560 105 470 170 L40 170 Q22 105 40 40 Z" fill="#ffffff" stroke="#c9d4dc" stroke-width="2"></path>
-      <rect x="150" y="82" width="240" height="46" rx="6" fill="#f0f3f5" stroke="#dde4e9" stroke-width="1"></rect>
-      <text x="270" y="110" text-anchor="middle" font-family="sans-serif" font-size="11" letter-spacing="1" fill="#9fb0bb">SOVRASTRUTTURE</text>
-      <text x="500" y="108" font-family="sans-serif" font-size="10.5" fill="#9fb0bb">prua →</text>
-      <text x="40" y="28" font-family="sans-serif" font-size="10.5" letter-spacing="1" fill="#575d66">SINISTRA (pari)</text>
-      <text x="40" y="192" font-family="sans-serif" font-size="10.5" letter-spacing="1" fill="#575d66">DRITTA (dispari)</text>
-      <g id="pontBarche"></g>
-    </svg>
-    <div class="pont-barra">
-      <div class="pont-riga"><strong id="pontEtichetta">20 imbarcazioni · 1.178 posti</strong><span id="pontPerc">54%</span></div>
-      <div class="pont-track"><div class="pont-fill" id="pontFill" style="width:54%"></div><div class="pont-soglia" style="left:100%"></div></div>
-      <div class="pont-soglia-lab">Percentuale di posti rispetto alle <strong>2.201 persone</strong> imbarcate la notte del 14 aprile 1912.</div>
-    </div>
-    <div class="box-testo" id="pontTesto" style="margin-top:14px;">Le 20 imbarcazioni realmente presenti: 14 scialuppe da 65 posti, 2 lance di emergenza da 40 e 4 pieghevoli Engelhardt da 47. Totale 1.178 posti, ben oltre i 962 richiesti dalla legge — e poco più della metà delle persone a bordo.</div>
-    <div class="applet-fonte">
-      Fonte: composizione delle 20 imbarcazioni e totale di 1.178 posti dal rapporto Mersey, 1912 (deposizione di Harold Sanderson, domande 19115-19122). I piani a 2 e a 4 scialuppe per gru sono quelli prodotti in aula da Alexander Carlisle e catalogati come C1 e C2 (Giorno 20, 10 giugno 1912). Le configurazioni a 32, 48 e 64 sono stime a 65 posti per scialuppa: quelle imbarcazioni non furono mai costruite, quindi la loro capienza esatta non esiste.
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonte: Lord Mersey, Report on the Loss of the S.S. «Titanic», 30 luglio 1912.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Persone a bordo", 2201, "#1d2a44", "2.201"], ["Posti in scialuppa", 1178, "#c4951c", "1.178"], ["Posti chiesti dalla legge", 962, "#9aa3b2", "962"], ["Persone salvate", 711, "#b5452f", "711"]], "nota": "Anche i posti che c’erano non furono usati tutti."}], "max": 2300, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Che si potesse fare diversamente lo sapeva bene chi la nave l’aveva disegnata. Alexander Carlisle, direttore generale dei cantieri Harland &amp; Wolff, si era fatto progettare dalla Welin’s Quadrant Davit Company gru capaci di reggere quattro scialuppe per postazione — 64 in tutto — e le fece installare. Le mostrò a Bruce Ismay e Harold Sanderson in due riunioni, nell’ottobre 1909 e nel gennaio 1910: la prima durò un giorno intero, e alle scialuppe furono dedicati «probabilmente non più di cinque o dieci minuti».</p>
+    <p>C'è un dettaglio che smonta la versione semplice della storia. Le scialuppe calate in mare avevano 1.084 posti, ma secondo i calcoli dell'inchiesta britannica ci salirono al massimo 652 persone. La prima, la numero 7, partì con 27 persone su 65 posti. Non c'era mai stata un'esercitazione, molti marinai non sapevano quale fosse la loro scialuppa, e dal ponte all'acqua c'erano venti metri di vuoto.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">652 su 1.084</div>
+    <div class="cifra-testo">Le persone salite al massimo sulle scialuppe calate, rispetto ai posti disponibili</div>
+  </div>
+  <div class="testo">
+    <p>E i posti non erano uguali per tutti. Valeva la regola «prima donne e bambini», ma contava anche la classe del biglietto.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Centosessanta minuti, diciotto scialuppe</div>
-      <div class="applet-istruzione">Avvia l’orologio di bordo dalle 23:40 del 14 aprile: ogni scialuppa parte all’ora registrata dall’inchiesta, con dentro le persone che i testimoni dichiararono.</div>
+      <div class="applet-titolo">Chi si salvò</div>
+      <div class="applet-istruzione">Percentuale di adulti sopravvissuti, per classe.</div>
     </div>
-    <div class="evac-top">
-      <button class="evac-btn" id="evacPlay" onclick="avviaEvacuazione()">Avvia l’orologio</button>
-      <button class="evac-btn sec" onclick="resetEvacuazione()">Azzera</button>
-      <div class="evac-orologio" id="evacOrologio">23:40</div>
-    </div>
-    <div class="evac-conta">
-      <div><span class="n" id="evacBarche">0</span><span class="l">scialuppe calate<br>(su 18)</span></div>
-      <div><span class="n" id="evacPersone">0</span><span class="l">persone imbarcate<br>(dalle deposizioni)</span></div>
-      <div class="evac-vuoti"><span class="n" id="evacVuoti">0</span><span class="l">posti partiti<br>vuoti</span></div>
-    </div>
-    <div class="evac-griglia" id="evacGriglia"></div>
-    <div class="evac-esito box-testo" id="evacEsito">La collisione è alle 23:40. L’ordine di scoprire le scialuppe arriva alle 00:05, quello di imbarcare donne e bambini alle 00:30. La prima scialuppa tocca l’acqua alle 00:45.</div>
-    <div class="applet-fonte">
-      Fonte: rapporto Mersey, 1912, capitolo «Account of the Saving and Rescue of Those Who Survived — Boats»: tabella degli orari di partenza e tabella del numero di uomini d’equipaggio, passeggeri uomini e donne e bambini in ciascuna imbarcazione. Mersey avverte espressamente che questi orari «sono inattendibili» e che le cifre delle deposizioni sono gonfiate: tre scialuppe risultano partite con più persone della loro capienza. Le pieghevoli A e B non furono calate: galleggiarono via all’affondamento e furono usate come zattere.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-barre="b3" data-k="0">Donne</button><button class="scelta-btn" data-barre="b3" data-k="1">Uomini</button></div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Fonte: rapporto Mersey, 1912, capitolo «Numbers Saved».</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "Donne", "rows": [["Prima classe", 97.22, "#b5452f"], ["Seconda classe", 86.02, "#b5452f"], ["Terza classe", 46.06, "#b5452f"]], "nota": "Una donna di terza classe ebbe meno della metà delle possibilità di una di prima."}, {"label": "Uomini", "rows": [["Prima classe", 32.57, "#1d2a44"], ["Seconda classe", 8.33, "#1d2a44"], ["Terza classe", 16.23, "#1d2a44"]], "nota": "Gli uomini di seconda classe furono i più colpiti: se ne salvarono 14 su 168."}], "max": 100, "dec": 0, "suf": "%", "pre": ""}</script>
   <div class="testo">
-    <p>La scialuppa 7 fu calata alle 00:45 con 27 persone su 65 posti; la lancia di emergenza numero 1 partì alle 01:10 con dodici persone a bordo, su una capienza di quaranta. Non c’era mai stata un’esercitazione di abbandono nave, molti membri dell’equipaggio non sapevano quale imbarcazione fosse la loro, e dal ponte lance all’acqua c’erano venti metri di vuoto. «Queste scialuppe» scrive Mersey «si lasciarono dietro molte centinaia di vite destinate a perire».</p>
+    <p>Il viaggio era cominciato quattro giorni prima, dall'altra parte dell'oceano.</p>
   </div>
-
-  <div class="applet">
+  <div class="applet mappa-larga">
     <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">I posti c’erano, ma non per tutti allo stesso modo</div>
-      <div class="applet-istruzione">Cambia vista: le percentuali di sopravvivenza calcolate dall’inchiesta britannica, gruppo per gruppo.</div>
+      <div class="applet-titolo">Il viaggio del Titanic</div>
+      <div class="applet-istruzione">Tocca una tappa.</div>
     </div>
-    <div class="surv-btns">
-      <button class="surv-btn attivo" data-vista="0" onclick="mostraSopravvivenza(0)">Adulti, per classe</button>
-      <button class="surv-btn" data-vista="1" onclick="mostraSopravvivenza(1)">Bambini ed equipaggio</button>
+    <div class="cartina">
+      <svg viewBox="0 0 620 253" role="img" aria-label="Il viaggio del Titanic"><rect width="620" height="254" fill="#cfe0ec"/><path d="M3.7 250.5L1.3 253.4L0.0 252.3L0.0 248.1ZM4.6 232.6L7.7 232.4L11.2 244.4L8.1 235.2L9.0 241.2L6.5 239.3L6.5 240.8L5.6 240.3L5.9 241.1L3.4 242.2L2.0 239.9L2.1 242.9L7.1 242.7L7.0 245.8L7.8 243.6L9.4 243.5L9.4 246.3L6.3 249.5L3.9 249.1L3.2 247.6L2.0 248.7L0.0 247.8L0.0 228.4L2.5 229.5ZM5.3 225.1L5.6 227.5L4.6 227.1L4.2 228.4L1.9 225.8L5.2 229.8L4.6 231.5L2.8 229.0L0.0 227.9L0.0 219.4L3.4 224.0ZM4.9 220.8L5.0 224.0L3.9 223.9L0.0 219.0L0.0 217.0ZM33.8 188.2L39.0 186.7L29.1 191.1L22.8 191.9L23.9 189.6L26.2 188.2L33.5 187.4L36.2 185.6ZM26.6 135.5L26.3 138.1L23.3 138.4L25.4 137.1ZM3.6 12.2L0.0 0.0L62.6 0.0L60.9 1.1L64.4 0.0L113.9 0.4L115.6 1.5L115.1 4.3L111.0 5.6L115.4 6.4L115.0 8.3L119.9 10.9L119.6 14.5L111.0 13.2L116.8 16.2L115.3 17.4L119.2 18.1L117.0 19.5L119.7 19.7L120.2 21.5L119.0 22.1L121.8 23.5L124.4 22.7L125.8 25.0L127.5 24.4L127.0 25.9L128.7 27.8L125.4 32.4L132.0 29.6L132.5 30.9L134.4 31.1L131.4 35.1L135.8 30.9L137.8 31.4L139.5 34.8L142.4 35.5L145.7 34.4L146.8 36.2L150.0 37.6L147.7 39.8L142.1 41.6L140.6 43.5L131.5 45.9L129.0 48.5L127.1 47.9L129.4 49.7L127.6 52.2L140.4 44.3L146.0 42.9L143.0 42.8L143.1 41.9L149.9 42.3L152.1 46.4L149.1 48.4L150.5 49.9L154.3 46.9L156.7 46.6L161.0 49.9L162.3 52.8L161.6 55.1L162.2 59.0L158.3 60.1L162.7 60.9L162.4 62.1L160.7 61.8L163.2 64.0L153.3 72.1L141.5 73.9L129.5 85.3L116.9 87.0L115.4 85.6L109.3 84.8L89.8 84.6L80.4 85.8L77.0 88.2L73.7 95.3L66.7 97.0L67.2 97.5L61.8 101.1L56.1 108.0L45.8 105.2L54.6 108.3L55.3 109.1L53.6 113.1L43.9 123.5L36.7 126.1L30.8 129.9L27.0 135.1L25.2 135.4L22.7 137.7L20.6 137.4L23.2 139.4L17.5 143.2L26.3 138.6L29.4 132.1L37.4 126.2L43.9 123.9L49.6 120.8L57.6 110.5L62.6 106.2L79.6 97.8L87.8 96.2L93.1 97.1L97.5 100.0L97.9 101.3L95.6 100.9L97.6 102.6L96.8 105.5L89.9 110.0L84.8 108.1L78.8 109.9L81.4 109.5L85.4 111.2L87.2 113.8L91.8 111.9L94.1 113.2L92.5 117.1L89.4 120.1L93.1 120.5L92.6 122.4L95.4 129.6L100.1 130.4L100.8 131.0L99.1 132.0L101.8 133.8L109.5 135.1L109.1 136.1L111.1 136.4L115.2 133.7L116.5 136.0L118.7 135.7L119.8 136.9L120.3 138.4L118.9 139.2L122.2 140.0L104.8 147.2L102.5 146.7L102.5 149.0L99.5 147.2L98.7 148.9L98.2 147.8L97.3 148.2L97.4 150.6L88.2 159.6L86.2 159.1L85.1 156.5L83.9 157.1L83.2 156.3L82.7 152.7L85.2 148.0L83.1 149.5L83.5 148.7L96.1 140.4L96.1 139.5L98.5 143.0L98.8 140.9L104.3 139.2L92.8 139.3L97.1 134.0L95.8 134.4L94.7 132.8L95.0 134.3L93.5 136.2L85.1 140.8L83.4 139.8L84.0 138.6L82.8 139.6L83.1 140.7L80.8 142.2L77.5 142.5L75.6 141.4L75.7 144.5L76.6 145.1L75.1 146.8L70.1 147.9L68.5 150.0L67.7 148.7L65.4 148.7L64.8 151.4L62.7 150.5L63.1 148.0L59.5 154.4L57.2 155.4L57.0 154.5L56.5 155.6L56.2 154.3L55.0 156.8L53.8 155.9L52.2 156.8L47.2 167.2L48.9 169.4L45.6 172.7L47.9 173.8L50.3 179.0L53.6 178.2L51.7 175.3L52.7 175.4L53.7 176.7L54.0 179.9L48.6 181.4L48.2 179.4L44.6 181.9L44.8 179.1L43.9 179.8L42.9 178.6L41.9 183.1L31.2 184.2L23.1 190.1L23.9 186.7L23.2 184.6L23.5 188.3L20.9 192.5L23.2 193.9L22.4 200.7L22.5 198.4L19.7 205.1L15.9 210.0L16.1 207.8L11.3 204.0L12.1 200.7L14.1 199.8L14.7 198.5L11.8 200.8L10.9 204.1L14.6 211.8L13.9 213.9L15.0 215.7L8.2 229.7L7.8 227.0L10.3 220.9L8.8 220.7L8.7 216.4L7.3 217.3L5.6 215.6L5.6 213.8L7.5 213.5L6.0 212.0L5.0 212.6L6.4 211.0L5.1 209.9L6.6 208.5L5.9 207.2L6.5 205.9L8.6 205.2L7.6 204.8L8.6 203.7L8.0 202.9L5.5 205.8L5.1 204.9L4.4 206.9L3.3 206.4L4.4 208.0L3.4 208.6L4.6 216.3L2.5 213.6L2.5 214.5L5.0 219.4L1.0 216.1L0.8 217.2L0.0 215.5L0.0 24.1L3.0 19.8ZM391.6 222.3L392.0 221.4L396.6 222.2L394.7 223.5ZM371.2 214.3L372.0 214.3L374.6 215.8L371.6 215.9ZM381.7 211.7L382.0 213.4L379.9 212.7L380.0 211.7ZM123.5 132.4L122.0 135.5L124.8 134.7L126.6 132.6L124.5 132.7L127.8 128.8L128.4 130.1L131.2 130.5L130.6 132.0L131.4 132.6L125.0 136.7L120.3 136.9L119.0 135.4L119.3 130.3L123.5 123.4L127.0 121.2L127.6 124.1L126.3 129.2L121.7 132.8ZM100.2 126.6L106.2 127.6L113.6 126.9L114.6 127.6L110.8 130.0L111.2 132.2L108.7 132.5L107.0 131.5L108.0 130.9L106.7 129.8L107.3 128.7L105.5 130.5L102.8 129.9L101.4 127.8L98.7 127.5L98.5 125.6L96.4 124.6L99.6 120.5L98.8 123.7ZM115.4 116.5L118.3 114.2L119.4 114.2L115.7 117.4L116.1 118.8L114.8 118.6ZM160.4 74.2L162.2 75.0L162.3 76.8L155.1 88.1L154.4 92.4L159.4 86.9L159.5 88.8L164.5 88.3L159.7 92.3L161.7 91.8L160.1 94.2L165.5 93.8L165.8 95.1L166.6 93.6L165.7 98.3L172.2 93.4L172.6 95.5L176.4 94.3L179.0 95.6L179.3 97.6L174.8 101.5L177.2 101.2L176.3 102.4L178.3 103.0L175.2 105.9L183.5 103.2L182.7 105.8L179.0 107.9L179.3 109.2L177.0 110.0L178.8 110.0L177.1 112.5L178.6 114.1L181.5 110.2L184.7 108.9L182.4 115.6L184.1 115.1L185.4 112.7L186.4 115.2L182.8 125.0L181.2 124.3L179.2 125.2L179.1 119.6L176.0 123.0L174.7 122.5L177.2 116.4L176.1 112.9L174.6 111.7L172.3 116.8L172.4 115.2L169.5 117.0L166.0 122.2L162.4 122.7L161.1 122.0L161.4 121.0L164.6 119.4L170.0 113.9L165.6 113.9L164.0 116.1L159.8 115.7L161.8 114.7L161.8 112.2L154.8 115.0L142.9 113.2L138.2 114.8L135.8 114.2L135.2 110.9L142.9 104.4L136.5 104.0L139.0 102.0L138.5 103.0L139.9 103.6L142.3 98.2L145.5 99.3L144.7 98.3L145.6 96.6L144.0 96.3L143.8 94.9L145.3 93.2L147.0 93.8L146.0 91.4L149.8 82.6L151.7 81.4L150.8 80.5L152.7 78.7L152.8 77.0L156.8 72.7L160.5 70.9L163.1 71.9L163.3 70.8L164.9 70.9L163.9 72.9ZM102.8 94.8L95.8 89.4L98.5 88.8L106.5 90.7L114.5 94.9L117.1 97.6L113.1 98.3L108.7 97.3ZM173.9 91.3L175.3 91.0L176.2 91.9L174.0 92.7ZM536.2 31.0L542.5 30.7L545.6 35.1L544.4 37.0L546.7 36.8L547.5 38.6L546.0 38.0L546.5 41.1L540.8 44.2L543.2 55.9L539.9 62.3L541.0 63.4L536.6 64.4L536.1 63.4L527.7 68.0L525.0 67.3L525.0 69.3L518.2 71.6L514.1 71.8L516.1 69.5L511.9 70.5L515.9 67.5L510.2 68.3L509.9 67.6L513.5 64.8L509.9 64.6L510.1 63.8L514.6 63.4L513.6 61.7L515.7 60.1L522.2 58.6L520.6 57.8L519.2 59.1L513.5 59.8L516.9 57.0L518.2 54.0L521.0 52.8L516.6 52.5L513.8 51.3L514.4 50.7L512.1 50.5L511.9 49.0L515.0 48.4L513.6 47.1L516.1 46.2L516.1 45.4L513.5 45.6L513.9 43.0L512.1 42.4L512.4 41.2L524.0 41.4L523.4 40.3L527.1 37.0L522.3 36.6L525.3 34.3L526.0 31.4L530.7 30.2L531.5 31.7L530.8 33.4L532.1 32.5L531.8 30.3L533.5 29.8L533.0 29.1L536.1 30.4L534.4 32.4ZM548.1 243.2L550.3 248.3L554.0 251.2L556.2 251.7L561.1 250.3L563.4 251.1L566.6 248.9L567.6 252.0L574.7 252.4L582.4 246.1L586.1 243.9L589.0 244.3L591.8 240.6L596.8 237.5L609.2 235.8L612.1 233.8L620.0 232.5L620.0 253.4L541.5 253.4L544.0 244.8ZM599.7 208.5L601.7 208.4L600.2 210.9L598.7 210.4ZM615.8 201.0L612.9 206.0L610.8 205.1L610.1 203.4L608.5 204.1L607.5 202.6L613.6 198.7L613.5 200.7ZM612.7 166.2L614.7 173.1L613.6 173.5L614.2 176.9L613.5 177.8L605.3 184.2L597.3 186.6L594.9 189.3L596.2 190.4L593.9 191.6L586.9 203.6L587.8 208.7L590.9 212.0L585.4 216.9L583.1 222.9L583.9 224.4L579.2 225.2L576.8 227.1L573.2 233.9L556.0 234.5L553.6 236.8L549.8 237.7L548.3 240.9L546.3 242.1L543.1 240.3L540.5 235.4L541.8 232.3L540.4 233.3L536.8 228.3L529.4 231.3L523.6 230.1L520.5 231.0L521.9 226.6L521.4 215.5L523.0 215.7L522.0 214.7L518.9 215.4L518.6 213.1L520.3 212.1L522.1 208.5L519.5 212.2L517.8 212.7L516.8 211.6L517.6 205.6L521.7 197.1L522.9 190.0L522.4 179.6L521.4 178.9L522.2 177.0L521.4 175.1L522.9 173.3L521.9 173.2L521.9 169.2L520.2 169.8L521.1 167.5L518.7 165.5L519.1 163.4L521.5 161.6L525.4 160.9L526.2 158.9L530.5 156.9L535.3 159.2L544.6 158.2L554.8 160.7L561.8 159.6L566.1 161.2L567.4 160.3L574.1 161.5L578.0 159.1L579.8 148.1L581.1 146.7L580.6 145.8L579.9 146.9L581.1 137.4L583.1 139.1L584.1 142.2L585.2 143.2L583.3 138.1L580.2 135.4L581.5 135.1L580.6 128.8L575.7 126.6L573.4 122.7L573.9 120.8L572.9 118.7L576.0 118.8L574.3 117.8L570.2 117.8L570.8 116.0L568.2 115.5L568.0 114.3L559.5 112.0L556.4 112.1L553.6 109.8L556.2 108.3L554.3 107.0L556.9 106.8L553.3 106.2L553.2 104.2L564.6 100.9L568.8 104.3L570.7 103.0L574.0 103.8L574.8 102.5L578.8 103.0L577.4 101.3L577.3 96.9L575.2 91.6L579.7 91.7L580.7 94.9L588.1 95.9L592.6 94.2L590.4 93.6L590.8 91.4L598.9 88.2L601.6 85.4L602.2 78.4L614.1 73.3L620.0 72.8L620.0 158.9L614.3 163.2ZM577.8 80.4L579.3 79.6L581.2 80.5L579.4 81.7ZM618.0 70.6L620.0 71.4L620.0 72.3L615.8 71.2ZM555.6 53.1L554.4 50.8L556.4 50.5L558.4 51.7ZM557.7 4.7L564.2 3.2L573.5 3.3L575.1 4.3L575.8 5.8L570.2 15.0L564.0 18.0L567.3 17.7L568.9 19.2L563.6 21.7L560.4 21.0L566.0 22.6L569.5 21.7L572.9 23.1L576.7 26.8L579.9 36.3L584.2 38.5L588.7 42.8L587.8 43.8L590.3 48.4L587.3 47.0L584.3 47.1L587.1 47.5L591.5 51.4L592.1 53.3L589.7 56.1L591.5 57.2L593.7 55.5L599.1 55.9L602.1 57.8L602.8 60.9L601.3 65.2L598.8 66.4L599.1 67.8L595.1 69.1L596.3 69.5L596.2 70.8L592.6 72.0L600.2 73.1L600.1 75.1L596.7 77.9L591.0 79.7L583.4 79.7L578.5 78.3L579.2 79.1L577.8 79.9L573.8 80.2L573.8 81.5L566.4 80.3L563.3 81.2L561.2 85.5L557.3 83.8L553.2 84.9L550.2 87.7L546.3 87.6L546.1 86.7L551.9 82.3L557.3 75.1L565.4 74.9L570.8 69.0L564.2 72.8L559.6 70.6L557.0 70.9L558.1 69.9L555.8 69.0L551.9 70.2L549.1 67.4L557.6 62.5L558.9 60.1L558.0 56.0L553.5 57.2L556.7 53.5L560.6 51.7L563.9 51.3L565.7 52.2L565.2 50.7L565.9 50.4L567.0 51.7L568.3 51.7L565.9 49.4L567.4 42.1L565.1 42.7L561.9 37.9L562.9 35.6L566.1 33.6L562.2 33.6L559.1 35.5L556.8 34.7L554.8 35.7L552.5 34.8L551.8 36.5L550.1 34.6L549.8 33.2L550.7 33.2L553.6 27.5L551.9 25.4L552.4 22.8L554.3 22.7L552.3 21.5L552.6 20.3L549.5 23.3L549.4 21.3L551.1 19.5L548.2 21.8L546.9 28.8L545.2 29.1L547.2 24.2L546.3 24.1L547.0 19.3L549.7 13.7L546.1 16.2L542.4 14.3L545.5 12.6L544.5 12.1L546.6 9.9L546.8 8.5L544.8 6.2L546.7 5.0L545.4 3.9L546.0 1.9L549.9 1.3L548.6 0.0L559.6 0.0L558.5 1.6L559.9 2.0ZM552.8 43.3L555.9 39.7L555.6 42.0ZM548.7 25.2L549.9 25.7L550.3 28.1L548.6 27.8ZM541.1 26.2L541.3 24.5L539.7 25.4L539.9 24.2L542.5 22.8L543.0 25.4ZM541.0 15.8L542.7 14.9L545.3 16.6L545.2 18.2L541.1 18.8L542.4 16.6ZM532.7 6.8L533.8 6.9L533.9 9.7L532.9 9.6ZM542.4 7.6L546.0 8.5L543.6 10.5L543.2 8.8L541.0 8.8L537.6 6.1L541.1 3.6L542.2 4.6ZM531.9 4.4L534.2 3.5L535.1 4.1L533.3 5.1ZM535.7 2.6L535.2 2.1L536.9 0.8L535.4 0.0L539.9 0.0Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m4" data-k="0" tabindex="0"><circle class="anello" cx="578.7" cy="78.2" r="14"/><circle class="cuore" cx="578.7" cy="78.2" r="9"/><text x="558.7" y="111.2" text-anchor="end" style="font-size:21px">Southampton</text></g><g class="pin" data-mappa="m4" data-k="1" tabindex="0"><circle class="anello" cx="525.9" cy="67.8" r="14"/><circle class="cuore" cx="525.9" cy="67.8" r="9"/><text x="505.9" y="60.8" text-anchor="end" style="font-size:21px">Queenstown</text></g><g class="pin" data-mappa="m4" data-k="2" tabindex="0"><circle class="anello" cx="207.0" cy="179.3" r="14"/><circle class="cuore" cx="207.0" cy="179.3" r="9"/><text x="227.0" y="186.3" text-anchor="start" style="font-size:21px">Il naufragio</text></g><g class="pin" data-mappa="m4" data-k="3" tabindex="0"><circle class="anello" cx="23.0" cy="190.5" r="14"/><circle class="cuore" cx="23.0" cy="190.5" r="9"/><text x="43.0" y="197.5" text-anchor="start" style="font-size:21px">New York</text></g></svg>
+      <div><div class="luogo-scheda" id="m4"></div></div>
     </div>
-    <div class="surv-canvas-wrap"><canvas id="survCanvas"></canvas></div>
-    <div class="box-testo" id="survTesto" style="margin-top:16px;">In prima classe si salvò il 97,22% delle donne adulte (140 su 144) e il 32,57% degli uomini (57 su 175). In terza classe le donne salvate furono 76 su 165, il 46,06%: una donna di terza classe ebbe meno della metà delle possibilità di una di prima.</div>
-    <div class="applet-fonte">
-      Fonte: rapporto Mersey, 1912, capitolo «Account of the Saving and Rescue of Those Who Survived — Numbers Saved», che riporta i totali e le percentuali qui usate: 711 salvati su 2.201 a bordo, pari al 32,30%. La percentuale dei bambini di terza classe (27 su 79) è calcolata sommando le due righe del rapporto, 13 su 48 maschi e 14 su 31 femmine.
-    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Date e cifre: rapporto Mersey, 1912.</div>
   </div>
-
+<script type="application/json" class="spec-mappa" data-id="m4">[{"anno": "10 aprile", "tit": "La partenza", "txt": "Il Titanic lascia Southampton il 10 aprile 1912. In serata fa scalo a Cherbourg, in Francia."}, {"anno": "11 aprile", "tit": "L'ultimo porto", "txt": "Oggi si chiama Cobh, in Irlanda. È l'ultima fermata prima dell'oceano: a bordo ci sono ora 2.201 persone."}, {"anno": "15 aprile", "tit": "Il punto del naufragio", "txt": "Alle 23:40 del 14 aprile l'urto con l'iceberg. Alle 2:20 del 15 aprile la nave affonda. Si salvano 711 persone."}, {"anno": "", "tit": "La destinazione", "txt": "Il Titanic non ci arrivò mai. I superstiti vi furono portati dal Carpathia, la nave che li raccolse in mare."}]</script>
   <div class="testo">
-    <p>Di 2.201 persone a bordo se ne salvarono 711, il 32,30%. Il dato che smonta l’idea del semplice «mancavano le scialuppe» è un altro: nelle diciotto imbarcazioni calate c’erano 1.084 posti, e secondo i calcoli di Mersey ne partirono al massimo 652 persone. Anche con le scialuppe che c’erano si sarebbero potute salvare centinaia di vite in più.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">05</div>
-      <div class="applet-titolo">Cinque spiegazioni, non tutte documentate</div>
-      <div class="applet-istruzione">Seleziona una spiegazione: vedi che cosa la sostiene e se qualcuno, all’epoca, la mise davvero per iscritto.</div>
-    </div>
-    <div class="ipo-lista">
-      <button class="ipo-btn attivo" data-ipo="0" onclick="mostraIpotesi(0)">La tabella ferma al 1894</button>
-      <button class="ipo-btn" data-ipo="1" onclick="mostraIpotesi(1)">La scialuppa come navetta, non come arca</button>
-      <button class="ipo-btn" data-ipo="2" onclick="mostraIpotesi(2)">Un equipaggio in più che non serviva a nulla</button>
-      <button class="ipo-btn" data-ipo="3" onclick="mostraIpotesi(3)">Le paratie stagne al posto delle scialuppe</button>
-      <button class="ipo-btn" data-ipo="4" onclick="mostraIpotesi(4)">«Il ponte sarebbe sembrato ingombro»</button>
-    </div>
-    <div class="solidita-riga">
-      <div class="solidita-label"><strong>Attestazione d’epoca</strong><span id="solVal">Documentata</span></div>
-      <div class="solidita-track"><div class="solidita-fill" id="solBar" style="width:95%"></div></div>
-    </div>
-    <div class="box-testo" id="ipoTesto">La spiegazione principale, e quella su cui l’inchiesta britannica si sofferma più a lungo. La tabella allegata al Merchant Shipping Act del 1894 misurava la stazza, non i passeggeri, e si fermava alla riga «10.000 tonnellate e oltre». Restò immutata per diciotto anni, mentre le navi quadruplicavano.<em class="ipo-cit">Mersey: «Non può essere che la dotazione di scialuppe stabilita nel 1894 per navi di 10.000 tonnellate e oltre sia rimasta sufficiente fino al 1910, quando si costruivano navi da 45.000 tonnellate.»</em></div>
-    <div class="applet-fonte">
-      Fonte: rapporto Mersey, 1912, capitolo «Board of Trade’s Administration» (che riporta per esteso la deposizione di Sir Alfred Chalmers, consigliere nautico del Board of Trade dal 1896 all’agosto 1911, la scala proposta da William Archer il 28 febbraio 1911 e il testo della Regola 12) e deposizione di Alexander Carlisle, Giorno 20, domande 21255-21400. La barra indica se esiste o no una fonte d’epoca che dichiari esplicitamente quella motivazione: è una valutazione redazionale, non un dato misurato.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Il seguito arrivò in fretta: tra il 23 novembre 1913 e il 20 gennaio 1914 i delegati di tredici Paesi si riunirono a Londra e firmarono la prima convenzione SOLAS — scialuppe e giubbotti per tutti a bordo, ascolto radio continuo, esercitazioni obbligatorie, pattuglia internazionale dei ghiacci. A guidare la delegazione britannica c’era Lord Mersey in persona. Poi scoppiò la guerra: solo cinque Paesi la ratificarono, e la convenzione dovette essere riscritta nel 1929, 1948, 1960 e 1974.</p>
+    <p>Il disastro cambiò le regole in fretta. Tra il novembre 1913 e il gennaio 1914 tredici Paesi si riunirono a Londra e firmarono la prima convenzione per la sicurezza in mare, la SOLAS: scialuppe per tutti, radio sempre in ascolto, esercitazioni obbligatorie, una pattuglia internazionale dei ghiacci. Poi scoppiò la guerra e la convenzione dovette essere riscritta più volte, l'ultima nel 1974. È ancora quella in vigore.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Il Titanic partì con quattro scialuppe più di quante la legge ne chiedesse: è esattamente questo il problema. Una regola scritta quando la nave più grande del mondo pesava un quarto di lui era ancora in vigore, e per diciotto anni nessuno l’aveva guardata.</p>
+    <p>La prossima volta che a bordo di un traghetto vedi le scialuppe appese, ricorda che sono lì, una per ogni posto, grazie a quella notte del 1912.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Lord Mersey (John Charles Bigham), <em>Report on the Loss of the S.S. «Titanic»</em>, British Wreck Commissioner’s Inquiry, Londra, 30 luglio 1912 — capitoli «Board of Trade’s Administration», «Account of the Saving and Rescue of Those Who Survived: Boats» e «Numbers Saved» — <a href="https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php">titanicinquiry.org</a></li>
-      <li>Deposizione di Alexander Carlisle, già presidente dei direttori generali di Harland &amp; Wolff, British Wreck Commissioner’s Inquiry, Giorno 20, 10 giugno 1912, domande 21255-21400 — <a href="https://www.titanicinquiry.org/BOTInq/BOTInq20Carlisle01.php">titanicinquiry.org</a></li>
+      <li>Lord Mersey (John Charles Bigham), <em>Report on the Loss of the S.S. «Titanic»</em>, British Wreck Commissioner’s Inquiry, Londra, 30 luglio 1912: capitoli «Board of Trade’s Administration», «Account of the Saving and Rescue of Those Who Survived: Boats» e «Numbers Saved»: <a href="https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php">titanicinquiry.org</a></li>
+      <li>Deposizione di Alexander Carlisle, già presidente dei direttori generali di Harland &amp; Wolff, British Wreck Commissioner’s Inquiry, Giorno 20, 10 giugno 1912, domande 21255-21400: <a href="https://www.titanicinquiry.org/BOTInq/BOTInq20Carlisle01.php">titanicinquiry.org</a></li>
       <li>Deposizione di Sir Alfred Chalmers, consigliere nautico del Board of Trade 1896-1911, ivi, Giorno 23, domanda 22875 e seguenti</li>
       <li>Deposizione di William Archer, ispettore capo navale del Board of Trade, ivi, Giorno 25, domande 24246 e 24256</li>
       <li><em>Merchant Shipping Act 1894</em>, sezioni 427-431 e diciassettesimo allegato; tabella del Board of Trade del 9 marzo 1894, in vigore dal 1º giugno 1894</li>
-      <li><em>Report of the Departmental Committee on Boats, Rafts and Life-Saving Apparatus</em>, Board of Trade, 1886; <em>Select Committee on Saving Life at Sea</em> (presidente Lord Charles Beresford), House of Commons, 1887 — entrambi citati per esteso nel rapporto Mersey</li>
-      <li>The National Archives (Regno Unito), <em>The Convention for the Safety of Life at Sea (SOLAS)</em>, ratifica britannica del 30 dicembre 1914, segnatura FO 94/999 — <a href="https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-convention-for-the-safety-of-life-at-sea/">nationalarchives.gov.uk</a></li>
+      <li><em>Report of the Departmental Committee on Boats, Rafts and Life-Saving Apparatus</em>, Board of Trade, 1886; <em>Select Committee on Saving Life at Sea</em> (presidente Lord Charles Beresford), House of Commons, 1887: entrambi citati per esteso nel rapporto Mersey</li>
+      <li>The National Archives (Regno Unito), <em>The Convention for the Safety of Life at Sea (SOLAS)</em>, ratifica britannica del 30 dicembre 1914, segnatura FO 94/999: <a href="https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-convention-for-the-safety-of-life-at-sea/">nationalarchives.gov.uk</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ── APPLET 01 · IL RIGHELLO DEL 1894 ── */
-function fmt(n) { return n.toLocaleString('it-IT'); }
-
-(function disegnaBarche() {
-  var g = document.getElementById('rigBarche');
-  var s = '';
-  for (var i = 0; i < 16; i++) {
-    var x = 20 + i * 35;
-    s += '<rect x="' + x + '" y="122" width="28" height="9" rx="4" fill="#b5452f" opacity="0.75"></rect>';
-    s += '<rect x="' + (x + 12) + '" y="131" width="4" height="9" fill="#b5452f" opacity="0.4"></rect>';
-  }
-  g.innerHTML = s;
-})();
-
-function aggiornaRighello(v) {
-  v = parseInt(v, 10);
-  var t = (v - 10000) / 42000;
-  var len = 90 + t * 380;
-  document.getElementById('rigNave').setAttribute('d',
-    'M20 60 L' + (20 + len) + ' 60 L' + (20 + len + 26) + ' 73 L' + (20 + len) + ' 86 L20 86 Z');
-  document.getElementById('rigStazzaTxt').textContent = fmt(v) + ' tonnellate';
-  var nota;
-  if (v <= 13500) {
-    nota = 'Siamo dalle parti del <strong>Lucania</strong> della Cunard, 12.952 tonnellate: era la più grande nave per emigranti in mare quando la tabella fu scritta. È su navi come questa che il Board of Trade tarò le sue 16 scialuppe.';
-  } else if (v <= 30000) {
-    nota = 'Nel 1894 una nave di questa stazza non esisteva. La tabella però non ha righe oltre le 10.000 tonnellate: qualunque cifra si legga qui sopra, la riga applicabile resta l’ultima.';
-  } else if (v <= 44000) {
-    nota = 'Più del doppio del Lucania. La legge continua a chiedere 16 imbarcazioni sotto le gru e posti per 962 persone: la stazza è raddoppiata, l’obbligo no.';
-  } else if (v <= 47500) {
-    nota = '<strong>46.328 tonnellate: è il Titanic.</strong> Tre volte e mezzo il tetto della tabella. Poteva imbarcare legalmente fino a 3.547 persone, con l’obbligo di posti in scialuppa per 962 — meno di un terzo.';
-  } else {
-    nota = 'Oltre il Titanic. Le navi continuarono a crescere, la tabella no: fu il naufragio, non l’ingegneria, a farla riscrivere.';
-  }
-  document.getElementById('rigNota').innerHTML = nota;
-}
-aggiornaRighello(46328);
-
-/* ── APPLET 02 · IL PONTE LANCE ── */
-var config = [
-  { n: 1, extra: 0, tit: '16 imbarcazioni · 962 posti richiesti', posti: 962,
-    txt: 'Sedici imbarcazioni sotto le gru, per complessivi 9.625 piedi cubi: il minimo assoluto che il Board of Trade pretendeva da una nave emigranti di quella stazza. Bastava per 962 persone su 2.201 imbarcate.' },
-  { n: 1, extra: 4, tit: '20 imbarcazioni · 1.178 posti', posti: 1178,
-    txt: 'Quelle realmente presenti: 14 scialuppe da 65 posti, 2 lance di emergenza da 40 e 4 pieghevoli Engelhardt da 47 (in chiaro nel disegno). Totale 1.178 posti, 216 più del minimo di legge — e poco più della metà delle persone a bordo.' },
-  { n: 2, extra: 0, tit: '32 imbarcazioni · circa 2.080 posti', posti: 2080,
-    txt: 'Il piano catalogato in aula come C1: due scialuppe per gru, la soluzione che Welin aveva già realizzato nel 1909 per l’Edinburgh Castle della Union-Castle Line. Carlisle la vide, disse «pensai che si potesse fare di meglio», e disegnò la successiva.' },
-  { n: 3, extra: 0, tit: '48 imbarcazioni · circa 3.120 posti', posti: 3120,
-    txt: '«Pensavo che ce ne dovessero essere tre per ogni coppia di gru», rispose Carlisle a Lord Mersey che lo incalzava. Quarantotto scialuppe: più posti che persone a bordo quella notte, e quasi quanti la nave ne poteva legalmente imbarcare.' },
-  { n: 4, extra: 0, tit: '64 imbarcazioni · circa 4.160 posti', posti: 4160,
-    txt: 'Il piano C2, il massimo consentito dalle gru Welin già montate sul Titanic: quattro scialuppe per postazione, una sospesa fuori bordo «come fa di solito la P&O». Carlisle sostenne in aula che si sarebbero potute calare tutte in acqua «in mezz’ora, facilmente».' }
-];
-
-function mostraPonte(i) {
-  var btns = document.querySelectorAll('.pont-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var c = config[i], s = '';
-  for (var st = 0; st < 8; st++) {
-    var x = 60 + st * 51.4;
-    for (var b = 0; b < c.n; b++) {
-      s += '<rect x="' + x.toFixed(1) + '" y="' + (44 + b * 10) + '" width="38" height="9" rx="3" fill="#b5452f" opacity="' + (0.9 - b * 0.12) + '"></rect>';
-      s += '<rect x="' + x.toFixed(1) + '" y="' + (157 - b * 10) + '" width="38" height="9" rx="3" fill="#b5452f" opacity="' + (0.9 - b * 0.12) + '"></rect>';
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-  }
-  if (c.extra) {
-    s += '<rect x="368" y="56" width="30" height="8" rx="3" fill="#cb7d6d" opacity="0.45"></rect>';
-    s += '<rect x="316" y="56" width="30" height="8" rx="3" fill="#cb7d6d" opacity="0.45"></rect>';
-    s += '<rect x="368" y="146" width="30" height="8" rx="3" fill="#cb7d6d" opacity="0.45"></rect>';
-    s += '<rect x="316" y="146" width="30" height="8" rx="3" fill="#cb7d6d" opacity="0.45"></rect>';
-  }
-  document.getElementById('pontBarche').innerHTML = s;
-  document.getElementById('pontEtichetta').textContent = c.tit;
-  var perc = Math.round(c.posti / 2201 * 100);
-  document.getElementById('pontPerc').textContent = perc + '%';
-  document.getElementById('pontFill').style.width = Math.min(perc, 100) + '%';
-  document.getElementById('pontTesto').innerHTML = c.txt;
-}
-mostraPonte(1);
-
-/* ── APPLET 03 · L'EVACUAZIONE ── */
-var scialuppe = [
-  { nome: '7',  min: 65,  cap: 65, occ: 27 },
-  { nome: '5',  min: 75,  cap: 65, occ: 41 },
-  { nome: '6',  min: 75,  cap: 65, occ: 28 },
-  { nome: '3',  min: 80,  cap: 65, occ: 50 },
-  { nome: '1',  min: 90,  cap: 40, occ: 12 },
-  { nome: '8',  min: 90,  cap: 65, occ: 39 },
-  { nome: '9',  min: 100, cap: 65, occ: 56 },
-  { nome: '10', min: 100, cap: 65, occ: 55 },
-  { nome: '11', min: 105, cap: 65, occ: 70 },
-  { nome: '12', min: 105, cap: 65, occ: 42 },
-  { nome: '14', min: 110, cap: 65, occ: 63 },
-  { nome: '13', min: 115, cap: 65, occ: 64 },
-  { nome: '15', min: 115, cap: 65, occ: 70 },
-  { nome: '16', min: 115, cap: 65, occ: 56 },
-  { nome: 'C',  min: 120, cap: 47, occ: 71 },
-  { nome: '2',  min: 125, cap: 40, occ: 26 },
-  { nome: '4',  min: 135, cap: 65, occ: 40 },
-  { nome: 'D',  min: 145, cap: 47, occ: 44 }
-];
-
-var evacTimer = null, evacMin = 0;
-
-function oraDa(min) {
-  var tot = (23 * 60 + 40 + min) % 1440;
-  var h = Math.floor(tot / 60), m = tot % 60;
-  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
-}
-
-(function costruisciGriglia() {
-  var g = document.getElementById('evacGriglia'), s = '';
-  for (var i = 0; i < scialuppe.length; i++) {
-    s += '<div class="evac-cella" id="ev' + i + '">' +
-         '<div class="evac-nome">' + scialuppe[i].nome + '</div>' +
-         '<div class="evac-mini"><i id="evb' + i + '"></i></div>' +
-         '<div class="evac-num" id="evn' + i + '">' + scialuppe[i].cap + ' posti</div></div>';
-  }
-  g.innerHTML = s;
-})();
-
-function resetEvacuazione() {
-  if (evacTimer) { clearInterval(evacTimer); evacTimer = null; }
-  evacMin = 0;
-  document.getElementById('evacOrologio').textContent = '23:40';
-  document.getElementById('evacBarche').textContent = '0';
-  document.getElementById('evacPersone').textContent = '0';
-  document.getElementById('evacVuoti').textContent = '0';
-  document.getElementById('evacPlay').textContent = 'Avvia l’orologio';
-  document.getElementById('evacPlay').disabled = false;
-  for (var i = 0; i < scialuppe.length; i++) {
-    document.getElementById('ev' + i).classList.remove('uscita');
-    document.getElementById('evb' + i).style.width = '0';
-    document.getElementById('evn' + i).textContent = scialuppe[i].cap + ' posti';
-  }
-  document.getElementById('evacEsito').innerHTML = 'La collisione è alle 23:40. L’ordine di scoprire le scialuppe arriva alle 00:05, quello di imbarcare donne e bambini alle 00:30. La prima scialuppa tocca l’acqua alle 00:45.';
-}
-
-function avviaEvacuazione() {
-  resetEvacuazione();
-  document.getElementById('evacPlay').disabled = true;
-  document.getElementById('evacPlay').textContent = 'In corso…';
-  evacTimer = setInterval(passoEvacuazione, 62);
-}
-
-function passoEvacuazione() {
-  evacMin++;
-  document.getElementById('evacOrologio').textContent = oraDa(evacMin);
-  var barche = 0, persone = 0, vuoti = 0;
-  for (var i = 0; i < scialuppe.length; i++) {
-    var s = scialuppe[i];
-    if (evacMin >= s.min) {
-      barche++; persone += s.occ; vuoti += Math.max(s.cap - s.occ, 0);
-      var cella = document.getElementById('ev' + i);
-      if (!cella.classList.contains('uscita')) {
-        cella.classList.add('uscita');
-        document.getElementById('evb' + i).style.width = Math.min(s.occ / s.cap * 100, 100) + '%';
-        document.getElementById('evn' + i).textContent = s.occ + '/' + s.cap;
-      }
-    }
-  }
-  document.getElementById('evacBarche').textContent = barche;
-  document.getElementById('evacPersone').textContent = fmt(persone);
-  document.getElementById('evacVuoti').textContent = vuoti;
-  if (evacMin === 40) {
-    document.getElementById('evacEsito').innerHTML = '<strong>00:20.</strong> Ordine di mettere fuori bordo le scialuppe. Il vapore che sfiata dalle valvole fa un rumore tale che il secondo ufficiale Lightoller non riesce a farsi sentire e deve dare gli ordini a gesti.';
-  }
-  if (evacMin === 55) {
-    document.getElementById('evacEsito').innerHTML = '<strong>00:35.</strong> Arriva il messaggio del Carpathia: sta facendo rotta verso di loro. La notizia si diffonde, e forse convince altri passeggeri che sulla nave si sta più sicuri che in mare.';
-  }
-  if (evacMin === 90) {
-    document.getElementById('evacEsito').innerHTML = '<strong>01:10.</strong> La lancia di emergenza numero 1 è partita con dodici persone a bordo, su quaranta posti. Dal ponte lance all’acqua ci sono venti metri: molte donne si rifiutano di scendere.';
-  }
-  if (evacMin >= 160) {
-    clearInterval(evacTimer); evacTimer = null;
-    document.getElementById('evacOrologio').textContent = '02:20';
-    document.getElementById('evacPlay').textContent = 'Avvia l’orologio';
-    document.getElementById('evacPlay').disabled = false;
-    document.getElementById('evacEsito').innerHTML = '<strong>02:20: la nave affonda.</strong> Le diciotto scialuppe calate offrivano 1.084 posti; le deposizioni ne riempiono 854, e già così ne restano 264 vuoti. Ma solo 712 persone furono raccolte dal Carpathia, e circa 60 erano state ripescate dall’acqua o dalle pieghevoli A e B: <strong>dalle scialuppe erano partite al massimo 652 persone</strong>. Mersey ne conclude che i testimoni gonfiarono i numeri — «c’era la tendenza a esagerare le presenze in ogni scialuppa».';
-  }
-}
-
-/* ── APPLET 04 · CHI SI SALVÒ ── */
-var viste = [
-  { lab: ['Donne, 1ª classe', 'Donne, 2ª classe', 'Donne, 3ª classe', 'Uomini, 1ª classe', 'Uomini, 2ª classe', 'Uomini, 3ª classe'],
-    dat: [97.22, 86.02, 46.06, 32.57, 8.33, 16.23],
-    txt: 'In prima classe si salvò il 97,22% delle donne adulte (140 su 144) e il 32,57% degli uomini (57 su 175). In terza classe le donne salvate furono 76 su 165, il 46,06%: una donna di terza ebbe meno della metà delle possibilità di una di prima. Il gruppo più falcidiato è quello degli uomini di seconda classe: 14 su 168, l’8,33%.' },
-  { lab: ['Bambini, 1ª classe', 'Bambini, 2ª classe', 'Bambini, 3ª classe', 'Equipaggio di coperta', 'Equipaggio di macchina', 'Personale di cambusa'],
-    dat: [100, 100, 34.18, 65.15, 22.15, 19.63],
-    txt: 'Tutti i bambini di prima e seconda classe si salvarono: sei e ventiquattro. Di quelli di terza ne sopravvissero 27 su 79. Fra l’equipaggio la differenza è tecnica prima che sociale: i marinai di coperta sapevano manovrare le scialuppe e ci finirono dentro come rematori (65,15%), i fuochisti e i camerieri no (22,15% e 19,63%).' }
-];
-
-var survChart = null;
-
-function mostraSopravvivenza(i) {
-  var btns = document.querySelectorAll('.surv-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var v = viste[i];
-  document.getElementById('survTesto').innerHTML = v.txt;
-  if (survChart) survChart.destroy();
-  survChart = new Chart(document.getElementById('survCanvas').getContext('2d'), {
-    type: 'bar',
-    data: { labels: v.lab, datasets: [{ data: v.dat, backgroundColor: '#b5452f', borderRadius: 3, barPercentage: 0.72 }] },
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: function (c) { return c.parsed.x.toString().replace('.', ',') + '% salvati'; } } }
-      },
-      scales: {
-        x: { beginAtZero: true, max: 100, ticks: { callback: function (t) { return t + '%'; }, font: { size: 11 } }, grid: { color: '#efece6' } },
-        y: { ticks: { font: { size: 12 } }, grid: { display: false } }
-      }
-    }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-}
-mostraSopravvivenza(0);
-
-/* ── APPLET 05 · LE CINQUE SPIEGAZIONI ── */
-var ipotesi = [
-  { sol: 95, lab: 'Documentata',
-    txt: 'La spiegazione principale, e quella su cui l’inchiesta britannica si sofferma più a lungo. La tabella allegata al Merchant Shipping Act del 1894 misurava la stazza, non i passeggeri, e si fermava alla riga «10.000 tonnellate e oltre». Restò immutata per diciotto anni, mentre le navi quadruplicavano.',
-    cit: 'Mersey: «Non può essere che la dotazione di scialuppe stabilita nel 1894 per navi di 10.000 tonnellate e oltre sia rimasta sufficiente fino al 1910, quando si costruivano navi da 45.000 tonnellate.»' },
-  { sol: 88, lab: 'Documentata',
-    txt: 'Nella cultura marittima dell’epoca la scialuppa non doveva contenere tutti: doveva fare la spola fra la nave in avaria e il soccorritore più vicino. Lo scriveva già il comitato dipartimentale del Board of Trade nel 1886, e la radiotelegrafia — sul Lucania dal luglio 1901 — sembrava rendere quel soccorso ancora più sicuro.',
-    cit: 'Comitato dipartimentale del Board of Trade, 1886: le scialuppe «sarebbero di scarsa utilità nel salvare vite (benché possano prolungarle per un certo tempo) se non ci fosse soccorso a portata di mano da altre navi o dalla vicinanza della costa».' },
-  { sol: 75, lab: 'Documentata, a verbale',
-    txt: 'Sir Alfred Chalmers, consigliere nautico del Board of Trade dal 1896 al 1911, spiegò sotto giuramento perché non avesse mai proposto di alzare la soglia: più scialuppe significavano più marinai da imbarcare e stipendiare, e sedici erano a suo giudizio «il massimo numero manovrabile rapidamente in mare».',
-    cit: 'Chalmers: «Si fornirebbe un equipaggio portato inutilmente attraverso l’oceano, che non servirebbe mai a manovrare le scialuppe.»' },
-  { sol: 70, lab: 'Documentata',
-    txt: 'La Regola 12 del Board of Trade permetteva alle navi con compartimenti stagni giudicati efficienti di dimezzare le scialuppe supplementari. William Archer, ispettore capo navale, propose il 28 febbraio 1911 una scala molto più severa ma anche un’estensione di quello sconto: la sicurezza doveva stare nello scafo, non nelle lance.',
-    cit: 'Mersey, riassumendo la posizione di Archer: «Il grande obiettivo era costruire la nave in modo che, in caso di disastro, essa fosse la propria scialuppa di salvataggio.» Dopo il naufragio Archer dichiarò in aula di aver cambiato idea.' },
-  { sol: 25, lab: 'Nessuna fonte d’epoca',
-    txt: 'È la versione più raccontata: la White Star avrebbe tolto le scialuppe perché il ponte sarebbe sembrato ingombro. Nei verbali dell’inchiesta non c’è nulla del genere. Carlisle mise i piani sul tavolo e li lasciò lì; interrogato da Mersey, ammise di non aver mai detto ai proprietari che le scialuppe erano insufficienti.',
-    cit: 'Mersey: «Pensava che dovessero essercene 64?» — Carlisle: «Pensavo che dovessero essere tre per ogni coppia di gru.» — «Perché non lo disse?» — «Perché sono sempre stato abituato a mettere i piani davanti ai proprietari e lasciare giudicare loro.»' }
-];
-
-function mostraIpotesi(i) {
-  var btns = document.querySelectorAll('.ipo-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  document.getElementById('solBar').style.width = ipotesi[i].sol + '%';
-  document.getElementById('solVal').textContent = ipotesi[i].lab;
-  document.getElementById('ipoTesto').innerHTML = ipotesi[i].txt + '<em class="ipo-cit">' + ipotesi[i].cit + '</em>';
-}
-mostraIpotesi(0);
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
