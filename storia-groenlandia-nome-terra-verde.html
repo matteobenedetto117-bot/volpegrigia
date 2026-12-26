@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perché la Groenlandia si chiama "Terra Verde" se è quasi tutta ghiacciata?</title>
+<title>Perché la Groenlandia si chiama «Terra Verde» se è quasi tutta ghiacciata?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,6 +17,7 @@
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -113,91 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · LINEA DEL TEMPO ── */
-  .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo {
-    flex: 1 0 auto; min-width: 92px; background: none; border: none; cursor: pointer;
-    font-family: 'Outfit', sans-serif; padding: 0; position: relative;
-  }
-  .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
-  .tl-nodo:last-child::after { display: none; }
-  .tl-punto {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: #fff; border: 2.5px solid var(--border);
-    margin: 8px auto 8px; position: relative; z-index: 1; transition: all 0.15s;
-  }
-  .tl-nodo.attivo .tl-punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
-  .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
-  .tl-nodo.attivo .tl-anno { color: var(--accent); }
-
-  .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
-
-  /* ── APPLET 2 · MAPPA STAGIONALE ── */
-  .mappa-scena { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start; }
-  .mappa-wrap { background: #eef3f6; border-radius: 6px; overflow: hidden; }
-  .mappa-svg { display: block; width: 100%; height: auto; }
-  .mese-slider { width: 100%; margin: 4px 0 16px; accent-color: var(--accent); }
-  .mese-nome { font-family: 'Bricolage Grotesque', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 10px; }
-  .clima-riga { display: flex; justify-content: space-between; font-size: 13.5px; padding: 5px 0; border-bottom: 1px dotted var(--border); }
-  .clima-riga strong { color: var(--text); font-weight: 600; }
-  .clima-riga span { color: var(--muted); }
-  .mappa-nota { font-size: 13.5px; line-height: 1.55; color: var(--text); margin-top: 12px; }
-
-  /* ── APPLET 3 · CAROTA DI GHIACCIO ── */
-  .sito-wrap { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .sito-btn {
-    flex: 1; min-width: 130px; font-family: 'Outfit', sans-serif; font-size: 13.5px;
-    font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
-  }
-  .sito-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .carota-scena { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: start; }
-  .carota-wrap { background: #eaf2f7; border-radius: 6px; overflow: hidden; }
-  .carota-svg { display: block; width: 100%; height: auto; }
-  .carota-seg { cursor: pointer; }
-  .carota-dett { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; min-height: 190px; }
-  .carota-dett h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
-  .carota-prof { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .carota-dett p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-
-  /* ── APPLET 4 · FINE DELLA COLONIA ── */
-  .fine-wrap { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .fine-btn {
-    flex: 1; min-width: 110px; font-family: 'Outfit', sans-serif; font-size: 13.5px;
-    font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 9px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .fine-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .fine-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .fine-col { border: 1px solid var(--border); border-radius: 5px; padding: 12px 14px; background: #faf8f4; }
-  .fine-col.prova { background: var(--accent-light); border-color: #f0cdc7; }
-  .fine-eti { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .fine-col.prova .fine-eti { color: var(--accent); }
-  .fine-col p { font-size: 14px; line-height: 1.55; color: var(--text); }
-  .fine-studio { font-size: 13px; color: var(--muted); margin-top: 12px; padding-top: 10px; border-top: 1px dotted var(--border); }
-  .fine-studio strong { color: var(--text); font-weight: 600; }
-
-  /* ── APPLET 5 · DUE ISOLE ── */
-  .isole-btn-wrap { display: flex; gap: 8px; margin-bottom: 18px; }
-  .isole-btn {
-    flex: 1; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .isole-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .isole-nome { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.2; }
-  .isole-lett { font-size: 14px; color: var(--muted); margin-bottom: 14px; font-style: italic; }
-  .isole-barra-riga { margin-bottom: 12px; }
-  .isole-barra-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
-  .isole-barra-label strong { color: var(--text); font-weight: 600; }
-  .isole-barra-label span { color: var(--accent); font-weight: 700; }
-  .isole-track { background: #f3f1ec; border-radius: 3px; height: 14px; overflow: hidden; }
-  .isole-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.5s ease; }
-  .isole-fill.ghiaccio { background: #8fb8cf; }
-  .isole-storia { font-size: 14px; line-height: 1.6; color: var(--text); margin-top: 14px; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
+
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -216,11 +189,52 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .mappa-scena { grid-template-columns: 120px 1fr; gap: 12px; }
-    .carota-scena { grid-template-columns: 96px 1fr; gap: 12px; }
-    .fine-griglia { grid-template-columns: 1fr; }
-    .sito-btn, .fine-btn { min-width: 100%; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -231,400 +245,265 @@
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
     <div class="tag"><img class="icona-tema" src="icone/storia-groenlandia-nome-terra-verde.svg" alt="">Storia</div>
-    <h1>Perché la Groenlandia si chiama "Terra Verde" se è quasi tutta ghiacciata?</h1>
+    <h1>Perché la Groenlandia si chiama «Terra Verde» se è quasi tutta ghiacciata?</h1>
     <div class="risposta-box">
-      <p>Perché è pubblicità — ma non è una bugia. Erik il Rosso, bandito dall'Islanda per omicidio nel 982, passò tre inverni a esplorare i fiordi del sud e li chiamò <em>Grœnland</em>: «perché», dice la saga, «gli uomini avrebbero avuto molta più voglia di andarci se la terra avesse avuto un bel nome». Quei fiordi sono davvero verdi: a Brattahlíð, la fattoria di Erik, la media di luglio è di 11,2 °C. Ma sono un ritaglio di costa, e per tre mesi l'anno: l'81% dell'isola sta sotto una calotta di ghiaccio.</p>
+      <p>Perché il nome era una pubblicità. Verso il 985 Erik il Rosso, esiliato dall'Islanda, lo scelse per convincere altri coloni a seguirlo, e le saghe lo dicono apertamente. Del tutto falso non era: nei fiordi del sud, d'estate, l'erba cresce davvero. Ma quei fiordi sono una striscia di costa, e circa l'80% dell'isola sta sotto il ghiaccio.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Una nave vichinga entra in un fiordo della Groenlandia del sud: prati verdi e pecore sulle rive, il ghiaccio della calotta sullo sfondo">
+  <rect width="680" height="320" fill="#dfe8f3"/>
+  <circle cx="560" cy="62" r="26" fill="#f2b33d"/>
+  <!-- calotta -->
+  <path d="M0 118 C120 96 260 92 380 98 C500 104 600 96 680 108 V170 H0Z" fill="#f4f8fb"/>
+  <path d="M0 140 C140 128 300 126 420 132 C540 138 620 130 680 134 V170 H0Z" fill="#dbe7f0"/>
+  <!-- montagne -->
+  <path d="M0 200 L70 128 L130 170 L190 120 L260 196Z" fill="#8f9aab"/>
+  <path d="M70 128 L100 200 L0 200Z" fill="#7a8597"/><path d="M190 120 L215 196 L150 196Z" fill="#7a8597"/>
+  <path d="M60 138 L70 128 L82 140 L72 146Z" fill="#f4f8fb"/><path d="M180 130 L190 120 L203 134 L192 138Z" fill="#f4f8fb"/>
+  <path d="M400 200 L470 116 L530 160 L590 124 L680 196Z" fill="#8f9aab"/>
+  <path d="M470 116 L500 200 L420 200Z" fill="#7a8597"/><path d="M590 124 L622 196 L560 196Z" fill="#7a8597"/>
+  <path d="M458 130 L470 116 L484 132 L470 138Z" fill="#f4f8fb"/><path d="M580 134 L590 124 L602 138 L590 142Z" fill="#f4f8fb"/>
+  <!-- acqua del fiordo -->
+  <path d="M0 196 H680 V320 H0Z" fill="#3f7fa3"/>
+  <g fill="#2f6a8c"><rect x="250" y="232" width="70" height="3" rx="1.5"/><rect x="380" y="262" width="90" height="3" rx="1.5"/><rect x="120" y="282" width="60" height="3" rx="1.5"/><rect x="520" y="292" width="80" height="3" rx="1.5"/></g>
+  <!-- rive verdi -->
+  <path d="M0 186 C60 180 150 190 230 214 C160 232 90 260 0 290Z" fill="#6fa04a"/>
+  <path d="M0 236 C70 222 130 214 230 214 C160 232 90 260 0 290Z" fill="#4f8a3a"/>
+  <path d="M680 182 C620 178 540 186 470 206 C540 230 610 250 680 270Z" fill="#6fa04a"/>
+  <path d="M680 226 C620 216 560 208 470 206 C540 230 610 250 680 270Z" fill="#4f8a3a"/>
+  <!-- casa di torba -->
+  <path d="M556 198 h44 v14 h-44z" fill="#8a5630"/><path d="M550 200 C556 186 600 186 606 200Z" fill="#4f8a3a"/><path d="M578 188 C594 188 604 194 606 200 H578Z" fill="#3f6e2e"/><rect x="574" y="202" width="8" height="10" fill="#3b2a20"/>
+  <!-- pecore -->
+  <g><ellipse cx="72" cy="214" rx="13" ry="9" fill="#fbf3e4"/><path d="M72 205a13 9 0 0 1 0 18z" fill="#e6d3b3"/><circle cx="85" cy="209" r="5" fill="#3b2a20"/><rect x="64" y="221" width="3" height="6" fill="#3b2a20"/><rect x="76" y="221" width="3" height="6" fill="#3b2a20"/></g>
+  <g><ellipse cx="120" cy="204" rx="11" ry="8" fill="#fbf3e4"/><path d="M120 196a11 8 0 0 1 0 16z" fill="#e6d3b3"/><circle cx="109" cy="200" r="4.5" fill="#3b2a20"/><rect x="113" y="210" width="3" height="5" fill="#3b2a20"/><rect x="124" y="210" width="3" height="5" fill="#3b2a20"/></g>
+  <g><ellipse cx="626" cy="222" rx="11" ry="8" fill="#fbf3e4"/><path d="M626 214a11 8 0 0 1 0 16z" fill="#e6d3b3"/><circle cx="637" cy="218" r="4.5" fill="#3b2a20"/><rect x="619" y="228" width="3" height="5" fill="#3b2a20"/><rect x="630" y="228" width="3" height="5" fill="#3b2a20"/></g>
+  <!-- nave -->
+  <path d="M262 244 H418 C410 262 392 270 340 270 C288 270 270 262 262 244Z" fill="#a86f3c"/>
+  <path d="M340 244 H418 C410 262 392 270 340 270Z" fill="#8a5630"/>
+  <path d="M262 244 C252 232 250 220 258 210 C262 220 266 232 272 244Z" fill="#a86f3c"/>
+  <path d="M418 244 C428 232 430 220 422 210 C418 220 414 232 408 244Z" fill="#8a5630"/>
+  <g fill="#f2b33d"><circle cx="292" cy="248" r="6"/><circle cx="316" cy="248" r="6"/><circle cx="340" cy="248" r="6"/><circle cx="364" cy="248" r="6"/><circle cx="388" cy="248" r="6"/></g>
+  <rect x="337" y="136" width="5" height="108" fill="#8a5630"/>
+  <rect x="300" y="146" width="80" height="80" fill="#fbf3e4"/>
+  <g fill="#b5452f"><rect x="300" y="146" width="16" height="80"/><rect x="332" y="146" width="16" height="80"/><rect x="364" y="146" width="16" height="80"/></g>
+  <rect x="340" y="146" width="8" height="80" fill="#963826"/><rect x="348" y="146" width="16" height="80" fill="#e6d3b3"/><rect x="364" y="146" width="16" height="80" fill="#963826"/>
+  <rect x="294" y="142" width="92" height="5" rx="2" fill="#8a5630"/>
+  <path d="M258 210 C252 206 254 198 262 200" stroke="#8a5630" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
+  </figure>
+
   <div class="testo">
-    <p>Nell'anno 982 l'assemblea del Þórsnes, in Islanda, mise Erik Thorvaldsson al bando per tre anni: aveva ucciso Eyjólf il Sudicio e Hrafn il Duellante. Un uomo fuorilegge doveva sparire, e Erik scelse di sparire verso ovest, dove un certo Gunnbjörn figlio di Úlfr la Cornacchia aveva intravisto degli scogli mentre la tempesta lo trascinava fuori rotta.</p>
+    <p>Apri una mappa sul telefono e allontanati fino a vedere tutto l'Atlantico del nord. In alto a sinistra c'è un'isola enorme e bianca, grande più o meno quanto l'Africa. Si chiama Groenlandia, che vuol dire «terra verde». Sembra uno scherzo, e viene da chiedersi chi abbia scelto quel nome e se ci stesse prendendo in giro.</p>
+    <p>Prima di cercare il colpevole, però, conviene togliere di mezzo un altro equivoco, quello della mappa. Le carte del mondo che vediamo più spesso, sui muri delle aule e in molte app, usano la proiezione di Mercatore. Era stata pensata per i naviganti, perché sulla carta le rotte a direzione costante diventano linee dritte. Il prezzo è che tutto quello che sta lontano dall'equatore si gonfia, e la Groenlandia, vicina al polo, si gonfia moltissimo.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Dall'omicidio al nome, e ritorno</div>
-      <div class="applet-istruzione">Clicca una tappa: ogni data racconta che cosa dicono davvero le fonti norrene, con le parole originali dove esistono.</div>
+      <div class="applet-titolo">Quanto è grande davvero</div>
+      <div class="applet-istruzione">Passa dalla carta alla realtà, alla stessa scala.</div>
     </div>
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-dettaglio" id="tlDettaglio"></div>
-    <div class="applet-fonte">
-      Fonti delle tappe: <em>Eiríks saga rauða</em>, capp. 2-3 (testo norreno e traduzione inglese di Reeves-Beamish-Anderson, 1906, nell'Icelandic Saga Database); Ari Þorgilsson <em>fróði</em>, <em>Íslendingabók</em>, cap. 6 (ca. 1122-1133); lettera vescovile del 1409 sul matrimonio di Hvalsey. Le date di Erik seguono la cronologia accolta da <em>Encyclopædia Britannica</em>, voce «Erik the Red».
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-taglia="merc">Sulla carta di Mercatore</button>
+      <button class="scelta-btn" data-taglia="vera">Nella realtà</button>
     </div>
+    <svg class="taglia-svg" viewBox="0 -34 620 384" role="img" aria-label="Groenlandia e Africa a confronto"><g class="stato" data-stato="merc">
+<path d="M145.6 236.9L145.2 239.2L140.0 241.1L139.9 238.7L136.5 237.2L138.4 235.1L136.9 232.6L141.3 232.6ZM211.5 30.9L226.4 40.6L207.5 44.5L207.4 47.1L213.8 43.9L223.0 45.0L228.8 42.6L230.8 49.8L239.4 54.6L239.7 57.8L235.0 63.1L215.0 66.8L214.1 69.2L215.1 71.8L220.4 69.4L228.7 70.4L231.4 77.0L233.9 75.4L235.1 70.2L240.5 68.9L240.9 79.1L234.8 95.6L245.8 78.3L247.3 81.0L252.6 83.4L256.7 75.4L262.5 74.6L268.1 77.4L271.2 82.2L266.0 89.7L261.9 91.6L261.7 96.1L254.7 99.7L257.3 102.4L255.6 105.7L250.7 107.1L246.5 105.6L244.2 110.0L244.5 114.2L246.7 114.9L247.8 124.3L241.2 132.7L239.3 147.1L242.0 144.1L246.3 146.9L246.3 149.1L244.2 147.3L242.6 148.4L243.2 150.8L246.9 154.0L249.5 153.5L249.8 158.2L249.0 160.3L244.5 158.1L239.7 161.3L237.9 159.9L236.6 161.1L240.1 166.9L244.4 167.5L246.2 173.5L246.2 180.6L243.2 178.9L239.6 182.5L237.8 181.3L239.4 183.2L241.6 181.9L242.0 187.1L244.7 183.0L246.9 188.1L246.6 191.1L242.7 192.8L238.6 191.6L239.2 188.8L238.7 187.9L237.5 190.9L238.1 194.4L243.5 196.0L243.1 200.0L237.4 202.4L231.8 197.0L230.2 198.8L227.6 196.0L229.8 199.8L225.9 202.6L222.2 200.6L224.4 202.6L221.3 203.8L221.9 204.5L231.9 200.9L238.4 206.1L237.6 214.4L232.1 210.5L230.3 204.9L224.1 208.2L229.8 206.3L228.8 212.0L230.5 211.3L238.6 218.1L237.0 221.6L237.2 222.9L239.3 220.7L240.0 229.8L237.3 230.4L237.1 226.6L236.4 230.6L234.4 230.5L230.6 223.2L226.5 219.8L222.5 219.5L226.6 220.7L226.9 223.6L223.9 225.8L218.7 225.4L219.7 228.2L216.6 230.5L224.2 230.4L221.8 234.7L227.6 231.4L237.6 234.3L232.7 237.0L224.6 246.2L211.5 249.8L210.7 251.4L206.5 248.2L207.0 252.0L199.4 264.4L197.6 265.8L195.5 264.4L196.3 266.7L189.7 270.8L191.2 265.4L188.4 264.8L189.7 265.8L188.5 268.5L187.3 267.7L188.3 269.9L182.2 271.1L183.8 273.1L179.4 275.0L182.2 279.0L180.3 280.9L177.8 280.3L180.8 281.5L181.0 284.4L178.4 288.9L176.0 287.9L177.7 289.6L176.8 291.2L173.6 291.3L176.1 292.3L176.2 297.0L173.3 305.6L170.5 305.3L173.1 308.5L170.0 309.9L169.7 307.2L168.5 308.8L166.1 307.6L168.0 304.7L166.1 306.1L164.0 305.0L164.6 301.2L161.4 303.7L157.2 303.8L158.7 302.6L154.0 298.8L155.4 295.6L152.9 296.1L150.8 292.9L152.4 289.1L150.6 290.6L147.2 284.9L147.0 282.4L151.0 280.9L146.9 281.7L148.0 278.4L150.7 277.5L151.7 279.2L148.9 273.8L149.3 277.1L145.4 280.0L143.9 272.8L148.4 269.5L144.5 271.8L141.9 270.8L141.4 267.2L148.0 260.9L140.6 266.6L141.2 262.8L144.4 260.9L140.3 260.1L140.0 256.6L144.0 253.9L149.9 255.8L148.8 253.5L144.5 253.2L140.2 255.6L142.0 250.2L146.8 251.4L148.1 248.7L141.3 249.4L143.7 245.9L146.7 247.4L148.8 246.2L148.4 242.3L150.8 242.0L148.4 241.6L150.9 234.5L144.8 234.1L137.8 228.6L138.9 227.0L142.2 227.5L147.0 230.6L149.7 230.8L146.3 225.2L148.6 225.4L147.5 224.2L142.5 223.6L142.8 220.9L146.3 218.8L141.1 219.7L142.0 217.5L140.5 211.9L139.5 220.9L137.2 221.8L134.4 220.0L136.8 212.0L134.5 213.8L134.4 211.0L137.1 206.6L134.2 205.2L135.4 201.8L132.9 199.2L132.5 192.9L129.4 192.9L132.4 188.3L125.2 178.5L125.4 174.3L110.6 165.8L104.2 168.7L99.1 167.6L99.6 170.8L95.0 169.2L91.4 165.2L95.7 161.8L90.8 160.7L90.8 157.2L87.9 159.5L86.2 156.1L87.9 154.4L93.0 154.4L95.6 151.8L101.0 153.2L101.3 149.2L99.7 147.4L97.0 149.7L89.9 149.4L88.1 146.9L89.5 145.1L86.7 145.9L83.1 143.4L81.4 137.3L94.8 126.6L102.7 124.4L105.9 110.2L107.8 108.4L99.6 108.9L99.0 103.2L106.8 91.4L109.3 90.3L111.4 93.6L111.5 87.3L116.3 88.8L117.1 76.0L119.5 72.2L123.0 73.0L131.3 84.1L123.1 70.3L137.7 62.5L140.4 66.8L140.8 78.0L142.4 63.2L149.0 72.8L153.2 72.3L148.9 61.7L148.7 59.9L151.7 59.6L155.3 61.2L168.1 75.3L169.3 59.6L165.5 53.0L176.9 54.6L178.5 52.9L168.0 49.6L163.7 50.3L163.6 45.1L166.0 46.2L173.4 39.8L178.7 44.1L181.6 38.0L188.5 46.7L189.1 42.6L186.9 36.2L189.8 33.6L192.6 34.4L193.3 32.5L198.4 31.6L201.8 32.7L204.5 30.8ZM134.5 209.8L132.5 208.2L136.2 207.1L135.8 208.2ZM161.8 62.5L160.0 56.6L162.9 54.4L167.5 59.4L167.7 68.6ZM227.9 227.3L225.4 230.4L219.8 230.1L221.1 226.1L226.9 224.9ZM250.9 177.8L252.2 182.8L248.8 182.7L248.2 178.9ZM247.6 161.3L248.6 162.0L248.7 170.2L247.5 164.8ZM247.8 111.3L252.5 109.7L250.8 115.3L247.7 114.2ZM246.6 72.3L246.8 67.7L248.5 74.5Z" fill="#b5452f"/><path d="M373.5 130.1L363.4 128.7L356.4 131.3L354.2 130.6L341.1 121.9L337.3 113.9L332.1 109.9L333.0 107.5L328.0 106.3L327.9 102.9L328.9 103.4L332.0 102.7L328.8 103.1L325.4 98.6L328.4 95.5L330.1 88.5L329.5 80.8L326.8 78.8L327.3 75.3L339.6 54.7L344.3 53.1L349.2 48.0L351.1 38.0L358.4 32.9L361.4 26.0L363.4 25.5L365.4 28.2L373.8 28.6L382.7 23.5L391.4 21.7L396.1 22.7L409.7 20.0L412.0 22.4L414.0 21.0L412.2 24.5L414.2 28.1L411.2 33.3L417.8 37.0L426.7 38.7L428.4 42.2L438.4 46.3L441.7 44.5L442.1 39.3L446.8 36.7L457.9 41.8L469.8 44.4L476.0 41.6L479.2 43.4L485.7 42.6L487.8 49.2L485.7 55.3L480.6 47.4L480.9 51.2L490.6 68.4L490.3 71.8L493.8 74.6L495.8 85.5L499.2 87.9L502.1 96.1L514.0 106.2L511.5 109.0L518.9 112.3L538.5 107.9L538.9 112.5L528.3 130.9L504.5 153.0L501.2 159.3L499.9 163.7L502.2 166.6L502.8 176.0L505.5 178.1L506.2 191.2L503.1 196.5L487.1 207.1L489.7 221.7L481.3 227.1L480.0 237.0L472.6 247.1L463.6 255.1L441.7 259.9L436.6 257.6L435.0 252.6L436.1 248.6L426.1 229.4L424.5 216.2L416.2 201.5L416.1 194.5L422.6 179.3L417.8 163.8L420.2 163.0L417.6 162.9L406.7 146.7L408.7 143.8L410.1 144.7L410.7 144.2L408.6 143.1L409.7 132.3L405.3 129.6L398.6 131.5L396.6 127.4L391.2 124.4ZM532.1 182.5L536.1 193.1L535.3 194.9L533.6 193.5L533.9 197.7L525.9 224.1L519.5 226.7L516.1 224.8L513.7 216.0L517.3 207.8L515.8 200.2L517.4 195.8L525.6 193.2Z" fill="#c4951c"/>
+<text x="176" y="21" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="18" fill="#1d2433">Groenlandia</text>
+<text x="420" y="10" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="18" fill="#1d2433">Africa</text></g><g class="stato" data-stato="vera" style="display:none">
+<path d="M170.2 278.4L168.0 279.4L167.6 276.3L169.0 276.6ZM186.6 236.6L185.3 238.2L187.7 237.1L189.6 238.5L186.7 241.2L190.2 239.9L190.7 243.9L191.3 240.9L195.0 239.9L192.9 245.7L194.4 252.7L197.4 254.2L194.8 255.9L197.9 257.9L198.5 259.6L196.6 260.5L199.4 261.3L197.3 262.9L199.6 264.8L195.1 265.0L193.9 267.6L198.9 266.9L199.4 269.3L196.5 267.2L195.0 268.7L196.5 267.7L196.6 269.4L200.1 270.3L201.7 273.8L200.0 274.6L198.1 272.6L196.5 271.9L195.4 272.0L197.0 273.0L194.2 276.0L201.4 275.5L198.1 280.8L193.4 283.7L191.7 282.8L187.8 291.3L185.8 292.1L186.5 289.9L185.4 289.7L185.5 291.8L181.8 293.8L182.5 298.0L179.1 301.1L180.3 303.8L177.3 310.0L175.1 308.7L176.2 307.3L174.2 307.3L174.6 305.5L171.0 306.5L167.5 297.1L169.8 294.1L169.0 292.4L167.2 295.2L167.0 291.7L169.1 290.6L167.1 291.3L166.4 289.3L169.5 287.2L166.3 289.0L168.1 287.0L166.5 285.9L168.3 284.3L170.6 285.4L168.7 284.1L166.9 284.6L168.0 282.8L169.9 283.4L167.8 282.5L170.7 281.8L172.1 277.8L168.2 274.9L171.7 276.7L171.8 274.7L170.0 273.8L171.5 272.5L169.8 272.5L170.2 271.9L170.1 270.1L169.2 272.7L167.7 272.1L169.5 268.3L168.7 259.1L166.0 256.0L162.3 255.3L161.8 251.7L165.1 252.5L162.7 248.0L167.9 247.3L169.8 245.0L168.8 243.6L173.3 240.5L174.7 242.5L174.1 240.3L176.3 239.8L176.3 242.0L178.2 239.8L180.2 242.1L180.1 239.1L181.8 239.2L179.9 238.8L180.0 238.1Z" fill="#b5452f"/><path d="M296.6 152.2L286.7 150.6L279.8 153.2L275.1 150.8L264.3 141.7L262.3 134.9L257.6 130.5L258.8 128.2L256.2 128.6L254.0 126.3L254.4 123.3L255.3 123.8L258.2 123.3L255.2 123.5L252.6 118.9L257.9 110.2L258.8 101.6L256.6 99.5L261.6 90.3L272.1 78.3L280.3 74.3L284.8 64.8L291.7 61.1L296.8 55.5L298.3 57.8L305.0 58.6L314.1 54.8L339.6 54.1L338.0 56.7L339.5 59.5L337.1 64.0L350.1 68.2L351.5 71.1L360.3 74.5L363.3 72.9L363.5 68.7L367.5 66.5L388.1 72.3L393.3 69.7L396.2 71.2L401.8 70.2L404.5 75.7L403.2 81.0L397.9 74.5L397.6 75.8L408.9 92.5L409.0 95.6L412.5 98.0L415.3 108.1L418.7 110.3L422.2 118.1L434.1 127.3L432.1 130.5L439.5 133.6L456.2 127.9L458.4 132.8L449.5 152.3L426.4 175.5L423.3 181.8L421.9 186.2L424.1 189.2L424.2 198.6L426.8 200.7L426.6 213.6L423.3 218.7L407.2 228.5L409.1 236.6L408.2 242.3L400.3 246.6L398.2 255.2L384.5 268.4L378.1 271.2L370.0 271.0L363.1 273.2L358.6 271.4L358.3 264.2L349.2 248.0L347.6 236.4L339.4 222.9L339.2 216.2L345.4 201.6L340.4 186.4L342.9 185.5L340.3 185.4L329.3 169.2L331.3 166.3L332.7 167.2L333.3 166.8L331.2 165.6L332.4 154.8L328.0 152.1L321.3 154.0L319.5 149.8L314.2 146.7ZM452.0 205.5L454.7 216.1L453.7 218.0L452.2 216.5L450.3 225.4L441.1 245.4L436.1 247.6L433.2 246.5L431.2 237.2L435.5 229.9L434.9 222.6L436.8 218.4L444.8 216.0Z" fill="#c4951c"/>
+<text x="182" y="226" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="18" fill="#1d2433">Groenlandia</text>
+<text x="345" y="43" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="18" fill="#1d2433">Africa</text></g></svg>
+    <p class="barre-nota" id="notaTaglia"></p>
+    <div class="applet-fonte">Contorni: Natural Earth, scala 1:50 milioni. «Sulla carta»: entrambe in proiezione di Mercatore. «Nella realtà»: ognuna in proiezione equivalente, che conserva le aree.</div>
   </div>
 
   <div class="testo">
-    <p>La frase che spiega tutto sta in due testi diversi. Nella <em>Eiríks saga rauða</em>: «chiamò quella terra Grœnland, e disse che gli uomini avrebbero avuto molta più voglia di andarci, se la terra avesse avuto un bel nome». E già un secolo prima della saga, nell'<em>Íslendingabók</em> di Ari il Sapiente, la stessa spiegazione: il nome serviva ad attirare gente. È, per iscritto, il più antico caso documentato di marketing territoriale d'Europa.</p>
+    <p>Nella realtà la Groenlandia misura circa 2,16 milioni di chilometri quadrati. Resta l'isola più grande del mondo, ma nell'Africa ci sta quattordici volte. Sul bianco, invece, la mappa non esagera. Circa l'80% dell'isola è coperto da una calotta di ghiaccio spessa in media più di un chilometro e mezzo.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">80%</div>
+    <div class="cifra-testo">La parte della Groenlandia sepolta sotto la calotta, con uno spessore medio di 1.673 metri</div>
+  </div>
+
+  <div class="testo">
+    <p>Il nome lo scelse un uomo in fuga. Nel 982 l'assemblea del Þórsnes, nell'Islanda occidentale, condannò Erik Thorvaldsson, detto il Rosso per i capelli, a tre anni di esilio dopo una serie di faide finite nel sangue. Erik prese il mare verso ovest. Sapeva che anni prima un navigatore, trascinato fuori rotta da una tempesta, aveva intravisto degli scogli da quella parte.</p>
+    <p>Trovò una costa altissima e coperta di ghiaccio. La seguì verso sud, girò la punta dell'isola e passò i tre anni di bando a esplorare i fiordi riparati della costa sud-occidentale, dando nomi ai luoghi uno dopo l'altro. È lì che trovò prati, acqua dolce e un posto dove fermarsi.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Il verde esiste. Dura tre mesi</div>
-      <div class="applet-istruzione">Trascina il cursore da gennaio a dicembre e guarda che cosa cambia sulla costa meridionale — e che cosa, al centro dell'isola, non cambia mai.</div>
+      <div class="applet-titolo">I luoghi della storia</div>
+      <div class="applet-istruzione">Tocca un punto sulla cartina.</div>
     </div>
-    <div class="mappa-scena">
-      <div class="mappa-wrap">
-        <svg class="mappa-svg" id="mappaSvg" viewBox="0 0 200 310" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="200" height="310" fill="#dce9f0"></rect>
-          <path id="terraBase" d="M100 12 L130 18 L150 32 L162 55 L168 85 L170 115 L160 150 L148 180 L132 210 L118 240 L106 268 L98 288 L90 268 L78 240 L66 212 L52 182 L42 150 L36 118 L34 88 L40 58 L54 32 L76 16 Z" fill="#b0a99c"></path>
-          <path id="fasciaSud" d="M160 150 L148 180 L132 210 L118 240 L106 268 L98 288 L90 268 L78 240 L66 212 L52 182 L42 150 L100 138 Z" fill="#b0a99c"></path>
-          <path id="calotta" d="M100 32 L124 38 L142 52 L152 72 L156 98 L156 124 L148 154 L136 182 L124 206 L112 230 L104 246 L98 232 L88 208 L76 182 L64 154 L56 124 L54 98 L58 72 L70 50 L84 36 Z" fill="#f4fbff" stroke="#dbeaf2" stroke-width="1"></path>
-          <circle cx="96" cy="262" r="4" fill="#b5452f" stroke="#fff" stroke-width="1.5"></circle>
-          <text x="104" y="266" font-family="sans-serif" font-size="9" fill="#b5452f">Brattahlíð</text>
-          <text x="100" y="118" font-family="sans-serif" font-size="9" fill="#8fb0c2" text-anchor="middle">calotta</text>
-          <text x="100" y="130" font-family="sans-serif" font-size="9" fill="#8fb0c2" text-anchor="middle">81%</text>
-        </svg>
-      </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 825" role="img" aria-label="Cartina della Groenlandia e dell'Islanda con la calotta di ghiaccio e i luoghi del racconto">
+<rect width="620" height="825" fill="#cfe0ec"/>
+<path d="M139.7 773.5L133.5 768.8L143.5 764.5ZM114.8 474.8L114.8 463.4L116.7 461.8L122.3 465.0ZM106.7 463.5L107.1 470.4L103.9 473.6L95.6 476.1L83.3 476.8L79.9 471.3L86.3 470.7L84.9 467.8L75.3 463.1L74.1 459.3L77.4 452.1L82.4 453.6L78.4 448.8L79.5 443.5L84.8 441.4L94.9 447.0L100.0 457.5ZM112.9 428.9L115.1 425.8L118.3 430.0ZM95.4 416.4L99.2 412.0L100.5 411.8L99.7 419.8L98.1 420.2ZM277.5 20.0L297.2 26.3L297.8 27.9L275.1 37.2L275.4 40.5L283.0 35.2L294.9 34.3L301.4 29.6L306.4 37.9L315.0 38.5L319.4 40.8L321.1 44.9L319.2 51.1L314.2 55.9L290.1 65.6L290.3 72.4L298.6 67.7L311.1 66.5L317.5 75.0L320.5 71.7L320.1 63.7L327.2 59.5L332.6 73.9L330.5 97.8L331.7 102.6L331.9 97.9L337.7 83.5L339.5 70.2L341.3 69.6L343.2 73.4L352.3 74.0L353.4 60.0L355.5 56.9L361.0 55.3L370.7 55.5L378.5 59.9L376.5 74.5L371.7 80.2L374.5 83.4L374.7 87.2L366.1 97.7L372.2 100.4L371.7 106.9L364.4 112.7L356.2 112.7L355.2 121.7L358.2 128.9L362.6 128.7L366.7 140.8L371.1 145.2L368.1 150.2L368.6 157.8L365.6 160.2L364.0 165.8L366.2 168.7L369.9 196.8L371.5 198.3L373.5 188.6L384.7 191.5L387.1 194.1L386.6 196.2L380.5 194.0L377.8 197.4L381.1 202.2L391.6 206.5L393.6 203.7L397.0 203.2L401.8 213.3L401.7 218.9L389.5 217.5L383.8 220.9L381.0 228.7L375.8 226.6L373.6 230.4L376.2 232.8L380.2 232.9L386.1 241.5L390.3 239.0L397.0 239.7L406.6 252.5L411.8 263.7L412.9 270.5L411.0 272.0L406.1 268.4L403.8 269.0L402.1 275.0L397.5 281.2L391.8 279.6L397.7 283.1L402.3 277.8L406.7 285.7L406.2 291.2L407.9 291.3L408.0 279.4L409.1 277.5L411.5 278.2L421.9 289.6L424.2 298.0L416.7 300.6L417.8 303.0L414.9 306.3L411.1 308.5L402.6 306.5L401.9 298.5L399.6 296.3L401.1 302.0L398.9 305.6L401.1 313.2L403.6 315.0L413.7 313.5L420.4 314.6L422.9 326.1L414.3 331.0L408.6 338.4L399.4 336.7L393.3 333.4L387.8 327.3L384.5 333.7L374.9 327.6L384.3 336.9L374.7 348.0L362.2 344.6L370.2 349.2L369.1 352.1L361.5 354.8L364.0 356.7L365.0 354.3L369.2 353.7L380.6 345.8L382.8 341.2L391.1 338.6L414.9 348.6L419.6 365.2L418.1 367.5L420.1 374.6L399.6 367.5L389.7 351.6L373.0 366.6L375.9 367.4L389.1 356.4L393.3 366.2L393.4 368.8L389.5 373.7L390.7 374.9L394.3 370.9L420.1 381.7L422.7 385.9L427.0 385.5L423.9 394.9L425.3 398.5L427.2 402.6L426.6 396.4L429.3 393.0L431.7 393.3L443.4 422.6L439.8 426.6L435.0 427.4L430.7 415.0L431.9 429.2L425.1 430.7L416.5 426.2L405.5 409.5L389.2 401.7L376.6 402.7L377.0 405.8L390.3 404.5L393.6 413.8L385.2 423.7L367.2 426.0L372.1 428.3L372.6 434.8L363.3 445.1L368.9 443.0L375.1 444.3L389.7 439.2L391.0 442.5L384.9 447.2L381.8 452.3L381.7 455.6L384.7 456.2L387.2 448.6L396.3 445.0L402.3 440.0L424.2 441.6L439.2 437.8L440.1 440.7L433.2 447.3L434.0 450.8L425.5 455.1L428.2 459.4L422.0 461.2L423.3 465.8L414.7 474.1L416.5 476.9L412.3 482.0L411.7 487.5L404.2 496.5L373.8 515.3L366.3 516.2L361.5 520.9L356.3 519.8L358.3 523.9L354.1 526.5L348.4 525.1L336.1 516.4L338.6 522.1L336.5 523.8L339.9 530.8L329.0 544.2L319.0 577.5L316.2 578.6L314.0 585.3L307.1 592.0L304.1 591.8L297.7 586.3L301.5 596.0L292.1 606.9L291.8 602.6L289.8 601.2L288.3 608.4L284.7 608.9L282.8 606.0L279.5 608.9L278.4 613.3L273.8 615.6L271.0 614.4L272.9 602.9L279.3 591.9L267.6 589.6L273.1 593.6L268.3 605.5L263.0 602.2L267.3 607.7L267.6 611.9L261.8 614.9L240.8 617.4L249.0 624.5L244.0 631.1L239.6 634.1L228.1 632.3L229.6 640.0L234.0 638.5L240.6 652.9L236.3 657.3L233.2 657.8L231.9 661.3L220.5 658.6L228.3 664.6L234.2 664.3L235.1 677.8L231.8 681.0L231.7 684.0L227.7 684.6L226.7 692.5L222.4 699.4L215.5 699.0L210.7 694.3L211.8 697.3L218.6 702.3L214.2 709.9L211.9 711.3L198.6 709.9L210.3 715.4L207.3 729.0L210.2 738.8L207.9 741.6L202.6 743.1L206.7 744.5L206.2 746.6L199.2 774.3L193.5 782.1L179.4 778.9L180.7 781.4L190.6 786.3L191.5 797.2L188.0 801.4L177.7 797.6L182.3 803.4L178.1 804.5L174.6 803.8L175.7 800.8L169.9 800.5L169.4 797.4L173.8 789.2L166.8 797.1L154.7 790.0L155.3 784.4L161.9 782.2L166.0 775.7L155.3 782.1L145.0 775.5L144.0 770.0L149.7 756.0L147.0 759.7L137.5 763.2L132.3 767.5L126.6 767.9L122.9 765.5L117.6 765.3L118.2 768.7L116.6 768.7L111.2 766.5L111.1 763.6L118.7 759.9L108.9 758.3L109.0 752.3L101.6 748.2L100.8 739.9L97.3 737.2L99.3 734.3L97.4 727.2L106.8 722.3L102.4 720.5L98.5 723.4L94.2 723.1L94.3 718.0L96.4 715.6L86.0 705.9L87.7 697.9L96.9 688.6L86.9 694.4L75.7 664.9L76.8 652.9L96.2 649.4L93.0 649.0L94.3 645.7L84.4 649.2L76.8 649.6L75.7 646.0L81.5 638.4L84.5 635.7L90.1 636.8L90.3 633.9L95.6 633.2L97.4 633.9L101.0 642.4L100.8 633.8L98.7 630.9L95.7 630.8L92.0 615.6L93.0 629.3L85.1 633.5L87.1 628.6L85.4 629.2L72.8 644.9L71.6 638.1L74.0 613.7L71.8 611.5L71.4 607.3L86.2 597.3L93.6 596.6L84.8 596.7L74.8 603.5L72.1 603.0L70.1 598.2L64.3 596.8L68.2 584.7L64.9 581.6L85.4 570.4L98.4 560.3L70.7 577.7L63.7 578.2L64.4 569.1L68.8 562.2L74.9 557.5L83.6 557.4L70.5 553.2L66.5 545.1L69.6 536.3L85.9 528.6L100.3 534.3L109.8 540.7L103.9 534.1L107.9 531.8L107.0 530.8L96.8 531.2L90.4 526.6L82.1 527.5L75.4 532.3L71.4 532.2L83.1 512.5L98.7 520.9L102.9 519.7L107.7 510.4L104.6 510.7L101.8 514.2L94.7 514.5L88.3 510.2L81.0 509.0L87.3 499.8L93.1 497.7L96.6 498.7L103.5 505.7L109.7 504.7L112.4 502.4L114.8 498.3L109.2 499.9L113.4 487.6L122.8 487.9L120.5 484.9L114.0 485.0L119.8 470.8L125.7 467.4L124.8 462.5L127.5 460.4L121.8 459.7L118.8 457.4L114.0 458.8L106.1 454.9L99.3 445.2L89.4 438.9L86.1 428.7L90.9 425.7L104.8 431.2L116.5 444.1L123.1 447.8L125.7 446.5L119.6 439.7L121.9 431.2L117.4 425.1L125.3 426.9L122.3 422.3L115.1 420.9L110.7 417.3L105.6 416.9L105.4 412.4L108.8 408.2L121.7 403.6L117.1 404.1L112.7 401.8L106.5 405.0L104.0 403.0L108.7 396.3L106.6 396.5L105.8 383.8L105.6 379.2L107.7 377.3L104.7 378.1L105.6 394.2L101.3 399.0L98.7 399.1L97.8 405.7L89.7 406.8L83.6 403.3L82.0 398.5L82.4 393.9L89.4 381.4L96.1 374.7L95.8 373.4L90.1 378.6L87.4 378.6L87.9 374.5L91.6 373.7L89.5 369.7L97.0 367.6L101.2 358.4L99.2 353.1L96.5 355.2L93.6 351.9L94.3 348.5L98.1 346.4L99.8 342.6L99.5 337.9L96.2 339.7L94.4 333.2L98.5 327.4L98.3 314.7L96.5 312.4L89.6 312.4L95.0 310.7L96.8 304.0L101.6 302.0L97.9 295.2L97.1 288.1L93.4 282.0L90.5 270.2L94.5 266.2L94.2 259.8L79.0 238.2L68.7 230.9L66.0 226.3L60.3 228.7L58.3 224.3L48.1 226.6L46.0 221.7L40.4 222.7L37.7 218.7L36.6 226.8L27.3 219.0L23.2 204.4L30.0 201.9L36.4 201.9L27.3 194.0L27.3 190.5L31.2 186.5L22.4 188.1L22.4 180.2L26.7 177.0L35.2 179.7L39.1 183.0L43.8 180.0L47.3 180.4L54.8 184.7L57.2 188.9L61.4 182.2L61.0 176.0L52.4 177.6L47.6 172.3L40.9 173.8L37.3 163.1L42.2 160.4L34.7 157.3L31.9 150.1L32.2 141.1L39.2 134.1L46.2 132.9L50.7 134.9L65.0 134.5L66.1 131.9L71.2 131.0L78.2 131.3L85.4 134.9L87.6 133.9L94.2 127.4L104.6 111.7L109.2 110.1L108.4 108.2L99.7 108.6L95.1 104.5L95.4 99.3L98.6 94.9L119.6 82.2L124.1 82.1L125.3 88.5L126.8 82.2L130.1 78.8L136.0 84.1L144.3 65.6L147.2 62.8L151.4 61.5L154.4 64.4L161.4 84.5L155.8 60.6L159.1 58.7L174.3 57.9L179.5 55.7L181.8 62.6L178.4 79.0L182.4 72.6L185.8 58.1L192.4 73.8L198.8 74.1L195.3 58.0L195.5 55.5L199.7 55.8L204.4 58.8L220.7 81.3L224.5 62.2L219.9 49.4L222.0 48.3L235.2 52.5L237.4 50.3L223.6 45.2L217.8 45.5L216.8 42.3L218.4 38.8L221.3 40.6L231.4 33.2L238.0 38.8L241.8 31.2L250.6 42.1L251.3 36.7L248.0 29.9L251.7 25.7L255.2 26.5L255.9 24.2L263.0 22.5L266.2 23.6L269.1 21.0ZM90.8 366.3L86.0 359.7L88.6 358.3L98.0 359.4ZM20.8 163.7L24.4 164.8L25.8 169.7L21.7 168.7ZM213.4 61.9L211.8 53.4L212.3 51.5L216.2 50.8L221.8 58.3L220.9 71.3ZM283.3 610.9L284.3 615.7L281.7 617.3L280.9 611.9ZM398.5 420.9L401.3 430.0L394.1 438.5L389.2 436.2L376.0 442.4L374.3 441.6L376.0 426.9L386.7 425.9L394.9 418.3ZM429.3 265.5L431.5 268.7L430.5 270.6L421.7 273.6L419.2 272.1L416.6 264.3L417.5 261.5L419.7 262.9L422.3 259.1L425.6 265.0L427.3 266.5ZM399.3 222.2L402.2 223.0L409.8 242.3L402.1 230.5ZM393.4 183.2L394.9 182.8L396.1 185.0L394.5 190.6ZM378.7 171.7L379.5 168.0L384.1 177.8L384.6 183.8ZM362.2 121.6L366.3 116.1L369.3 115.8L370.8 118.4L370.2 126.7L364.0 126.9ZM334.6 56.7L335.4 54.8L341.3 63.5L337.5 61.3Z" fill="#6fa04a" fill-rule="evenodd"/>
+<path d="M560.1 531.0L566.5 522.8L569.7 521.4L567.1 526.0L566.7 531.9L573.2 532.9L574.9 541.4L580.0 538.3L582.3 541.0L581.8 545.2L584.7 541.4L593.2 542.1L593.1 548.1L596.2 549.6L595.9 552.7L599.3 553.6L600.0 556.5L597.4 559.3L599.1 563.2L598.3 568.0L593.9 569.9L596.0 578.0L592.4 585.9L582.2 595.3L575.2 609.3L561.0 620.2L561.2 626.4L559.8 628.3L557.1 628.2L558.1 629.8L552.9 634.0L529.8 636.9L524.3 634.1L524.2 630.0L521.6 633.2L513.4 630.7L512.6 628.9L509.4 632.9L492.8 639.0L489.9 631.1L493.4 633.2L497.4 630.4L501.6 618.4L504.1 616.6L501.5 616.7L496.7 621.1L498.0 618.0L496.5 617.7L496.2 614.3L500.0 609.3L493.9 614.4L490.1 612.4L490.2 608.8L486.6 607.5L474.5 610.0L468.8 614.5L464.9 611.2L480.0 600.8L492.0 597.2L492.1 592.3L489.3 595.3L482.4 594.9L488.8 584.4L473.7 584.2L462.1 593.4L453.4 591.7L455.7 588.0L461.5 589.1L456.4 582.3L463.5 583.7L467.2 580.3L461.5 580.8L459.2 579.1L462.9 577.0L458.5 573.5L458.6 571.7L462.9 572.1L460.0 570.0L461.3 567.1L467.1 568.7L468.6 571.9L472.9 569.2L474.9 574.0L476.7 572.1L475.2 567.0L467.5 564.3L472.9 560.9L469.7 559.4L464.2 560.9L465.6 557.4L472.1 555.5L488.9 564.3L488.1 566.6L491.5 568.0L492.1 573.1L491.5 574.9L488.6 574.9L493.8 578.3L494.0 581.8L497.1 582.7L500.0 587.1L500.5 574.1L501.9 572.8L505.7 574.7L502.3 559.7L503.5 557.0L516.1 564.3L514.2 554.2L519.7 548.4L533.7 559.2L526.9 546.7L531.9 545.3L538.5 549.2L540.6 539.9L545.5 540.7L549.0 536.8L545.2 529.4L547.8 525.6L551.2 524.5Z" fill="#6fa04a" fill-rule="evenodd"/>
+<path d="M80.8 589.4L84.2 589.7L84.4 591.9L78.1 599.0L75.0 596.7L74.8 594.3ZM72.5 580.4L81.7 573.8L91.3 578.9L91.1 581.7L86.2 584.4L77.0 586.2L75.9 583.1L72.5 583.4ZM98.1 465.5L93.2 473.0L92.6 471.6L93.2 461.4L95.5 457.4L98.1 461.3ZM102.4 387.2L99.6 390.7L100.3 381.5L101.6 385.1L103.6 383.7L105.3 390.8L104.2 394.3ZM117.6 97.0L115.6 103.6L115.6 97.1L113.2 96.4L114.2 93.5L115.5 91.8L116.7 94.5L119.3 86.8L124.1 83.8L124.0 89.7ZM295.0 589.4L297.4 587.8L298.5 589.9L296.3 599.8ZM278.4 579.5L282.6 589.4L282.1 593.1L278.3 585.1ZM369.0 504.6L376.6 508.6L376.6 511.1L370.5 515.7L368.2 510.9ZM380.4 507.4L377.8 503.1L377.8 498.1L384.1 503.2L384.9 494.8L390.3 492.5L393.8 500.0L389.2 503.0L387.0 501.4ZM385.3 431.1L384.6 434.3L381.2 431.2L382.8 428.2L388.7 426.7L389.7 429.3L387.5 431.9ZM388.1 407.2L385.8 420.4L382.6 417.0L380.5 422.3L374.6 416.9L375.3 412.4L378.9 409.1ZM369.6 421.5L365.1 423.7L364.4 421.0L366.6 418.6L365.4 415.3L361.4 415.1L360.2 413.1L364.2 409.7L369.8 414.3ZM362.2 128.3L365.4 137.2L360.4 139.7L360.6 144.1L359.1 143.4L356.6 146.4L359.1 152.4L366.9 154.2L365.4 144.8L368.8 156.9L365.3 157.0L365.1 159.5L362.1 161.4L361.9 164.7L360.3 163.7L358.8 165.2L365.5 175.6L365.5 179.1L363.7 180.5L366.0 197.7L367.2 200.7L371.0 199.7L371.8 201.4L371.5 209.2L375.0 223.5L373.3 223.1L373.4 232.1L377.2 240.7L379.9 241.8L382.4 246.2L379.8 259.2L381.5 263.3L384.4 261.6L385.0 273.4L388.5 276.0L386.9 279.2L388.1 286.3L393.5 291.9L397.5 300.0L395.8 303.4L390.0 296.3L388.5 299.6L386.0 297.0L386.0 299.7L391.5 305.1L392.1 308.6L390.2 308.6L387.0 303.5L386.1 307.0L384.0 305.4L383.5 306.9L380.1 302.8L377.8 306.9L371.3 305.3L369.4 307.9L367.1 305.7L366.1 307.3L368.4 315.9L369.9 312.5L373.9 315.7L375.6 313.0L386.0 323.8L385.7 325.5L381.8 322.2L379.6 323.4L375.9 322.0L374.9 323.6L369.9 319.8L366.1 327.9L363.8 324.6L366.9 323.5L367.8 316.9L364.9 313.0L363.7 317.7L361.5 314.1L361.0 325.5L358.3 321.0L351.4 324.1L351.9 328.8L354.5 331.4L354.3 336.4L350.3 329.3L343.9 329.0L342.5 330.6L343.0 337.2L346.8 337.0L349.6 340.7L355.9 355.7L356.7 346.9L360.5 345.5L363.0 349.0L362.3 351.5L359.4 351.2L362.2 359.7L360.7 361.1L365.9 366.8L365.4 373.2L368.2 377.9L368.6 371.7L373.0 368.7L377.3 371.8L378.9 371.0L379.0 373.5L375.1 376.7L377.3 387.3L373.7 379.1L372.1 381.9L369.3 382.1L369.1 392.4L364.8 389.8L361.8 390.8L355.3 385.8L352.4 389.5L354.6 400.2L360.3 405.1L356.9 409.9L357.2 416.3L355.0 418.3L356.4 425.0L357.9 427.1L364.0 425.6L368.6 432.0L364.7 435.3L361.1 435.6L362.7 441.3L360.9 446.6L358.4 440.0L355.9 445.7L351.3 441.9L352.8 451.8L354.7 455.4L356.1 452.2L358.6 455.1L359.9 449.8L361.7 453.4L366.2 456.1L363.7 457.8L364.9 462.3L370.6 463.6L371.1 461.4L373.9 462.5L374.3 458.6L379.0 461.5L380.2 458.7L383.0 460.3L387.9 456.1L390.8 459.6L387.7 452.2L389.8 450.1L391.7 452.7L395.2 453.4L399.9 449.0L402.1 442.3L405.4 444.5L408.4 443.8L410.8 448.4L410.6 441.7L432.7 444.1L423.3 448.9L418.1 445.1L417.7 450.6L412.6 458.5L408.7 456.4L405.8 457.2L406.7 463.7L402.4 458.4L400.1 458.5L400.1 463.6L397.5 468.0L403.2 477.3L402.6 479.7L400.2 476.7L399.4 480.0L402.3 490.3L403.0 483.4L405.9 485.5L404.7 473.2L409.9 482.9L409.6 484.2L407.8 483.1L408.2 489.1L405.3 489.5L405.0 491.7L397.6 497.5L393.9 490.9L394.2 489.3L399.3 489.3L396.8 481.9L385.3 484.5L384.2 487.1L381.8 483.6L378.9 486.0L378.0 483.2L374.1 483.5L370.1 479.7L370.8 485.4L368.6 482.4L367.3 483.3L363.0 476.2L364.3 484.2L361.7 482.2L361.0 483.8L362.1 494.5L357.3 502.9L358.2 506.0L364.5 509.7L364.8 512.2L361.3 516.1L361.3 520.7L358.6 517.7L359.8 512.2L355.2 508.0L353.7 509.5L355.7 523.2L352.6 518.6L350.9 520.4L346.9 517.8L342.7 519.5L341.4 516.1L343.8 512.8L346.2 514.8L345.2 509.0L343.1 507.3L342.7 508.6L339.3 508.1L338.8 514.7L330.7 498.5L332.5 514.0L331.9 516.3L329.9 515.4L330.0 523.4L331.0 524.8L334.7 520.5L339.5 530.8L331.7 539.9L327.8 539.3L324.5 553.7L321.3 556.1L319.0 573.7L316.2 573.2L315.1 574.7L314.7 581.5L312.7 579.9L311.8 572.6L308.5 583.4L304.1 587.3L298.4 576.5L295.8 576.9L294.1 574.4L291.7 575.4L288.5 569.7L283.9 570.1L281.8 579.4L279.0 576.2L274.4 577.5L274.0 585.6L272.0 582.1L271.6 585.2L266.0 584.3L268.0 596.1L263.0 602.2L263.7 609.8L261.8 609.3L257.7 614.5L252.5 609.1L242.1 615.8L240.5 618.5L243.4 623.9L243.3 627.8L240.4 632.6L234.2 630.1L227.4 632.7L227.2 638.7L233.6 646.1L234.3 652.2L228.6 656.9L221.2 653.7L220.5 658.6L222.0 662.6L229.3 666.2L230.5 664.6L232.8 665.1L232.8 677.0L225.7 675.2L221.7 671.8L219.7 673.7L216.6 673.4L216.9 678.5L222.4 678.7L222.8 680.7L220.3 682.9L214.2 682.7L214.2 691.5L211.2 691.4L210.1 693.5L211.0 705.6L207.1 701.6L201.1 708.2L198.7 700.8L197.2 704.7L194.5 705.4L194.8 711.1L200.9 714.1L194.5 714.5L194.1 716.7L206.6 724.6L204.8 735.1L206.6 738.6L204.4 741.4L200.1 739.3L199.1 741.7L203.4 745.3L202.9 746.7L195.8 746.0L195.3 749.1L201.8 752.7L200.6 754.8L193.0 754.5L194.6 759.7L190.2 763.1L196.3 768.1L187.7 767.7L187.2 772.6L189.3 773.9L189.6 778.3L188.2 779.2L183.7 774.6L181.1 777.0L176.7 777.0L175.5 779.6L179.8 784.7L183.8 784.0L184.3 787.7L188.2 790.0L187.6 793.1L179.8 791.0L178.1 785.1L173.5 783.5L169.6 770.4L167.6 770.4L165.2 765.9L167.8 764.1L168.4 755.1L168.2 751.3L165.2 750.0L164.1 747.2L157.4 748.3L152.5 746.6L139.3 759.2L132.9 760.0L122.1 757.6L119.3 746.2L121.3 736.4L117.7 733.5L117.1 726.3L111.2 725.0L100.8 703.1L98.6 701.6L93.2 706.1L89.7 705.9L90.0 703.1L93.8 702.8L98.6 698.1L106.7 678.2L101.3 671.9L94.0 670.5L91.3 672.0L90.2 667.6L101.0 666.4L105.2 660.1L108.0 650.4L111.5 649.6L113.1 645.7L110.6 641.8L109.6 631.5L105.8 626.0L108.4 620.3L107.9 616.5L103.4 612.9L104.7 602.6L99.3 595.8L87.6 591.6L86.8 588.5L93.1 584.0L100.2 587.6L105.9 586.5L107.8 591.7L113.3 589.4L117.7 581.4L119.2 571.4L117.0 558.9L115.4 560.2L113.9 555.7L119.0 548.3L121.0 532.2L112.1 513.6L117.9 506.0L121.5 497.0L125.1 496.5L126.4 493.8L124.4 482.0L128.2 471.5L128.8 435.5L125.5 420.6L125.2 406.9L124.6 405.3L123.1 407.0L122.5 405.9L123.1 400.2L118.9 402.2L113.7 399.1L114.8 392.4L118.4 389.7L119.8 384.9L118.3 386.2L116.4 385.2L109.1 392.8L110.8 386.8L108.2 384.6L108.5 367.5L102.8 359.9L102.6 352.5L100.7 349.6L102.5 338.6L100.8 336.6L102.2 327.3L100.4 314.0L103.3 299.4L98.3 296.1L92.1 273.2L99.1 264.2L96.3 263.7L94.9 256.9L91.8 257.6L79.0 238.2L68.7 230.9L66.0 226.3L60.3 228.7L58.3 224.3L48.1 226.6L46.0 221.7L40.4 222.7L37.7 218.7L36.6 226.8L26.5 217.7L26.0 216.1L32.0 208.0L38.0 205.2L41.3 208.8L47.6 198.6L39.2 200.2L35.3 196.8L35.5 194.9L32.7 195.4L33.2 183.5L24.8 186.3L24.6 179.2L30.3 178.9L38.6 185.1L39.2 189.2L47.4 190.4L48.8 198.2L51.3 200.3L59.0 198.3L69.9 183.0L69.5 181.2L67.2 183.3L65.6 175.9L63.4 177.2L63.7 173.9L56.5 172.0L52.5 175.1L50.6 174.0L52.0 167.0L49.0 167.8L46.1 172.4L43.3 172.7L43.1 169.4L45.6 170.4L47.2 167.3L46.3 159.2L42.2 162.7L42.3 157.2L38.1 157.4L39.9 153.2L36.5 156.2L37.0 154.2L33.1 149.5L33.5 145.0L39.2 141.5L53.7 150.6L71.9 149.7L75.8 142.8L82.4 142.5L103.3 113.5L105.4 116.6L116.0 120.1L118.3 119.0L123.0 123.1L136.1 119.6L138.4 113.9L134.0 99.9L134.2 90.6L130.4 95.2L127.1 93.6L128.5 88.3L126.8 87.6L129.6 83.4L134.1 87.4L139.2 86.0L143.8 81.6L149.5 81.3L151.5 84.7L156.1 86.1L156.5 88.5L159.3 87.8L160.3 90.3L161.9 89.3L162.8 93.2L169.4 94.8L174.3 92.8L175.7 96.3L180.0 84.8L179.2 91.4L182.1 95.2L188.0 93.6L189.6 95.5L195.0 95.3L197.0 91.0L197.5 81.1L194.7 75.5L199.0 75.6L202.8 93.7L204.6 91.4L210.2 90.3L212.2 86.5L213.8 91.6L217.3 89.6L219.7 82.4L220.5 84.6L221.8 83.1L221.8 88.0L223.5 80.8L225.8 85.4L226.9 67.6L228.1 66.5L229.3 71.9L232.2 69.4L232.6 66.5L230.2 63.8L227.9 64.3L221.9 50.8L231.7 51.8L236.5 62.5L237.1 53.0L239.0 57.0L237.5 64.4L240.2 63.4L242.0 71.4L244.5 66.1L246.8 72.2L248.9 68.4L252.4 70.8L256.7 78.6L258.6 78.1L257.8 85.2L259.2 86.9L262.2 84.2L263.9 88.6L267.6 81.9L271.0 92.2L273.9 91.3L274.6 92.6L274.5 90.1L277.2 92.7L277.9 87.8L280.6 85.1L283.0 93.3L283.6 86.5L288.4 93.8L301.8 89.2L297.4 94.8L298.2 99.9L299.0 100.9L301.1 98.1L303.7 105.7L304.1 102.5L313.5 116.5L315.8 117.2L317.4 114.3L319.1 115.9L320.8 117.8L321.3 124.7L330.0 125.8L336.4 137.4L342.9 144.7L350.0 142.3L357.0 133.5L356.6 126.4L358.9 129.3ZM351.4 171.8L353.0 176.1L357.0 174.3L360.7 175.9L360.2 171.0L357.0 172.5L353.0 167.9ZM356.2 190.4L358.8 191.5L359.7 187.7L358.4 183.9L354.9 181.9ZM358.7 219.0L353.4 209.6L354.9 219.4L353.9 221.5L351.7 218.3L350.7 225.8L354.7 234.7L350.9 236.0L352.1 239.6L355.1 240.4L352.9 249.4L354.2 252.8L358.3 250.3L363.8 261.2L368.2 253.0L370.3 253.6L371.7 234.3L364.8 218.2L359.4 214.5ZM351.0 182.2L351.5 186.8L354.6 190.9L353.0 184.3ZM363.6 371.7L361.4 373.0L363.2 378.8L365.3 377.2ZM339.8 345.7L342.7 342.7L341.1 337.1L338.3 342.5ZM352.0 401.7L351.7 396.2L347.8 394.8L348.1 399.1ZM348.4 492.2L350.5 501.1L352.0 502.9L352.5 490.2ZM324.1 517.7L321.5 515.6L320.6 519.7L323.5 519.5L327.1 526.3L329.1 516.0L326.5 510.3ZM321.9 542.4L324.9 536.1L321.1 534.3L320.3 541.1ZM204.0 702.0L208.0 696.9L208.2 692.1L206.3 690.6L203.1 696.7ZM142.7 108.8L144.7 104.3L145.0 102.2L141.4 106.4ZM141.7 90.7L139.5 94.5L140.2 103.9L143.0 98.0ZM380.1 396.7L378.2 392.3L384.5 390.7L386.1 398.1L383.7 398.9ZM397.5 391.3L395.9 391.0L395.6 394.2L392.4 388.9L396.9 384.7ZM373.1 339.1L375.7 340.3L370.7 343.4L370.3 331.6L376.6 333.7L371.2 335.4ZM371.1 122.3L370.2 126.7L366.6 127.8L362.6 120.9L366.3 116.1L369.3 115.8ZM371.7 106.9L366.5 111.5L363.6 108.1L363.7 103.4L368.0 99.3L372.6 101.4ZM338.4 107.5L337.6 98.9L337.9 93.3L342.2 102.2ZM182.8 84.7L186.5 78.4L187.3 78.6L188.3 83.8L184.6 86.8ZM277.1 71.0L279.8 73.3L274.4 78.3L274.2 73.3ZM262.0 57.8L261.0 54.6L263.2 52.8L263.3 47.1L266.6 45.6L266.3 56.2L265.0 58.1ZM258.7 60.2L253.5 64.0L251.0 64.1L246.3 61.3L245.7 58.9L244.6 59.8L243.4 51.3L239.5 46.4L244.7 44.6L248.3 51.7L251.1 51.6L249.6 43.3L254.6 42.7L255.3 38.4L252.3 26.9L256.8 35.9L258.4 34.1L258.2 25.7L259.5 33.6L257.8 42.5L261.1 51.0L258.9 53.5ZM281.5 46.7L280.6 38.5L286.4 36.8L286.1 45.5L283.5 44.7L283.0 46.0L281.7 44.1ZM267.9 25.5L270.1 27.3L273.7 25.3L274.6 29.0L272.0 33.2L268.1 28.3L267.8 31.6ZM262.1 31.0L260.8 33.6L259.9 26.3L263.0 26.6L262.9 22.9L266.4 30.2L265.8 33.4L262.8 33.8ZM355.5 56.9L370.7 55.5L378.1 59.2L376.7 73.0L370.6 67.5L366.7 66.3L368.5 70.7L375.4 76.0L371.2 78.4L366.6 78.4L367.9 92.9L365.5 89.5L357.4 89.6L354.3 86.2L352.9 94.3L351.1 82.0L357.0 69.3L353.1 61.0Z" fill="#f7fafc" fill-rule="evenodd"/>
+<g class="pin" data-luogo="brat" tabindex="0"><circle class="anello" cx="155.0" cy="758.7" r="17"/><circle class="cuore" cx="155.0" cy="758.7" r="12"/><text x="177.0" y="767.7" text-anchor="start">Fiordi di Erik</text></g><g class="pin" data-luogo="occ" tabindex="0"><circle class="anello" cx="85.6" cy="648.7" r="17"/><circle class="cuore" cx="85.6" cy="648.7" r="12"/><text x="107.6" y="657.7" text-anchor="start">Nuuk</text></g><g class="pin" data-luogo="thors" tabindex="0"><circle class="anello" cx="479.8" cy="600.7" r="17"/><circle class="cuore" cx="479.8" cy="600.7" r="12"/><text x="457.8" y="609.7" text-anchor="end">Þórsnes</text></g><g class="pin" data-luogo="dye" tabindex="0"><circle class="anello" cx="190.2" cy="628.2" r="17"/><circle class="cuore" cx="190.2" cy="628.2" r="12"/><text x="212.2" y="637.2" text-anchor="start">Dye 3</text></g><g class="pin" data-luogo="camp" tabindex="0"><circle class="anello" cx="91.2" cy="207.0" r="17"/><circle class="cuore" cx="91.2" cy="207.0" r="12"/><text x="113.2" y="216.0" text-anchor="start">Camp Century</text></g>
+</svg>
       <div>
-        <div class="mese-nome" id="meseNome">Luglio</div>
-        <input class="mese-slider" id="meseSlider" type="range" min="0" max="11" value="6" step="1" oninput="aggiornaMese(this.value)" aria-label="Mese dell'anno">
-        <div class="clima-riga"><strong>Media del mese</strong><span id="climaMedia">11,2 °C</span></div>
-        <div class="clima-riga"><strong>Massima media</strong><span id="climaMax">15,7 °C</span></div>
-        <div class="clima-riga"><strong>Ore di sole al giorno</strong><span id="climaSole">6</span></div>
-        <div class="mappa-nota" id="mappaNota">Il mese più caldo. Nel 2012 il termometro di Narsarsuaq è arrivato a 23,6 °C in luglio: qui pascolano le pecore e si taglia il fieno per l'inverno.</div>
+        <div class="luogo-scheda" id="luogoScheda"></div>
+        <div class="legenda"><span><i style="background:#6fa04a"></i>Terra libera dal ghiaccio</span><span><i style="background:#f7fafc;box-shadow:inset 0 0 0 1px #c3d2de"></i>Calotta</span></div>
       </div>
     </div>
-    <div class="applet-fonte">
-      Dati climatici: medie mensili 1991-2020 della stazione di Narsarsuaq (61° N, fiordo Tunulliarfik), sulla sponda opposta a Qassiarsuk, l'antica Brattahlíð di Erik il Rosso — <em>Climates to Travel</em>, scheda «Narsarsuaq (Greenland)», su base dati dell'aeroporto. Estensione della calotta: 1,71 milioni di km² su 2,166 milioni di km² di isola, circa l'81% (Britannica, <em>Greenland Ice Sheet</em>). La mappa è uno schema, non una carta in scala.
-    </div>
+    <div class="applet-fonte">Cartina: Natural Earth (coste e ghiacciai, scala 1:50 milioni), proiezione azimutale equivalente centrata sulla Groenlandia.</div>
   </div>
 
   <div class="testo">
-    <p>Quel verde è ancora lì, e non è un ricordo. A Qassiarsuk — l'antica Brattahlíð — e attorno a Narsaq si allevano pecore reimportate dall'Islanda nel 1915, si coltivano patate e rape, e a Narsarsuaq esiste un <em>Arboretum Groenlandicum</em> dove crescono abeti, larici e pini contorti. Il record di caldo della stazione è 24,8 °C, registrato alla fine di maggio del 2012.</p>
+    <p>Tornato in Islanda nel 985, Erik doveva convincere qualcuno a seguirlo fin laggiù. La saga che porta il suo nome racconta come fece: «chiamò quella terra Grœnland, e disse che gli uomini avrebbero avuto molta più voglia di andarci, se la terra avesse avuto un bel nome». La stessa spiegazione si legge già nel <em>Libro degli Islandesi</em>, scritto da Ari il Sapiente tra il 1122 e il 1133. Oggi la chiameremmo pubblicità.</p>
+    <p>E la pubblicità funzionò. Dall'Islanda partirono venticinque navi cariche di famiglie, attrezzi e bestiame. Ne arrivarono quattordici: le altre tornarono indietro o si persero in mare.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">14 su 25</div>
+    <div class="cifra-testo">Le navi di coloni arrivate in Groenlandia nel 985, sulle venticinque partite dall'Islanda dietro a Erik</div>
+  </div>
+
+  <div class="testo">
+    <p>Allora Erik aveva mentito? Non del tutto. Nei fiordi del sud, dove costruì la sua fattoria di Brattahlíð, l'estate è breve ma vera. A Narsarsuaq, sulla sponda di fronte, a luglio la temperatura media è di 11,2 gradi e le colline si coprono d'erba. Le pecore ci pascolano ancora oggi: sono tornate all'inizio del Novecento, prima dalle isole Fær Øer e poi dall'Islanda.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Millequattrocento metri più in basso</div>
-      <div class="applet-istruzione">Scegli una perforazione e clicca sulle fasce della carota, dall'alto verso il basso: sotto il ghiaccio c'è una Groenlandia che il nome di Erik descriverebbe alla perfezione.</div>
+      <div class="applet-titolo">Un anno a Narsarsuaq</div>
+      <div class="applet-istruzione">Temperatura media di ogni mese, in gradi.</div>
     </div>
-    <div class="sito-wrap">
-      <button class="sito-btn attivo" data-sito="0" onclick="cambiaSito(0)">Camp Century (nord-ovest)</button>
-      <button class="sito-btn" data-sito="1" onclick="cambiaSito(1)">Dye 3 (sud)</button>
-    </div>
-    <div class="carota-scena">
-      <div class="carota-wrap">
-        <svg class="carota-svg" id="carotaSvg" viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg"></svg>
-      </div>
-      <div class="carota-dett" id="carotaDett"></div>
-    </div>
-    <div class="applet-fonte">
-      Fonti: A. J. Christ, P. R. Bierman <em>et al.</em>, «A multimillion-year-old record of Greenland vegetation and glacial history preserved in sediment beneath 1.4 km of ice at Camp Century», <em>PNAS</em> 118 (13), 2021; P. R. Bierman, A. J. Christ <em>et al.</em>, «Plant, insect, and fungi fossils under the center of Greenland's ice sheet are evidence of ice-free times», <em>PNAS</em> 121 (33), agosto 2024; E. Willerslev <em>et al.</em>, «Ancient biomolecules from deep ice cores reveal a forested southern Greenland», <em>Science</em> 317, 6 luglio 2007. Le profondità sono quelle dichiarate nei rispettivi studi; lo spessore delle fasce nel disegno non è in scala.
-    </div>
+    <svg class="mesi-svg" viewBox="0 0 620 262" role="img" aria-label="Temperatura media di ogni mese a Narsarsuaq"><line x1="30" x2="610" y1="150" y2="150" stroke="#9aa3b2"/><text x="26" y="155" text-anchor="end" font-size="13" font-family="Outfit, sans-serif" fill="#4a5263">0 °C</text><rect x="46.0" y="150.0" width="34.7" height="56.7" rx="4" fill="#8fb3cf"/><text x="63.3" y="224.7" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">-6,3</text><text x="63.3" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">G</text><rect x="92.7" y="150.0" width="34.7" height="61.2" rx="4" fill="#8fb3cf"/><text x="110.0" y="229.2" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">-6,8</text><text x="110.0" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">F</text><rect x="139.3" y="150.0" width="34.7" height="44.1" rx="4" fill="#8fb3cf"/><text x="156.7" y="212.1" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">-4,9</text><text x="156.7" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">M</text><rect x="186.0" y="139.2" width="34.7" height="10.8" rx="4" fill="#a9c48a"/><text x="203.3" y="131.2" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">1,2</text><text x="203.3" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">A</text><rect x="232.7" y="97.8" width="34.7" height="52.2" rx="4" fill="#a9c48a"/><text x="250.0" y="89.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">5,8</text><text x="250.0" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">M</text><rect x="279.3" y="63.6" width="34.7" height="86.4" rx="4" fill="#4f8a3a"/><text x="296.7" y="55.6" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">9,6</text><text x="296.7" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">G</text><rect x="326.0" y="49.2" width="34.7" height="100.8" rx="4" fill="#4f8a3a"/><text x="343.3" y="41.2" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">11,2</text><text x="343.3" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">L</text><rect x="372.7" y="60.0" width="34.7" height="90.0" rx="4" fill="#4f8a3a"/><text x="390.0" y="52.0" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">10,0</text><text x="390.0" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">A</text><rect x="419.3" y="95.1" width="34.7" height="54.9" rx="4" fill="#a9c48a"/><text x="436.7" y="87.1" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">6,1</text><text x="436.7" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">S</text><rect x="466.0" y="136.5" width="34.7" height="13.5" rx="4" fill="#a9c48a"/><text x="483.3" y="128.5" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">1,5</text><text x="483.3" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">O</text><rect x="512.7" y="150.0" width="34.7" height="30.6" rx="4" fill="#8fb3cf"/><text x="530.0" y="198.6" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">-3,4</text><text x="530.0" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">N</text><rect x="559.3" y="150.0" width="34.7" height="51.3" rx="4" fill="#8fb3cf"/><text x="576.7" y="219.3" text-anchor="middle" font-size="14" font-weight="600" font-family="Outfit, sans-serif" fill="#1d2433">-5,7</text><text x="576.7" y="250" text-anchor="middle" font-size="14" font-weight="700" font-family="Outfit, sans-serif" fill="#4a5263">D</text></svg>
+    <p class="barre-nota">Solo tre mesi sopra i 9 gradi: giugno, luglio e agosto. È la stagione del verde.</p>
+    <div class="applet-fonte">Fonte: medie mensili 1991-2020 della stazione di Narsarsuaq, da Climates to Travel.</div>
   </div>
 
   <div class="testo">
-    <p>Ecco il paradosso: chi dice «si chiamava Terra Verde perché era verde» ha torto sui vichinghi e ragione sul Pleistocene — soltanto con quattrocentomila anni di scarto. Il verde che Erik vendeva era vero ma minuscolo; il verde che gli scienziati hanno trovato sotto il ghiaccio era immenso, e nessun essere umano l'ha mai visto.</p>
+    <p>Il trucco stava nelle proporzioni. Erik prese il pezzo migliore della costa, nella stagione migliore, e lo usò come nome per un'isola che per quattro quinti è ghiaccio. È come chiamare l'Italia «terra delle spiagge» guardando solo la Riviera ad agosto.</p>
+    <p>Sotto quel ghiaccio, però, c'è una sorpresa. Il verde c'è stato davvero, solo molto prima di Erik. Negli anni Sessanta e Ottanta due basi americane sulla calotta, Camp Century e Dye 3, perforarono il ghiaccio fino alla roccia. Il fango del fondo rimase per decenni nei congelatori. Quando i ricercatori lo hanno finalmente studiato, sotto Camp Century hanno trovato rametti di salice, muschi e l'occhio di un insetto, di circa 416.000 anni fa. Sotto Dye 3 c'era il DNA di pini, tassi e ontani, insieme a quello di farfalle e coleotteri, vecchio tra 450.000 e 800.000 anni.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img" aria-label="Sezione della calotta: un chilometro e mezzo di ghiaccio e, sotto, i resti di una tundra e di una foresta di centinaia di migliaia di anni fa">
+  <rect width="680" height="260" rx="14" fill="#e3eef4"/>
+  <!-- strati di ghiaccio -->
+  <path d="M0 40 C160 30 360 26 680 44 V170 H0Z" fill="#f4f8fb"/>
+  <path d="M0 90 C200 82 420 80 680 94 V170 H0Z" fill="#dbe9f2"/>
+  <path d="M0 130 C200 124 420 122 680 132 V170 H0Z" fill="#c3dbe8"/>
+  <!-- suolo antico -->
+  <path d="M0 170 H680 V246 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14Z" fill="#8a6f4e"/>
+  <path d="M0 200 H680 V246 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14Z" fill="#735a3d"/>
+  <!-- piante fossili -->
+  <g><rect x="78" y="176" width="4" height="22" fill="#4f3826"/><path d="M80 178 c-12 -2 -16 -10 -14 -16 c8 2 14 8 14 16z" fill="#4f8a3a"/><path d="M80 184 c10 -2 16 -10 14 -16 c-8 2 -14 8 -14 16z" fill="#3f6e2e"/></g>
+  <g><path d="M200 196 l14 -26 l14 26z" fill="#4f8a3a"/><path d="M214 170 l14 26 h-14z" fill="#3f6e2e"/><rect x="212" y="196" width="4" height="8" fill="#4f3826"/></g>
+  <g><path d="M560 196 l12 -22 l12 22z" fill="#4f8a3a"/><path d="M572 174 l12 22 h-12z" fill="#3f6e2e"/><rect x="570" y="196" width="4" height="8" fill="#4f3826"/></g>
+  <g><circle cx="430" cy="186" r="5" fill="#c4951c"/><circle cx="440" cy="190" r="4" fill="#4f8a3a"/></g>
+  <!-- carota -->
+  <rect x="318" y="20" width="44" height="190" rx="6" fill="#fbfdfe"/>
+  <rect x="318" y="174" width="44" height="36" fill="#8a6f4e"/>
+  <rect x="340" y="20" width="22" height="154" fill="#e4edf3"/><rect x="340" y="174" width="22" height="36" fill="#735a3d"/>
+  <rect x="332" y="6" width="16" height="18" fill="#5b6475"/>
+  <text x="380" y="70" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#1d2433">1,4 km di ghiaccio</text>
+  <text x="380" y="92" font-family="Outfit, sans-serif" font-weight="500" font-size="14" fill="#2f4a5c">a Camp Century; oltre 2 km a Dye 3</text>
+  <text x="380" y="232" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#fbf3e4">Rametti, semi, DNA di pini</text>
+  <text x="380" y="252" font-family="Outfit, sans-serif" font-weight="500" font-size="14" fill="#f1e6d2">fra 400.000 e 800.000 anni fa</text>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>Il verde di Erik, invece, non durò. Nei momenti migliori i due insediamenti norreni contavano due o tremila persone, con chiese di pietra e un vescovo. L'ultima notizia scritta che li riguarda è un matrimonio: nel settembre del 1408, nella chiesa di Hvalsey, si sposarono Sigríðr Björnsdóttir e Þorsteinn Ólafsson. Poi più nulla.</p>
+    <p>Gli studi degli ultimi anni non trovano un'unica causa ma più guai sommati. Le estati diventarono via via più secche e il fieno per l'inverno calò. L'avorio di tricheco, l'unica merce che la colonia vendeva in Europa, perse valore quando arrivò quello di elefante. E il mare salì proprio sui pascoli migliori, in fondo ai fiordi.</p>
+    <p>Resta un'ultima ironia, nell'isola da cui Erik era partito. Verso l'870 il norvegese Flóki Vilgerðarson passò lì un inverno durissimo, salì su un monte, vide un fiordo pieno di ghiaccio alla deriva e chiamò quella terra Ísland, terra di ghiaccio. Il nome tenne lontani i coloni per un po'.</p>
   </div>
 
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Il verde è finito prima di loro</div>
-      <div class="applet-istruzione">Seleziona una spiegazione della scomparsa dei norreni e confronta quello che dice la teoria con quello che hanno misurato gli studi degli ultimi anni.</div>
+      <div class="applet-titolo">Quanto ghiaccio c'è sotto il nome</div>
+      <div class="applet-istruzione">Parte del territorio coperta dai ghiacciai.</div>
     </div>
-    <div class="fine-wrap">
-      <button class="fine-btn attivo" data-fine="0" onclick="mostraFine(0)">Il freddo</button>
-      <button class="fine-btn" data-fine="1" onclick="mostraFine(1)">La siccità</button>
-      <button class="fine-btn" data-fine="2" onclick="mostraFine(2)">L'avorio</button>
-      <button class="fine-btn" data-fine="3" onclick="mostraFine(3)">Il mare</button>
-    </div>
-    <div class="fine-griglia">
-      <div class="fine-col">
-        <div class="fine-eti">L'ipotesi</div>
-        <p id="fineIpotesi"></p>
-      </div>
-      <div class="fine-col prova">
-        <div class="fine-eti">Che cosa hanno misurato</div>
-        <p id="fineProva"></p>
-      </div>
-    </div>
-    <div class="fine-studio" id="fineStudio"></div>
-    <div class="applet-fonte">
-      Le quattro spiegazioni non si escludono: la ricerca recente le legge come crisi che si sommano. Studi citati per esteso nella sezione «Fonti dei dati» qui sotto.
-    </div>
+    <div class="barre" id="barreIsole"></div>
+    <p class="barre-nota">La terra col nome di ghiaccio è quasi tutta libera; quella col nome verde è quasi tutta sepolta.</p>
+    <div class="applet-fonte">Fonti: Istituto islandese di storia naturale (ghiacciai su circa il 10% dell'Islanda); calotta groenlandese su circa l'80% dell'isola.</div>
   </div>
 
   <div class="testo">
-    <p>Un'ultima ironia sta nel nome dell'isola vicina. Attorno all'870 il norvegese Hrafna-Flóki svernò a Vatnsfjörður, salì su una vetta, vide un fiordo intasato di ghiaccio alla deriva e chiamò quella terra <em>Ísland</em>: oggi il ghiaccio ne copre circa l'11%. Un secolo dopo Erik fece il contrario, e l'ordine dei nomi risultò rovesciato rispetto all'ordine del ghiaccio.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">05</div>
-      <div class="applet-titolo">Due isole, due venditori, nomi scambiati</div>
-      <div class="applet-istruzione">Passa da un'isola all'altra: stesso mare, stessi coloni norreni, strategie di nome opposte — e numeri che danno ragione al bugiardo.</div>
-    </div>
-    <div class="isole-btn-wrap">
-      <button class="isole-btn attivo" data-isola="0" onclick="mostraIsola(0)">Ísland, 870 ca.</button>
-      <button class="isole-btn" data-isola="1" onclick="mostraIsola(1)">Grœnland, 985</button>
-    </div>
-    <div class="isole-nome" id="isolaNome">Ísland</div>
-    <div class="isole-lett" id="isolaLett">Alla lettera: «terra di ghiaccio»</div>
-    <div class="isole-barra-riga">
-      <div class="isole-barra-label"><strong>Superficie sotto i ghiacci</strong><span id="isolaGhiaccioVal">11%</span></div>
-      <div class="isole-track"><div class="isole-fill ghiaccio" id="isolaGhiaccioBar" style="width:11%"></div></div>
-    </div>
-    <div class="isole-barra-riga">
-      <div class="isole-barra-label"><strong>Temperatura media di luglio</strong><span id="isolaCaldoVal">11,2 °C a Narsarsuaq</span></div>
-      <div class="isole-track"><div class="isole-fill" id="isolaCaldoBar" style="width:75%"></div></div>
-    </div>
-    <div class="isole-storia" id="isolaStoria"></div>
-    <div class="applet-fonte">
-      Fonti: <em>Landnámabók</em> per l'episodio di Hrafna-Flóki Vilgerðarson a Vatnsfjörður; copertura glaciale islandese circa l'11% del territorio (Icelandic Meteorological Office, dato ripreso dalle guide nazionali); copertura glaciale groenlandese circa l'81% (Britannica). Medie di luglio: Narsarsuaq 11,2 °C, Reykjavík 11-13 °C circa — l'isola chiamata «di ghiaccio» è, in luglio, alla pari o più calda di quella chiamata «verde». La lunghezza delle barre è proporzionale ai valori indicati.
-    </div>
+    <p>Erik il Rosso, insomma, disse una mezza verità. Il verde c'era, in fondo ai fiordi e per tre mesi l'anno. Il resto lo lasciò fuori dal nome, e quel nome dura da mille anni.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Erik il Rosso non ha mentito sul colore: ha mentito sulle proporzioni. Ha preso il nome di un fiordo e l'ha appiccicato a un continente di ghiaccio — e per mille anni nessuno gliel'ha più tolto.</p>
+    <p>La prossima volta che la vedi sulla mappa, enorme e bianca, ricordati che ti stanno ingannando due volte: la carta la fa più grande, il nome la fa più verde.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li><em>Eiríks saga rauða</em>, capp. 2-3, testo norreno e traduzione inglese (Reeves, Beamish, Anderson, <em>The Norse Discovery of America</em>, 1906) — Icelandic Saga Database, <a href="https://www.sagadb.org/eiriks_saga_rauda.on">sagadb.org</a></li>
-      <li>Ari Þorgilsson <em>fróði</em>, <em>Íslendingabók</em>, cap. 6 (composto tra il 1122 e il 1133): la più antica attestazione scritta della storia del nome</li>
-      <li><em>Landnámabók</em>, per Gunnbjörn Úlfsson e per Hrafna-Flóki Vilgerðarson, che chiamò <em>Ísland</em> l'Islanda dopo aver visto un fiordo pieno di ghiaccio alla deriva</li>
-      <li>Voce «Erik the Red», <em>Encyclopædia Britannica</em> — esilio del 982, flotta di 25 navi del 985 di cui 14 giunte a destinazione, fondazione di Brattahlíð</li>
-      <li>Medie climatiche mensili 1991-2020 di Narsarsuaq — <em>Climates to Travel</em>, scheda «Narsarsuaq (Greenland)», <a href="https://www.climatestotravel.com/climate/greenland/narsarsuaq">climatestotravel.com</a></li>
-      <li>Voce «Greenland Ice Sheet», <em>Encyclopædia Britannica</em>, e voce «Greenland ice sheet», Wikipedia in inglese — 1,71 milioni di km², circa l'81% dell'isola, 2,9 milioni di km³ di ghiaccio, equivalenti a 7,4 metri di innalzamento del livello del mare</li>
-      <li>Eske Willerslev <em>et al.</em>, «Ancient biomolecules from deep ice cores reveal a forested southern Greenland», <em>Science</em> 317, 6 luglio 2007 — DNA di pino, tasso e ontano e di farfalle, falene, mosche e coleotteri sotto la carota di Dye 3, datato tra 450.000 e 800.000 anni fa</li>
-      <li>Andrew J. Christ, Paul R. Bierman <em>et al.</em>, «A multimillion-year-old record of Greenland vegetation and glacial history preserved in sediment beneath 1.4 km of ice at Camp Century», <em>PNAS</em> 118 (13), 2021 — <a href="https://www.pnas.org/doi/10.1073/pnas.2021442118">pnas.org</a></li>
-      <li>Paul R. Bierman, Andrew J. Christ <em>et al.</em>, «Plant, insect, and fungi fossils under the center of Greenland's ice sheet are evidence of ice-free times», <em>PNAS</em> 121 (33), agosto 2024 — <a href="https://www.pnas.org/doi/10.1073/pnas.2407465121">pnas.org</a></li>
-      <li>Boyang Zhao <em>et al.</em>, «Prolonged drying trend coincident with the demise of Norse settlement in southern Greenland», <em>Science Advances</em> 8 (12), marzo 2022 — carota del Lago 578 presso Narsaq, 2.000 anni di record continuo — <a href="https://www.science.org/doi/10.1126/sciadv.abm4346">science.org</a></li>
-      <li>Bastiaan Star <em>et al.</em>, «Ancient DNA reveals the chronology of walrus ivory trade from Norse Greenland», <em>Proceedings of the Royal Society B</em> 285 (1884), agosto 2018 — <a href="https://royalsocietypublishing.org/rspb/article/285/1884/20180978/102253/Ancient-DNA-reveals-the-chronology-of-walrus-ivory">royalsocietypublishing.org</a></li>
-      <li>Marisa Borreggine <em>et al.</em>, «Sea-level rise in Southwest Greenland as a contributor to Viking abandonment», <em>PNAS</em> 120 (17), aprile 2023 — <a href="https://www.pnas.org/doi/10.1073/pnas.2209615120">pnas.org</a></li>
-      <li>Voci «Eastern Settlement» e «Western Settlement», Wikipedia in inglese — circa 500 gruppi di rovine di fattorie nell'Insediamento Orientale e 95 in quello Occidentale, popolazione al culmine stimata in 2.000-3.000 persone</li>
-      <li>Voce «Hvalsey Church», Wikipedia in inglese, e Nunatsiaq News, «A wedding at Hvalsey Church» — matrimonio di Sigríðr Björnsdóttir e Þorsteinn Ólafsson, 16 settembre 1408, ultimo documento datato sui norreni di Groenlandia</li>
-      <li>Trap Greenland, «Agriculture in Greenland» e «Locations with agriculture and sheep farming»; Governo della Groenlandia, scheda sul Sud — pecore reimportate dall'Islanda nel 1915, patate e rape attorno a Narsaq</li>
+      <li><em>Eiríks saga rauða</em>, capp. 2-3, testo norreno e traduzione inglese (Reeves, Beamish, Anderson, <em>The Norse Discovery of America</em>, 1906), Icelandic Saga Database: <a href="https://www.sagadb.org/eiriks_saga_rauda.on">sagadb.org</a></li>
+      <li>Ari Þorgilsson, <em>Íslendingabók</em>, cap. 6 (scritto tra il 1122 e il 1133), e <em>Landnámabók</em> per Flóki Vilgerðarson e il nome dell'Islanda</li>
+      <li><em>Erik the Red</em>, Visit Greenland: esilio del 982, partenza nel 985 con 25 navi di cui 14 arrivate, fondazione di Brattahlíð (oggi Qassiarsuk): <a href="https://visitgreenland.com/articles/erik-the-red/">visitgreenland.com</a></li>
+      <li>J. Felton, <em>Greenland Is Only 2.16 Million Square Kilometers, So Why Does It Look As Big As Africa On Maps?</em>, IFLScience, 14 gennaio 2026 (Groenlandia 2,16 milioni di km², Africa 30,37 milioni, un quattordicesimo): <a href="https://www.iflscience.com/greenland-is-only-216-million-square-kilometers-so-why-does-it-look-as-big-as-africa-on-maps-82218">iflscience.com</a></li>
+      <li><em>Greenland ice sheet</em>, Wikipedia in inglese: 1,71 milioni di km², circa l'80% della superficie, spessore medio 1.673 m: <a href="https://en.wikipedia.org/wiki/Greenland_ice_sheet">en.wikipedia.org</a></li>
+      <li>Natural Earth, dati vettoriali 1:50 milioni (coste, paesi, aree glaciali), usati per le cartine: <a href="https://www.naturalearthdata.com/">naturalearthdata.com</a></li>
+      <li>Medie climatiche mensili 1991-2020 di Narsarsuaq, Climates to Travel: <a href="https://www.climatestotravel.com/climate/greenland/narsarsuaq">climatestotravel.com</a></li>
+      <li>R. O. Rasmussen, <em>Sheep farming and sustainable development</em>, Ministero danese dell'ambiente, 2002 (pecore dalle Fær Øer nel 1906, poi dall'Islanda; allevamento a Qaqortoq nel 1915): <a href="https://www2.mst.dk/Udgiv/publications/2002/87-7972-295-4/html/kap14_eng.htm">mst.dk</a></li>
+      <li>A. J. Christ, P. R. Bierman et al., «A multimillion-year-old record of Greenland vegetation and glacial history preserved in sediment beneath 1.4 km of ice at Camp Century», <em>PNAS</em> 118 (13), 2021: <a href="https://www.pnas.org/doi/10.1073/pnas.2021442118">pnas.org</a></li>
+      <li>P. R. Bierman, A. J. Christ et al., «Plant, insect, and fungi fossils under the center of Greenland's ice sheet are evidence of ice-free times», <em>PNAS</em> 121 (33), 2024: <a href="https://www.pnas.org/doi/10.1073/pnas.2407465121">pnas.org</a></li>
+      <li>E. Willerslev et al., «Ancient biomolecules from deep ice cores reveal a forested southern Greenland», <em>Science</em> 317, 6 luglio 2007 (DNA sotto la carota di Dye 3, tra 450.000 e 800.000 anni fa): <a href="https://www.science.org/doi/10.1126/science.1141758">science.org</a></li>
+      <li><em>A wedding at Hvalsey Church</em>, Nunatsiaq News: matrimonio di Sigríðr Björnsdóttir e Þorsteinn Ólafsson, settembre 1408, ultimo riferimento datato ai norreni di Groenlandia: <a href="https://nunatsiaq.com/stories/article/a-wedding-at-hvalsey-church/">nunatsiaq.com</a></li>
+      <li><em>Eastern Settlement</em> e <em>Western Settlement</em>, Wikipedia in inglese: popolazione al culmine stimata in 2.000-3.000 persone: <a href="https://en.wikipedia.org/wiki/Eastern_Settlement">en.wikipedia.org</a></li>
+      <li>B. Zhao et al., «Prolonged drying trend coincident with the demise of Norse settlement in southern Greenland», <em>Science Advances</em> 8 (12), 2022: <a href="https://www.science.org/doi/10.1126/sciadv.abm4346">science.org</a></li>
+      <li>B. Star et al., «Ancient DNA reveals the chronology of walrus ivory trade from Norse Greenland», <em>Proceedings of the Royal Society B</em> 285 (1884), 2018: <a href="https://royalsocietypublishing.org/rspb/article/285/1884/20180978/102253/Ancient-DNA-reveals-the-chronology-of-walrus-ivory">royalsocietypublishing.org</a></li>
+      <li>M. Borreggine et al., «Sea-level rise in Southwest Greenland as a contributor to Viking abandonment», <em>PNAS</em> 120 (17), 2023: <a href="https://www.pnas.org/doi/10.1073/pnas.2209615120">pnas.org</a></li>
+      <li><em>Glaciers</em>, Istituto islandese di storia naturale: i ghiacciai coprono circa il 10% dell'Islanda: <a href="https://www.natt.is/en/geology/water/glaciers">natt.is</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ── APPLET 01 · LINEA DEL TEMPO ── */
-var tappe = [
-  { anno: '982', tit: 'Il bando del Þórsnes',
-    txt: "L'assemblea del Þórsnes condanna Erik Thorvaldsson a tre anni di esilio per l'uccisione di Eyjólf il Sudicio e di Hrafn il Duellante. La saga racconta che Erik dovette nascondersi a Dímunarvágr mentre Þorgestr lo cercava tra le isole, e che salpò aiutato dagli amici Þorbjörn, Eyjólfr e Styrr.",
-    cit: "«Eirik e i suoi furono messi al bando all'assemblea del Þórsnes.»" },
-  { anno: '982-985', tit: 'Tre inverni a dare nomi',
-    txt: "Erik non trova un paese vuoto e basta: lo battezza pezzo per pezzo. Primo inverno a Eiríksey, poi Eiríksfjörðr, il secondo inverno alle Eiríksholmar davanti a Capo Addio, il terzo risalendo a nord fino a Snæfell e a Hrafnsfjörðr. La saga dice che «diede nomi ai luoghi in lungo e in largo».",
-    cit: "«Passò il primo inverno a Eiríksey, nel mezzo; la primavera seguente si spostò a Eiríksfjörðr e vi fissò la sua dimora.»" },
-  { anno: '985', tit: 'Il nome',
-    txt: "Tornato in Islanda e riappacificatosi con Þorgestr dopo uno scontro perso, Erik riparte per la terra scoperta e le dà il nome che tutti conosciamo. Le fonti sono esplicite sul motivo: è una scelta di richiamo, non una descrizione.",
-    cit: "«…ok kvað menn þat myndu fýsa þangat farar, at landit ætti nafn gott» — «e disse che gli uomini avrebbero avuto molta più voglia di andarci, se la terra avesse avuto un bel nome»." },
-  { anno: '985-986', tit: 'Venticinque navi, quattordici arrivi',
-    txt: "Il nome funziona: dall'Islanda salpano venticinque navi cariche di coloni, masserizie e bestiame. Ne arrivano quattordici. Le altre tornano indietro o si perdono nel mare del Labrador. Erik si stabilisce a Brattahlíð, oggi Qassiarsuk; altri proseguono a nord, verso i fiordi dell'attuale Nuuk." },
-  { anno: '1122-1133', tit: 'Ari il Sapiente mette per iscritto',
-    txt: "Ari Þorgilsson <em>fróði</em>, il primo storico islandese, scrive l'<em>Íslendingabók</em> e registra la colonizzazione della Groenlandia «da parte dell'Islanda» attorno al 985, ripetendo la spiegazione del nome. È la più antica testimonianza scritta della storia: circa 140 anni dopo i fatti, un secolo prima delle saghe." },
-  { anno: '1300 ca.', tit: 'Il massimo',
-    txt: "Gli archeologi hanno censito circa 500 gruppi di rovine di fattorie nell'Insediamento Orientale, attorno agli attuali Qaqortoq e Narsaq, e 95 in quello Occidentale, presso Nuuk. La popolazione al culmine è stimata in 2.000-3.000 persone: una diocesi con vescovo, chiese in pietra, pascoli e fienili." },
-  { anno: '1408', tit: 'Un matrimonio, poi il silenzio',
-    txt: "Il 16 settembre 1408, nella chiesa di Hvalsey, Sigríðr Björnsdóttir e Þorsteinn Ólafsson si sposano davanti a testimoni. La notizia arriva a noi solo perché finisce in lettere tra ecclesiastici islandesi e la Santa Sede. È l'ultimo documento datato che riguardi i norreni di Groenlandia: dopo, nessuno scrive più nulla." }
-];
-
-function costruisciTimeline() {
-  var track = document.getElementById('tlTrack');
-  for (var i = 0; i < tappe.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'tl-nodo' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<div class="tl-punto"></div><span class="tl-anno">' + tappe[i].anno + '</span>';
-    b.onclick = (function (k) { return function () { mostraTappa(k); }; })(i);
-    track.appendChild(b);
+(function () {
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
   }
-  mostraTappa(0);
-}
 
-function mostraTappa(i) {
-  var nodi = document.querySelectorAll('.tl-nodo');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  var t = tappe[i];
-  var html = '<h4>' + t.tit + '</h4><p>' + t.txt + '</p>';
-  if (t.cit) html += '<em class="cit">' + t.cit + '</em>';
-  document.getElementById('tlDettaglio').innerHTML = html;
-}
-
-/* ── APPLET 02 · MAPPA STAGIONALE ── */
-var mesi = [
-  { nome: 'Gennaio',   media: '-6,3 °C',  max: '-2,1 °C',  sole: '1',   col: '#e9eef2',
-    nota: "Il fiordo di Erik è gelato e il sole resta sopra l'orizzonte poco più di sei ore e mezza. Di verde non se ne vede: la costa è indistinguibile dalla calotta." },
-  { nome: 'Febbraio',  media: '-6,8 °C',  max: '-2,6 °C',  sole: '2,5', col: '#e7edf1',
-    nota: "Il mese più freddo dell'anno. Nel febbraio 1993 la stazione è scesa a -32 °C, ma nel 2005 un giorno di febbraio ha toccato 15,4 °C: il fiordo protegge dalle tempeste e lascia passare l'aria mite." },
-  { nome: 'Marzo',     media: '-4,9 °C',  max: '-0,7 °C',  sole: '4,5', col: '#e2ebee',
-    nota: "La media resta sotto zero anche di giorno, ma le ore di luce sono già dodici. La neve comincia a cedere sui versanti esposti a sud." },
-  { nome: 'Aprile',    media: '1,2 °C',   max: '4,9 °C',   sole: '5,5', col: '#cfc9ac',
-    nota: "Il primo mese sopra zero. La copertura nevosa si ritira e il terreno che affiora è ancora bruno: l'erba non è partita, il pascolo non c'è." },
-  { nome: 'Maggio',    media: '5,8 °C',   max: '10 °C',    sole: '5,5', col: '#9fbb6d',
-    nota: "Il verde arriva. Il 2012 ha lasciato qui il record assoluto della stazione, 24,8 °C: nei fiordi del sud, a fine maggio, si può stare in maniche di camicia." },
-  { nome: 'Giugno',    media: '9,6 °C',   max: '14 °C',    sole: '6',   col: '#78a844',
-    nota: "Diciannove ore di luce al giorno. Le notti bianche vanno dal 7 maggio al 5 agosto: è la stagione in cui i norreni facevano il fieno e le pecore di oggi salgono al pascolo." },
-  { nome: 'Luglio',    media: '11,2 °C',  max: '15,7 °C',  sole: '6',   col: '#5f9a35',
-    nota: "Il mese più caldo. Nel 2012 il termometro di Narsarsuaq è arrivato a 23,6 °C in luglio: qui pascolano le pecore e si taglia il fieno per l'inverno." },
-  { nome: 'Agosto',    media: '10 °C',    max: '14,1 °C',  sole: '5',   col: '#71a441',
-    nota: "Ancora pieno verde, ma comincia il periodo più piovoso: 66 mm in agosto, 80 in settembre. È l'acqua di fine estate che riempie i fienili — e che, secondo gli studi recenti, cominciò a mancare ai norreni." },
-  { nome: 'Settembre', media: '6,1 °C',   max: '9,9 °C',   sole: '4,5', col: '#a8a457',
-    nota: "L'erba ingiallisce e le giornate tornano a dodici ore. Nel settembre 1408 si celebrava a Hvalsey l'ultimo matrimonio di cui abbiamo notizia." },
-  { nome: 'Ottobre',   media: '1,5 °C',   max: '5,1 °C',   sole: '3',   col: '#c3b58f',
-    nota: "Torna il bruno. Il bestiame va ricoverato: da qui in avanti si vive di quello che si è raccolto in tre mesi di verde." },
-  { nome: 'Novembre',  media: '-3,4 °C',  max: '0,4 °C',   sole: '1,5', col: '#dfe6e8',
-    nota: "Prima neve stabile e sette ore di luce. Nel novembre 2015 la stazione è scesa a -30,3 °C." },
-  { nome: 'Dicembre',  media: '-5,7 °C',  max: '-1,6 °C',  sole: '0,5', col: '#e9eef2',
-    nota: "Cinque ore e mezza di giorno e mezz'ora di sole in media. L'isola torna a somigliare interamente al suo interno: bianca." }
-];
-
-function aggiornaMese(v) {
-  var i = parseInt(v, 10);
-  var m = mesi[i];
-  document.getElementById('meseNome').textContent = m.nome;
-  document.getElementById('climaMedia').textContent = m.media;
-  document.getElementById('climaMax').textContent = m.max;
-  document.getElementById('climaSole').textContent = m.sole;
-  document.getElementById('mappaNota').textContent = m.nota;
-  document.getElementById('fasciaSud').setAttribute('fill', m.col);
-}
-
-/* ── APPLET 03 · CAROTA DI GHIACCIO ── */
-var siti = [
-  { nome: 'Camp Century',
-    fasce: [
-      { y: 0,   h: 34,  col: '#ffffff', prof: 'Superficie · 1966',
-        tit: 'Una base militare sotto il ghiaccio',
-        txt: "Camp Century era un avamposto dell'esercito statunitense scavato nella calotta della Groenlandia nord-occidentale, a circa 120 km dalla costa. Nel 1966 i militari perforarono fino al fondo e portarono su, oltre al ghiaccio, un tubo di sedimento congelato. Poi il campione finì in un congelatore e fu dimenticato per mezzo secolo." },
-      { y: 34,  h: 82,  col: '#f0f8fc', prof: '0-400 metri',
-        tit: 'Il ghiaccio recente',
-        txt: "Strati annuali ancora leggibili come gli anelli di un albero: ogni banda è una nevicata compattata. Qui si legge il clima degli ultimi millenni, comprese le annate che i coloni norreni passarono a 1.500 km più a sud." },
-      { y: 116, h: 84,  col: '#dcedf6', prof: '400-1.000 metri',
-        tit: 'Il ghiaccio glaciale',
-        txt: "Ghiaccio depositato durante l'ultima glaciazione. La pressione ha schiacciato gli strati fino a renderli sottilissimi: qui il tempo si comprime e migliaia di anni stanno in pochi metri." },
-      { y: 200, h: 62,  col: '#b8d9e9', prof: '1.000-1.375 metri',
-        tit: 'Il fondo del ghiaccio',
-        txt: "Ghiaccio sporco, mescolato a detriti strappati alla roccia. Per decenni questa parte è stata considerata inutilizzabile: troppo contaminata per la climatologia classica. È esattamente lì che si nascondeva la scoperta." },
-      { y: 262, h: 38,  col: '#8a6f4e', prof: '1.375-1.390 metri · sedimento',
-        tit: 'Rametti di salice e un occhio di insetto',
-        txt: "Nel sedimento sotto 1,4 km di ghiaccio i ricercatori hanno trovato ramoscelli di salice, muschi, spore di funghi e l'occhio composto di un insetto: i resti di un'intera tundra, forse con alberi stentati, vissuta qui circa 416.000 anni fa. Dove oggi il ghiaccio è spesso più di un chilometro, allora c'era terreno scoperto." }
-    ] },
-  { nome: 'Dye 3',
-    fasce: [
-      { y: 0,   h: 40,  col: '#ffffff', prof: 'Superficie · 1981',
-        tit: 'Una stazione radar sulla calotta meridionale',
-        txt: "Dye 3 era un radar della linea di allarme americana, piazzato sul ghiaccio della Groenlandia centro-meridionale. Nel 1981 vi fu estratta una carota lunga più di due chilometri: il fondo, schiacciato dalla pressione e mescolato a terra, sembrava rovinato e fu messo da parte." },
-      { y: 40,  h: 130, col: '#e6f2f9', prof: '0-1.800 metri',
-        tit: 'Duemila metri di neve compressa',
-        txt: "La parte alta della carota è ghiaccio pulito, con la successione degli strati annuali intatta: la fonte classica dei dati su temperature, polveri e gas serra del passato." },
-      { y: 170, h: 60,  col: '#c2dced', prof: '1.800-2.000 metri',
-        tit: 'Dove gli strati si perdono',
-        txt: "In prossimità della roccia il flusso del ghiaccio ha piegato e mescolato gli strati. La cronologia annuale salta: è la ragione per cui i primi ricercatori considerarono il fondo un rifiuto." },
-      { y: 230, h: 70,  col: '#7e6749', prof: 'Fondo · oltre 2.000 metri',
-        tit: 'Una foresta di conifere',
-        txt: "Dal fango del fondo Eske Willerslev e il suo gruppo hanno estratto DNA di pino, tasso e ontano, insieme a tracce genetiche di farfalle, falene, mosche e coleotteri. Il materiale è stato datato tra 450.000 e 800.000 anni fa: la Groenlandia meridionale, allora, aveva un clima simile a quello della Svezia del sud di oggi." }
-    ] }
-];
-
-var sitoAttivo = 0;
-
-function disegnaCarota(s) {
-  var svg = document.getElementById('carotaSvg');
-  svg.innerHTML = '';
-  var ns = 'http://www.w3.org/2000/svg';
-  var fasce = siti[s].fasce;
-  for (var i = 0; i < fasce.length; i++) {
-    var r = document.createElementNS(ns, 'rect');
-    r.setAttribute('x', 20); r.setAttribute('y', fasce[i].y);
-    r.setAttribute('width', 60); r.setAttribute('height', fasce[i].h);
-    r.setAttribute('fill', fasce[i].col);
-    r.setAttribute('stroke', '#b5452f');
-    r.setAttribute('stroke-width', i === 0 ? 2.5 : 0.6);
-    r.setAttribute('class', 'carota-seg');
-    r.setAttribute('data-f', i);
-    r.onclick = (function (k) { return function () { mostraFascia(k); }; })(i);
-    svg.appendChild(r);
+  function taglia(k) {
+    document.querySelectorAll('.stato').forEach(function (g) { g.style.display = g.getAttribute('data-stato') === k ? '' : 'none'; });
+    document.getElementById('notaTaglia').textContent = k === 'merc'
+      ? 'Sulla carta di Mercatore la Groenlandia sembra grande quanto l\u2019Africa.'
+      : 'Nella realtà l\u2019Africa è quattordici volte più grande.';
   }
-  var frecciaTxt = document.createElementNS(ns, 'text');
-  frecciaTxt.setAttribute('x', 8); frecciaTxt.setAttribute('y', 150);
-  frecciaTxt.setAttribute('font-family', 'sans-serif');
-  frecciaTxt.setAttribute('font-size', 8);
-  frecciaTxt.setAttribute('fill', '#575d66');
-  frecciaTxt.setAttribute('transform', 'rotate(-90 8 150)');
-  frecciaTxt.setAttribute('text-anchor', 'middle');
-  frecciaTxt.textContent = 'profondità →';
-  svg.appendChild(frecciaTxt);
-  mostraFascia(0);
-}
+  scelta('taglia', taglia); taglia('merc');
 
-function mostraFascia(i) {
-  var segs = document.querySelectorAll('.carota-seg');
-  for (var k = 0; k < segs.length; k++) segs[k].setAttribute('stroke-width', k === i ? 2.5 : 0.6);
-  var f = siti[sitoAttivo].fasce[i];
-  document.getElementById('carotaDett').innerHTML =
-    '<div class="carota-prof">' + f.prof + '</div><h4>' + f.tit + '</h4><p>' + f.txt + '</p>';
-}
+  var luoghi = {
+    thors: { nome: 'Þórsnes, Islanda', anno: '982', txt: 'Qui l\u2019assemblea condanna Erik a tre anni di esilio. Da questa costa partirà verso ovest.' },
+    brat: { nome: 'I fiordi di Erik', anno: '985', txt: 'Erik si stabilisce a Brattahlíð, oggi Qassiarsuk. Poco lontano c\u2019è la chiesa di Hvalsey, dove nel 1408 si celebra l\u2019ultimo matrimonio di cui abbiamo notizia.' },
+    occ: { nome: 'L\u2019insediamento occidentale', anno: 'dal 1000 circa', txt: 'Il secondo gruppo di fattorie norrene, nei fiordi dove oggi sorge Nuuk, la capitale.' },
+    dye: { nome: 'Dye 3', anno: '1981', txt: 'Una stazione radar americana sulla calotta. Dal fondo della perforazione, a oltre 2 km, il DNA di una foresta.' },
+    camp: { nome: 'Camp Century', anno: '1966', txt: 'Una base militare scavata nel ghiaccio. Sotto 1,4 km di calotta, rametti e muschi di 416.000 anni fa.' }
+  };
+  var pins = document.querySelectorAll('.pin');
+  function luogo(k) {
+    pins.forEach(function (p) { p.classList.toggle('attivo', p.getAttribute('data-luogo') === k); });
+    var l = luoghi[k];
+    document.getElementById('luogoScheda').innerHTML = '<div class="luogo-anno">' + l.anno + '</div><h4>' + l.nome + '</h4><p>' + l.txt + '</p>';
+  }
+  pins.forEach(function (p) {
+    p.addEventListener('click', function () { luogo(p.getAttribute('data-luogo')); });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter') luogo(p.getAttribute('data-luogo')); });
+  });
+  luogo('brat');
 
-function cambiaSito(s) {
-  sitoAttivo = s;
-  var btns = document.querySelectorAll('.sito-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === s);
-  disegnaCarota(s);
-}
-
-/* ── APPLET 04 · LA FINE ── */
-var fini = [
-  { ip: "La spiegazione classica da manuale: la Piccola Era Glaciale avrebbe abbassato le temperature dal Trecento in poi, accorciando la stagione del fieno fino a rendere impossibile far svernare le mandrie. I norreni sarebbero morti di freddo, o fuggiti.",
-    pr: "La carota del Lago 578, a pochi passi da una fattoria norrena presso Narsaq, contiene 2.000 anni di record continuo. La temperatura cambia pochissimo per tutta la durata dell'insediamento, e soprattutto non c'è nessun crollo improvviso attorno all'abbandono.",
-    st: "<strong>Boyang Zhao et al.</strong>, <em>Science Advances</em>, marzo 2022. Tre anni di campionamenti sul Lago 578, Insediamento Orientale." },
-  { ip: "Non il freddo ma la sete: le estati sarebbero diventate progressivamente più secche, riducendo la resa dei prati. Meno erba significa meno fieno, e meno fieno significa non riuscire a portare vive le vacche fino alla primavera.",
-    pr: "Gli stessi sedimenti del Lago 578 mostrano un inaridimento continuo e prolungato per tutto il periodo norreno. Gli autori concludono che la siccità crescente ha pesato più delle piccole variazioni di temperatura nel rendere insostenibile l'Insediamento Orientale.",
-    st: "<strong>Boyang Zhao et al.</strong>, «Prolonged drying trend coincident with the demise of Norse settlement in southern Greenland», <em>Science Advances</em> 8 (12), 2022." },
-  { ip: "Un crac economico, non climatico. La colonia viveva di un prodotto d'esportazione unico — l'avorio di tricheco — con cui pagava ferro, legname e tessuti europei. Quando quel mercato è saltato, è saltata la ragione stessa di stare lassù.",
-    pr: "Il DNA antico degli avori lavorati in Europa mostra che la Groenlandia norrena ne aveva un quasi monopolio. Dal Duecento l'avorio di elefante inonda i mercati europei e la moda cambia; dopo il 1400 non c'è quasi più traccia di importazioni di avorio di tricheco.",
-    st: "<strong>Bastiaan Star et al.</strong>, <em>Proceedings of the Royal Society B</em> 285 (1884), agosto 2018, con il gruppo di ricerca di Cambridge e Oslo." },
-  { ip: "Il colpevole meno intuitivo: il mare. Il peso crescente della calotta glaciale fa sprofondare la crosta terrestre attorno a sé, e il livello del mare rispetto alla costa sale — proprio dove stavano i pascoli migliori, quelli sul fondo dei fiordi.",
-    pr: "La modellazione indica un innalzamento relativo fino a circa 3,3 metri durante i secoli dell'insediamento, con 204 km² di terra sommersa. Il 75% dei siti norreni conosciuti si trova entro mille metri da un'area allagata, e la dieta si sposta progressivamente dal cibo di fattoria a quello di mare.",
-    st: "<strong>Marisa Borreggine et al.</strong>, «Sea-level rise in Southwest Greenland as a contributor to Viking abandonment», <em>PNAS</em> 120 (17), aprile 2023." }
-];
-
-function mostraFine(i) {
-  var btns = document.querySelectorAll('.fine-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  document.getElementById('fineIpotesi').innerHTML = fini[i].ip;
-  document.getElementById('fineProva').innerHTML = fini[i].pr;
-  document.getElementById('fineStudio').innerHTML = fini[i].st;
-}
-
-/* ── APPLET 05 · DUE ISOLE ── */
-var isole = [
-  { nome: 'Ísland', lett: 'Alla lettera: «terra di ghiaccio»',
-    ghiaccioVal: '11% del territorio', ghiaccioW: 11,
-    caldoVal: '11-13 °C a Reykjavík', caldoW: 78,
-    storia: "Attorno all'870 Hrafna-Flóki Vilgerðarson sverna a Vatnsfjörður, perde il bestiame in una stagione durissima, sale sulla vetta più alta dei dintorni e vede un fiordo intasato di ghiaccio alla deriva. Chiama l'isola <em>Ísland</em>. Il <em>Landnámabók</em> racconta che il nome scoraggiò i coloni per un pezzo — un errore di comunicazione che Erik, un secolo dopo, non ripeterà." },
-  { nome: 'Grœnland', lett: 'Alla lettera: «terra verde»',
-    ghiaccioVal: '81% del territorio', ghiaccioW: 81,
-    caldoVal: '11,2 °C a Narsarsuaq', caldoW: 75,
-    storia: "Erik il Rosso fa l'operazione opposta: prende il tratto migliore della costa e ne fa il nome dell'isola intera. Il risultato è che l'isola col nome di ghiaccio ha l'11% di ghiaccio e quella col nome verde l'81% — e in luglio, nei rispettivi capoluoghi, fa praticamente la stessa temperatura." }
-];
-
-function mostraIsola(i) {
-  var btns = document.querySelectorAll('.isole-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var o = isole[i];
-  document.getElementById('isolaNome').textContent = o.nome;
-  document.getElementById('isolaLett').textContent = o.lett;
-  document.getElementById('isolaGhiaccioVal').textContent = o.ghiaccioVal;
-  document.getElementById('isolaGhiaccioBar').style.width = o.ghiaccioW + '%';
-  document.getElementById('isolaCaldoVal').textContent = o.caldoVal;
-  document.getElementById('isolaCaldoBar').style.width = o.caldoW + '%';
-  document.getElementById('isolaStoria').innerHTML = o.storia;
-}
-
-costruisciTimeline();
-aggiornaMese(6);
-disegnaCarota(0);
-mostraFine(0);
-mostraIsola(0);
+  var box = document.getElementById('barreIsole');
+  box.innerHTML = [['Islanda, «terra di ghiaccio»', 10, '#2f9db5'], ['Groenlandia, «terra verde»', 80, '#b5452f']].map(function (r) {
+    return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + r[1] + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + r[1] + '%</span></div>';
+  }).join('');
+})();
 </script>
 </body>
 </html>
