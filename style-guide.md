@@ -8,44 +8,36 @@ Sito personale di divulgazione culturale. Ogni pagina risponde a una domanda pre
 
 ## Standard di riferimento
 
-`lingua-al-verde-origine.html` è il livello di qualità da eguagliare o superare per **ogni** nuova pillola, non un'eccezione. Prima di scrivere, riletti quel file (testo e markup, non solo l'anteprima) e usalo come metro:
+`economia-contanti-negoziante.html` è il modello da seguire per **ogni** nuova pillola (scelto da Padrone il 26/12/2026). Prima di scrivere, rileggilo (testo e markup) e usalo come metro.
 
-- **4 applet, tutte diverse tra loro e cucite su misura sull'argomento**: una scena SVG animata e cliccabile (la candela dell'asta), un esploratore di ipotesi con una barra di "solidità documentaria" che cambia a ogni selezione, una timeline narrativa con dettaglio ricco per ogni tappa, un confronto multilingua con traduzione letterale. Nessuna di queste è "un grafico a barre" o "uno slider" generico: ognuna racconta una parte diversa della risposta con un meccanismo diverso.
-- **Testo denso di dettagli concreti**: nomi di persone, titoli di opere, anni precisi, citazioni dirette virgolettate («la candela è al verde», «nel tempo che abbrucia una piccolissima candela di cera tinta da piede di color verde»). Non frasi di raccordo generiche — ogni paragrafo aggiunge un fatto specifico che altrove non c'è.
-- **Fonti nominate e circostanziate**, non solo "Treccani" o "FAO" ma titolo dell'articolo/libro, autore, anno, e quando possibile la citazione esatta che la fonte riporta.
-
-Pagine come `ambiente-meccanizzazione-agricola.html` (applet: un grafico a barre, un confronto a barre orizzontali, uno slider — tutti variazioni dello stesso schema, testo che introduce ma non approfondisce) sono l'esempio di cosa NON ripetere. Non vanno riscritte retroattivamente, ma segnano lo standard precedente da abbandonare.
+- **Un racconto, non una scheda.** Come in un buon libro di scuola, il pezzo è un piccolo percorso narrativo: parte da una scena della vita quotidiana in cui il lettore si riconosce (il barista che storce il naso davanti alla carta), fa emergere un nodo da sciogliere (ha ragione o no?) e lo scioglie passo dopo passo, con i dati. Mai un'apertura secca con il numero o la definizione.
+- **Terra terra.** Esempi concreti e vicini (il caffè da 1,30 euro, la spesa da 20 euro), il lettore chiamato in causa ("tu, dall'altra parte del bancone"), parole semplici. I dettagli precisi (nomi, date, cifre, citazioni) restano, ma servono la storia.
+- **Ogni dubbio che il lettore si farebbe trova risposta nel testo** (nel modello: quali sono davvero le spese del contante, che ruolo ha il nero), anche a costo di allungare un po'.
+- **Fonti nominate e circostanziate**: titolo, autore o ente, data e link.
 
 ## Formato delle pillole
 
-Ogni pagina è una **pillola**: si legge in **3-4 minuti** (raramente 5 se l'argomento lo richiede davvero), e la maggior parte del contenuto è visiva e interattiva. Il testo introduce, collega e **approfondisce con dettagli concreti** — le applet mostrano, il testo racconta ciò che l'applet non può mostrare (aneddoti, contesto, citazioni, implicazioni).
+Ogni pagina è una **pillola** che si legge in **5-6 minuti**. Il testo porta il racconto, le applet danno un colpo d'occhio sui concetti che il testo sta passando.
 
-Struttura fissa, in quest'ordine:
+Struttura, in quest'ordine:
 
 1. **La domanda** — titolo in forma di domanda diretta
-2. **La risposta in 2 righe** — evidenziata, subito visibile (risposta-box)
-3. **Testo** — non un minimo indistinto: **5-8 paragrafi brevi in tutto l'articolo** (non 3-4), ognuno max 3-4 righe, mai due consecutivi (sempre separati da almeno un'applet). Più paragrafi = più fatti concreti distribuiti nel pezzo, non riempitivo: se un paragrafo non aggiunge un'informazione nuova, va tolto, non allungato.
-4. **Applet / grafici / linee del tempo** — **almeno 3, idealmente 4**, di tipi diversi tra loro e pensate apposta per l'argomento (vedi sezione "Standard di riferimento"), sono il corpo principale
-5. **Una frase da portarsi a casa** — chiude il pezzo, in corsivo (frase-finale)
-6. **Fonti** — puntuali, con autore/titolo/anno, in fondo (sezione "Fonti dei dati", MAI assente)
-
-**Regola aurea:** se una cosa si può mostrare con un'applet, non si spiega a parole. Ma il testo che resta deve valere la lettura, non essere solo collante.
+2. **La risposta breve** — 3-5 frasi nel riquadro, chiare e senza tecnicismi (risposta-box)
+3. **Testo** — blocchi di 1-3 paragrafi brevi, separati dalle applet. Ogni paragrafo porta avanti la storia e contiene almeno un fatto concreto
+4. **Applet** — **3 o 4**, una per ogni passaggio chiave del racconto
+5. **Una frase da portarsi a casa** — chiude il pezzo e riprende la scena iniziale (frase-finale)
+6. **Fonti** — puntuali, in fondo (sezione "Fonti dei dati", MAI assente)
 
 ## Applet interattive — regole tecniche
 
-Sono il cuore di ogni pillola. Ogni pillola ne ha **almeno 3, idealmente 4**, di tipi diversi tra loro e non intercambiabili.
+**Regola d'oro: chi sta leggendo si ferma un secondo sull'applet e capisce subito, senza perdere il filo.** L'applet dà un'idea visiva e immediata del concetto che il paragrafo appena letto ha spiegato. Non è un gioco da esplorare.
 
-- Solo HTML + CSS + JavaScript vanilla (nessuna libreria esterna tranne Chart.js per i grafici, caricato da CDN come nelle pillole esistenti)
-- Canvas API e SVG animato/interattivo sono ammessi e incoraggiati per le simulazioni — non solo Chart.js
-- **Prima di scegliere il tipo di applet, chiediti: "qual è il meccanismo concreto di questo argomento, e come lo rendo manipolabile?"** (la candela che brucia, non solo la sua durata media in un grafico). Progetta l'interazione sull'argomento specifico, non pescando da una lista di template intercambiabili.
-- Tipi possibili (elenco di ispirazione, non un menù a caselle da riempire meccanicamente):
-  - **Scene animate/cliccabili in SVG** — un oggetto o processo concreto che l'utente aziona (accendere una candela, ruotare un pallone, far crollare una diga) con stati visivi che cambiano
-  - **Esploratori di ipotesi/opzioni** — l'utente seleziona un'ipotesi tra varie e vede argomenti a favore/contro e un indicatore di quanto è solida (con criterio esplicitato in didascalia)
-  - **Linee del tempo narrative** — non solo punti su un asse: ogni tappa ha un dettaglio specifico che si legge cliccandola
-  - **Grafici dinamici** — Chart.js con dati reali, fonte sempre citata sotto
-  - **Confronti multipli** — toggle o selettori che cambiano l'intera visualizzazione (es. confronto tra lingue, tra epoche, tra paesi), non solo due stati
-  - **Calcolatori** — l'utente inserisce un valore e vede il risultato in tempo reale, con confronto ad altri valori noti
-- Ogni applet ha: titolo, istruzione breve che invita all'azione ("Accendi la candela e prova a...", "Seleziona un'ipotesi per..."), didascalia con fonte puntuale
+- **Al massimo una scelta** (due o tre pulsanti) oppure nessuna: un grafico fermo va benissimo
+- **Pochi elementi**: due o tre barre, una o due curve, al massimo cinque punti. Niente pannelli di testo lunghi dentro l'applet, niente timeline da sfogliare, niente opzioni annidate
+- Titolo breve, istruzione di una riga, una frase di commento che cambia con la scelta, didascalia con la fonte
+- Solo HTML + CSS + JavaScript vanilla, barre in CSS o grafici in SVG disegnati a mano; niente librerie esterne
+- Modelli già pronti nel file di riferimento: `.scelta-riga`/`.scelta-btn` (pulsanti), `.barre`/`.barra-riga` (barre orizzontali), `.curve-svg` (curve in SVG su pannelli sovrapposti con lo stesso asse degli anni)
+- Due grandezze diverse nello stesso grafico vanno su due pannelli separati, mai su due assi sovrapposti. Se due curve vanno in direzioni opposte, il testo dice se una spiega l'altra oppure no
 
 ## Stile visivo
 
@@ -79,13 +71,14 @@ Riusa sempre lo stesso colore per la stessa categoria: è il colore del fondo de
 
 ## Cosa NON fare
 
-- **Niente muri di testo** — nessun blocco di testo supera 4 righe consecutive
+- **Niente muri di testo** — nessun blocco supera 3 paragrafi di fila senza un'applet
 - **Niente paragrafi di puro raccordo** — ogni paragrafo deve contenere almeno un fatto, nome, data o citazione specifica; se dice solo "ora vediamo un altro aspetto", va riscritto o tolto
 - **Niente applet intercambiabili** — se togliendo il titolo un'applet potrebbe appartenere a qualsiasi altra pillola del sito, non è abbastanza su misura
 - **Niente elenchi puntati** come sostituto delle applet — se è una lista di dati, diventa un grafico o un esploratore cliccabile
 - **Niente dati senza fonte citata puntualmente** (autore/titolo/anno, non solo il nome dell'ente) — mai, nessuna eccezione
-- **Niente animazioni decorative** — ogni applet illustra un meccanismo preciso
-- **Niente articoli oltre i 4-5 minuti** — se l'argomento è troppo grande, si divide in due pillole (segnalalo nel commit invece di forzare tutto in una pagina)
+- **Niente animazioni decorative** — ogni applet illustra un concetto preciso del testo
+- **Niente applet complicate** — se servono più di pochi secondi per capirla, va semplificata
+- **Niente articoli oltre i 6-7 minuti** — se l'argomento è troppo grande, si divide in due pillole
 
 ## Processo di produzione (versione automatizzata)
 
@@ -116,11 +109,12 @@ File da mantenere nel repo:
 **Link alla home:** in ogni pillola il link in alto è il logo (vedi Stile visivo).
 
 **Checklist prima di fare commit di una nuova pillola:**
-- Almeno 3 applet (idealmente 4), tutte di tipo diverso e pensate su misura per l'argomento — nessuna sarebbe intercambiabile con un'altra pillola
-- Il testo ha 5-8 paragrafi brevi, ognuno con almeno un fatto/nome/data/citazione concreta, mai riempitivo
+- Il pezzo parte da una scena quotidiana e scioglie un nodo, come il modello `economia-contanti-negoziante.html`
+- 3 o 4 applet semplici, ognuna leggibile in pochi secondi
+- Ogni paragrafo porta avanti il racconto con almeno un fatto concreto, mai riempitivo
 - La sezione "Fonti dei dati" è presente, compilata, con autore/titolo/anno puntuali — se manca un dato reale, non pubblicare l'applet corrispondente
 - `index.html` aggiornato con la nuova card in cima (con `style="--c:<colore categoria>"`, `data-categoria`, `data-autore`, `<img class="icona" src="icone/….svg">`, tag senza `#` colorato con `style="color:…"`) e contatore articoli incrementato
 - `articoli.json` aggiornato con la nuova voce, campo `autore` compreso
 - Icona vettoriale dell'articolo creata in `icone/` e usata sia nell'articolo sia nella card in home
 - Nome file coerente con la naming convention e non duplicato
-- Coerenza stilistica verificata con `lingua-al-verde-origine.html` (classi CSS di base riusate, stesso impianto visivo)
+- Coerenza stilistica verificata con `economia-contanti-negoziante.html` (classi CSS di base riusate, `clessidra.css` caricato)
