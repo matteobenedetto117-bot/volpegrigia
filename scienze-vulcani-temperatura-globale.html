@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quando un vulcano erutta si abbassa la temperatura globale?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #1f8a7a;
     --accent-light: #ddedeb;
-    --accent-mid: #62ada2;
+    --accent-mid: #79b9af;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -83,11 +83,7 @@
     margin-bottom: 6px;
   }
 
-  .risposta-box p {
-    font-size: 17px;
-    line-height: 1.55;
-    font-weight: 400;
-  }
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
 
   .meta {
     font-size: 13px;
@@ -116,65 +112,65 @@
   .applet-fonte a { color: var(--accent); text-decoration: none; }
   .applet-fonte a:hover { text-decoration: underline; }
 
-  /* SIMULAZIONE COLONNA ERUTTIVA */
-  .campo-wrap { position: relative; background: #eef7f3; border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
-  .campo-svg { display: block; width: 100%; height: auto; }
-  .campo-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .campo-btn {
-    flex: 1;
-    min-width: 140px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 10px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .campo-btn.attivo { background: var(--accent); border-color: var(--accent); color: white; }
-  .campo-esito { font-size: 14px; color: var(--text); text-align: center; padding: 10px; min-height: 20px; }
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* CHART */
-  .chart-wrap { position: relative; height: 260px; margin-bottom: 10px; }
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* CALCOLATORE SLIDER */
-  .slider-grid { display: grid; gap: 20px; margin-bottom: 20px; }
-  .slider-riga { display: grid; gap: 8px; }
-  .slider-label { display: flex; justify-content: space-between; font-size: 14px; }
-  .slider-label strong { color: var(--text); }
-  .slider-label span { color: var(--accent); font-weight: 700; }
-  input[type="range"] {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: #f3f1ec;
-    outline: none;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-    border: 3px solid white;
-    box-shadow: 0 0 0 1.5px var(--accent);
-  }
-  input[type="range"]::-moz-range-thumb {
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-    border: 3px solid white;
-    box-shadow: 0 0 0 1.5px var(--accent);
-  }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .calc-result { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 16px 18px; border-radius: 0 4px 4px 0; margin-top: 8px; }
-  .calc-result .risultato-num { font-family: 'Bricolage Grotesque', serif; font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
-  .calc-result .risultato-txt { font-size: 14px; color: var(--text); line-height: 1.45; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -193,8 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .campo-btn { min-width: 100%; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -207,205 +254,145 @@
     <div class="tag"><img class="icona-tema" src="icone/scienze-vulcani-temperatura-globale.svg" alt="">Scienze</div>
     <h1>Quando un vulcano erutta si abbassa la temperatura globale?</h1>
     <div class="risposta-box">
-      <p>Sì, ma non per la cenere: a raffreddare il pianeta è l'anidride solforosa che raggiunge la stratosfera e vi forma aerosol riflettenti. Le eruzioni più forti hanno abbassato la temperatura globale fino a 0,6°C per uno o due anni.</p>
+      <p>Sì, ma non per la cenere: a raffreddare il pianeta è l'anidride solforosa che raggiunge la stratosfera e vi forma goccioline che riflettono la luce del sole. Le eruzioni più forti hanno abbassato la temperatura globale fino a circa mezzo grado per uno o due anni.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: luglio 2026</div>
+    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un vulcano in eruzione con un pennacchio altissimo che sale fino a una nube chiara stesa nel cielo, che fa da schermo al sole">
+<rect width="680" height="320" fill="#d6e7ec"/><rect width="680" height="110" fill="#b9d3dc"/>
+<circle cx="600" cy="50" r="28" fill="#f2b33d"/>
+<path d="M60 70 q120 -30 260 -6 q150 -24 300 8 q-140 22 -290 4 q-150 18 -270 -6z" fill="#efe6c8"/>
+<path d="M560 70 l-40 30 M590 80 l-30 40" stroke="#f2b33d" stroke-width="4" stroke-dasharray="6 6"/>
+<path d="M300 200 q-30 -60 0 -100 q-20 -40 20 -60 q40 -10 40 30 q40 10 20 60 q20 30 -20 70z" fill="#9aa3b2"/><path d="M330 40 q40 -10 40 30 q40 10 20 60 q20 30 -20 70 h-50z" fill="#7f8898"/>
+<path d="M160 320 l150 -130 h60 l150 130z" fill="#8a5f3c"/><path d="M340 190 h30 l150 130 h-180z" fill="#6f4c30"/>
+<path d="M318 190 l-20 40 l14 -6 l-8 30 l20 -40 l-14 6z" fill="#d07a2c"/>
+<rect x="0" y="300" width="680" height="20" fill="#7a9a6a"/>
+<text x="40" y="104" font-family="Outfit" font-size="14" fill="#5a6a72">stratosfera</text>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Un'eruzione raffredda il pianeta solo a una condizione: che il pennacchio superi la tropopausa ed entri nella stratosfera, oltre i 15-20 km di quota. Lì l'anidride solforosa (SO₂) si trasforma in goccioline di acido solforico che restano sospese per uno-tre anni e riflettono parte della luce solare verso lo spazio. La cenere, invece, ricade al suolo in giorni o settimane e non lascia quasi traccia sul clima globale.</p>
+    <p>Al telegiornale passano le immagini di un vulcano che erutta, con una colonna di fumo nero alta chilometri. Viene spontaneo pensare: tutta quella cenere farà ombra al pianeta, e farà un po' più fresco. È vero? E se sì, per quanto?</p>
+    <p>La risposta è sì, ma non per la cenere. La cenere è pesante e ricade a terra in pochi giorni o settimane. A raffreddare il pianeta è un gas invisibile, l'anidride solforosa. E solo se il vulcano riesce a lanciarla abbastanza in alto: oltre i 15-20 chilometri, nella stratosfera, lo strato d'aria sopra le nuvole dove non piove mai.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Dove arriva il pennacchio decide tutto</div>
-      <div class="applet-istruzione">Scegli l'altezza della colonna eruttiva e osserva quanto dura la nube.</div>
+      <div class="applet-titolo">Dove arriva il pennacchio</div>
+      <div class="applet-istruzione">Scegli quanto sale la colonna dell'eruzione.</div>
     </div>
-    <div class="campo-controls">
-      <button class="campo-btn attivo" id="btnBassa" onclick="impostaEruzione('bassa')">Colonna bassa (si ferma in troposfera)</button>
-      <button class="campo-btn" id="btnAlta" onclick="impostaEruzione('alta')">Colonna alta (raggiunge la stratosfera)</button>
-    </div>
-    <div class="campo-wrap">
-      <svg class="campo-svg" id="vulcanoSvg" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="400" height="130" fill="#eef7f3"></rect>
-        <rect x="0" y="130" width="400" height="130" fill="#f7f4ee"></rect>
-        <line x1="0" y1="130" x2="400" y2="130" stroke="#bfe3d6" stroke-width="1.5" stroke-dasharray="4 4"></line>
-        <text x="8" y="18" font-size="10" fill="#575d66">STRATOSFERA (oltre ~15 km)</text>
-        <text x="8" y="145" font-size="10" fill="#575d66">TROPOSFERA</text>
-        <polygon points="170,260 230,260 200,175" fill="#c9c2b4"></polygon>
-        <g id="nubeGroup"></g>
-      </svg>
-    </div>
-    <div class="campo-esito" id="vulcanoEsito">Colonna bassa: il pennacchio non supera la tropopausa.</div>
-    <div class="applet-fonte">
-      Schema semplificato e non in scala. Quote e tempi di permanenza: USGS, <em>The Atmospheric Impact of the 1991 Mount Pinatubo Eruption</em>; Oregon State University, Volcano World, <em>Climate Cooling</em>.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-svg="s1" data-k="0">Colonna bassa</button><button class="scelta-btn" data-svg="s1" data-k="1">Colonna altissima</button></div>
+    <svg class="sez-svg" id="s1" viewBox="0 0 620 240" role="img" aria-label="Dove arriva il pennacchio"></svg>
+    <p class="barre-nota" id="s1n"></p>
+    <div class="applet-fonte">Schema non in scala. Quote e tempi di permanenza: USGS, The Atmospheric Impact of the 1991 Mount Pinatubo Eruption; Oregon State University, Volcano World.</div>
   </div>
-
+<script type="application/json" class="spec-svg" data-id="s1">[{"svg": "<rect width=\"620\" height=\"240\" fill=\"#e7f0f3\"/><rect width=\"620\" height=\"100\" fill=\"#d3e3ea\"/><path d=\"M0 100 h620\" stroke=\"#7f8898\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"12\" y=\"24\" font-family=\"Outfit\" font-size=\"13\" fill=\"#5a6a72\">stratosfera, oltre 15-20 km</text><text x=\"12\" y=\"122\" font-family=\"Outfit\" font-size=\"13\" fill=\"#5a6a72\">troposfera</text><path d=\"M140 240 l70 -50 h40 l70 50z\" fill=\"#8a5f3c\"/><path d=\"M230 150 q-30 35.0 0 40 h20 q30 -35.0 0 -40z\" fill=\"#9aa3b2\"/><circle cx=\"260\" cy=\"150\" r=\"3\" fill=\"#7f8898\"/><circle cx=\"280\" cy=\"170\" r=\"3\" fill=\"#7f8898\"/><circle cx=\"300\" cy=\"190\" r=\"3\" fill=\"#7f8898\"/><circle cx=\"250\" cy=\"180\" r=\"3\" fill=\"#7f8898\"/><circle cx=\"320\" cy=\"200\" r=\"3\" fill=\"#7f8898\"/><circle cx=\"240\" cy=\"205\" r=\"3\" fill=\"#7f8898\"/><text x=\"360\" y=\"160\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"18\" fill=\"#7f8898\">Resta in troposfera</text><text x=\"360\" y=\"186\" font-family=\"Outfit\" font-size=\"15\" fill=\"#3a3a3a\">la pioggia la lava via in giorni</text>", "nota": "La cenere e lo zolfo ricadono presto: sul clima globale quasi nessun effetto."}, {"svg": "<rect width=\"620\" height=\"240\" fill=\"#e7f0f3\"/><rect width=\"620\" height=\"100\" fill=\"#d3e3ea\"/><path d=\"M0 100 h620\" stroke=\"#7f8898\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/><text x=\"12\" y=\"24\" font-family=\"Outfit\" font-size=\"13\" fill=\"#5a6a72\">stratosfera, oltre 15-20 km</text><text x=\"12\" y=\"122\" font-family=\"Outfit\" font-size=\"13\" fill=\"#5a6a72\">troposfera</text><path d=\"M140 240 l70 -50 h40 l70 50z\" fill=\"#8a5f3c\"/><path d=\"M230 60 q-30 80.0 0 130 h20 q30 -80.0 0 -130z\" fill=\"#9aa3b2\"/><path d=\"M150 40 q90 -16 180 0 q110 -14 230 4 q-110 16 -230 2 q-90 12 -180 -6z\" fill=\"#efe6c8\"/><text x=\"360\" y=\"160\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"18\" fill=\"#d07a2c\">Entra in stratosfera</text><text x=\"360\" y=\"186\" font-family=\"Outfit\" font-size=\"15\" fill=\"#3a3a3a\">il velo di zolfo resta 1-3 anni</text>", "nota": "Lassù lo zolfo forma goccioline che riflettono la luce del sole verso lo spazio."}]</script>
   <div class="testo">
-    <p>La storia offre due casi da manuale. Il Tambora, in Indonesia, iniettò in stratosfera circa 60 milioni di tonnellate di SO₂ nell'aprile 1815: il 1816 passò alla storia come "l'anno senza estate", con un calo delle temperature globali di 0,4-0,7°C e carestie in mezzo emisfero nord. Il Pinatubo, nel 1991, ne rilasciò circa 17 milioni di tonnellate e raffreddò l'emisfero nord di 0,5-0,6°C per circa due anni.</p>
+    <p>Nella stratosfera l'anidride solforosa si trasforma in minuscole goccioline di acido solforico. Restano sospese per uno-tre anni e formano un velo che rimanda nello spazio una parte della luce del sole. Sotto, fa più fresco.</p>
+    <p>La storia offre un caso da manuale. Nell'aprile 1815 esplose il Tambora, in Indonesia. L'anno dopo, il 1816, è ricordato come «l'anno senza estate»: in Europa e in Nord America nevicò in estate, i raccolti andarono perduti e ci furono carestie.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">1816</div>
+    <div class="cifra-testo">«L'anno senza estate», dopo l'eruzione del Tambora: temperature globali più basse di 0,4-0,7 °C</div>
+  </div>
+  <div class="testo">
+    <p>Ma non tutte le grandi eruzioni raffreddano allo stesso modo. Conta quanto zolfo arriva in alto.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Non tutte le eruzioni iniettano la stessa quantità di zolfo</div>
-      <div class="applet-istruzione">Passa il mouse (o tocca) le barre per vedere l'effetto climatico osservato in ciascun caso.</div>
+      <div class="applet-titolo">Lo zolfo in stratosfera</div>
+      <div class="applet-istruzione">Anidride solforosa portata in stratosfera, in milioni di tonnellate.</div>
     </div>
-    <div class="chart-wrap"><canvas id="chartSO2"></canvas></div>
-    <div class="applet-fonte">
-      SO₂ iniettata in stratosfera, milioni di tonnellate. Fonti: USGS, <em>The Atmospheric Impact of the 1991 Mount Pinatubo Eruption</em> (Pinatubo ~17 Mt, El Chichón ~7 Mt); Marshall et al., <em>Multi-model comparison of the volcanic sulfate deposition from the 1815 eruption of Mt. Tambora</em>, Atmospheric Chemistry and Physics 18 (2018), ~60 Mt; Millán et al., <em>The Hunga Tonga‐Hunga Ha'apai Hydration of the Stratosphere</em> / AGU GRL (2023), ~0,42 Mt SO₂ e ~146 Mt di vapore acqueo per Hunga Tonga.
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonti: USGS (Pinatubo, El Chichón); L. Marshall et al., «Atmospheric Chemistry and Physics» 18, 2018 (Tambora); L. Millán et al., «Geophysical Research Letters», 2022 (Hunga Tonga).</div>
   </div>
-
-  <div class="testo">
-    <p>Non basta però l'eruzione: nel 1982 l'El Chichón messicano immise 7 milioni di tonnellate di SO₂, ma un fortissimo El Niño in corso mascherò quasi del tutto il raffreddamento atteso. Nel 2022 lo Hunga Tonga ha addirittura ribaltato lo schema: pochissima SO₂ ma un'enorme quantità di vapore acqueo, un gas serra che intrappola calore invece di rifletterlo — un caso che i climatologi stanno ancora studiando.</p>
-  </div>
-
-  <div class="applet">
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Tambora, 1815", 60, "#b5452f"], ["Pinatubo, 1991", 17, "#d07a2c"], ["El Chichón, 1982", 7, "#c4951c"], ["Hunga Tonga, 2022", 0.42, "#2f9db5", "0,42"]], "nota": "Il Tambora ne lanciò più di tre volte il Pinatubo."}], "max": 65, "dec": 0, "suf": " Mt", "pre": ""}</script>
+  <div class="applet mappa-larga">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Quanto raffredda, in teoria, una certa quantità di zolfo?</div>
-      <div class="applet-istruzione">Sposta il cursore e stima il potenziale raffreddamento atteso, a parità di altre condizioni.</div>
+      <div class="applet-titolo">Tre eruzioni, tre storie</div>
+      <div class="applet-istruzione">Tocca un vulcano.</div>
     </div>
-    <div class="slider-grid">
-      <div class="slider-riga">
-        <div class="slider-label"><strong>SO₂ iniettata in stratosfera</strong><span id="so2Label">17 Mt</span></div>
-        <input type="range" id="so2Range" min="1" max="70" step="1" value="17" oninput="aggiornaCalcolo()">
-      </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 207" role="img" aria-label="Tre eruzioni, tre storie"><rect width="620" height="208" fill="#cfe0ec"/><path d="M95.3 5.2L96.1 7.8L97.1 7.8L96.8 6.9L97.3 8.2L88.2 9.9L92.5 9.9L87.6 10.3L85.3 14.7L83.8 13.4L85.0 16.0L82.8 18.9L83.3 17.2L81.8 14.2L81.9 16.8L80.3 16.5L81.9 17.2L83.3 23.0L81.8 24.8L75.2 28.0L69.7 33.0L69.7 36.4L72.8 44.1L72.0 48.1L70.1 48.1L68.8 46.5L66.0 41.6L65.8 38.7L63.0 36.3L60.5 37.4L57.4 35.5L50.6 35.7L49.6 36.0L50.5 38.2L48.3 38.6L44.7 37.3L39.3 37.2L31.3 41.7L29.5 54.8L33.3 62.4L37.9 65.3L43.7 63.9L46.8 62.5L48.0 58.4L55.8 57.0L56.3 58.7L54.4 61.6L53.9 65.0L52.8 64.4L52.6 69.2L51.2 70.8L60.8 70.5L64.6 72.3L65.2 74.6L63.7 82.4L67.6 87.5L69.4 88.0L74.0 86.0L80.6 88.4L83.5 86.5L83.9 83.6L85.3 82.5L89.0 82.1L93.0 79.2L94.5 80.0L93.9 81.4L92.5 81.6L93.3 84.0L92.2 85.4L93.1 87.4L94.2 87.2L94.7 85.4L93.8 82.7L96.9 81.8L97.4 79.8L101.6 83.7L106.4 83.5L109.7 84.9L111.1 83.5L117.0 83.4L114.9 84.1L115.8 85.2L119.5 86.6L119.9 88.5L123.8 90.0L125.3 92.8L128.5 94.9L136.3 95.4L142.7 99.2L144.6 104.8L145.9 105.2L146.0 106.9L144.2 108.9L144.9 109.6L149.2 110.0L149.3 112.4L151.2 110.8L158.3 113.2L159.5 114.6L159.1 116.0L161.9 115.2L170.2 116.4L176.9 121.1L180.9 121.9L183.0 127.3L182.0 131.3L173.4 141.2L172.0 152.9L167.9 162.7L165.4 165.3L158.9 166.2L151.6 169.9L149.5 172.3L148.6 179.1L136.6 193.0L133.9 194.4L130.8 194.2L125.4 191.9L125.2 193.1L128.3 195.2L128.0 196.9L129.5 197.9L129.4 199.1L127.0 202.3L123.4 203.6L115.9 203.8L116.0 206.7L88.3 206.7L89.4 204.9L88.5 199.8L89.6 199.7L93.8 188.2L93.6 179.6L95.1 176.6L96.9 157.4L96.3 154.0L93.7 151.6L82.6 145.0L73.5 126.9L69.9 124.3L70.7 123.2L69.5 120.9L73.5 115.9L73.0 114.8L72.0 115.9L70.6 114.9L70.7 112.0L72.7 107.5L75.7 106.1L76.8 103.0L78.0 102.9L79.9 100.1L79.0 99.5L79.1 93.1L77.3 91.1L77.4 89.2L74.0 87.7L71.8 89.7L72.9 91.1L70.8 91.9L70.4 90.4L64.4 88.9L64.1 87.4L60.8 84.9L60.5 86.2L59.2 85.3L59.1 82.5L54.3 78.0L55.2 77.8L54.7 77.1L52.3 77.4L45.6 75.5L37.2 70.0L32.7 71.4L15.8 64.9L11.0 60.9L10.4 59.7L11.5 57.3L9.7 54.0L1.8 47.2L1.7 45.1L0.0 44.2L0.0 0.0L104.4 0.0L97.0 3.2ZM119.3 84.8L117.3 85.1L116.8 84.9L117.5 83.3L118.9 82.9ZM80.5 64.7L82.2 65.9L79.7 66.4L77.0 65.1ZM104.3 64.4L108.0 65.1L104.1 65.8ZM95.3 61.1L101.3 64.2L100.4 65.1L95.6 64.6L93.9 66.6L91.5 65.1L86.4 64.8L86.6 64.0L91.6 64.0L90.5 62.0L89.0 61.7L89.5 61.0ZM77.0 54.7L86.8 60.7L78.4 61.1L80.0 59.8L77.5 59.0L76.1 56.9L67.7 55.0L68.6 54.4L60.8 56.2L65.0 53.5L71.4 53.2L74.7 55.0ZM0.0 50.9L1.4 52.6L0.4 53.9L0.0 53.9ZM78.9 51.6L76.8 49.7L77.3 48.1L78.1 48.2ZM75.6 45.2L75.4 44.3L78.2 44.2L78.2 44.8ZM298.0 16.7L300.9 16.9L305.2 16.5L304.2 20.4L297.7 18.0ZM287.3 9.8L289.8 9.2L291.3 10.9L291.0 14.2L287.9 14.2ZM304.3 7.4L306.2 7.4L306.1 8.4L312.4 11.7L311.9 12.6L308.5 11.1L307.4 12.7L309.2 13.6L308.9 14.8L306.6 17.1L305.6 17.2L306.6 14.7L304.9 12.0L296.9 8.0L293.0 5.0L292.3 2.6L289.1 1.5L283.3 4.5L278.5 3.9L275.0 4.7L274.8 7.6L269.4 9.7L266.8 13.8L267.7 15.2L262.2 20.2L256.8 20.2L254.4 22.0L251.6 19.6L245.8 19.8L246.0 16.4L244.3 15.2L246.1 10.3L244.6 4.8L248.1 3.0L262.8 3.8L264.3 0.0L297.5 0.0L298.1 2.2ZM335.8 8.2L337.9 9.0L331.5 11.8L330.8 10.2L328.1 9.9L325.1 10.5L326.8 11.9L325.6 12.2L322.9 11.0L324.2 14.1L323.3 14.7L325.9 16.5L325.9 17.9L323.7 17.2L324.4 18.5L322.8 18.7L323.7 20.9L322.1 20.9L320.1 19.8L318.8 16.3L314.6 11.5L315.0 8.0L306.4 3.6L303.7 0.0L339.3 0.0L337.6 0.2L334.7 5.9ZM289.9 8.8L288.2 6.7L290.3 4.8L290.7 6.9ZM109.3 0.0L116.6 0.0L108.5 3.5L106.7 3.4L106.6 1.3ZM388.7 149.4L382.0 170.1L377.9 171.7L374.5 170.2L372.6 163.0L375.3 158.2L374.3 151.7L375.5 148.8L380.1 147.8L383.4 144.9L383.8 142.6L384.9 142.9L387.1 138.7L390.2 146.4L389.5 148.3L388.7 146.9L388.2 147.6ZM561.0 134.3L559.9 134.4L556.7 132.7L559.0 132.2ZM551.3 131.4L554.1 129.1L557.1 130.6ZM564.1 130.0L566.3 129.1L565.9 130.4L559.0 130.8L559.0 129.9L561.0 129.4ZM546.0 130.7L530.7 128.3L523.6 126.1L525.3 123.7L528.3 123.9L531.6 125.9L536.2 126.1L536.7 125.1L548.8 129.8ZM561.5 112.8L567.3 110.9L567.1 112.0L566.1 111.7L562.9 114.0L566.9 120.8L566.9 122.4L565.6 123.1L564.7 122.3L565.8 120.3L563.4 121.2L561.4 118.2L561.6 115.8L560.0 116.5L560.3 122.9L557.7 122.5L558.0 117.9L556.2 116.2L558.8 109.0L561.4 106.2L566.3 107.3L572.0 106.0L570.0 108.4L568.2 108.8L559.7 108.8L559.3 110.7ZM516.9 119.7L508.8 109.0L507.2 105.0L499.1 96.1L504.5 96.7L512.1 104.3L514.6 104.3L519.9 109.2L518.9 111.1L521.2 112.0L522.5 115.1L524.3 115.3L525.4 116.9L524.7 123.6L522.0 123.7ZM549.9 119.2L549.5 118.3L546.7 119.4L545.8 117.9L542.8 117.0L539.9 117.9L539.0 116.7L535.4 116.5L535.1 113.3L532.7 110.5L532.4 108.4L534.1 104.5L537.7 104.9L538.2 102.9L542.2 101.9L552.2 92.6L553.6 94.9L557.2 96.3L552.7 101.5L554.5 103.8L554.1 105.0L556.8 107.2L553.9 107.5L553.2 111.4L550.9 113.0ZM589.1 4.2L582.7 8.3L582.8 10.0L577.5 12.7L577.2 14.1L581.6 18.4L582.2 22.8L581.3 24.1L577.2 25.6L575.0 25.8L574.1 20.1L575.9 19.7L574.2 17.6L572.0 17.8L570.7 16.8L572.2 13.2L569.6 12.3L561.8 14.8L564.5 11.1L563.2 9.9L553.2 15.2L558.5 19.1L561.2 17.3L564.9 18.3L565.3 19.6L561.9 20.3L557.2 24.5L559.8 25.9L563.9 32.4L563.8 34.2L562.3 34.8L564.3 36.9L563.9 38.9L556.0 49.7L549.2 54.0L545.0 55.4L544.2 54.6L536.8 57.4L536.0 60.0L534.6 60.1L534.6 57.4L531.3 56.6L524.9 61.4L524.4 63.1L532.2 72.3L533.3 76.8L533.0 81.0L523.1 88.5L522.2 86.9L522.9 85.3L519.1 83.6L516.9 79.8L512.6 78.7L513.0 76.8L510.8 76.8L508.7 86.9L510.3 87.0L511.7 91.3L517.8 96.0L520.9 106.3L519.1 106.4L514.0 102.7L510.8 93.7L507.0 89.0L506.6 90.5L507.6 81.6L503.7 68.3L499.3 71.2L496.5 70.4L496.8 65.1L495.2 61.4L492.0 59.2L489.7 54.1L487.5 54.0L486.9 56.3L483.9 55.8L483.6 56.7L478.9 57.1L479.1 59.0L477.8 60.4L474.3 62.1L467.3 68.0L467.3 69.2L462.8 70.8L461.6 84.2L460.4 84.3L459.3 86.2L460.0 87.0L457.8 87.7L456.0 90.0L453.7 87.8L448.5 73.9L446.2 70.5L444.0 57.5L438.8 58.7L435.6 55.7L436.8 54.8L436.1 53.9L431.4 51.2L428.8 47.6L417.0 48.4L407.0 46.8L406.0 43.8L404.8 43.4L400.5 45.0L392.7 41.7L389.3 36.1L384.1 36.5L386.1 42.1L389.4 44.5L391.0 49.2L391.5 46.2L392.9 46.7L392.4 49.5L393.4 51.0L398.8 50.8L404.5 45.2L404.6 48.8L405.7 50.5L410.2 52.1L412.9 55.2L409.7 59.7L408.0 60.2L407.7 63.4L401.8 66.5L401.8 67.5L394.8 69.6L394.3 71.5L385.8 75.4L378.4 77.1L376.8 78.5L373.2 78.7L371.0 72.4L371.1 68.6L367.0 62.0L362.6 57.6L361.0 51.8L358.6 50.4L352.9 41.2L351.7 41.2L352.4 37.7L349.9 42.2L346.3 36.8L350.4 45.9L354.2 51.2L353.8 53.2L357.1 55.9L358.6 64.2L360.8 65.7L362.9 70.7L372.8 79.3L371.3 80.9L375.9 84.0L391.7 80.2L391.6 83.5L387.7 92.9L383.5 99.2L365.3 115.7L362.8 120.8L361.6 123.8L361.8 125.2L363.3 126.0L362.7 130.0L365.9 135.6L366.6 145.1L364.9 148.6L358.4 152.2L352.0 157.5L351.8 159.2L353.9 163.1L353.7 168.1L346.7 172.0L347.5 173.2L346.4 178.2L340.5 185.1L336.1 189.1L330.1 191.9L322.3 191.7L315.1 194.1L312.1 192.4L311.0 188.7L311.8 186.4L304.4 175.3L302.1 163.2L296.1 153.3L295.8 150.0L297.8 142.4L300.6 138.7L300.7 135.5L298.8 131.7L299.6 130.2L296.4 121.7L288.8 112.1L291.3 101.9L288.1 97.8L281.8 99.0L278.0 94.2L274.0 94.2L262.7 98.0L256.1 96.8L248.1 98.8L236.0 90.5L235.2 87.8L231.4 83.0L227.1 79.8L226.8 76.4L224.6 73.6L226.8 71.4L227.9 67.7L227.9 60.6L226.0 58.4L228.6 51.7L235.5 42.2L239.0 41.0L244.2 36.6L243.6 33.6L244.8 30.2L250.6 26.5L253.0 22.5L262.2 23.9L271.0 20.4L287.9 19.6L290.6 18.6L292.3 18.9L292.2 20.1L294.4 19.7L293.2 20.9L294.0 22.6L293.7 24.7L292.1 25.9L292.6 27.3L304.5 31.0L305.7 33.1L313.9 35.8L316.2 34.1L316.4 31.0L319.8 29.6L328.6 32.7L337.8 34.4L342.8 32.7L345.2 34.2L345.7 33.4L349.6 34.1L351.5 32.7L355.0 25.2L355.3 22.3L354.5 21.2L355.4 20.3L351.9 19.9L350.2 21.3L346.5 21.6L344.5 20.3L341.9 20.2L339.7 21.5L334.7 20.3L331.4 16.5L332.6 14.6L331.1 13.5L333.8 11.1L337.5 11.0L338.5 9.2L343.2 9.5L348.9 7.2L353.0 7.2L360.7 9.9L365.6 9.7L368.5 8.4L368.2 5.7L357.5 0.0L381.9 0.0L381.0 0.9L383.2 3.3L382.9 4.9L388.1 10.8L390.0 11.5L388.0 11.7L386.2 15.0L387.1 18.0L394.5 20.2L398.6 19.0L398.5 14.7L396.6 13.9L397.2 12.2L395.6 12.1L396.1 10.0L400.5 9.8L398.1 7.0L396.1 7.6L395.9 9.4L395.1 5.4L392.3 4.5L389.8 1.7L389.8 0.9L392.1 1.2L392.2 0.0L599.8 0.0L592.1 5.3ZM466.3 91.1L465.9 93.7L462.8 94.9L461.2 89.5L462.3 85.5ZM558.5 83.8L555.6 86.8L552.3 89.1L558.0 81.8ZM562.3 79.7L561.2 78.5L560.0 76.7L562.9 77.6ZM537.4 61.5L533.6 65.2L531.6 64.4L531.6 62.3L532.8 61.2L536.8 60.6ZM564.0 48.6L562.1 54.0L561.0 56.0L559.5 52.1L562.9 47.9ZM345.9 24.1L347.6 23.4L351.5 22.7L347.6 25.4ZM327.6 24.5L324.6 23.6L325.1 22.6L331.4 23.6ZM349.8 1.6L348.5 1.1L349.0 0.0L354.1 0.0ZM616.6 203.8L609.4 201.9L606.8 197.3L603.3 196.0L604.1 194.8L603.5 193.0L602.3 194.7L600.1 195.1L602.7 191.2L602.5 189.4L598.1 194.2L596.2 193.2L593.9 188.7L586.8 186.0L574.2 187.7L569.5 189.5L568.1 191.8L559.0 192.0L554.4 194.7L551.0 194.6L547.1 192.6L547.2 191.2L548.8 190.3L549.0 187.7L547.2 181.0L543.0 172.9L544.1 174.0L543.3 171.7L545.2 173.4L543.2 168.7L544.0 164.1L545.0 162.3L545.2 164.2L546.2 162.5L551.2 159.7L561.3 157.3L564.7 153.7L564.8 151.4L566.5 149.3L567.6 151.4L568.6 150.9L567.7 149.8L568.5 148.6L569.6 149.1L569.9 147.3L573.0 144.0L576.4 143.0L579.5 145.6L582.6 145.8L582.1 144.5L585.0 139.9L589.8 138.9L589.7 137.6L588.0 136.8L589.3 136.5L596.4 139.2L599.3 138.2L600.4 139.4L598.0 141.8L596.9 145.9L608.4 152.5L610.0 151.6L610.9 149.3L611.9 139.6L614.0 135.4L617.4 144.8L618.9 143.9L620.0 145.1L620.0 201.6ZM573.7 129.9L577.1 129.8L571.6 132.3L570.0 134.1L567.6 134.3L568.9 132.0ZM601.6 113.6L620.0 119.6L620.0 128.2L615.8 129.5L616.1 131.3L614.2 132.1L610.4 131.6L608.2 129.6L605.7 129.1L602.0 129.9L604.6 127.2L602.8 122.5L592.4 118.0L590.8 119.4L590.2 117.5L588.4 116.3L592.5 114.8L589.0 114.8L584.8 111.7L589.3 110.3L593.2 111.3L594.3 116.1L596.8 117.6ZM579.0 116.3L584.7 116.9L585.6 118.8L578.4 117.7ZM577.2 107.0L578.5 104.1L578.7 105.5L580.1 105.7L580.2 108.8L579.0 108.5L578.6 110.0L579.6 111.3L577.9 110.1ZM572.3 95.8L569.5 94.4L568.8 92.7L569.5 91.5L568.0 90.4L564.3 92.6L563.9 91.9L564.8 89.9L567.7 88.3L568.6 89.4L572.5 87.6L572.4 85.7L574.3 86.8L575.1 91.9L574.3 94.2L573.4 91.7L572.3 92.9L573.0 94.7ZM565.0 85.8L566.4 83.0L567.7 82.8L567.3 84.4L569.1 82.1L568.9 84.4L566.5 87.5ZM564.1 84.0L563.8 80.5L566.8 81.2ZM570.9 84.8L569.7 81.5L571.1 81.7L571.1 80.7L569.6 78.9L571.9 78.9L573.3 82.6L571.4 81.9L572.0 84.2ZM563.3 70.7L563.4 74.6L568.8 75.9L569.1 78.9L566.3 76.5L565.7 77.4L564.2 75.9L560.7 75.7L561.6 74.1L560.9 73.5L560.6 74.4L559.4 73.0L558.9 69.6L559.9 70.4L561.0 64.4L564.7 64.5L565.3 67.9ZM589.3 28.0L593.0 25.9L595.1 27.2L593.7 28.7L591.5 28.5L590.9 29.9L589.3 29.2ZM596.0 27.1L595.9 25.3L585.9 27.0L588.4 28.8L586.8 32.9L585.2 34.0L584.0 33.0L584.6 30.8L582.1 28.5L589.9 23.3L597.3 23.0L599.9 18.7L601.5 19.9L606.4 16.5L608.0 13.5L607.6 10.8L608.6 9.3L611.2 8.8L612.4 14.1L610.2 16.6L609.7 22.3L608.5 24.0L601.1 25.3L597.6 28.0ZM610.4 8.3L607.7 8.3L607.4 5.9L608.6 4.1L611.2 3.9L612.1 0.0L619.1 2.5L620.0 2.0L620.0 4.5L617.7 4.9L615.6 7.3L611.8 5.6Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m3" data-k="0" tabindex="0"><circle class="anello" cx="554.4" cy="129.5" r="14"/><circle class="cuore" cx="554.4" cy="129.5" r="9"/><text x="534.4" y="152.5" text-anchor="end" style="font-size:21px">Tambora</text></g><g class="pin" data-mappa="m3" data-k="1" tabindex="0"><circle class="anello" cx="560.1" cy="72.6" r="14"/><circle class="cuore" cx="560.1" cy="72.6" r="9"/><text x="540.1" y="69.6" text-anchor="end" style="font-size:21px">Pinatubo</text></g><g class="pin" data-mappa="m3" data-k="2" tabindex="0"><circle class="anello" cx="40.8" cy="67.2" r="14"/><circle class="cuore" cx="40.8" cy="67.2" r="9"/><text x="60.8" y="74.2" text-anchor="start" style="font-size:21px">El Chichón</text></g></svg>
+      <div><div class="luogo-scheda" id="m3"></div></div>
     </div>
-    <div class="calc-result">
-      <div class="risultato-num" id="risultatoCool">0,42°C</div>
-      <div class="risultato-txt" id="risultatoCoolTxt">raffreddamento globale potenziale stimato</div>
-    </div>
-    <div class="applet-fonte">
-      Modello didattico semplificato, non un calcolo di forcing radiativo completo: una curva logaritmica calibrata sui casi Pinatubo 1991 e Tambora 1815 sopra, che approssima la saturazione dell'effetto degli aerosol ad alte concentrazioni. Stima il potenziale fisico dell'eruzione: fattori concomitanti come un El Niño intenso (vedi El Chichón, 1982) possono mascherare parte del raffreddamento osservato nella realtà.
-    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Fonti: USGS; Marshall et al., 2018; NOAA Climate.gov; Millán et al., 2022.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m3">[{"anno": "1815", "tit": "Tambora, Indonesia, aprile 1815", "txt": "Circa 60 milioni di tonnellate di anidride solforosa in stratosfera. Il 1816 fu «l'anno senza estate»: temperature globali giù di 0,4-0,7 °C."}, {"anno": "1991", "tit": "Pinatubo, Filippine, 1991", "txt": "Circa 17 milioni di tonnellate. L'emisfero nord si raffreddò di 0,5-0,6 °C per circa due anni."}, {"anno": "1982", "tit": "El Chichón, Messico, 1982", "txt": "Circa 7 milioni di tonnellate, ma un fortissimo El Niño, che scalda il Pacifico, nascose quasi del tutto il raffreddamento."}]</script>
+  <div class="testo">
+    <p>Il Pinatubo, nelle Filippine, è l'eruzione meglio misurata. Nel 1991 raffreddò l'emisfero nord di circa mezzo grado per due anni. L'El Chichón messicano, nel 1982, ne lanciò meno della metà, e in più il suo effetto fu quasi cancellato da un forte El Niño, il riscaldamento periodico del Pacifico.</p>
+    <p>E nel 2022 il vulcano sottomarino Hunga Tonga, nel Pacifico, ha ribaltato lo schema. Di zolfo ne ha lanciato pochissimo, ma ha sparato in stratosfera un'enorme quantità di vapore acqueo. Il vapore è un gas serra: invece di riflettere il calore, lo trattiene. I climatologi lo stanno ancora studiando.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">0,5 °C</div>
+    <div class="cifra-testo">Il raffreddamento dell'emisfero nord dopo il Pinatubo, durato circa due anni</div>
+  </div>
+  <div class="testo">
+    <p>Un vulcano, insomma, può davvero rinfrescare il pianeta, ma solo per un paio d'anni. Poi le goccioline ricadono e il clima torna sulla strada di prima.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Per un paio d'anni, il clima terrestre può dipendere da quanti milioni di tonnellate di zolfo un vulcano riesce a scagliare abbastanza in alto da restarci.</p>
+    <p>La prossima volta che vedi un vulcano eruttare in TV, guarda quanto sale il pennacchio: se non supera le nuvole più alte, il clima non se ne accorgerà.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Self, S., Zhao, J.-X., Holasek, R.E., Torres, R.C., King, A.J., <em>The Atmospheric Impact of the 1991 Mount Pinatubo Eruption</em>, in Fire and Mud, USGS (1996), pubs.usgs.gov/pinatubo/self/</li>
-      <li>Wikipedia, <em>Year Without a Summer</em> (calo di 0,4-0,7°C nel 1816 dopo l'eruzione del Tambora, aprile 1815)</li>
-      <li>Marshall, L. et al., <em>Multi-model comparison of the volcanic sulfate deposition from the 1815 eruption of Mt. Tambora</em>, Atmospheric Chemistry and Physics 18 (2018)</li>
-      <li>Hofmann, D.J., <em>Perturbations to the global atmosphere associated with the El Chichón volcanic eruption of 1982</em>, Reviews of Geophysics 25(4) (1987)</li>
-      <li>NOAA Climate.gov, <em>Can volcanic eruptions cause El Niño? Maybe, maybe not</em> — sul mascheramento del raffreddamento di El Chichón da parte dell'El Niño 1982-83</li>
-      <li>Millán, L. et al., <em>The Hunga Tonga-Hunga Ha'apai Hydration of the Stratosphere</em>, Geophysical Research Letters (2022); Jenkins, S. et al., <em>Tonga eruption increases chance of temporary surface temperature anomaly above 1.5°C</em>, Nature Climate Change (2022)</li>
-      <li>Oregon State University, Volcano World, <em>Climate Cooling</em></li>
-      <li>USGS, <em>Volcanoes Can Affect Climate</em></li>
+      <li>S. Self, J.-X. Zhao, R. E. Holasek, R. C. Torres, A. J. King, <em>The Atmospheric Impact of the 1991 Mount Pinatubo Eruption</em>, in <em>Fire and Mud</em>, USGS, 1996: <a href="https://pubs.usgs.gov/pinatubo/self/">pubs.usgs.gov</a></li>
+      <li>Wikipedia, <em>Year Without a Summer</em> (calo di 0,4-0,7 °C nel 1816 dopo l'eruzione del Tambora): <a href="https://en.wikipedia.org/wiki/Year_Without_a_Summer">en.wikipedia.org</a></li>
+      <li>L. Marshall et al., <em>Multi-model comparison of the volcanic sulfate deposition from the 1815 eruption of Mt. Tambora</em>, «Atmospheric Chemistry and Physics» 18, 2018: <a href="https://acp.copernicus.org/articles/18/2307/2018/">acp.copernicus.org</a></li>
+      <li>D. J. Hofmann, <em>Perturbations to the global atmosphere associated with the El Chichón volcanic eruption of 1982</em>, «Reviews of Geophysics» 25(4), 1987</li>
+      <li>NOAA Climate.gov, <em>Can volcanic eruptions cause El Niño? Maybe, maybe not</em>, sul mascheramento del raffreddamento di El Chichón: <a href="https://www.climate.gov/">climate.gov</a></li>
+      <li>L. Millán et al., <em>The Hunga Tonga-Hunga Ha'apai Hydration of the Stratosphere</em>, «Geophysical Research Letters», 2022; S. Jenkins et al., <em>Tonga eruption increases chance of temporary surface temperature anomaly above 1.5°C</em>, «Nature Climate Change», 2023</li>
+      <li>Oregon State University, Volcano World, <em>Climate Cooling</em>: <a href="https://volcano.oregonstate.edu/">volcano.oregonstate.edu</a></li>
+      <li>USGS, <em>Volcanoes Can Affect Climate</em>: <a href="https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate">usgs.gov</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-function impostaEruzione(tipo) {
-  document.getElementById('btnBassa').classList.toggle('attivo', tipo === 'bassa');
-  document.getElementById('btnAlta').classList.toggle('attivo', tipo === 'alta');
-  const g = document.getElementById('nubeGroup');
-  g.innerHTML = '';
-  const esito = document.getElementById('vulcanoEsito');
-
-  if (tipo === 'bassa') {
-    esito.textContent = 'Colonna bassa: il pennacchio non supera la tropopausa.';
-    const puff = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    puff.setAttribute('cx', '200');
-    puff.setAttribute('cy', '175');
-    puff.setAttribute('r', '4');
-    puff.setAttribute('fill', '#575d66');
-    puff.setAttribute('opacity', '0.85');
-    g.appendChild(puff);
-    const start = performance.now();
-    function anim(ts) {
-      const t = Math.min((ts - start) / 1400, 1);
-      puff.setAttribute('cy', 175 - t * 35);
-      puff.setAttribute('r', 4 + t * 18);
-      puff.setAttribute('opacity', 0.85 * (1 - t));
-      if (t < 1) requestAnimationFrame(anim);
-      else esito.textContent = "La nube ricade al suolo in pochi giorni: nessun effetto misurabile sul clima globale.";
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-    requestAnimationFrame(anim);
-  } else {
-    esito.textContent = 'Colonna alta: il pennacchio raggiunge la stratosfera.';
-    const puff = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-    puff.setAttribute('cx', '200');
-    puff.setAttribute('cy', '175');
-    puff.setAttribute('rx', '4');
-    puff.setAttribute('ry', '4');
-    puff.setAttribute('fill', '#1f8a7a');
-    puff.setAttribute('opacity', '0.75');
-    g.appendChild(puff);
-    const start = performance.now();
-    function anim(ts) {
-      const t = Math.min((ts - start) / 1600, 1);
-      puff.setAttribute('cy', 175 - t * 135);
-      puff.setAttribute('rx', 4 + t * 190);
-      puff.setAttribute('ry', 4 + t * 12);
-      puff.setAttribute('opacity', 0.7);
-      if (t < 1) requestAnimationFrame(anim);
-      else esito.textContent = "L'aerosol solforico resta in stratosfera 1-3 anni e riflette luce solare: la superficie si raffredda.";
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-    requestAnimationFrame(anim);
-  }
-}
-impostaEruzione('bassa');
-
-const ctxSO2 = document.getElementById('chartSO2').getContext('2d');
-new Chart(ctxSO2, {
-  type: 'bar',
-  data: {
-    labels: ['Hunga Tonga (2022)', 'El Chichón (1982)', 'Pinatubo (1991)', 'Tambora (1815)'],
-    datasets: [{
-      data: [0.42, 7, 17, 60],
-      backgroundColor: ['#898e94', '#48c9b0', '#62ada2', '#1f8a7a'],
-      borderRadius: 4,
-      borderSkipped: false
-    }]
-  },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: ctx => {
-        const effetti = [
-          'Soprattutto vapore acqueo, non zolfo: effetto climatico ancora dibattuto, probabilmente non di raffreddamento',
-          'Raffreddamento atteso ma mascherato da un fortissimo El Niño nel 1982-83',
-          "Raffreddamento dell'emisfero nord di 0,5-0,6°C per circa due anni",
-          'Raffreddamento globale di 0,4-0,7°C: il 1816 fu "l\'anno senza estate"'
-        ];
-        return ' ' + effetti[ctx.dataIndex];
-      } } }
-    },
-    scales: {
-      x: { beginAtZero: true, max: 65, grid: { color: '#f0ece4' }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#575d66', callback: v => v + ' Mt' } },
-      y: { grid: { display: false }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#1c1c2e' } }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
     }
-  }
-});
-
-function aggiornaCalcolo() {
-  const x = parseInt(document.getElementById('so2Range').value);
-  document.getElementById('so2Label').textContent = x + ' Mt';
-  const k = 0.146; // calibrato su Pinatubo (~17 Mt -> ~0,4-0,5°C) e Tambora (~60 Mt -> ~0,6°C)
-  const cool = k * Math.log(1 + x);
-  document.getElementById('risultatoCool').textContent = cool.toFixed(2).replace('.', ',') + '°C';
-
-  let commento;
-  if (cool < 0.2) commento = 'raffreddamento potenziale trascurabile, difficile da distinguere dalla variabilità naturale';
-  else if (cool < 0.4) commento = 'raffreddamento potenziale moderato, rilevabile nei dati ma non drammatico';
-  else if (cool < 0.6) commento = 'raffreddamento potenziale significativo, nell\'ordine del Pinatubo 1991';
-  else commento = 'raffreddamento potenziale ampio, vicino ai casi più estremi come il Tambora 1815';
-  document.getElementById('risultatoCoolTxt').textContent = commento;
-}
-aggiornaCalcolo();
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
