@@ -1,482 +1,368 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quando si è formata la vita?</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quando si è formata la vita?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg: #fdfcf9;
-      --text: #1c1c2e;
-      --accent: #1f8a7a;
-      --accent-dim: rgba(22,160,133,0.12);
-      --muted: #888;
-      --border: #e8e4dc;
-      --max: 640px;
-    }
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #1f8a7a;
+    --accent-light: #ddedeb;
+    --accent-mid: #79b9af;
+    --muted: #575d66;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --contante: #b7950b;
+    --max: 640px;
+  }
 
-    html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Outfit', sans-serif;
-      font-weight: 300;
-      font-size: 1.08rem;
-      line-height: 1.75;
-      padding: 0 1.25rem 5rem;
-    }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
 
-    /* ── NAV ── */
-    nav {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 1.5rem 0 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 3.5rem;
-    }
+  .container { max-width: var(--max); margin: 0 auto; }
 
-    .site-name {
-      font-family: 'Bricolage Grotesque', serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 0.01em;
-    }
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
 
-    .read-time {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
+  .tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
 
-    /* ── DOMANDA ── */
-    .domanda-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 0.7rem;
-    }
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
 
-    h1 {
-      font-family: 'Bricolage Grotesque', serif;
-      font-size: clamp(1.9rem, 5vw, 2.6rem);
-      font-weight: 700;
-      line-height: 1.15;
-      color: var(--text);
-      margin-bottom: 1.6rem;
-      max-width: var(--max);
-      margin-left: auto;
-      margin-right: auto;
-    }
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
 
-    /* ── RISPOSTA DIRETTA ── */
-    .risposta {
-      max-width: var(--max);
-      margin: 0 auto 2.2rem;
-      background: var(--accent-dim);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 6px 6px 0;
-      padding: 1rem 1.2rem;
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: var(--text);
-      line-height: 1.6;
-    }
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
 
-    .risposta strong { color: var(--accent); }
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
 
-    /* ── TESTO ── */
-    .corpo {
-      max-width: var(--max);
-      margin: 0 auto;
-    }
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
 
-    .corpo p {
-      margin-bottom: 1.3rem;
-      font-size: 1.05rem;
-      line-height: 1.78;
-    }
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
 
-    /* ── APPLET ── */
-    .applet {
-      max-width: var(--max);
-      margin: 2rem auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
 
-    .applet-header {
-      padding: 0.9rem 1.2rem 0;
-    }
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
 
-    .applet-title {
-      font-family: 'Bricolage Grotesque', serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-    .applet-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-style: italic;
-    }
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* ── TIMELINE ── */
-    .tl-wrap {
-      padding: 1.5rem 1.2rem 0.8rem;
-      overflow-x: auto;
-    }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-    .tl-track {
-      position: relative;
-      display: flex;
-      min-width: 520px;
-      padding-bottom: 0.5rem;
-    }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-    .tl-line {
-      position: absolute;
-      top: 10px;
-      left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(to right, #ccc, var(--accent));
-    }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-    .tl-node {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      position: relative;
-      z-index: 1;
-    }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
-    .tl-dot {
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: var(--bg);
-      transition: background 0.2s, transform 0.2s;
-      margin-bottom: 0.5rem;
-      flex-shrink: 0;
-    }
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
-    .tl-node:hover .tl-dot,
-    .tl-node.sel .tl-dot {
-      background: var(--accent);
-      transform: scale(1.25);
-    }
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
 
-    .tl-age {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-align: center;
-      white-space: nowrap;
-    }
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
 
-    .tl-tag {
-      font-size: 0.65rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.3;
-      padding: 0 4px;
-    }
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
+  }
 
-    .tl-detail {
-      margin: 0 1.2rem 1.2rem;
-      background: var(--accent-dim);
-      border-radius: 6px;
-      padding: 0.85rem 1rem;
-      font-size: 0.86rem;
-      line-height: 1.6;
-      min-height: 56px;
-      transition: opacity 0.25s;
-    }
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
 
-    /* ── COME LO SAPPIAMO ── */
-    .metodi {
-      max-width: var(--max);
-      margin: 0 auto 2rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.8rem;
-    }
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
 
-    @media (max-width: 480px) { .metodi { grid-template-columns: 1fr; } }
-
-    .metodo-card {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
-      background: #fff;
-    }
-
-    .metodo-icon {
-      font-size: 1.3rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .metodo-nome {
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-      color: var(--text);
-    }
-
-    .metodo-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* ── APPLET TEMPO ── */
-    .applet-tempo {
-      max-width: var(--max);
-      margin: 2rem auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.2rem;
-    }
-
-    .tempo-bar-wrap {
-      margin: 1rem 0 0.5rem;
-      position: relative;
-    }
-
-    .tempo-track {
-      height: 28px;
-      background: #f0ece4;
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .tempo-segment {
-      position: absolute;
-      top: 0; bottom: 0;
-      border-radius: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      transition: filter 0.2s;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .tempo-segment:hover { filter: brightness(1.12); }
-
-    .tempo-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
-      padding: 0 2px;
-    }
-
-    .tempo-detail {
-      margin-top: 0.8rem;
-      font-size: 0.84rem;
-      line-height: 1.6;
-      color: var(--muted);
-      min-height: 2rem;
-    }
-
-    /* ── TAKEAWAY ── */
-    .takeaway {
-      max-width: var(--max);
-      margin: 2.5rem auto 0;
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      font-family: 'Bricolage Grotesque', serif;
-      font-style: italic;
-      font-size: 1.1rem;
-      color: #555;
-      line-height: 1.6;
-    }
-
-    /* ── FONTE ── */
-    .fonte-mini {
-      max-width: var(--max);
-      margin: 1.5rem auto 0;
-      font-size: 0.75rem;
-      color: #aaa;
-      line-height: 1.6;
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    .fonte-mini a { color: var(--accent); }
-  </style>
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
+</style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
 </head>
 <body>
+<div class="container">
 
-<nav>
-  <a class="site-name" href="index.html"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-  <span class="read-time">3 min</span>
-</nav>
-
-<div style="max-width:var(--max);margin:0 auto;">
-  <div class="domanda-label"><img class="icona-tema" src="icone/vita.svg" alt="">Scienze</div>
-  <h1>Quando si è formata la vita?</h1>
-</div>
-
-<!-- RISPOSTA DIRETTA -->
-<div class="risposta">
-  Circa <strong>3,8 miliardi di anni fa</strong> — forse anche prima. La Terra aveva appena 700 milioni di anni, era ancora bombardata da meteoriti, e la vita era già lì.
-</div>
-
-<!-- TESTO -->
-<div class="corpo">
-  <p>
-    È una delle scoperte più sorprendenti della geologia moderna: la vita non ha aspettato che la Terra si "calmasse". Appena le condizioni lo hanno permesso — un po' d'acqua liquida, qualche minerale, un po' di calore — qualcosa ha cominciato a replicarsi.
-  </p>
-  <p>
-    Come lo sappiamo? Non troviamo fossili nel senso classico del termine: a quelle età, la roccia è stata così scaldata e deformata che le strutture biologiche scompaiono. Quello che troviamo sono <em>tracce chimiche</em> — rapporti isotopici del carbonio che solo il metabolismo biologico produce, e strutture minerali che i batteri costruiscono ancora oggi.
-  </p>
-</div>
-
-<!-- APPLET 1: TIMELINE -->
-<div class="applet">
-  <div class="applet-header">
-    <div class="applet-title">La finestra del tempo</div>
-    <div class="applet-hint">Clicca su un evento per i dettagli</div>
-  </div>
-  <div class="tl-wrap">
-    <div class="tl-track" id="tl">
-      <div class="tl-line"></div>
-
-      <div class="tl-node" data-txt="La Terra si forma per accrescimento di polvere e gas. Nei primi 100 milioni di anni è in parte fusa, continuamente colpita da meteoriti. Impossibile qualsiasi chimica prebiotica stabile. <em>Fonte: USGS; datazione Pb-Pb su meteoriti.</em>">
-        <div class="tl-dot"></div>
-        <div class="tl-age">4,54 Ga</div>
-        <div class="tl-tag">Formazione<br>della Terra</div>
-      </div>
-
-      <div class="tl-node" data-txt="I cristalli di zircone di Jack Hills (Australia) mostrano firme chimiche compatibili con acqua liquida. La finestra per la vita si apre molto prima del previsto. <em>Fonte: Wilde et al., Nature 2001.</em>">
-        <div class="tl-dot"></div>
-        <div class="tl-age">4,40 Ga</div>
-        <div class="tl-tag">Primi oceani<br>stabili</div>
-      </div>
-
-      <div class="tl-node" data-txt="Pioggia intensa di meteoriti e asteroidi. Paradossalmente, questi corpi portano molecole organiche complesse — aminoacidi, zuccheri — sintetizzate nello spazio. Non solo distruzione: anche materia prima. <em>Fonte: revisione in Chyba & Sagan, Nature 1992.</em>">
-        <div class="tl-dot"></div>
-        <div class="tl-age">4,1–3,8 Ga</div>
-        <div class="tl-tag">Bombardamento<br>tardivo</div>
-      </div>
-
-      <div class="tl-node" data-txt="Nelle rocce di Isua (Groenlandia), il carbonio è arricchito in ¹²C rispetto al ¹³C — la firma isotopica tipica del metabolismo biologico. È la traccia chimica più antica di vita. <em>Fonte: Rosing, Science 1999.</em>">
-        <div class="tl-dot"></div>
-        <div class="tl-age">3,70 Ga</div>
-        <div class="tl-tag">Biomarcatori<br>in Groenlandia</div>
-      </div>
-
-      <div class="tl-node" data-txt="I microfossili nell'Apex Chert australiano e le stromatoliti in Sudafrica sono le prove morfologiche più antiche accettate dalla comunità scientifica. Batteri filamentosi simili alle cianobatteri moderni. <em>Fonte: Schopf, Science 1993.</em>">
-        <div class="tl-dot"></div>
-        <div class="tl-age">3,50 Ga</div>
-        <div class="tl-tag">Microfossili<br>certi</div>
-      </div>
-
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/vita.svg" alt="">Scienze</div>
+    <h1>Quando si è formata la vita?</h1>
+    <div class="risposta-box">
+      <p>Le prove su cui quasi tutti concordano dicono almeno 3,5 miliardi di anni fa, quando la Terra aveva circa un miliardo di anni. Altre tracce, ancora discusse, spingerebbero l'inizio fino a 4,1 miliardi di anni fa. Per i successivi tre miliardi di anni la vita è rimasta quasi solo unicellulare.</p>
     </div>
+    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
+  </header>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Una costa primordiale sotto un cielo arancione, con una luna grande, vulcani e in acqua bassa delle cupole di stromatoliti">
+<rect width="680" height="320" fill="#e8a25a"/><circle cx="520" cy="80" r="56" fill="#fbf3e4"/><path d="M520 24 a56 56 0 0 1 0 112 a40 56 0 0 0 0 -112z" fill="#e6d3b3"/>
+<path d="M0 200 l90 -90 l70 90z" fill="#7a4a3a"/><path d="M90 110 l70 90 h-70z" fill="#5e382c"/><path d="M80 118 q10 -40 30 -60" stroke="#5a5f6b" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M140 200 l70 -60 l60 60z" fill="#7a4a3a"/><path d="M210 140 l60 60 h-60z" fill="#5e382c"/>
+<rect y="200" width="680" height="120" fill="#2f9db5"/><path d="M0 230 h680" stroke="#5bbad0" stroke-width="4" stroke-dasharray="40 30"/>
+<g transform="translate(300 268)"><path d="M-30 30 v-20 a30 30 0 0 1 60 0 v20z" fill="#4f8a3a"/><path d="M0 -20 a30 30 0 0 1 30 30 v20 h-30z" fill="#43772f"/><path d="M-22 6 h44 M-26 16 h52" stroke="#6aa356" stroke-width="3"/></g><g transform="translate(370 260)"><path d="M-30 30 v-20 a30 30 0 0 1 60 0 v20z" fill="#4f8a3a"/><path d="M0 -20 a30 30 0 0 1 30 30 v20 h-30z" fill="#43772f"/><path d="M-22 6 h44 M-26 16 h52" stroke="#6aa356" stroke-width="3"/></g><g transform="translate(440 268)"><path d="M-30 30 v-20 a30 30 0 0 1 60 0 v20z" fill="#4f8a3a"/><path d="M0 -20 a30 30 0 0 1 30 30 v20 h-30z" fill="#43772f"/><path d="M-22 6 h44 M-26 16 h52" stroke="#6aa356" stroke-width="3"/></g><g transform="translate(510 260)"><path d="M-30 30 v-20 a30 30 0 0 1 60 0 v20z" fill="#4f8a3a"/><path d="M0 -20 a30 30 0 0 1 30 30 v20 h-30z" fill="#43772f"/><path d="M-22 6 h44 M-26 16 h52" stroke="#6aa356" stroke-width="3"/></g><g transform="translate(580 268)"><path d="M-30 30 v-20 a30 30 0 0 1 60 0 v20z" fill="#4f8a3a"/><path d="M0 -20 a30 30 0 0 1 30 30 v20 h-30z" fill="#43772f"/><path d="M-22 6 h44 M-26 16 h52" stroke="#6aa356" stroke-width="3"/></g>
+</svg>
+  </figure>
+  <div class="testo">
+    <p>A Shark Bay, sulla costa occidentale dell'Australia, si vedono nell'acqua bassa delle cupole di pietra, simili a cuscini. Sono stromatoliti: le costruiscono, strato dopo strato, tappeti di batteri che intrappolano sabbia e minerali. Le stesse forme si ritrovano, pietrificate, in rocce di 3,4 miliardi di anni fa.</p>
+    <p>Da qui nasce la domanda: quando è comparsa la vita sulla Terra? La Terra ha circa 4,54 miliardi di anni. Le prove della vita più antica però sono difficili da leggere. A quelle età le rocce sono state schiacciate e cotte più volte, e i fossili veri e propri quasi spariscono. Restano forme minerali e tracce chimiche.</p>
   </div>
-  <div class="tl-detail" id="tl-detail">👆 Clicca su un punto per leggere cosa è successo.</div>
-</div>
-
-<!-- TESTO 2 -->
-<div class="corpo">
-  <p>
-    La prova più contestata è quella più antica: i filamenti di ematite nel Nuvvuagittuq Belt (Québec), datati fino a 4,28 miliardi di anni fa. Se fosse confermata, la vita sarebbe comparsa quasi immediatamente dopo la formazione degli oceani. Ma l'interpretazione è ancora dibattuta: strutture simili possono formarsi anche per processi puramente geologici.
-  </p>
-</div>
-
-<!-- APPLET 2: BARRA DEL TEMPO GEOLOGICO -->
-<div class="applet-tempo">
-  <div class="applet-title" style="font-family:'Bricolage Grotesque',serif;font-size:1rem;font-weight:700;margin-bottom:0.2rem;">Quanto è durata l'attesa?</div>
-  <div class="applet-hint" style="font-size:0.78rem;color:var(--muted);font-style:italic;margin-bottom:0.4rem;">Clicca su un segmento per capire le proporzioni</div>
-
-  <div class="tempo-bar-wrap">
-    <div class="tempo-track">
-      <!-- Terra sterile: 0 → ~16% (700 Ma su 4540) -->
-      <div class="tempo-segment" style="left:0%;width:15.4%;background:#b0a090;" data-info="I primi 700 milioni di anni: Terra fusa, bombardamento di meteoriti, nessuna condizione per la vita. Un'eternità in termini umani, un battito di ciglia in termini geologici.">Terra sterile</div>
-      <!-- Vita unicellulare: 16% → 87% (3300 Ma) -->
-      <div class="tempo-segment" style="left:15.4%;width:72%;background:#1f8a7a;" data-info="Per oltre 3 miliardi di anni, la vita sulla Terra è rimasta microscopica — batteri e archea. Niente animali, niente piante, niente occhi. Solo chimica replicante.">Vita unicellulare (3,3 miliardi di anni)</div>
-      <!-- Animali complessi: 87% → 100% -->
-      <div class="tempo-segment" style="left:87.4%;width:12.6%;background:#c8805d;" data-info="Solo negli ultimi 600 milioni di anni compaiono gli animali complessi — la Esplosione Cambriana. Tutto ciò che possiamo vedere a occhio nudo è comparso nell'ultimo 13% della storia della Terra.">Animali</div>
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Dove si cercano le prime tracce di vita</div>
+      <div class="applet-istruzione">Tocca un luogo: età della roccia e cosa vi si è trovato.</div>
     </div>
-    <div class="tempo-labels">
-      <span>4,54 Ga — Inizio</span>
-      <span>Oggi</span>
+    <div class="cartina">
+      <svg viewBox="0 0 620 250" role="img" aria-label="Dove si cercano le prime tracce di vita"><rect width="620" height="251" fill="#cfe0ec"/><path d="M89.4 13.0L89.5 10.7L98.1 12.2L96.7 14.3L98.1 15.4L97.9 16.4L93.9 17.9L89.0 17.6L85.9 21.3L80.7 22.9L79.1 23.7L79.0 25.1L74.2 27.0L72.0 29.4L71.1 33.5L74.0 33.8L75.9 37.3L78.7 36.9L90.6 41.0L96.1 41.4L96.4 45.3L100.8 49.6L103.5 46.8L101.0 42.4L104.2 41.4L107.6 38.5L106.1 35.3L103.6 33.8L106.0 31.6L104.5 26.4L113.0 26.2L118.0 28.9L121.6 29.0L122.2 33.4L125.5 35.0L128.4 33.8L131.7 30.6L138.1 37.6L137.3 38.9L146.3 42.5L147.1 44.2L149.5 45.3L149.6 47.6L140.8 51.6L128.0 51.6L118.6 58.7L123.5 55.6L130.7 53.7L132.5 54.7L130.6 56.1L131.9 59.9L134.5 61.0L137.8 60.7L139.9 58.3L141.3 60.6L130.1 65.6L128.6 65.4L128.5 63.6L132.0 61.9L126.5 62.2L126.9 62.9L120.5 65.3L119.4 66.6L119.1 68.1L120.8 69.5L113.3 71.0L116.9 71.0L112.8 71.4L110.9 75.1L109.7 74.0L110.6 76.3L108.8 78.7L109.3 77.2L108.0 74.7L108.0 76.9L106.8 76.6L108.1 77.3L109.2 82.2L98.0 90.8L98.0 93.7L100.5 100.3L99.9 103.8L98.3 103.8L97.2 102.4L94.9 98.2L94.8 95.7L92.4 93.6L90.4 94.5L87.8 92.9L82.2 93.1L81.3 93.4L82.1 95.3L80.2 95.6L72.8 94.4L67.2 97.3L65.7 99.2L66.1 102.4L64.7 109.5L66.0 113.3L68.6 117.1L71.6 118.5L79.0 116.1L80.0 112.5L86.5 111.4L86.9 112.8L84.9 118.2L83.9 117.7L83.8 121.8L82.7 123.2L90.6 123.0L93.8 124.5L93.0 133.2L96.2 137.6L98.7 137.8L101.5 136.3L107.0 138.3L109.4 136.6L110.9 133.2L113.9 132.9L117.2 130.4L118.5 131.1L116.9 132.5L117.4 137.4L118.7 135.8L118.0 133.4L120.5 132.6L120.9 131.0L124.4 134.3L128.4 134.1L131.1 135.3L132.2 134.1L137.1 134.0L135.4 134.6L136.1 135.6L139.2 136.7L139.6 138.4L142.7 139.6L144.0 142.1L146.7 143.9L153.1 144.3L158.4 147.5L160.0 152.3L161.1 152.7L159.6 155.8L160.3 156.5L163.8 156.8L163.9 158.9L165.4 157.5L171.3 159.5L171.9 161.9L174.3 161.3L181.2 162.3L186.8 166.3L190.0 167.0L191.8 171.6L191.0 175.0L183.8 183.5L182.6 193.5L179.3 202.0L177.2 204.2L171.8 205.0L165.8 208.2L164.1 210.2L163.3 216.1L153.4 228.0L148.5 228.9L144.1 227.0L143.9 228.1L146.5 229.8L147.4 233.2L145.4 235.9L142.5 237.0L136.2 237.2L136.6 241.1L135.4 241.8L130.6 241.9L130.9 243.9L133.3 243.9L133.9 245.0L130.5 246.9L129.7 250.1L111.6 250.1L112.0 248.2L114.3 248.9L115.3 244.6L114.0 244.1L113.3 246.7L112.1 246.4L114.3 238.1L113.6 233.7L114.4 233.7L117.9 223.9L117.8 216.4L119.0 213.9L120.4 197.5L120.0 194.5L117.8 192.5L108.7 186.8L101.1 171.3L98.1 169.1L98.8 168.2L97.8 166.2L101.1 161.8L100.7 160.9L99.9 161.9L98.7 161.0L98.8 158.5L100.5 154.7L103.0 153.4L103.8 150.8L106.4 148.3L104.3 139.0L101.5 137.7L99.7 139.4L100.6 140.6L98.9 141.3L98.5 140.0L93.6 138.7L90.6 135.3L90.4 136.4L89.3 135.6L89.2 133.2L85.2 129.4L85.6 128.6L78.0 127.3L71.1 122.5L67.3 123.7L53.3 118.2L49.3 114.7L49.8 111.7L48.3 108.8L41.7 103.0L41.7 101.2L39.0 98.2L35.8 96.0L33.9 91.3L30.6 90.0L30.9 93.4L37.0 100.7L38.9 105.7L41.4 107.6L40.2 108.7L35.9 104.7L35.6 102.1L30.1 98.5L31.9 96.8L29.2 94.7L25.6 87.4L23.1 85.4L18.9 84.2L11.3 72.3L11.0 67.2L12.3 61.4L10.7 55.9L13.8 56.2L14.9 58.2L14.4 54.2L8.8 51.2L5.2 50.4L4.3 47.2L1.8 46.4L0.0 43.8L0.0 10.1L1.8 10.9L5.1 9.6L8.5 11.5L11.2 10.1L11.5 11.7L17.2 10.8L32.4 13.8L29.6 14.8L40.4 14.6L42.5 15.9L44.7 14.8L42.6 13.9L43.9 13.2L48.0 12.9L57.5 15.3L63.5 15.0L63.3 13.7L65.1 13.4L68.2 14.1L68.2 16.1L69.5 14.4L71.1 14.5L72.0 12.4L67.5 10.2L67.7 7.9L70.0 6.4L74.7 7.7L77.5 10.0L75.7 11.0L79.4 11.5L79.4 13.6L82.1 12.0L84.5 13.3L83.9 14.9L85.9 16.3ZM106.9 118.0L108.3 119.0L106.3 119.4L104.0 118.3ZM129.7 118.3L126.4 118.9L126.3 118.0L128.3 117.7ZM119.2 114.9L124.2 117.5L123.4 118.4L119.4 117.9L118.0 119.6L116.0 118.3L111.8 118.1L116.1 117.4L114.4 114.8ZM99.4 108.1L112.1 114.5L105.2 114.9L106.5 113.8L104.4 113.1L103.2 111.3L96.3 109.6L97.0 109.1L90.6 110.7L94.1 108.4ZM105.1 106.9L103.9 105.1L104.3 103.8L105.6 105.6ZM132.8 58.3L135.0 59.6L136.9 59.5L135.1 60.5L132.1 58.9ZM153.4 55.2L154.8 54.8L155.7 57.2L154.9 59.1L152.6 58.8L152.5 56.8L150.2 58.6L149.0 58.5L150.4 57.5L148.5 57.0L142.1 56.5L146.2 50.6L149.2 48.7L150.2 48.8L147.4 52.5L148.7 51.8L150.0 52.2L149.3 53.0L154.0 53.7ZM137.3 54.0L133.7 53.3L131.8 52.4L135.2 52.7ZM3.1 51.0L8.5 51.5L13.1 55.2L8.7 54.5ZM93.1 26.7L94.1 25.2L96.9 25.2L94.5 26.8ZM100.4 23.5L98.7 24.2L94.4 22.7L89.5 24.9L88.8 23.7L86.1 23.9L87.9 22.8L88.8 19.3ZM214.3 3.5L216.8 5.9L211.8 5.6L217.1 7.4L217.9 9.0L214.3 9.4L210.3 7.4L211.0 8.9L208.6 9.9L216.7 10.2L205.8 13.6L197.7 14.3L192.8 17.3L181.5 19.9L179.8 21.2L178.8 24.0L175.5 25.7L176.3 27.3L174.4 31.1L171.5 31.2L168.6 29.5L164.5 29.5L157.8 23.7L156.5 20.5L153.7 18.5L154.4 17.0L153.0 16.3L155.0 13.8L158.1 13.1L159.3 10.6L154.1 11.9L151.6 11.2L152.3 8.7L158.2 9.2L149.3 7.0L151.5 5.0L144.4 0.0L220.6 0.0L222.7 1.5L218.2 1.6L220.6 2.5L219.9 3.2ZM109.0 16.4L106.7 16.5L106.2 15.4L107.1 14.3L110.5 14.6ZM105.0 4.7L112.5 7.6L116.3 7.2L123.2 9.3L126.9 12.1L123.2 13.1L131.1 14.9L134.0 16.8L137.2 17.0L136.6 18.4L133.0 20.8L127.4 17.9L124.8 18.2L124.5 19.4L130.2 22.1L131.5 24.2L130.8 25.7L123.2 23.5L128.5 27.2L118.7 25.2L111.0 21.5L105.3 22.4L103.6 21.7L104.9 20.2L112.8 19.9L112.1 19.1L115.4 16.1L114.9 15.2L107.0 12.7L108.2 12.2L102.7 10.1L98.0 11.0L83.2 9.6L81.5 8.8L83.6 7.9L80.7 7.9L80.1 5.8L83.7 3.0L88.9 2.5L87.4 3.8L89.0 5.1L90.9 3.5L96.0 2.6L99.4 4.8L99.1 6.1ZM64.0 10.1L69.2 12.3L67.9 13.0L60.8 11.7ZM43.5 4.0L49.5 4.9L51.4 8.4L58.4 10.4L58.2 11.3L54.9 11.5L56.2 12.3L55.5 13.0L48.4 12.1L33.6 13.5L25.5 10.5L35.4 9.7L24.3 9.3L23.3 8.5L28.0 7.7L21.3 7.2L24.4 4.8L29.8 3.5L31.9 3.9L30.9 4.9L35.3 4.3L38.1 5.3L40.4 4.2L43.9 7.0L44.9 6.1ZM61.8 7.6L55.4 5.2L55.4 4.5L59.5 4.8L57.3 3.4L59.7 2.4L65.7 2.6L66.2 3.2L64.3 4.2L67.4 5.1L67.0 7.0ZM10.2 1.5L25.1 1.7L29.2 3.2L21.7 5.2L19.2 7.5L13.9 8.5L8.2 6.5L12.2 2.8ZM69.5 2.4L79.5 2.4L71.9 6.2L69.6 6.1L68.4 4.3ZM46.4 3.2L49.8 2.8L51.3 3.3L49.6 4.7ZM99.9 2.6L104.5 2.8L108.2 4.5L101.1 4.6L98.9 3.5ZM84.2 1.3L75.4 0.0L101.0 0.2L96.7 1.2ZM47.4 0.0L35.8 1.2L32.5 0.6ZM72.2 0.8L66.8 0.2L73.2 0.0ZM362.1 190.6L356.5 208.3L353.1 209.7L350.3 208.4L348.8 202.3L351.0 198.1L350.2 192.6L351.2 190.1L354.9 189.2L357.7 186.7L360.7 181.4L363.3 188.0L362.7 189.6L362.1 188.4L361.7 189.0ZM501.2 176.2L503.0 175.8L504.7 177.6L503.8 177.7ZM511.3 175.7L518.0 173.8L510.2 177.6ZM496.7 175.1L499.0 173.2L501.5 174.4ZM504.7 173.5L509.1 173.2L508.8 174.3L503.1 174.7ZM492.3 174.5L479.7 172.5L473.8 170.6L475.2 168.6L477.6 168.7L480.3 170.4L484.2 170.6L484.6 169.8L494.6 173.7ZM505.1 159.2L510.0 157.6L506.3 160.3L509.6 167.4L507.7 167.3L508.7 165.6L506.2 165.8L505.2 161.8L503.9 162.4L504.1 167.8L502.8 168.1L502.0 167.5L502.2 163.6L500.8 162.1L503.3 155.1L505.0 153.6L509.1 154.5L513.8 153.3L510.7 155.8L503.6 155.8L503.3 157.4ZM461.5 155.9L460.2 152.5L453.5 144.9L457.9 145.4L464.3 151.9L466.3 152.0L470.7 156.1L469.9 157.8L475.3 162.7L474.7 168.5L472.5 168.5L468.2 165.1ZM495.5 164.7L495.2 163.9L492.9 164.9L489.7 162.8L487.3 163.5L486.5 162.5L483.6 162.4L481.0 155.4L482.4 152.1L485.5 152.4L485.9 150.7L489.1 149.8L497.5 141.9L498.6 143.8L501.6 145.0L497.8 149.6L499.0 152.5L501.2 154.4L498.8 154.7L498.3 158.0L496.3 159.4ZM511.7 143.5L511.8 141.0L510.5 140.0L507.1 141.3L510.3 138.2L511.0 139.1L514.3 137.6L514.1 136.0L515.8 136.9L516.4 141.3L515.7 143.2L515.0 141.1L514.0 142.2L514.1 144.7ZM426.0 142.8L423.4 143.9L422.5 142.2L423.0 135.8L426.3 140.6ZM502.6 134.3L500.2 136.9L497.6 138.9L502.3 132.6ZM510.3 133.5L510.0 134.9L511.5 132.9L509.3 137.5L508.0 136.1L509.2 133.6ZM507.0 131.5L509.5 132.2L507.3 134.5L507.3 132.5ZM512.9 135.2L511.9 132.3L513.1 132.5L513.1 131.7L511.8 130.1L513.8 130.2L514.9 133.3L513.3 132.7L513.9 134.7ZM505.8 130.9L503.9 128.2L506.3 129.1ZM506.6 123.1L506.7 126.4L511.2 127.6L511.5 130.2L509.1 128.1L508.6 128.8L507.3 127.6L504.5 127.4L505.2 126.0L503.4 125.1L503.0 122.2L503.8 122.9L504.7 117.7L507.8 117.8L508.3 120.7ZM484.7 114.5L482.1 118.4L480.4 117.7L481.3 115.0ZM494.3 2.6L509.7 4.2L509.8 2.6L517.3 3.0L520.5 4.1L521.5 5.4L520.3 6.3L526.0 8.8L527.9 6.6L531.1 7.5L543.2 7.3L541.8 5.4L544.4 4.5L562.6 5.8L569.6 8.7L581.7 8.6L583.4 9.5L583.2 11.0L585.7 11.6L599.5 11.3L603.0 13.1L605.5 12.5L603.9 11.1L604.8 10.2L620.0 11.5L620.0 21.7L618.8 21.7L620.0 22.4L620.0 26.2L611.3 27.8L604.6 31.5L601.7 30.1L596.4 31.7L595.5 30.9L590.9 31.5L587.8 34.9L587.9 35.8L590.2 36.2L589.9 39.3L588.1 39.3L587.2 41.1L588.0 42.0L584.5 43.0L583.8 45.4L580.8 45.9L580.2 48.1L577.3 50.0L574.6 40.9L575.5 38.0L577.3 35.8L580.5 35.3L591.2 28.9L592.8 25.9L590.3 26.1L589.1 27.8L584.0 30.1L582.4 27.6L577.2 28.3L572.1 31.8L573.8 33.0L566.2 33.8L566.3 32.3L563.2 32.0L560.7 33.0L547.9 33.3L533.7 42.2L536.9 42.5L539.8 44.3L543.3 43.4L546.2 45.7L546.3 47.4L544.7 49.5L543.6 55.3L539.9 59.8L533.2 65.9L530.5 67.1L528.0 66.1L523.3 68.9L522.8 71.1L518.4 73.4L518.1 74.6L522.3 79.6L521.5 83.2L516.3 84.6L515.6 79.8L517.1 79.4L515.7 77.6L512.7 76.9L514.0 73.9L511.8 73.1L505.4 75.2L507.6 72.1L506.5 71.0L501.3 74.5L499.3 74.6L498.3 75.6L501.1 78.3L502.6 78.9L504.9 77.4L508.0 78.2L508.3 79.3L505.5 79.9L501.5 83.5L503.7 84.7L507.1 90.3L507.1 91.8L505.8 92.4L507.5 94.1L506.6 97.5L505.5 97.7L500.5 105.1L495.0 108.8L484.7 111.7L484.0 113.9L482.9 114.0L482.8 111.7L480.1 111.0L474.8 115.1L474.4 116.6L480.9 124.5L481.8 128.3L481.5 132.0L473.4 138.4L473.2 135.6L470.0 134.1L468.2 130.9L464.7 130.0L465.0 128.3L463.2 128.4L461.4 137.0L462.7 137.1L463.9 140.8L468.9 144.8L471.5 153.6L470.1 153.7L465.8 150.5L463.2 142.8L460.0 138.8L459.6 140.1L460.5 132.5L457.3 121.0L453.7 123.6L451.3 122.9L451.6 118.3L445.7 108.9L443.9 108.8L443.4 110.8L440.9 110.3L436.8 111.5L435.8 114.3L432.9 115.7L427.1 121.8L423.4 123.2L422.4 134.7L417.8 139.7L415.9 137.8L409.7 123.0L407.9 111.8L403.5 112.8L400.9 110.3L401.9 109.5L401.3 108.7L397.5 106.4L395.3 103.3L385.5 104.0L377.2 102.7L375.4 99.7L371.8 101.1L365.4 98.2L362.6 93.5L358.3 93.8L359.9 98.6L362.6 100.7L364.0 104.7L364.4 102.1L365.5 102.5L365.9 106.2L370.4 106.0L375.1 101.3L376.1 105.8L379.9 107.2L382.1 109.8L379.4 113.7L378.1 114.1L377.8 116.8L373.0 120.4L367.1 122.2L366.7 123.8L359.7 127.1L349.2 130.0L347.5 124.6L347.5 121.3L340.5 111.9L339.2 106.9L337.1 105.7L332.4 97.8L331.4 97.8L332.0 94.8L330.0 98.7L327.0 94.1L333.5 106.4L333.2 108.2L335.9 110.5L337.1 117.5L339.0 118.8L340.7 123.1L348.9 130.5L347.7 131.8L351.5 134.5L364.6 131.2L364.4 134.1L357.8 147.5L342.7 161.7L340.6 166.0L339.8 169.8L341.1 170.6L340.6 174.0L343.2 178.7L343.8 186.9L341.1 191.1L337.0 192.9L331.7 197.5L333.4 205.7L327.3 209.9L327.9 210.9L326.5 216.2L318.5 224.6L313.6 227.0L307.1 226.9L301.2 228.9L298.7 227.4L297.8 224.3L298.4 222.3L292.3 212.8L290.4 202.4L285.4 194.0L285.4 189.2L286.9 184.5L289.1 181.4L289.2 178.7L285.7 166.8L279.4 158.6L281.4 149.9L280.6 148.5L278.8 146.4L273.6 147.4L270.4 143.2L265.4 143.5L257.7 146.5L252.3 145.5L246.6 147.3L243.6 146.2L236.7 141.2L231.8 133.6L228.2 130.9L228.0 128.0L226.2 125.6L228.5 122.7L229.2 118.6L227.5 110.7L232.6 101.6L242.4 93.9L241.9 91.3L243.0 88.4L247.8 85.2L249.8 81.8L257.3 83.0L264.6 80.0L280.8 78.5L282.2 78.7L282.2 79.8L284.0 79.4L283.0 80.4L283.7 81.9L282.5 85.9L292.4 89.1L293.3 90.9L300.1 93.2L302.1 91.7L302.2 89.1L305.1 87.9L319.9 92.0L324.0 90.5L326.0 91.8L329.7 91.8L331.3 90.6L334.2 84.1L334.5 79.9L331.6 79.6L330.2 80.8L327.1 81.1L325.5 79.9L321.5 81.0L317.3 79.9L314.7 76.7L315.6 75.1L314.4 74.1L316.6 72.1L319.7 72.0L320.5 70.4L324.4 70.7L329.2 68.7L332.5 68.7L338.9 71.0L343.0 70.8L345.6 68.8L345.1 67.4L335.5 62.0L338.7 59.9L337.5 59.1L340.4 57.8L332.1 59.9L332.2 61.2L335.2 61.5L334.8 62.3L329.9 63.9L328.8 63.4L329.2 62.4L327.0 61.8L329.3 60.7L328.7 60.3L323.6 59.2L321.3 62.4L319.7 62.7L317.4 67.6L319.7 70.7L317.3 70.9L314.7 72.6L314.1 71.2L311.9 71.0L309.4 71.5L310.8 72.7L309.8 73.0L307.2 72.4L310.1 77.8L308.2 77.3L308.8 78.3L307.5 78.6L308.3 80.4L307.0 80.4L305.3 79.5L304.2 76.5L300.8 72.4L301.0 69.4L293.9 65.6L291.7 62.4L289.8 62.9L289.7 61.3L288.1 61.0L286.5 61.7L287.0 64.4L292.2 68.9L293.7 68.9L293.7 69.7L298.9 72.6L298.5 73.3L295.6 72.0L294.8 73.4L296.3 74.1L296.0 75.2L294.1 77.1L293.3 77.3L294.1 75.1L292.7 72.8L286.1 69.4L282.8 66.8L282.2 64.8L279.6 63.8L274.8 66.4L267.9 66.5L267.8 69.0L263.3 70.8L261.1 74.4L261.9 75.6L257.4 79.9L252.9 79.9L250.9 81.4L248.6 79.3L243.8 79.5L243.9 76.6L242.5 75.6L244.0 71.4L242.8 66.6L245.6 65.1L257.9 65.8L258.9 64.6L259.3 60.4L255.7 57.2L252.6 56.4L252.4 54.8L258.4 54.9L257.8 52.6L259.7 53.5L264.4 51.8L265.0 50.1L269.4 48.7L271.2 45.7L278.0 44.7L279.4 43.7L278.0 40.6L278.9 37.3L283.0 36.0L282.3 37.7L283.7 38.6L281.1 40.7L281.7 42.5L283.7 43.7L286.9 42.8L290.1 44.3L297.2 42.0L301.3 42.9L304.5 41.3L304.1 38.0L305.1 36.7L307.0 35.9L308.6 37.5L310.2 37.5L310.9 34.6L308.8 34.2L308.7 33.0L318.0 32.4L320.3 31.2L318.2 30.2L307.7 31.6L304.6 29.8L305.1 27.7L304.1 25.8L305.0 24.6L312.8 20.6L309.8 18.7L306.3 19.3L304.4 20.8L304.7 22.1L297.6 25.5L296.2 28.5L299.5 31.1L297.7 33.4L295.6 33.9L293.7 39.4L291.2 39.2L290.1 40.8L287.7 40.9L282.5 32.4L278.6 34.8L275.9 35.3L273.1 34.2L271.7 27.2L282.9 21.9L291.4 15.0L300.3 10.8L308.0 10.0L311.1 8.3L318.4 7.9L324.7 9.5L322.1 10.0L324.3 11.3L326.4 10.6L335.2 12.4L344.3 15.7L344.5 17.1L339.0 18.8L328.5 17.4L331.8 19.0L332.0 22.1L336.2 23.2L335.2 21.3L336.5 20.5L341.4 21.8L343.1 21.3L341.7 19.8L346.4 17.8L350.2 18.6L351.3 17.2L349.7 15.9L350.6 14.7L349.2 13.4L354.8 14.1L355.9 15.2L353.4 15.5L353.4 16.7L355.0 17.4L369.8 12.8L371.3 12.9L369.4 14.2L380.1 12.8L382.3 14.0L384.6 12.6L382.5 11.4L383.6 10.7L389.5 11.4L399.6 14.4L400.9 13.3L396.4 11.6L397.1 10.6L395.9 8.3L402.5 4.1L407.8 4.6L408.2 5.8L406.3 7.5L408.2 9.6L407.8 12.5L410.0 13.7L405.2 18.1L407.5 18.4L412.8 15.1L411.6 13.9L412.5 12.5L410.3 12.4L409.8 11.2L411.5 9.1L408.8 7.4L412.4 6.0L412.0 4.5L414.0 5.6L413.2 7.6L415.4 8.0L414.5 6.5L417.8 5.7L425.7 6.8L424.0 5.0L423.8 2.8L436.5 2.2L434.8 1.1L436.7 0.0L488.4 0.0L481.9 1.7L489.2 2.1L490.2 3.5ZM360.1 76.4L360.7 78.0L364.0 79.5L370.0 79.3L370.1 75.1L368.6 74.4L369.1 73.0L367.8 72.9L368.2 71.1L371.9 71.0L369.8 68.5L368.2 69.0L368.0 70.6L367.4 67.1L365.0 66.4L363.0 63.3L364.9 63.5L365.0 62.0L368.5 62.0L368.5 58.7L364.7 58.3L360.5 59.6L355.7 63.3L357.5 65.3L357.3 66.7L363.1 72.4L361.5 72.6ZM506.8 105.5L505.6 108.8L504.8 110.5L503.5 107.2L506.3 103.6ZM326.6 83.1L328.0 82.6L331.3 82.0L328.1 84.3ZM314.6 82.7L309.0 82.8L309.4 81.9ZM287.0 76.8L292.9 76.6L292.1 80.0L286.7 77.9ZM278.1 71.0L280.2 70.4L281.4 71.9L281.2 74.7L279.4 75.2ZM280.3 70.1L278.9 68.2L280.6 66.7ZM248.1 41.3L250.3 42.6L248.0 47.4L244.5 48.6L241.6 48.3L243.2 46.1L242.2 44.0ZM257.5 39.8L260.8 42.8L262.6 46.0L265.1 46.4L263.8 48.3L264.6 49.4L262.8 50.5L250.1 51.8L254.8 49.1L251.1 47.9L253.2 47.3L252.1 46.2L252.5 44.8L255.5 45.0L255.8 43.8L251.9 42.1L251.5 40.0L250.4 41.0L249.3 38.0L251.6 34.1L255.6 34.1L253.5 36.4L257.7 36.1L255.4 39.7ZM286.0 42.1L283.6 40.1L286.6 39.4L287.2 40.4ZM217.8 22.1L213.5 21.1L216.9 20.1L212.7 19.6L214.1 18.2L217.1 17.9L220.3 19.3L223.3 18.2L232.5 17.8L232.0 19.2L234.3 20.6L224.1 24.0L215.9 23.0ZM371.3 2.9L369.4 2.6L374.2 0.8L373.8 0.0L383.9 0.0L379.4 1.4L373.2 5.5L373.7 7.2L377.5 8.9L369.7 8.8L365.6 7.3L365.3 6.2L367.3 5.8L367.3 4.6ZM609.4 246.7L610.1 247.7L606.8 248.5L606.2 250.1L598.2 250.1L605.0 246.0L609.5 240.7L610.4 242.4L611.9 241.6L612.4 243.3ZM558.7 245.8L557.3 247.2L555.7 247.1L553.1 241.1L556.3 242.0L560.2 241.5L560.3 244.0L559.4 246.4ZM620.0 237.8L618.4 237.9L616.0 242.3L614.4 243.2L613.3 242.3L614.4 240.6L611.6 238.6L613.1 237.2L613.4 234.2L609.2 228.3L612.6 229.8L614.6 233.8L614.7 232.4L617.5 235.2L620.0 234.6ZM554.3 187.5L556.4 195.8L561.3 198.8L563.0 202.9L565.1 203.0L565.4 205.2L569.4 209.0L570.8 214.9L569.5 222.2L562.5 235.0L560.2 235.1L556.2 237.7L553.3 236.4L553.6 235.3L550.8 237.2L544.8 235.5L542.6 231.6L539.7 230.5L539.9 228.0L537.1 229.8L539.3 226.4L539.1 224.9L535.4 229.0L533.9 228.2L532.0 224.3L526.0 221.9L515.6 223.4L511.7 225.0L510.6 226.9L503.0 227.1L499.3 229.4L496.5 229.3L493.2 227.6L494.8 223.4L489.8 210.7L490.7 211.6L490.0 209.7L491.6 211.1L489.9 207.1L490.6 203.1L491.5 201.6L491.6 203.2L496.6 199.4L505.0 197.3L509.3 190.5L510.2 192.3L511.0 191.9L510.3 190.9L510.9 189.9L511.8 190.3L514.7 186.0L517.5 185.1L520.1 187.3L522.6 187.5L522.2 186.4L524.6 182.4L528.6 181.5L527.0 179.8L528.1 179.5L534.0 181.8L536.4 181.0L537.4 182.0L535.4 184.1L534.4 187.6L543.9 193.2L546.1 190.5L546.9 182.2L548.6 178.5L551.4 186.6L552.7 185.8ZM591.9 198.2L597.1 201.5L598.1 202.5L597.3 203.0L594.8 201.5ZM572.7 167.0L575.8 169.9L575.5 170.5L574.0 169.9ZM538.4 159.8L552.7 164.3L555.5 167.7L558.9 169.0L559.4 170.1L557.5 170.3L558.0 171.7L565.0 178.4L559.4 177.4L555.7 173.1L553.1 172.2L550.1 173.5L550.4 175.0L548.8 175.7L541.8 173.2L538.7 173.8L540.8 171.6L539.3 167.5L530.7 163.7L529.4 164.9L527.4 162.2L530.8 160.9L527.9 160.9L524.4 158.3L528.2 157.1L531.4 157.9L532.3 162.1L534.4 163.3ZM560.4 167.6L563.3 167.8L563.9 166.7L564.1 167.8L565.3 167.7L567.0 166.2L566.7 165.0L568.3 165.3L567.6 167.7L564.1 169.5ZM565.0 162.0L568.1 163.1L570.0 165.7L569.3 166.2L568.5 164.2ZM519.6 162.2L524.3 162.7L525.1 164.3L519.1 163.4ZM518.5 152.5L519.2 151.8L520.7 153.9L519.6 158.2ZM529.3 85.3L531.2 84.7L533.0 85.8L531.8 87.1L530.0 86.9L529.4 88.1L528.1 87.6ZM533.7 85.8L533.6 84.2L525.4 85.7L527.4 87.2L524.8 91.6L523.8 90.8L524.3 88.9L522.2 86.9L528.6 82.5L534.8 82.3L536.9 78.6L538.3 79.6L542.4 76.7L543.6 74.1L543.3 71.8L544.1 70.4L546.3 70.1L547.3 74.6L545.4 76.7L545.1 81.6L544.0 83.1L537.9 84.2L535.0 86.6ZM543.4 69.7L543.1 67.6L544.1 66.0L546.3 65.9L547.5 61.4L551.4 64.2L554.2 63.8L554.7 66.1L551.7 66.7L549.9 68.8L546.8 67.4L545.7 69.6ZM547.7 60.5L547.9 50.1L546.7 48.1L546.9 45.2L548.8 44.3L548.0 43.3L548.9 43.0L550.0 48.4L552.9 54.2L549.9 53.5L548.7 56.6L550.6 58.7L550.6 60.1L549.0 58.9ZM550.8 3.7L547.7 3.7L543.2 3.4L547.7 2.4ZM541.4 0.8L539.0 0.0L552.5 0.0L552.2 0.4ZM564.6 0.0L562.8 0.6L557.5 0.0Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m1" data-k="0" tabindex="0"><circle class="anello" cx="501.6" cy="200.5" r="14"/><circle class="cuore" cx="501.6" cy="200.5" r="9"/><text x="481.6" y="193.5" text-anchor="end" style="font-size:21px">Strelley Pool</text></g><g class="pin" data-mappa="m1" data-k="1" tabindex="0"><circle class="anello" cx="497.6" cy="210.7" r="14"/><circle class="cuore" cx="497.6" cy="210.7" r="9"/><text x="477.6" y="231.7" text-anchor="end" style="font-size:21px">Jack Hills</text></g><g class="pin" data-mappa="m1" data-k="2" tabindex="0"><circle class="anello" cx="161.4" cy="20.4" r="14"/><circle class="cuore" cx="161.4" cy="20.4" r="9"/><text x="181.4" y="27.4" text-anchor="start" style="font-size:21px">Isua</text></g><g class="pin" data-mappa="m1" data-k="3" tabindex="0"><circle class="anello" cx="105.3" cy="34.8" r="14"/><circle class="cuore" cx="105.3" cy="34.8" r="9"/><text x="125.3" y="55.8" text-anchor="start" style="font-size:21px">Nuvvuagittuq</text></g></svg>
+      <div><div class="luogo-scheda" id="m1"></div></div>
     </div>
+    <div class="applet-fonte">Coste: Natural Earth. Fonte: Wikipedia, Earliest known life forms, e gli studi lì citati.</div>
   </div>
-  <div class="tempo-detail" id="tempo-detail">Clicca su un segmento per capire le proporzioni del tempo geologico.</div>
-</div>
+<script type="application/json" class="spec-mappa" data-id="m1">[{"anno": "3,43 miliardi", "tit": "Strelley Pool, Australia", "txt": "Stromatoliti e microfossili vari: la prova su cui oggi concordano quasi tutti."}, {"anno": "4,1 miliardi", "tit": "Jack Hills, Australia", "txt": "Dentro un minuscolo cristallo di zircone, carbonio che potrebbe essere di origine biologica. Prova contestata."}, {"anno": "3,7 miliardi", "tit": "Isua, Groenlandia", "txt": "Grafite con una «firma» del carbonio tipica degli esseri viventi."}, {"anno": "fino a 4,28 miliardi", "tit": "Nuvvuagittuq, Canada", "txt": "Filamenti che potrebbero essere microfossili vicino a sorgenti calde sottomarine. Per altri sono strutture minerali."}]</script>
+  <div class="testo">
+    <p>Le prove si dividono in due gruppi. Il primo è quello su cui quasi tutti sono d'accordo: le stromatoliti e i microfossili di Strelley Pool, nell'Australia occidentale, vecchi di 3,43 miliardi di anni. Per molti ricercatori la vita c'era già da almeno 3,5 miliardi di anni.</p>
+    <p>Il secondo gruppo è più antico e più discusso. In Groenlandia, a Isua, c'è grafite di 3,7 miliardi di anni con una proporzione fra due tipi di carbonio tipica degli esseri viventi. In Canada, a Nuvvuagittuq, un gruppo di ricerca ha descritto nel 2017 filamenti che potrebbero avere fino a 4,28 miliardi di anni, ma potrebbero anche essere formati da processi solo chimici. In Australia, dentro un cristallo di zircone di 4,1 miliardi di anni, c'è carbonio che potrebbe venire da organismi.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">3,5 miliardi</div>
+    <div class="cifra-testo">Gli anni da cui la vita è sicuramente presente sulla Terra: forse anche 4,1 miliardi</div>
+  </div>
+  <div class="testo">
+    <p>Se fosse vero il 4,1, la vita sarebbe comparsa quando la Terra era giovanissima. Anche il 3,5 dice comunque una cosa forte: la vita non ha aspettato a lungo. E poi, per moltissimo tempo, è rimasta fatta di cellule singole. Gli animali sono comparsi molto tardi, con la cosiddetta esplosione del Cambriano, circa 539 milioni di anni fa.</p>
+    <p>Per rendersene conto, conviene comprimere tutta la storia della Terra in una giornata.</p>
+  </div>
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" role="img" aria-label="La storia della Terra come una giornata di 24 ore"><rect width="620" height="200" fill="#fbf3e4"/><text x="20" y="32" font-family="Bricolage Grotesque" font-weight="700" font-size="19" fill="#23324a">La storia della Terra in un giorno</text><rect x="30" y="90" width="128.33333333333334" height="30" fill="#7a4a3a"/><rect x="158.33333333333334" y="90" width="365.16666666666663" height="30" fill="#1f8a7a"/><rect x="523.5" y="90" width="66.5" height="30" fill="#c4951c"/><text x="30.0" y="142" text-anchor="middle" font-family="Outfit" font-size="13" fill="#575d66">00:00</text><text x="170.0" y="142" text-anchor="middle" font-family="Outfit" font-size="13" fill="#575d66">06:00</text><text x="310.0" y="142" text-anchor="middle" font-family="Outfit" font-size="13" fill="#575d66">12:00</text><text x="450.0" y="142" text-anchor="middle" font-family="Outfit" font-size="13" fill="#575d66">18:00</text><text x="590.0" y="142" text-anchor="middle" font-family="Outfit" font-size="13" fill="#575d66">24:00</text><path d="M158.33333333333334 74 V90" stroke="#23324a" stroke-width="2"/><text x="162.33333333333334" y="70" text-anchor="start" font-family="Outfit" font-weight="600" font-size="14" fill="#23324a">05:30 prime tracce di vita</text><path d="M523.5 74 V90" stroke="#23324a" stroke-width="2"/><text x="519.5" y="70" text-anchor="end" font-family="Outfit" font-weight="600" font-size="14" fill="#23324a">21:09 animali</text><text x="30" y="174" font-family="Outfit" font-weight="600" font-size="14" fill="#7a4a3a">00:00 nasce la Terra</text><text x="590" y="174" text-anchor="end" font-family="Outfit" font-weight="600" font-size="14" fill="#b5452f">noi: gli ultimi 6 secondi</text></svg>
+  </figure>
+  <div class="testo">
+    <p>Se la Terra nasce a mezzanotte, la vita è presente già alle 5:30 del mattino. Per tutto il giorno, fino a sera, il pianeta appartiene a batteri e altri esseri unicellulari. Gli animali arrivano alle 21:09. La nostra specie, comparsa circa 300.000 anni fa, occupa gli ultimi sei secondi prima della mezzanotte.</p>
+  </div>
 
-<!-- TESTO 3 -->
-<div class="corpo">
-  <p>
-    La cosa che colpisce davvero non è la data precisa. È la proporzione. La vita unicellulare ha dominato il pianeta per tre miliardi di anni — il 66% dell'intera storia della Terra. Gli animali complessi, gli ecosistemi visibili, tutto ciò che associamo alla "natura" è comparso nell'ultimo 13%. Noi siamo gli ultimi arrivati.
-  </p>
-</div>
+  <div class="frase-finale">
+    <p>La prossima volta che vedi una patina verde su un sasso in riva al mare, pensa che il pianeta è stato coperto di cose così per quasi tre miliardi di anni.</p>
+  </div>
 
-<!-- TAKEAWAY -->
-<div class="takeaway">
-  "La vita non ha aspettato le condizioni perfette. Ha cominciato non appena ha potuto, e per quasi tre miliardi di anni non ha avuto nessuna fretta di diventare complicata."
-</div>
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li>Wikipedia, <em>Earliest known life forms</em>: <a href="https://en.wikipedia.org/wiki/Earliest_known_life_forms">en.wikipedia.org</a></li>
+      <li>U.S. Geological Survey, <em>Age of the Earth</em>: <a href="https://pubs.usgs.gov/gip/geotime/age.html">pubs.usgs.gov</a></li>
+      <li>M. S. Dodd et al., <em>Evidence for early life in Earth's oldest hydrothermal vent precipitates</em>, «Nature» 543, 2017: <a href="https://doi.org/10.1038/nature21377">doi.org</a></li>
+      <li>E. A. Bell et al., <em>Potentially biogenic carbon preserved in a 4.1 billion-year-old zircon</em>, «PNAS» 112, 2015: <a href="https://doi.org/10.1073/pnas.1517557112">doi.org</a></li>
+      <li>Wikipedia, <em>Stromatolite</em> (le stromatoliti viventi di Shark Bay, Australia): <a href="https://en.wikipedia.org/wiki/Stromatolite">en.wikipedia.org</a></li>
+      <li>Wikipedia, <em>Cambrian explosion</em>: <a href="https://en.wikipedia.org/wiki/Cambrian_explosion">en.wikipedia.org</a></li>
+      <li>Wikipedia, <em>Homo sapiens</em>: <a href="https://en.wikipedia.org/wiki/Homo_sapiens">en.wikipedia.org</a></li>
+    </ul>
+  </div>
 
-<!-- FONTI -->
-<div class="fonte-mini">
-  <strong>Fonti dei dati:</strong> Datazione Terra (Pb-Pb): USGS. Zirconi Jack Hills: Wilde et al., <em>Nature</em> 409, 2001. Biomarcatori Isua: Rosing, <em>Science</em> 283, 1999. Microfossili Apex Chert: Schopf, <em>Science</em> 260, 1993. Nuvvuagittuq: Dodd et al., <em>Nature</em> 543, 2017 (interpretazione dibattuta). Bombardamento tardivo: Chyba & Sagan, <em>Nature</em> 355, 1992.
 </div>
 
 <script>
-  /* TIMELINE */
-  document.querySelectorAll('.tl-node').forEach(node => {
-    node.addEventListener('click', () => {
-      document.querySelectorAll('.tl-node').forEach(n => n.classList.remove('sel'));
-      node.classList.add('sel');
-      const detail = document.getElementById('tl-detail');
-      detail.style.opacity = '0';
-      setTimeout(() => {
-        detail.innerHTML = node.dataset.txt;
-        detail.style.opacity = '1';
-      }, 180);
-    });
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-
-  /* BARRA TEMPO */
-  document.querySelectorAll('.tempo-segment').forEach(seg => {
-    seg.addEventListener('click', () => {
-      const d = document.getElementById('tempo-detail');
-      d.style.opacity = '0';
-      setTimeout(() => {
-        d.textContent = seg.dataset.info;
-        d.style.opacity = '1';
-      }, 150);
-    });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
-
 </body>
 </html>
