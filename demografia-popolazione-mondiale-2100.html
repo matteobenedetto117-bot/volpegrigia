@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quale sarà la popolazione mondiale nei prossimi 100 anni?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,13 +13,12 @@
     --text: #1c1c2e;
     --accent: #8a5f3c;
     --accent-light: #ede7e2;
-    --accent-mid: #ad8f76;
-    --muted: #8a5f3c;
+    --accent-mid: #b99f8a;
+    --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
-    --su: #9b2226;
-    --giu: #1f4e79;
   }
 
   html { scroll-behavior: smooth; }
@@ -116,100 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · CONTATORE IN DIRETTA ── */
-  .cnt-griglia { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .cnt-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 12px 10px; text-align: center; }
-  .cnt-etichetta { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .cnt-numero { font-family: 'Bricolage Grotesque', serif; font-size: clamp(22px, 6vw, 30px); font-weight: 700; line-height: 1.1; }
-  .cnt-nascite .cnt-numero { color: var(--su); }
-  .cnt-morti .cnt-numero { color: var(--giu); }
-  .cnt-saldo .cnt-numero { color: var(--text); }
-  .cnt-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-  .cnt-bilancia { display: block; width: 100%; height: auto; background: #faf8f4; border-radius: 6px; }
-  .cnt-nota { font-size: 13.5px; color: var(--text); text-align: center; padding: 12px 4px 2px; }
-  .cnt-nota strong { font-weight: 600; }
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* ── APPLET 2 · MACCHINA DEMOGRAFICA ── */
-  .pir-controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-  .pir-btn {
-    flex: 1; min-width: 132px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 9px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .pir-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .pir-azioni { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .pir-azione {
-    flex: 1; min-width: 132px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px; font-weight: 600;
-    color: #fff; background: var(--text);
-    border: 1.5px solid var(--text); border-radius: 4px;
-    padding: 10px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .pir-azione.secondaria { background: #f3f1ec; border-color: var(--border); color: var(--muted); }
-  .pir-azione:disabled { opacity: 0.4; cursor: default; }
-  .pir-scena { display: grid; grid-template-columns: 1fr 152px; gap: 14px; align-items: start; }
-  .pir-svg { display: block; width: 100%; height: auto; background: #faf8f4; border-radius: 6px; }
-  .pir-pannello { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 12px 13px; }
-  .pir-anno { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 700; line-height: 1; margin-bottom: 2px; }
-  .pir-tot { font-size: 20px; font-weight: 600; color: var(--text); }
-  .pir-delta { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
-  .pir-legenda { font-size: 11.5px; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 8px; }
-  .pir-legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
-  .pir-esito { font-size: 13.5px; color: var(--text); padding: 12px 2px 0; min-height: 20px; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 3 · TRAIETTORIE ── */
-  .tr-wrap { display: flex; gap: 7px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tr-btn {
-    flex: 1; min-width: 92px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 9px 6px; cursor: pointer; transition: all 0.15s;
-  }
-  .tr-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .tr-svg { display: block; width: 100%; height: auto; background: #faf8f4; border-radius: 6px; margin-bottom: 14px; }
-  .tr-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* ── APPLET 4 · SCENARI ── */
-  .sc-wrap { display: flex; gap: 7px; margin-bottom: 16px; flex-wrap: wrap; }
-  .sc-btn {
-    flex: 1; min-width: 108px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 12.5px; font-weight: 600;
-    background: #f3f1ec; color: var(--muted);
-    border: 1.5px solid var(--border); border-left-width: 5px;
-    border-radius: 4px; padding: 8px 8px; cursor: pointer; transition: all 0.15s;
-  }
-  .sc-btn.spento { opacity: 0.4; }
-  .sc-canvas-wrap { position: relative; height: 280px; margin-bottom: 12px; }
-  .sc-divario { font-size: 13.5px; text-align: center; color: var(--text); padding-bottom: 6px; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-  /* ── APPLET 5 · LINEA DEL TEMPO ── */
-  .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo {
-    flex: 1 0 auto; min-width: 84px;
-    background: none; border: none; cursor: pointer;
-    font-family: 'Outfit', sans-serif; padding: 0; position: relative;
-  }
-  .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
-  .tl-nodo:last-child::after { display: none; }
-  .tl-punto {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: #fff; border: 2.5px solid var(--border);
-    margin: 8px auto 8px; position: relative; z-index: 1; transition: all 0.15s;
-  }
-  .tl-nodo.attivo .tl-punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
-  .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
-  .tl-nodo.attivo .tl-anno { color: var(--accent); }
-  .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -228,12 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .pir-scena { grid-template-columns: 1fr; }
-    .pir-btn, .pir-azione { min-width: 100%; }
-    .tr-btn { min-width: 30%; }
-    .cnt-griglia { gap: 6px; }
-    .cnt-cella { padding: 10px 4px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -246,471 +254,150 @@
     <div class="tag"><img class="icona-tema" src="icone/demografia-popolazione-mondiale-2100.svg" alt="">Demografia</div>
     <h1>Quale sarà la popolazione mondiale nei prossimi 100 anni?</h1>
     <div class="risposta-box">
-      <p>Secondo l'ONU cresceremo dagli 8,2 miliardi del 2024 fino a un massimo di circa 10,3 miliardi a metà degli anni Ottanta di questo secolo, per poi iniziare a calare: 10,2 miliardi nel 2100. È la prima volta che l'ONU dà per probabile — all'80% — che il picco arrivi entro il secolo.</p>
+      <p>Secondo l'ONU cresceremo dagli 8,2 miliardi del 2024 fino a un massimo di circa 10,3 miliardi a metà degli anni Ottanta, poi cominceremo a calare: 10,2 miliardi nel 2100. È la prima volta che l'ONU giudica probabile, all'80%, che il picco arrivi entro il secolo.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Una folla di persone di ogni età e provenienza, davanti a un grande mappamondo">
+<rect width="680" height="320" fill="#efe3d6"/>
+<circle cx="340" cy="90" r="70" fill="#a9c9de"/><path d="M340 20 a70 70 0 0 1 0 140z" fill="#8fb3cf"/>
+<path d="M300 50 q20 -10 40 4 q10 20 -10 30 q-20 4 -30 -10z M350 90 q20 -6 30 10 q0 30 -20 40 q-14 -20 -10 -50z M290 110 q14 0 20 14 q-6 14 -22 8z" fill="#4f8a3a"/>
+<rect x="334" y="160" width="12" height="20" fill="#8a5f3c"/>
+<circle cx="40" cy="150" r="11" fill="#c98b62"/><path d="M26 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="85" cy="150" r="11" fill="#f0c9a5"/><path d="M71 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="130" cy="150" r="11" fill="#8d5a3b"/><path d="M116 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#7458b0"/><circle cx="175" cy="150" r="11" fill="#e0a77e"/><path d="M161 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="220" cy="150" r="11" fill="#f0c9a5"/><path d="M206 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="265" cy="150" r="11" fill="#c98b62"/><path d="M251 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#4f8a3a"/><circle cx="310" cy="150" r="11" fill="#e0a77e"/><path d="M296 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/><circle cx="355" cy="150" r="11" fill="#c98b62"/><path d="M341 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="400" cy="150" r="11" fill="#8d5a3b"/><path d="M386 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="445" cy="150" r="11" fill="#e0a77e"/><path d="M431 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/><circle cx="490" cy="150" r="11" fill="#8d5a3b"/><path d="M476 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="535" cy="150" r="11" fill="#c98b62"/><path d="M521 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="580" cy="150" r="11" fill="#c98b62"/><path d="M566 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/><circle cx="625" cy="150" r="11" fill="#8d5a3b"/><path d="M611 190 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="62" cy="188" r="11" fill="#c98b62"/><path d="M48 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="107" cy="188" r="11" fill="#c98b62"/><path d="M93 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="152" cy="188" r="11" fill="#c98b62"/><path d="M138 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="197" cy="188" r="11" fill="#f0c9a5"/><path d="M183 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="242" cy="188" r="11" fill="#8d5a3b"/><path d="M228 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#4f8a3a"/><circle cx="287" cy="188" r="11" fill="#8d5a3b"/><path d="M273 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="332" cy="188" r="11" fill="#c98b62"/><path d="M318 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#7458b0"/><circle cx="377" cy="188" r="11" fill="#c98b62"/><path d="M363 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="422" cy="188" r="11" fill="#c98b62"/><path d="M408 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="467" cy="188" r="11" fill="#c98b62"/><path d="M453 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#4f8a3a"/><circle cx="512" cy="188" r="11" fill="#8d5a3b"/><path d="M498 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/><circle cx="557" cy="188" r="11" fill="#f0c9a5"/><path d="M543 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#7458b0"/><circle cx="602" cy="188" r="11" fill="#c98b62"/><path d="M588 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#4f8a3a"/><circle cx="647" cy="188" r="11" fill="#f0c9a5"/><path d="M633 228 v-14 a14 14 0 0 1 28 0 v14z" fill="#7458b0"/><circle cx="40" cy="226" r="11" fill="#8d5a3b"/><path d="M26 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="85" cy="226" r="11" fill="#c98b62"/><path d="M71 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="130" cy="226" r="11" fill="#e0a77e"/><path d="M116 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/><circle cx="175" cy="226" r="11" fill="#e0a77e"/><path d="M161 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="220" cy="226" r="11" fill="#c98b62"/><path d="M206 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#7458b0"/><circle cx="265" cy="226" r="11" fill="#f0c9a5"/><path d="M251 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#4f8a3a"/><circle cx="310" cy="226" r="11" fill="#c98b62"/><path d="M296 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="355" cy="226" r="11" fill="#8d5a3b"/><path d="M341 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="400" cy="226" r="11" fill="#f0c9a5"/><path d="M386 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="445" cy="226" r="11" fill="#f0c9a5"/><path d="M431 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="490" cy="226" r="11" fill="#8d5a3b"/><path d="M476 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="535" cy="226" r="11" fill="#f0c9a5"/><path d="M521 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="580" cy="226" r="11" fill="#c98b62"/><path d="M566 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="625" cy="226" r="11" fill="#8d5a3b"/><path d="M611 266 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="62" cy="264" r="11" fill="#e0a77e"/><path d="M48 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="107" cy="264" r="11" fill="#e0a77e"/><path d="M93 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/><circle cx="152" cy="264" r="11" fill="#8d5a3b"/><path d="M138 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="197" cy="264" r="11" fill="#8d5a3b"/><path d="M183 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="242" cy="264" r="11" fill="#c98b62"/><path d="M228 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="287" cy="264" r="11" fill="#c98b62"/><path d="M273 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="332" cy="264" r="11" fill="#e0a77e"/><path d="M318 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#7458b0"/><circle cx="377" cy="264" r="11" fill="#c98b62"/><path d="M363 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="422" cy="264" r="11" fill="#e0a77e"/><path d="M408 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#b2456e"/><circle cx="467" cy="264" r="11" fill="#c98b62"/><path d="M453 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="512" cy="264" r="11" fill="#c98b62"/><path d="M498 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#8a5f3c"/><circle cx="557" cy="264" r="11" fill="#c98b62"/><path d="M543 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#2f9db5"/><circle cx="602" cy="264" r="11" fill="#f0c9a5"/><path d="M588 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#d07a2c"/><circle cx="647" cy="264" r="11" fill="#e0a77e"/><path d="M633 304 v-14 a14 14 0 0 1 28 0 v14z" fill="#c4951c"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Per cinquant'anni la domanda è stata «quanto ancora cresceremo». Oggi è un'altra: <em>quando smetteremo di essere di più</em>. Nel <em>World Population Prospects</em> del 2019 l'ONU dava circa il 30% di probabilità che la crescita finisse entro il 2100; nella revisione del luglio 2024 quella probabilità è salita all'80%. In cinque anni il futuro demografico si è capovolto.</p>
+    <p>Da bambini ci dicevano che eravamo troppi e che saremmo diventati sempre di più. Oggi leggiamo che in Italia nascono pochissimi bambini e che i paesi si svuotano. Allora, nei prossimi cento anni, il mondo si riempirà o si svuoterà?</p>
+    <p>La risposta più autorevole è quella delle Nazioni Unite, che pubblicano ogni due anni le loro previsioni. L'ultima, del luglio 2024, dice che cresceremo ancora per una sessantina d'anni, poi cominceremo a calare.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Il bilancio del pianeta, da quando hai aperto questa pagina</div>
-      <div class="applet-istruzione">Non devi fare niente: i numeri salgono da soli. La colonna al centro è la differenza, cioè la crescita.</div>
+      <div class="applet-titolo">Quanti saremo</div>
+      <div class="applet-istruzione">Popolazione mondiale, in miliardi, scenario mediano dell'ONU.</div>
     </div>
-    <div class="cnt-griglia">
-      <div class="cnt-cella cnt-nascite">
-        <div class="cnt-etichetta">Nati</div>
-        <div class="cnt-numero" id="cntNascite">0</div>
-        <div class="cnt-sub">4,2 al secondo</div>
-      </div>
-      <div class="cnt-cella cnt-saldo">
-        <div class="cnt-etichetta">Saldo</div>
-        <div class="cnt-numero" id="cntSaldo">0</div>
-        <div class="cnt-sub">+2,2 al secondo</div>
-      </div>
-      <div class="cnt-cella cnt-morti">
-        <div class="cnt-etichetta">Morti</div>
-        <div class="cnt-numero" id="cntMorti">0</div>
-        <div class="cnt-sub">2,0 al secondo</div>
-      </div>
-    </div>
-    <svg class="cnt-bilancia" id="cntBilancia" viewBox="0 0 400 74" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="400" height="74" fill="#faf8f4"></rect>
-      <text x="12" y="17" font-family="sans-serif" font-size="10" fill="#8a5f3c">NASCITE IN UN ANNO · 132 MILIONI</text>
-      <rect x="12" y="22" width="376" height="12" rx="2" fill="#9b2226"></rect>
-      <text x="12" y="52" font-family="sans-serif" font-size="10" fill="#8a5f3c">MORTI IN UN ANNO · 63 MILIONI</text>
-      <rect x="12" y="57" width="179" height="12" rx="2" fill="#1f4e79"></rect>
-    </svg>
-    <div class="cnt-nota">In un anno il mondo guadagna circa <strong>69 milioni</strong> di persone: quanto la popolazione della Francia, ogni dodici mesi.</div>
-    <div class="applet-fonte">
-      Ritmi calcolati sui totali annui del 2024: circa 132 milioni di nascite e 63 milioni di morti nel mondo. Fonte: Nazioni Unite, Dipartimento degli affari economici e sociali, <em>World Population Prospects 2024: Summary of Results</em>, 11 luglio 2024; Hannah Ritchie e Max Roser, <em>How many people die and how many are born each year?</em>, Our World in Data. Il contatore distribuisce quei totali in modo uniforme nel tempo: è una media, non un conteggio evento per evento.
-    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonte: Nazioni Unite, World Population Prospects 2024: Summary of Results, 11 luglio 2024.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["2024", 8.2, "#8a5f3c"], ["2050", 9.7, "#8a5f3c"], ["Metà anni Ottanta (picco)", 10.3, "#b5452f"], ["2100", 10.2, "#8a5f3c"]], "nota": "Il massimo arriva intorno al 2085, poi la curva scende."}], "max": 11, "dec": 1, "suf": " mld", "pre": ""}</script>
+  <div class="cifra">
+    <div class="cifra-num">80%</div>
+    <div class="cifra-testo">La probabilità, secondo l'ONU nel 2024, che la popolazione mondiale raggiunga il suo massimo entro il 2100. Nel 2019 era il 30%</div>
+  </div>
   <div class="testo">
-    <p>La cosa curiosa è che questa crescita non dipende quasi più da quanti figli si fanno. Nel 1990 una donna ne aveva in media 3,3, oggi 2,3: quasi uno in meno. In più della metà dei paesi del mondo si è già sotto 2,1 — la soglia sotto la quale, senza immigrazione, una popolazione a lungo andare si riduce. Eppure siamo sempre di più.</p>
+    <p>Eppure i figli sono già pochi. Nel 1990 una donna ne aveva in media 3,3, oggi 2,3. In più della metà dei paesi si è già sotto 2,1, la soglia che serve a una popolazione per non diminuire. Come mai allora cresciamo ancora? Perché oggi ci sono più persone che mai in età da avere figli: sono i figli di una generazione che di figli ne faceva tanti. Anche se ognuno ne fa pochi, i nati restano molti. I demografi lo chiamano momento d'inerzia.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">+69 milioni</div>
+    <div class="cifra-testo">Quante persone in più ha il mondo ogni anno: circa 132 milioni di nascite meno 63 milioni di morti</div>
+  </div>
+  <div class="testo">
+    <p>Il totale mondiale nasconde però movimenti opposti. Una persona su quattro vive già in un paese che ha passato il suo massimo. Altri paesi, soprattutto in Africa, raddoppieranno.</p>
+  </div>
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Chi cresce e chi cala</div>
+      <div class="applet-istruzione">Tocca un paese.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 370" role="img" aria-label="Chi cresce e chi cala"><rect width="620" height="371" fill="#cfe0ec"/><path d="M254.8 277.2L254.5 282.7L244.7 313.2L238.6 315.7L233.6 313.3L230.7 302.3L231.3 299.6L233.0 298.9L234.8 294.8L233.3 284.7L235.0 280.2L241.8 278.6L246.9 274.1L248.0 272.2L247.5 270.6L249.1 271.0L252.4 264.5L254.6 267.7L257.0 276.5L256.0 279.4ZM513.2 257.7L511.7 257.7L506.8 255.1L510.2 254.3L513.4 256.6ZM498.7 253.1L500.0 250.9L502.0 250.9L502.9 249.6L504.2 250.6L506.5 250.3L507.4 251.9ZM490.8 252.0L486.8 250.5L467.8 248.3L461.2 246.8L460.6 245.1L457.2 244.9L459.7 241.3L464.1 241.5L468.6 243.2L469.1 244.6L476.1 245.0L476.9 243.4L483.7 245.2L485.0 247.7L490.5 248.4L494.9 250.6ZM438.2 221.4L435.0 218.3L432.5 212.1L420.8 200.2L420.5 198.3L428.5 199.2L440.0 211.1L443.7 211.1L451.6 218.6L450.2 221.7L453.6 223.1L455.5 227.8L458.2 228.2L459.9 230.6L458.9 241.1L454.8 241.2L447.1 234.9ZM498.0 224.6L496.5 234.1L496.0 232.8L491.9 234.5L490.4 232.2L486.0 230.8L481.7 232.1L480.3 230.3L474.9 230.1L474.4 225.0L472.6 224.0L470.8 220.7L470.3 217.4L470.7 213.9L472.9 211.4L475.6 212.7L478.4 212.0L479.1 208.8L485.0 207.3L498.6 192.8L500.1 192.8L502.2 196.4L507.6 198.6L507.3 200.1L504.9 200.2L505.5 202.1L502.9 203.4L500.8 206.8L503.5 210.4L502.8 212.1L506.9 215.6L502.6 216.0L501.4 218.6L501.5 222.0ZM369.5 186.7L371.2 190.6L370.7 194.5L366.0 196.5L364.2 193.5L363.6 188.0L365.2 181.9ZM509.5 179.1L505.1 183.8L500.3 187.4L506.9 179.8L508.8 176.1ZM583.2 14.4L588.4 18.5L588.6 21.8L585.7 25.5L583.8 36.1L578.3 41.5L577.0 44.1L564.8 55.1L560.0 57.3L557.7 57.4L555.4 55.6L546.9 60.6L545.8 61.9L546.0 64.6L538.1 68.9L537.5 70.9L541.0 73.2L545.1 80.1L545.1 84.5L543.7 86.5L534.2 89.1L534.5 84.3L532.9 80.3L535.6 79.7L533.1 76.5L531.3 75.7L529.8 76.8L527.8 75.1L529.6 73.0L530.0 69.7L526.1 68.2L514.4 72.1L516.4 70.4L515.6 68.9L518.5 66.4L516.6 64.4L509.3 68.3L507.0 70.8L503.4 71.0L501.6 72.7L503.5 75.3L506.5 75.9L506.6 77.6L509.5 78.7L513.6 76.0L519.2 77.6L519.8 79.6L514.6 80.6L507.5 87.2L511.4 89.3L512.9 93.0L517.5 99.3L517.5 102.1L515.2 103.2L516.1 105.2L518.2 106.4L517.7 109.4L516.7 112.4L514.7 112.8L505.7 126.3L495.6 133.0L491.5 133.4L489.3 135.1L488.0 133.9L485.9 135.7L477.0 138.2L475.7 142.2L473.7 142.4L472.8 139.7L473.6 138.2L468.7 137.0L462.1 140.8L459.1 144.4L458.3 147.0L464.5 155.9L470.0 161.3L471.7 168.3L471.2 174.9L456.5 186.5L455.1 184.1L456.2 181.5L453.5 179.4L450.4 178.8L447.1 173.0L443.8 171.2L440.7 171.3L441.2 168.3L438.0 168.4L437.7 172.5L434.6 181.4L434.8 184.1L437.2 184.2L439.3 190.9L448.4 198.1L450.0 200.7L450.4 208.5L451.7 209.5L453.1 214.1L450.5 214.4L442.7 208.6L438.4 198.9L438.0 194.6L432.2 187.3L431.6 189.6L430.9 187.5L433.1 175.8L431.9 173.6L432.2 169.4L430.7 167.5L427.3 155.1L420.8 159.7L416.5 158.4L417.7 153.8L416.9 150.2L414.1 145.9L414.5 144.5L412.4 144.0L409.8 140.9L406.3 133.0L403.0 132.9L402.2 136.5L397.6 135.7L397.1 137.1L390.1 137.8L390.4 140.7L388.4 142.9L383.2 145.4L372.7 154.7L372.7 156.5L365.9 159.0L364.8 161.8L365.8 169.9L364.2 173.5L364.2 179.9L362.3 180.1L360.6 182.9L361.8 184.2L358.4 185.3L355.7 188.9L352.3 185.4L349.2 176.3L346.0 170.9L344.4 163.8L341.1 158.6L337.8 138.4L332.5 140.6L330.0 140.2L325.2 135.6L326.9 134.2L325.9 132.7L318.9 128.6L315.0 123.0L297.2 124.3L282.3 121.8L280.7 117.2L279.0 116.5L272.5 119.0L260.8 113.8L255.7 105.2L253.8 105.8L251.4 104.5L250.1 106.0L247.9 105.8L250.9 114.4L255.9 118.2L255.7 121.0L258.2 125.5L259.0 120.8L260.0 120.4L261.1 121.6L260.4 126.0L261.8 128.3L269.9 127.9L278.5 119.3L278.6 124.9L280.3 127.5L287.1 130.0L291.1 134.8L286.3 141.9L283.8 142.6L283.4 147.5L279.4 148.9L278.2 151.5L274.5 152.4L274.5 153.9L264.0 157.1L263.2 160.1L253.7 163.5L250.5 166.1L239.3 168.8L237.0 171.0L231.5 171.3L228.3 161.6L229.1 161.4L228.5 155.7L223.3 148.5L222.2 145.4L218.1 142.2L215.7 138.6L215.4 133.7L213.3 129.6L209.6 127.3L207.6 122.3L201.1 113.0L199.2 113.1L200.3 107.6L196.7 114.6L193.8 111.7L191.2 106.3L197.3 120.3L203.1 128.7L202.5 131.8L207.4 135.9L209.6 148.7L213.0 151.0L216.1 158.9L230.9 172.2L230.8 173.8L228.7 174.7L233.8 179.6L235.7 179.6L259.3 173.6L259.1 178.8L253.3 193.3L247.1 203.1L242.8 208.2L230.3 217.9L224.6 225.3L219.8 228.7L217.4 235.4L215.9 236.6L214.2 241.3L214.4 243.4L216.8 244.8L215.9 251.0L220.6 259.6L221.7 274.5L219.1 279.8L216.8 282.1L209.4 285.4L199.8 293.7L199.5 296.4L202.6 302.4L202.3 310.1L191.7 316.1L193.0 318.0L191.3 325.8L182.6 336.6L175.9 342.7L167.4 346.1L167.0 347.2L155.3 346.9L144.5 350.5L140.0 347.9L138.3 342.1L139.5 341.4L139.4 338.5L128.4 321.3L124.9 302.5L116.0 287.2L115.4 281.9L118.5 270.1L122.7 264.4L122.9 259.5L119.9 253.6L121.2 251.3L116.4 238.0L105.0 223.2L108.7 207.4L103.9 201.0L94.5 202.9L88.7 195.3L82.8 195.4L76.8 196.6L65.8 201.2L56.0 199.5L43.9 202.5L40.1 200.7L25.7 189.5L24.6 185.4L19.8 180.4L18.8 177.9L14.3 175.5L12.3 173.0L12.0 167.7L8.7 163.4L12.0 160.0L13.6 154.2L13.6 143.1L10.7 139.7L11.0 136.4L13.6 133.4L14.7 129.4L17.9 126.4L20.3 119.9L22.7 118.5L25.0 114.6L26.9 113.1L30.3 112.7L38.1 106.0L37.1 101.3L39.0 96.0L41.4 93.5L47.7 90.2L51.3 84.0L54.0 84.0L56.2 85.6L65.0 86.2L78.3 80.8L92.3 80.4L95.8 78.9L103.7 79.5L107.6 78.0L110.2 78.4L110.1 80.3L113.2 78.9L113.4 79.7L111.6 81.5L111.6 83.3L112.8 84.2L112.4 87.5L110.0 89.4L110.7 91.4L112.5 91.5L114.8 93.9L128.5 97.2L130.3 100.5L142.6 104.7L146.1 102.0L145.2 99.1L146.4 97.3L151.5 95.0L156.4 95.8L157.7 97.4L163.8 98.5L164.7 99.8L169.6 99.7L178.4 102.4L182.7 100.2L185.9 99.8L188.5 100.3L189.5 102.2L190.3 101.0L196.1 102.1L199.0 99.9L204.2 88.2L204.8 83.7L203.4 82.0L204.8 80.6L199.5 80.1L197.0 82.2L191.5 82.7L188.6 80.6L184.6 80.5L183.8 82.1L181.3 82.5L177.7 80.5L173.8 80.6L171.6 76.8L168.9 74.7L170.7 71.8L168.4 70.0L172.4 66.4L178.0 66.2L179.6 63.4L186.5 63.9L195.2 60.3L201.2 60.3L212.8 64.4L220.2 64.1L224.5 62.2L224.1 58.0L206.7 48.2L209.4 47.6L212.4 44.4L210.3 42.9L215.7 41.4L215.6 40.5L200.5 44.3L200.7 46.6L206.2 47.3L205.5 48.7L196.5 51.5L194.5 50.7L195.3 49.0L191.3 47.8L195.4 45.9L194.4 45.0L188.7 44.0L188.5 42.6L185.1 43.1L181.0 49.0L178.1 49.4L177.1 54.0L173.9 58.2L175.5 61.8L178.7 63.1L178.0 64.0L173.7 64.2L169.1 67.4L168.0 64.9L163.8 64.4L159.4 65.4L162.0 67.5L160.1 68.1L158.1 68.1L156.1 66.2L155.5 67.0L158.1 71.0L156.7 71.8L160.6 74.7L160.6 76.8L157.2 75.8L158.3 77.7L156.0 78.1L157.4 81.5L155.0 81.5L152.0 79.9L150.0 74.3L145.7 68.3L143.7 67.0L144.2 61.5L141.8 59.3L131.4 54.7L128.3 51.9L129.0 51.7L127.3 48.8L124.9 48.2L123.8 49.8L122.7 48.6L123.8 46.9L120.9 46.3L117.9 47.6L117.7 50.6L118.9 52.5L122.3 54.4L124.1 57.5L128.2 60.6L131.0 60.6L131.9 61.4L130.9 62.1L140.3 67.3L139.7 68.7L137.6 66.9L134.5 66.3L132.9 68.7L135.6 70.1L135.1 72.1L133.6 72.3L131.7 75.6L130.1 75.9L131.7 71.9L129.2 67.8L122.6 63.5L117.1 61.5L111.3 56.9L110.1 53.2L105.4 51.5L96.8 56.1L89.6 55.1L84.2 56.4L84.0 60.8L80.6 63.3L75.9 64.1L71.9 70.6L73.3 72.7L71.2 74.4L70.4 76.9L67.7 77.6L65.1 80.5L57.0 80.5L53.3 83.3L51.5 83.0L49.2 79.5L40.5 79.8L40.7 74.5L38.2 72.7L41.0 65.1L40.2 58.2L38.7 56.5L43.8 53.8L66.0 55.0L67.9 52.8L68.6 45.3L62.1 39.4L56.6 37.9L56.2 35.2L60.9 34.4L67.0 35.3L65.9 31.0L69.3 32.7L77.8 29.7L78.9 26.6L86.9 24.1L90.1 18.5L98.8 16.3L101.9 16.1L102.6 16.9L105.0 15.0L102.6 9.4L102.4 5.5L104.1 3.4L107.3 3.1L111.5 1.0L110.3 4.2L112.7 5.8L108.1 9.6L109.2 12.8L112.9 13.7L112.8 15.1L118.6 13.3L124.4 16.0L137.2 11.9L144.6 13.5L145.5 11.8L150.5 10.6L149.9 4.6L151.7 2.2L155.1 0.9L158.0 3.8L160.9 3.7L161.8 0.0L585.3 0.0L565.8 12.3L571.5 12.8L573.3 15.2L576.8 16.0L579.2 14.1ZM251.1 72.4L252.4 77.1L258.4 79.8L263.6 80.4L269.2 79.4L269.4 71.9L266.6 70.6L267.5 68.1L265.1 67.8L265.9 64.7L269.4 65.6L272.6 64.4L268.9 59.9L265.9 60.9L265.6 63.7L264.2 60.3L265.1 58.7L264.4 57.4L260.2 56.1L256.4 50.6L260.0 50.9L260.1 48.2L266.4 48.1L266.4 42.1L259.6 41.3L252.0 43.8L250.4 46.0L246.8 46.7L243.2 50.6L246.5 54.1L246.1 56.7L253.9 65.8L256.7 67.0L253.7 67.3L252.5 71.6ZM515.2 172.9L511.8 168.1L514.9 168.3L516.2 169.6ZM477.0 143.2L477.8 144.6L475.4 148.5L472.2 150.3L469.2 149.1L469.1 145.9L470.9 144.2ZM190.6 86.5L193.1 85.4L199.0 84.3L196.6 85.9L197.0 86.9L193.2 88.5ZM168.4 86.8L163.1 87.1L158.7 85.8L159.4 84.2L161.4 85.5L168.8 85.7ZM118.8 75.0L129.5 74.6L128.0 80.7L118.3 77.0ZM102.7 64.4L106.5 63.4L108.7 66.1L108.2 71.1L106.5 70.8L105.1 72.1L103.7 71.1ZM107.8 59.8L106.6 62.8L104.9 62.0L104.1 59.4L107.2 56.6ZM45.3 10.8L48.4 10.7L52.3 13.0L50.3 15.6L50.9 18.3L48.2 21.7L41.7 23.9L36.6 23.3L39.5 19.4L37.6 15.6ZM65.3 7.9L68.9 12.7L71.4 13.3L74.7 19.1L79.1 19.9L78.6 22.3L76.8 23.4L78.2 25.3L74.9 27.3L63.9 28.3L62.2 27.6L59.7 29.3L56.4 28.9L53.8 30.4L51.9 29.6L57.2 25.6L60.5 24.8L54.8 24.2L53.7 22.7L57.5 21.5L55.5 19.5L56.2 17.0L61.7 17.4L62.2 15.2L59.7 12.8L55.3 12.1L54.4 11.1L55.7 9.4L54.5 8.4L52.6 10.2L52.4 6.5L50.5 4.6L51.8 0.7L59.7 0.0L58.1 1.7L65.8 1.2L64.8 4.3L61.6 7.7ZM113.2 9.9L112.7 8.4L118.1 7.1L119.2 9.0L117.0 12.1ZM120.1 10.0L114.8 0.0L133.7 0.0L130.9 7.2L126.4 6.8L124.4 9.8ZM603.5 280.5L606.8 290.6L615.8 296.0L615.3 296.9L617.4 299.3L618.8 303.4L620.0 302.7L620.0 360.3L617.9 361.6L613.8 361.7L606.6 366.4L601.3 364.0L601.9 362.1L596.7 365.5L585.9 362.5L583.5 360.2L582.0 355.4L580.2 353.9L576.7 353.5L577.9 351.6L577.0 348.8L575.2 351.4L572.0 352.1L575.8 346.0L575.5 343.2L570.3 347.7L568.9 350.7L566.1 349.2L566.2 347.2L562.0 343.0L562.6 342.1L551.9 337.9L545.4 338.3L536.5 340.9L533.0 340.6L526.0 343.4L523.9 347.0L510.2 347.3L503.4 351.4L498.3 351.2L492.5 348.1L492.5 345.9L495.0 344.6L495.3 340.6L492.3 332.4L492.5 330.2L486.3 317.6L487.9 319.2L486.7 315.7L489.6 318.3L486.5 311.1L488.1 306.1L487.7 303.9L489.3 301.1L489.5 304.0L491.1 301.4L498.6 297.2L501.3 297.3L507.9 294.3L513.7 293.3L518.8 287.7L519.0 284.1L521.6 280.9L523.1 284.2L524.7 283.4L523.4 281.7L524.5 279.8L526.1 280.6L526.6 277.8L531.3 272.7L532.9 273.2L533.0 272.2L536.4 271.2L541.1 275.1L545.7 275.5L544.9 273.4L548.3 269.4L547.7 268.5L549.3 266.3L551.5 265.0L556.5 264.7L556.4 262.8L553.7 261.6L555.7 261.0L560.0 263.5L566.4 265.2L570.7 263.8L572.4 265.6L570.1 269.2L568.8 269.3L569.2 270.8L567.1 275.6L584.3 285.9L586.7 284.6L588.2 280.9L589.7 275.8L589.7 265.8L592.7 259.3L596.4 267.5L597.8 273.9L600.2 272.5L603.1 275.6ZM529.1 251.7L537.3 250.7L529.1 254.5L526.8 257.3L523.6 258.1L525.1 254.1ZM515.5 251.2L517.9 250.9L521.2 249.6L520.6 251.7L515.2 252.7L510.3 252.3L510.3 250.9L513.2 250.1ZM562.4 245.0L562.1 242.2L563.5 239.6L564.3 242.5ZM620.0 238.0L620.0 242.8L613.9 240.7L614.2 239.5L619.4 239.8ZM574.2 225.4L600.2 233.6L604.8 237.4L605.3 239.6L611.4 242.0L612.3 244.0L609.0 244.4L609.8 246.9L613.0 249.4L615.4 253.4L617.5 253.2L617.3 254.9L620.0 255.5L619.0 256.3L620.0 256.7L620.0 259.1L612.4 257.2L607.5 252.8L605.6 249.5L600.8 247.8L595.5 250.1L596.0 252.9L593.1 254.2L587.3 253.4L584.1 250.3L580.3 249.6L579.5 250.6L574.8 250.8L576.4 247.7L578.7 246.6L576.0 239.4L565.9 235.8L560.4 232.4L557.9 234.5L557.1 231.5L554.3 229.6L560.8 228.4L560.5 227.4L555.2 227.3L553.8 225.1L550.5 224.4L549.0 222.5L555.7 220.4L561.6 221.9L563.2 229.4L567.0 231.7L570.0 227.7ZM535.7 233.3L533.1 232.6L532.4 231.0L536.1 230.8L537.0 232.1ZM540.3 229.7L548.8 230.7L550.1 233.6L547.0 232.0L539.4 231.8ZM514.0 224.3L516.0 222.6L522.8 221.3L522.5 223.1L520.9 222.5L519.3 224.7L516.1 226.2L522.2 236.7L522.1 239.2L520.2 240.3L518.7 238.9L520.5 235.8L516.9 237.3L516.0 236.3L516.5 234.8L513.9 232.6L514.1 228.9L511.7 230.1L512.2 239.9L509.8 240.4L508.3 239.3L509.3 235.8L508.8 232.2L507.2 232.2L506.1 229.6L510.0 218.4L513.8 214.0L521.3 215.7L525.5 215.5L529.1 212.8L529.7 213.6L526.8 217.4L524.0 218.1L520.5 217.4L511.3 218.1L510.7 221.0ZM537.6 215.2L539.5 210.8L539.8 212.8L541.9 213.2L542.3 214.7L542.1 218.0L540.2 217.6L539.6 219.9L541.2 221.9L540.1 222.4ZM531.3 196.1L530.3 197.9L526.0 195.7L525.0 193.0L526.1 191.2L523.8 189.4L522.6 191.0L520.9 190.8L518.2 192.9L517.6 191.8L519.0 188.7L523.3 186.2L524.6 187.9L527.4 186.8L528.0 185.2L530.5 185.1L530.3 182.1L533.3 183.9L534.4 191.8L533.2 195.3L531.9 191.5L530.2 193.4ZM519.3 182.3L521.3 177.9L523.3 177.7L522.8 180.2L525.5 176.6L525.1 180.2L521.5 184.9ZM517.9 179.6L517.5 174.1L522.0 175.3L521.9 176.8L520.2 178.4ZM526.9 177.9L526.3 175.6L528.4 175.9L528.4 174.5L526.1 171.6L529.7 171.7L531.7 177.3L528.9 176.3L529.8 179.9L528.1 180.7L527.9 178.1ZM516.7 158.8L516.9 164.9L520.4 164.9L525.0 167.0L525.5 171.7L521.3 167.8L520.3 169.2L518.0 166.9L514.7 167.5L512.9 166.7L514.2 164.1L513.1 163.3L512.6 164.6L510.8 162.5L510.2 157.2L511.6 158.4L513.2 149.1L517.7 150.2L518.8 149.2L518.5 151.7L519.8 154.5L518.8 157.6ZM517.7 124.6L514.9 132.9L513.3 136.0L511.0 130.0L516.0 123.5ZM555.7 94.4L555.7 92.6L557.7 90.4L559.8 90.8L561.3 89.2L564.0 90.1L564.4 91.3L562.4 93.6L560.9 92.4L559.0 93.3L558.1 95.5ZM568.2 92.6L565.7 91.2L565.6 88.4L550.7 91.0L554.4 93.8L551.9 100.2L549.6 101.8L547.8 100.4L548.7 97.0L546.4 95.9L544.9 93.3L548.3 92.1L556.6 85.2L563.9 84.1L567.8 84.9L571.6 78.1L574.0 79.9L581.4 74.7L583.7 70.1L583.1 65.8L584.6 63.5L588.5 62.8L590.5 68.0L590.4 71.1L587.0 74.9L587.1 78.8L585.7 81.8L586.4 83.7L584.5 86.3L579.8 88.1L573.4 88.3ZM587.4 62.0L583.4 62.0L582.9 58.3L584.7 55.4L588.6 55.2L590.7 47.0L597.8 52.2L600.4 53.0L602.9 51.4L603.7 55.6L598.3 56.7L595.1 60.4L589.4 57.8ZM591.2 45.4L590.5 34.5L591.5 26.6L589.3 22.9L589.7 17.7L593.0 16.0L591.6 14.3L593.2 13.7L595.4 19.9L595.3 23.6L600.5 34.1L595.1 32.8L592.9 38.3L596.4 42.1L596.3 44.8L593.6 42.5Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m2" data-k="0" tabindex="0"><circle class="anello" cx="455.9" cy="86.8" r="14"/><circle class="cuore" cx="455.9" cy="86.8" r="9"/><text x="475.9" y="93.8" text-anchor="start" style="font-size:21px">Cina</text></g><g class="pin" data-mappa="m2" data-k="1" tabindex="0"><circle class="anello" cx="361.1" cy="135.9" r="14"/><circle class="cuore" cx="361.1" cy="135.9" r="9"/><text x="341.1" y="142.9" text-anchor="end" style="font-size:21px">India</text></g><g class="pin" data-mappa="m2" data-k="2" tabindex="0"><circle class="anello" cx="102.1" cy="185.0" r="14"/><circle class="cuore" cx="102.1" cy="185.0" r="9"/><text x="82.1" y="192.0" text-anchor="end" style="font-size:21px">Nigeria</text></g><g class="pin" data-mappa="m2" data-k="3" tabindex="0"><circle class="anello" cx="156.8" cy="230.3" r="14"/><circle class="cuore" cx="156.8" cy="230.3" r="9"/><text x="176.8" y="237.3" text-anchor="start" style="font-size:21px">RD Congo</text></g><g class="pin" data-mappa="m2" data-k="4" tabindex="0"><circle class="anello" cx="118.5" cy="60.4" r="14"/><circle class="cuore" cx="118.5" cy="60.4" r="9"/><text x="98.5" y="67.4" text-anchor="end" style="font-size:21px">Italia</text></g></svg>
+      <div><div class="luogo-scheda" id="m2"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Dati: Nazioni Unite, World Population Prospects 2024; Pew Research Center, 2025; Istat, previsioni base 2024 (Italia).</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m2">[{"anno": "1,42 mld → 0,63", "tit": "Cina: il calo più grande", "txt": "Ha raggiunto il massimo nel 2021. Nel 2100 è prevista a 633 milioni di abitanti: il calo più grande mai proiettato per un singolo paese."}, {"anno": "1,45 mld → 1,5", "tit": "India: il paese più popoloso", "txt": "Dal 2023 è il paese più popoloso del mondo. Cresce fino a 1,7 miliardi nel 2062, poi scende verso 1,5."}, {"anno": "233 mln → 477", "tit": "Nigeria: più del doppio", "txt": "Da 233 a 477 milioni di abitanti nel 2100, e ancora in crescita: sarà il quarto paese più popoloso del pianeta."}, {"anno": "112 mln → 224 nel 2054", "tit": "RD Congo: raddoppio in trent'anni", "txt": "È tra i nove paesi, con Angola, Niger e Somalia, che secondo l'ONU raddoppieranno la popolazione tra il 2024 e il 2054."}, {"anno": "59 mln → 45,8 nel 2080", "tit": "Italia: 13 milioni in meno", "txt": "Secondo lo scenario mediano dell'Istat, da 59 milioni nel 2024 a 45,8 milioni nel 2080: come se sparissero insieme Lombardia e Lazio."}]</script>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Prova a fermare la crescita: non ci riesci</div>
-      <div class="applet-istruzione">Scegli quanti figli per donna vuoi imporre al mondo intero da domani mattina, poi fai scorrere il tempo di cinque anni alla volta e guarda che cosa succede al totale.</div>
+      <div class="applet-titolo">Oggi e nel 2100</div>
+      <div class="applet-istruzione">Abitanti, in milioni, nello scenario mediano dell'ONU.</div>
     </div>
-    <div class="pir-controls">
-      <button class="pir-btn attivo" data-tfr="0" onclick="scegliTfr(0)">Oggi · 2,25 figli</button>
-      <button class="pir-btn" data-tfr="1" onclick="scegliTfr(1)">Sostituzione · 2,1</button>
-      <button class="pir-btn" data-tfr="2" onclick="scegliTfr(2)">Come l'Italia · 1,2</button>
-    </div>
-    <div class="pir-azioni">
-      <button class="pir-azione" id="btnAvanza" onclick="avanza()">Avanti di 5 anni ▸</button>
-      <button class="pir-azione secondaria" onclick="riavvia()">Torna al 2025</button>
-    </div>
-    <div class="pir-scena">
-      <svg class="pir-svg" id="pirSvg" viewBox="0 0 330 300" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="pir-pannello">
-        <div class="pir-anno" id="pirAnno">2025</div>
-        <div class="pir-tot" id="pirTot">8,00 mld</div>
-        <div class="pir-delta" id="pirDelta">punto di partenza</div>
-        <div class="pir-legenda">
-          <div><i style="background:#8a5f3c"></i>fuori dall'età fertile</div>
-          <div><i style="background:#9b2226"></i>15-49 anni: è questa fascia che genera le nascite</div>
-        </div>
-      </div>
-    </div>
-    <div class="pir-esito" id="pirEsito">Anche azzerando subito la crescita della fecondità, la fascia rossa resta larghissima ancora per decenni: è il «momento d'inerzia» della popolazione.</div>
-    <div class="applet-fonte">
-      Modello a coorti quinquennali costruito per questa pagina. Struttura per età di partenza: distribuzione mondiale del 2024 arrotondata, da Nazioni Unite, <em>World Population Prospects 2024</em>. Le probabilità di sopravvivenza sono calibrate per riprodurre l'ordine di grandezza reale (circa 132 milioni di nascite e 60 milioni di morti l'anno al 2024); il modello non distingue i sessi, non tiene conto delle migrazioni e la piramide è simmetrica per costruzione. Serve a mostrare un meccanismo — l'inerzia demografica — non a produrre previsioni.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-barre="b3" data-k="0">Cina</button><button class="scelta-btn" data-barre="b3" data-k="1">India</button><button class="scelta-btn" data-barre="b3" data-k="2">Nigeria</button><button class="scelta-btn" data-barre="b3" data-k="3">RD Congo</button></div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Fonti: Nazioni Unite, World Population Prospects 2024; Pew Research Center, luglio 2025.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "Cina", "rows": [["Nel 2024", 1420, "#9aa3b2"], ["Nel 2100", 633, "#8a5f3c"]], "nota": "Il picco è già passato, nel 2021: entro il 2100 perderà 786 milioni di persone.", "max": 1600}, {"label": "India", "rows": [["Nel 2024", 1450, "#9aa3b2"], ["Nel 2100", 1500, "#8a5f3c"]], "nota": "Cresce fino a 1,7 miliardi nel 2062, poi ripiega.", "max": 1600}, {"label": "Nigeria", "rows": [["Nel 2024", 233, "#9aa3b2"], ["Nel 2100", 477, "#8a5f3c"]], "nota": "Più che raddoppia, e a fine secolo cresce ancora.", "max": 500}, {"label": "RD Congo", "rows": [["Nel 2024", 112, "#9aa3b2"], ["Nel 2100", 400, "#8a5f3c"]], "nota": "Raddoppia già entro il 2054. Il valore per il 2100 è il più incerto di tutti.", "max": 500}], "max": 1600, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Il motivo si chiama <strong>momento d'inerzia demografico</strong>: le persone in età fertile oggi sono più numerose che mai, perché sono figlie di una generazione che faceva molti più figli. Anche portando subito la fecondità mondiale a 2,1, il modello qui sopra continua a crescere per una sessantina d'anni. Nel frattempo la geografia si è spaccata in due: una persona su quattro vive già in un paese che ha superato il proprio massimo storico.</p>
+    <p>Sono previsioni, e le previsioni possono sbagliare. Nel 2020 un gruppo dell'Università di Washington, su «The Lancet», ha previsto un calo dei figli molto più rapido, grazie all'istruzione delle donne e alla contraccezione. Il loro risultato per il 2100 è di quasi un miliardo e mezzo più basso di quello dell'ONU. E anche l'ONU, in pochi anni, ha corretto più volte la sua stima verso il basso.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Sei paesi, sei destini opposti</div>
-      <div class="applet-istruzione">Scegli un paese e guarda dove sta il suo punto più alto: per alcuni è nel futuro, per altri è già alle spalle.</div>
+      <div class="applet-titolo">Quattro previsioni per il 2100</div>
+      <div class="applet-istruzione">Popolazione mondiale nel 2100 secondo previsioni diverse, in miliardi.</div>
     </div>
-    <div class="tr-wrap">
-      <button class="tr-btn attivo" data-tr="0" onclick="mostraTraiettoria(0)">Mondo</button>
-      <button class="tr-btn" data-tr="1" onclick="mostraTraiettoria(1)">Cina</button>
-      <button class="tr-btn" data-tr="2" onclick="mostraTraiettoria(2)">India</button>
-      <button class="tr-btn" data-tr="3" onclick="mostraTraiettoria(3)">Nigeria</button>
-      <button class="tr-btn" data-tr="4" onclick="mostraTraiettoria(4)">RD Congo</button>
-      <button class="tr-btn" data-tr="5" onclick="mostraTraiettoria(5)">Italia</button>
-    </div>
-    <svg class="tr-svg" id="trSvg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"></svg>
-    <div class="box-testo">
-      <div class="tr-titolo" id="trTitolo"></div>
-      <div id="trTesto"></div>
-    </div>
-    <div class="applet-fonte">
-      I punti segnati sul grafico sono valori pubblicati (scenario mediano); i segmenti che li uniscono sono un'interpolazione grafica, non dati anno per anno. Fonte per mondo, Cina, India, Nigeria e RD Congo: Nazioni Unite, <em>World Population Prospects 2024: Summary of Results</em>, 11 luglio 2024, e Pew Research Center, <em>5 facts about how the world's population is expected to change by 2100</em>, 9 luglio 2025. Fonte per l'Italia: Istat, <em>Previsioni della popolazione residente e delle famiglie</em>, base 1° gennaio 2024, scenario mediano.
-    </div>
+    <div class="barre" id="b4"></div>
+    <p class="barre-nota" id="b4n"></p>
+    <div class="applet-fonte">Fonti: H. Ritchie, Our World in Data, giugno 2023 (ONU 2019 e 2022); Nazioni Unite, WPP 2024; S. E. Vollset et al., «The Lancet» 396, 2020.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b4">{"stati": [{"label": "", "rows": [["ONU, 2019", 10.9, "#9aa3b2"], ["ONU, 2022", 10.4, "#9aa3b2"], ["ONU, 2024", 10.2, "#8a5f3c"], ["The Lancet, 2020", 8.79, "#b5452f"]], "nota": "Tra la previsione più alta e la più bassa ci sono più di due miliardi di persone."}], "max": 11, "dec": 1, "suf": " mld", "pre": ""}</script>
   <div class="testo">
-    <p>Il totale mondiale nasconde movimenti opposti e violentissimi. La Cina è prevista perdere 786 milioni di persone entro il 2100 — il calo più grande mai proiettato per un singolo paese —, mentre nove paesi tra cui Angola, Repubblica Centrafricana, Niger, Somalia e RD Congo raddoppieranno tra il 2024 e il 2054. «In alcuni paesi il tasso di natalità è oggi persino più basso di quanto previsto in precedenza», ha commentato Li Junhua, vicesegretario generale dell'ONU per gli affari economici e sociali, presentando il rapporto.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Quattro previsioni, quattro finali diversi</div>
-      <div class="applet-istruzione">Accendi e spegni le curve: sono tutte previsioni serie e recenti, e nel 2100 non vanno d'accordo su oltre due miliardi di persone.</div>
-    </div>
-    <div class="sc-wrap">
-      <button class="sc-btn" id="scBtn0" style="border-left-color:#8a5f3c" onclick="toggleScenario(0)">ONU 2019</button>
-      <button class="sc-btn" id="scBtn1" style="border-left-color:#ad8f76" onclick="toggleScenario(1)">ONU 2022</button>
-      <button class="sc-btn" id="scBtn2" style="border-left-color:#9b2226" onclick="toggleScenario(2)">ONU 2024</button>
-      <button class="sc-btn" id="scBtn3" style="border-left-color:#1f4e79" onclick="toggleScenario(3)">Lancet 2020</button>
-    </div>
-    <div class="sc-canvas-wrap"><canvas id="scChart"></canvas></div>
-    <div class="sc-divario" id="scDivario"></div>
-    <div class="applet-fonte">
-      Curve tracciate sui valori chiave dichiarati da ciascuna previsione (i tratti tra un valore e l'altro sono interpolati). ONU 2019 e ONU 2022: revisioni del <em>World Population Prospects</em>, riportate in Hannah Ritchie, <em>The UN has made population projections for more than 50 years — how accurate have they been?</em>, Our World in Data, 20 giugno 2023. ONU 2024: <em>World Population Prospects 2024: Summary of Results</em>. Lancet 2020: Stein Emil Vollset et al., <em>Fertility, mortality, migration, and population scenarios for 195 countries and territories from 2017 to 2100</em>, «The Lancet», vol. 396, n. 10258, 2020, pp. 1285-1306 (picco di 9,73 miliardi nel 2064, 8,79 miliardi nel 2100).
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>La previsione più bassa non viene da un gruppo marginale: è dell'Institute for Health Metrics and Evaluation di Seattle, pubblicata su «The Lancet» nel 2020 da Stein Emil Vollset e colleghi. Scommette su un crollo della fecondità più rapido, trainato da istruzione femminile e accesso alla contraccezione, e arriva a 8,79 miliardi nel 2100: quasi un miliardo e mezzo meno dell'ONU. Nessuno dei due può essere verificato prima di ottant'anni.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">05</div>
-      <div class="applet-titolo">Il curriculum dei demografi</div>
-      <div class="applet-istruzione">Clicca una tappa per vedere che cosa fu previsto allora e che cosa successe davvero: è l'unico modo per sapere quanto fidarsi.</div>
-    </div>
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-dettaglio" id="tlDettaglio"></div>
-    <div class="applet-fonte">
-      Fonte: Hannah Ritchie, <em>The UN has made population projections for more than 50 years — how accurate have they been?</em>, Our World in Data, 20 giugno 2023 (confronti fra revisioni ONU e stime attuali); Nico Keilman, <em>Data quality and accuracy of United Nations population projections, 1950-95</em>, «Population Studies», 55/2, 2001, pp. 149-164; Nazioni Unite, <em>World Population Prospects 2024: Summary of Results</em>, 11 luglio 2024; GBD 2021 Fertility and Forecasting Collaborators, <em>Global fertility in 204 countries and territories, 1950-2021, with forecasts to 2100</em>, «The Lancet», vol. 403, 18 maggio 2024, pp. 2057-2099.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Su una cosa però tutte le previsioni concordano, ed è quella che cambierà davvero la vita quotidiana: l'invecchiamento. Entro la fine degli anni Settanta di questo secolo gli over 65 supereranno i minori di 18 anni, e già a metà degli anni Trenta le persone oltre gli 80 saranno più numerose dei neonati sotto l'anno. Nel 2024 la speranza di vita mondiale alla nascita è risalita a 73,3 anni, dopo essere scesa a 70,9 durante la pandemia.</p>
+    <p>Su una cosa però tutte le previsioni concordano: il mondo invecchierà. Entro la fine degli anni Settanta gli over 65 saranno più dei minorenni. Già verso la metà degli anni Trenta le persone oltre gli 80 anni saranno più numerose dei bambini sotto l'anno. Il secolo che abbiamo davanti non è quello dell'esplosione della popolazione, ma il primo in cui l'umanità intera invecchia insieme.</p>
   </div>
 
   <div class="frase-finale">
-    <p>La domanda giusta per i prossimi cento anni non è quanti saremo, ma quanti anni avremo: non è il secolo dell'esplosione demografica, è il primo secolo in cui l'umanità intera invecchia insieme.</p>
+    <p>La prossima volta che senti dire che siamo troppi, o troppo pochi, chiedi dove: la risposta cambia completamente da un continente all'altro.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>United Nations, Department of Economic and Social Affairs, Population Division, <em>World Population Prospects 2024: Summary of Results</em>, New York, 11 luglio 2024 — <a href="https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf">population.un.org</a></li>
-      <li>UN DESA, <em>UN projects world population to peak within this century</em>, comunicato dell'11 luglio 2024, con le dichiarazioni di Li Junhua, vicesegretario generale per gli affari economici e sociali — <a href="https://www.un.org/en/UN-projects-world-population-to-peak-within-this-century">un.org</a></li>
+      <li>United Nations, Department of Economic and Social Affairs, Population Division, <em>World Population Prospects 2024: Summary of Results</em>, New York, 11 luglio 2024: <a href="https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf">population.un.org</a></li>
+      <li>UN DESA, <em>UN projects world population to peak within this century</em>, comunicato dell'11 luglio 2024, con le dichiarazioni di Li Junhua, vicesegretario generale per gli affari economici e sociali: <a href="https://www.un.org/en/UN-projects-world-population-to-peak-within-this-century">un.org</a></li>
       <li>Stein Emil Vollset et al., <em>Fertility, mortality, migration, and population scenarios for 195 countries and territories from 2017 to 2100: a forecasting analysis for the Global Burden of Disease Study</em>, «The Lancet», vol. 396, n. 10258, 2020, pp. 1285-1306</li>
       <li>GBD 2021 Fertility and Forecasting Collaborators, <em>Global fertility in 204 countries and territories, 1950-2021, with forecasts to 2100: a comprehensive demographic analysis for the Global Burden of Disease Study 2021</em>, «The Lancet», vol. 403, 18 maggio 2024, pp. 2057-2099</li>
-      <li>Hannah Ritchie, <em>The UN has made population projections for more than 50 years — how accurate have they been?</em>, Our World in Data, 20 giugno 2023 — <a href="https://ourworldindata.org/population-projections">ourworldindata.org</a></li>
+      <li>Hannah Ritchie, <em>The UN has made population projections for more than 50 years: how accurate have they been?</em>, Our World in Data, 20 giugno 2023: <a href="https://ourworldindata.org/population-projections">ourworldindata.org</a></li>
       <li>Nico Keilman, <em>Data quality and accuracy of United Nations population projections, 1950-95</em>, «Population Studies», 55/2, 2001, pp. 149-164</li>
-      <li>Istat, <em>Previsioni della popolazione residente e delle famiglie</em>, base 1° gennaio 2024, Roma 2025 — <a href="https://www.istat.it/en/tag/population-projections/">istat.it</a></li>
-      <li>Pew Research Center, <em>5 facts about how the world's population is expected to change by 2100</em>, 9 luglio 2025 — <a href="https://www.pewresearch.org/short-reads/2025/07/09/5-facts-about-how-the-worlds-population-is-expected-to-change-by-2100/">pewresearch.org</a></li>
-      <li>Hannah Ritchie e Max Roser, <em>How many people die and how many are born each year?</em>, Our World in Data — <a href="https://ourworldindata.org/births-and-deaths">ourworldindata.org</a></li>
+      <li>Istat, <em>Previsioni della popolazione residente e delle famiglie</em>, base 1° gennaio 2024, Roma 2025: <a href="https://www.istat.it/en/tag/population-projections/">istat.it</a></li>
+      <li>Pew Research Center, <em>5 facts about how the world's population is expected to change by 2100</em>, 9 luglio 2025: <a href="https://www.pewresearch.org/short-reads/2025/07/09/5-facts-about-how-the-worlds-population-is-expected-to-change-by-2100/">pewresearch.org</a></li>
+      <li>Hannah Ritchie e Max Roser, <em>How many people die and how many are born each year?</em>, Our World in Data: <a href="https://ourworldindata.org/births-and-deaths">ourworldindata.org</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ══════ APPLET 01 · CONTATORE ══════ */
-var NASC_SEC = 132000000 / 31557600;
-var MORT_SEC = 63000000 / 31557600;
-var tApertura = Date.now();
-
-function fmt(n) {
-  return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-}
-function aggiornaContatore() {
-  var s = (Date.now() - tApertura) / 1000;
-  document.getElementById('cntNascite').textContent = fmt(s * NASC_SEC);
-  document.getElementById('cntMorti').textContent = fmt(s * MORT_SEC);
-  document.getElementById('cntSaldo').textContent = '+' + fmt(s * (NASC_SEC - MORT_SEC));
-}
-setInterval(aggiornaContatore, 200);
-aggiornaContatore();
-
-/* ══════ APPLET 02 · MACCHINA DEMOGRAFICA ══════ */
-/* Struttura per età del mondo nel 2024, in milioni, per classi quinquennali
-   (arrotondata da World Population Prospects 2024). */
-var BASE = [655, 670, 662, 640, 630, 620, 620, 585, 540, 480, 440, 390, 330, 265, 200, 135, 80, 60];
-var SOPRAV = [0.993, 0.996, 0.996, 0.995, 0.994, 0.993, 0.991, 0.988, 0.983, 0.975, 0.964, 0.948, 0.925, 0.888, 0.830, 0.740, 0.600, 0.30];
-var ETICHETTE = ['0-4', '5-9', '10-14', '15-19', '20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55-59', '60-64', '65-69', '70-74', '75-79', '80-84', '85+'];
-var TFR_OPZIONI = [2.25, 2.1, 1.2];
-var tfrScelto = 0, coorti = BASE.slice(), anno = 2025, totIniziale = 8.00, massimo = 8.00, annoMassimo = 2025;
-
-function totale(p) { var s = 0; for (var i = 0; i < p.length; i++) s += p[i]; return s / 1000; }
-
-function passo(p, tfr) {
-  var F = 0;
-  for (var i = 3; i < 10; i++) F += p[i] / 2;      /* donne 15-49: metà delle coorti */
-  var nascite = F * tfr / 7;                        /* nascite nel quinquennio */
-  var n = [];
-  n[0] = nascite * 0.985;
-  for (var k = 1; k < 17; k++) n[k] = p[k - 1] * SOPRAV[k - 1];
-  n[17] = p[16] * SOPRAV[16] + p[17] * SOPRAV[17];
-  return n;
-}
-
-function disegnaPiramide() {
-  var svg = document.getElementById('pirSvg');
-  var W = 330, H = 300, cx = 165, alt = 14, scala = 105 / 700;
-  var out = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#faf8f4"></rect>';
-  for (var i = 0; i < coorti.length; i++) {
-    var meta = Math.max(coorti[i] / 2 * scala, 0.5);
-    var y = H - 16 - (i + 1) * alt;
-    var fertile = (i >= 3 && i <= 9);
-    var col = fertile ? '#9b2226' : '#8a5f3c';
-    out += '<rect x="' + (cx - meta) + '" y="' + y + '" width="' + (meta * 2) + '" height="' + (alt - 2.5) + '" rx="1" fill="' + col + '" opacity="' + (fertile ? 0.85 : 0.6) + '"></rect>';
-    if (i % 2 === 0) out += '<text x="' + cx + '" y="' + (y + alt - 5) + '" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#fdfcf9">' + ETICHETTE[i] + '</text>';
-  }
-  out += '<text x="' + cx + '" y="' + (H - 4) + '" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8a5f3c">larghezza = persone in quella fascia d\'età</text>';
-  svg.innerHTML = out;
-}
-
-function aggiornaPannello() {
-  var t = totale(coorti);
-  document.getElementById('pirAnno').textContent = anno;
-  document.getElementById('pirTot').textContent = t.toFixed(2).replace('.', ',') + ' mld';
-  var d = t - totIniziale;
-  document.getElementById('pirDelta').textContent = (anno === 2025) ? 'punto di partenza'
-    : (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2).replace('.', ',') + ' mld dal 2025';
-  if (t > massimo) { massimo = t; annoMassimo = anno; }
-}
-
-function aggiornaEsito() {
-  var t = totale(coorti);
-  var e = document.getElementById('pirEsito');
-  if (anno === 2025) {
-    e.innerHTML = 'Anche azzerando subito la crescita della fecondità, la fascia rossa resta larghissima ancora per decenni: è il «momento d\'inerzia» della popolazione.';
-  } else if (tfrScelto === 1) {
-    e.innerHTML = 'Con 2,1 figli per donna <strong>imposti da oggi</strong> il mondo cresce comunque: nel ' + anno + ' siamo a ' + t.toFixed(2).replace('.', ',') + ' miliardi. Il picco del modello arriva solo intorno al 2080.';
-  } else if (tfrScelto === 2) {
-    e.innerHTML = 'Con 1,2 figli per donna — il livello dell\'Italia — la discesa comincia, ma non subito: nel ' + anno + ' il modello segna ' + t.toFixed(2).replace('.', ',') + ' miliardi.';
-  } else {
-    e.innerHTML = 'Alla fecondità di oggi (2,25 figli per donna) nel ' + anno + ' il modello segna ' + t.toFixed(2).replace('.', ',') + ' miliardi, e continua a salire.';
-  }
-}
-
-function scegliTfr(i) {
-  tfrScelto = i;
-  var b = document.querySelectorAll('.pir-btn');
-  for (var k = 0; k < b.length; k++) b[k].classList.toggle('attivo', k === i);
-  aggiornaEsito();
-}
-
-function avanza() {
-  if (anno >= 2125) return;
-  coorti = passo(coorti, TFR_OPZIONI[tfrScelto]);
-  anno += 5;
-  disegnaPiramide();
-  aggiornaPannello();
-  aggiornaEsito();
-  document.getElementById('btnAvanza').disabled = (anno >= 2125);
-}
-
-function riavvia() {
-  coorti = BASE.slice();
-  anno = 2025;
-  massimo = 8.00;
-  document.getElementById('btnAvanza').disabled = false;
-  disegnaPiramide();
-  aggiornaPannello();
-  aggiornaEsito();
-}
-
-/* ══════ APPLET 03 · TRAIETTORIE ══════ */
-var traiettorie = [
-  { nome: 'Mondo',
-    punti: [[2024, 8.2], [2050, 9.7], [2085, 10.3], [2100, 10.2]],
-    picco: 2, unita: 'mld',
-    tit: 'Il picco è a metà degli anni Ottanta',
-    txt: "Dagli 8,2 miliardi del 2024 ai 10,3 di metà anni Ottanta, poi la discesa a 10,2 nel 2100. Rispetto a quanto l'ONU stimava dieci anni prima, il totale del 2100 è più basso del 6%: <strong>700 milioni di persone in meno</strong>." },
-  { nome: 'Cina',
-    punti: [[2021, 1.43], [2024, 1.42], [2060, 1.15], [2100, 0.633]],
-    picco: 0, unita: 'mld',
-    tit: 'Il picco è già passato: era il 2021',
-    txt: "La Cina ha raggiunto il massimo nel 2021 e da allora scende. Entro il 2100 è prevista a <strong>633 milioni</strong> di abitanti: una perdita di 786 milioni di persone, il calo più grande mai proiettato per un singolo paese. Quasi un quinto dei paesi del mondo — Cina, Italia, Corea del Sud e Spagna comprese — ha oggi una fecondità «ultra-bassa», sotto 1,4 figli per donna." },
-  { nome: 'India',
-    punti: [[2024, 1.45], [2062, 1.70], [2100, 1.50]],
-    picco: 1, unita: 'mld',
-    tit: 'Il picco arriva nel 2062',
-    txt: "Il paese più popoloso del mondo dal 2023 continua a crescere fino a <strong>1,7 miliardi nel 2062</strong>, poi ripiega verso 1,5 miliardi a fine secolo. La sua fecondità è già scesa sotto la soglia di sostituzione: a spingere la crescita resta solo la struttura per età." },
-  { nome: 'Nigeria',
-    punti: [[2024, 0.233], [2060, 0.36], [2100, 0.477]],
-    picco: 2, unita: 'mld',
-    tit: 'Cresce ancora a fine secolo',
-    txt: "Da 233 milioni di abitanti nel 2024 a <strong>477 milioni nel 2100</strong>: più del doppio, e senza aver raggiunto il picco. A quel punto la Nigeria sarà il quarto paese più popoloso del pianeta." },
-  { nome: 'RD Congo',
-    punti: [[2024, 0.112], [2054, 0.224], [2100, 0.40]],
-    picco: 2, unita: 'mld',
-    tit: 'Raddoppia in trent\'anni',
-    txt: "È uno dei nove paesi — con Angola, Repubblica Centrafricana, Niger e Somalia — per cui l'ONU prevede il <strong>raddoppio della popolazione tra il 2024 e il 2054</strong>. Il valore per il 2100 qui è indicativo: è la parte di proiezione con l'incertezza più larga di tutte." },
-  { nome: 'Italia',
-    punti: [[2024, 0.059], [2050, 0.0547], [2080, 0.0458]],
-    picco: 0, unita: 'mld',
-    tit: 'Meno 13 milioni in 56 anni',
-    txt: "Lo scenario mediano dell'Istat porta l'Italia da 59 milioni di residenti nel 2024 a <strong>54,7 milioni nel 2050</strong> e 45,8 milioni nel 2080: 13,1 milioni in meno rispetto alla base di partenza, come se sparissero insieme Lombardia e Lazio." }
-];
-
-function mostraTraiettoria(i) {
-  var b = document.querySelectorAll('.tr-btn');
-  for (var k = 0; k < b.length; k++) b[k].classList.toggle('attivo', k === i);
-  var t = traiettorie[i], p = t.punti;
-  var W = 400, H = 200, ml = 46, mr = 14, mt = 22, mb = 30;
-  var xs = p.map(function (q) { return q[0]; }), ys = p.map(function (q) { return q[1]; });
-  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
-  var ymax = Math.max.apply(null, ys) * 1.18, ymin = 0;
-  function X(v) { return ml + (v - x0) / (x1 - x0) * (W - ml - mr); }
-  function Y(v) { return H - mb - (v - ymin) / (ymax - ymin) * (H - mt - mb); }
-  function etich(v) { return v >= 1 ? v.toFixed(2).replace('.', ',') + ' mld' : Math.round(v * 1000) + ' mln'; }
-
-  var s = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#faf8f4"></rect>';
-  s += '<line x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '" stroke="#e8e4de" stroke-width="1"></line>';
-  var d = '';
-  for (var j = 0; j < p.length; j++) d += (j ? ' L ' : 'M ') + X(p[j][0]).toFixed(1) + ' ' + Y(p[j][1]).toFixed(1);
-  s += '<path d="' + d + '" fill="none" stroke="#8a5f3c" stroke-width="2.5" stroke-linejoin="round"></path>';
-  for (var j2 = 0; j2 < p.length; j2++) {
-    var isP = (j2 === t.picco);
-    s += '<circle cx="' + X(p[j2][0]).toFixed(1) + '" cy="' + Y(p[j2][1]).toFixed(1) + '" r="' + (isP ? 6 : 4) + '" fill="' + (isP ? '#9b2226' : '#fdfcf9') + '" stroke="' + (isP ? '#9b2226' : '#8a5f3c') + '" stroke-width="2"></circle>';
-    var dy = (j2 === 0) ? -13 : -13;
-    s += '<text x="' + X(p[j2][0]).toFixed(1) + '" y="' + (Y(p[j2][1]) + dy).toFixed(1) + '" text-anchor="' + (j2 === p.length - 1 ? 'end' : (j2 === 0 ? 'start' : 'middle')) + '" font-family="sans-serif" font-size="10" font-weight="600" fill="' + (isP ? '#9b2226' : '#1c1c2e') + '">' + etich(p[j2][1]) + '</text>';
-    s += '<text x="' + X(p[j2][0]).toFixed(1) + '" y="' + (H - mb + 14) + '" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#8a5f3c">' + p[j2][0] + '</text>';
-  }
-  s += '<text x="' + X(p[t.picco][0]).toFixed(1) + '" y="' + (Y(p[t.picco][1]) - 26).toFixed(1) + '" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#9b2226">PICCO</text>';
-  document.getElementById('trSvg').innerHTML = s;
-  document.getElementById('trTitolo').textContent = t.tit;
-  document.getElementById('trTesto').innerHTML = t.txt;
-}
-
-/* ══════ APPLET 04 · SCENARI ══════ */
-var ANNI = [2024, 2030, 2040, 2050, 2060, 2064, 2070, 2080, 2085, 2090, 2100];
-function interp(punti) {
-  return ANNI.map(function (a) {
-    for (var i = 0; i < punti.length - 1; i++) {
-      if (a >= punti[i][0] && a <= punti[i + 1][0]) {
-        var f = (a - punti[i][0]) / (punti[i + 1][0] - punti[i][0]);
-        return +(punti[i][1] + f * (punti[i + 1][1] - punti[i][1])).toFixed(3);
-      }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-    return null;
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-}
-var scenari = [
-  { nome: 'ONU 2019', colore: '#8a5f3c', punti: [[2024, 7.95], [2050, 9.7], [2100, 10.9]] },
-  { nome: 'ONU 2022', colore: '#ad8f76', punti: [[2024, 8.0], [2050, 9.7], [2086, 10.4], [2100, 10.35]] },
-  { nome: 'ONU 2024', colore: '#9b2226', punti: [[2024, 8.2], [2050, 9.7], [2085, 10.3], [2100, 10.2]] },
-  { nome: 'Lancet 2020', colore: '#1f4e79', punti: [[2024, 8.0], [2064, 9.73], [2100, 8.79]] }
-];
-var visibili = [true, true, true, true];
-var grafico;
-
-function creaGrafico() {
-  var ctx = document.getElementById('scChart').getContext('2d');
-  grafico = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: ANNI,
-      datasets: scenari.map(function (s) {
-        return {
-          label: s.nome, data: interp(s.punti), borderColor: s.colore,
-          backgroundColor: s.colore, borderWidth: s.nome === 'ONU 2024' ? 3 : 2,
-          pointRadius: 0, pointHoverRadius: 4, tension: 0.3
-        };
-      })
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: function (c) { return c.dataset.label + ': ' + c.parsed.y.toFixed(2).replace('.', ',') + ' mld'; }
-          }
-        }
-      },
-      scales: {
-        y: { min: 7.5, max: 11.5, title: { display: true, text: 'miliardi di persone' }, ticks: { callback: function (v) { return v.toString().replace('.', ','); } } },
-        x: { title: { display: true, text: 'anno' } }
-      }
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-  aggiornaDivario();
-}
-
-function toggleScenario(i) {
-  visibili[i] = !visibili[i];
-  grafico.setDatasetVisibility(i, visibili[i]);
-  grafico.update();
-  document.getElementById('scBtn' + i).classList.toggle('spento', !visibili[i]);
-  aggiornaDivario();
-}
-
-function aggiornaDivario() {
-  var vals = [];
-  for (var i = 0; i < scenari.length; i++) if (visibili[i]) vals.push(scenari[i].punti[scenari[i].punti.length - 1][1]);
-  var el = document.getElementById('scDivario');
-  if (vals.length < 2) { el.innerHTML = 'Accendi almeno due curve per vedere il divario nel 2100.'; return; }
-  var g = Math.max.apply(null, vals) - Math.min.apply(null, vals);
-  el.innerHTML = 'Divario nel 2100 tra le curve accese: <strong>' + g.toFixed(2).replace('.', ',') + ' miliardi di persone</strong>' + (g > 2 ? ' — più di tutta l\'umanità del 1930.' : '.');
-}
-
-/* ══════ APPLET 05 · LINEA DEL TEMPO ══════ */
-var tappe = [
-  { anno: '1968', tit: 'Il colpo perfetto',
-    txt: "La revisione ONU del 1968 prevedeva che nel 1980 saremmo stati 4,46 miliardi. Il dato reale fu 4,44: uno scarto di mezzo punto percentuale a dodici anni di distanza. Le previsioni demografiche a breve termine sono fra le più affidabili che esistano nelle scienze sociali." },
-  { anno: '1973', tit: 'L\'errore più grande',
-    txt: "La revisione del 1973 è quella che ha visto più alto di tutte: 6,49 miliardi di persone nel 2000. Il conteggio reale si fermò a 6,09 miliardi. <strong>410 milioni di persone di troppo</strong>, il 6% in eccesso — l'errore più grande di tutta la serie storica dal 1968 in poi." },
-  { anno: '2001', tit: 'Gli errori che si annullano',
-    txt: "Nico Keilman mostra che l'accuratezza del totale mondiale è in parte un'illusione ottica: gli errori regionali si compensano fra loro. In Europa l'ONU ha ripetutamente sovrastimato il numero futuro di bambini e sottostimato quello degli anziani.",
-    cit: "L'errore più insidioso non riguarda le ipotesi sul futuro, ma i dati di partenza: in molti paesi africani, asiatici e latinoamericani i censimenti erano incompleti, e una popolazione sbagliata all'anno zero produce una proiezione sbagliata anche con ipotesi perfette." },
-  { anno: '2019', tit: 'Nessun picco in vista',
-    txt: "La revisione del 2019 prevedeva 10,9 miliardi di persone nel 2100, <strong>ancora in crescita</strong> all'inizio del XXII secolo. La probabilità che la popolazione mondiale smettesse di crescere entro il secolo era stimata attorno al 30%." },
-  { anno: '2022', tit: 'Compare il picco',
-    txt: "Tre anni dopo lo scenario cambia: la revisione del 2022 colloca il massimo a circa 10,4 miliardi a metà degli anni Ottanta del secolo. È la prima volta che una revisione ONU mette un tetto alla curva. Il 15 novembre 2022 l'ONU celebra simbolicamente gli 8 miliardi di abitanti." },
-  { anno: '2024', tit: 'Il picco si avvicina e si abbassa',
-    txt: "L'ultima revisione porta il massimo a 10,3 miliardi e il 2100 a 10,2: il 6% in meno di quanto si prevedeva dieci anni prima. La probabilità che il picco arrivi entro il secolo sale <strong>dal 30% all'80%</strong>.",
-    cit: "«Il picco anticipato e più basso è un segnale di speranza. Potrebbe significare una minore pressione ambientale dovuta a consumi complessivi inferiori» — Li Junhua, vicesegretario generale ONU, 11 luglio 2024." },
-  { anno: '2024·b', tit: 'La conferma dalla medicina',
-    txt: "Sul «Lancet», i ricercatori del Global Burden of Disease calcolano che già nel 2050 <strong>155 paesi su 204</strong> avranno una fecondità insufficiente a mantenere costante la propria popolazione, e nel 2100 saranno 198 su 204: sopra la soglia resteranno appena sei paesi, quasi tutti nell'Africa subsahariana." }
-];
-
-function costruisciTimeline() {
-  var track = document.getElementById('tlTrack');
-  for (var i = 0; i < tappe.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'tl-nodo' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<div class="tl-punto"></div><span class="tl-anno">' + tappe[i].anno.replace('·b', '') + '</span>';
-    b.onclick = (function (k) { return function () { mostraTappa(k); }; })(i);
-    track.appendChild(b);
-  }
-  mostraTappa(0);
-}
-
-function mostraTappa(i) {
-  var nodi = document.querySelectorAll('.tl-nodo');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  var t = tappe[i];
-  var html = '<h4>' + t.tit + '</h4><p>' + t.txt + '</p>';
-  if (t.cit) html += '<em class="cit">' + t.cit + '</em>';
-  document.getElementById('tlDettaglio').innerHTML = html;
-}
-
-/* ── avvio ── */
-disegnaPiramide();
-aggiornaPannello();
-mostraTraiettoria(0);
-creaGrafico();
-costruisciTimeline();
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
