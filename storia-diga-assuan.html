@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perché è stata costruita la diga di Assuan? — Pillola culturale</title>
+<title>Perché è stata costruita la diga di Assuan?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
     --accent: #b5452f;
     --accent-light: #f4e3e0;
-    --accent-mid: #cb7d6d;
+    --accent-mid: #d38f82;
     --muted: #575d66;
-    --border: #e8e4dc;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
@@ -26,292 +29,219 @@
     font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
-    padding: 0 20px 80px;
+    padding: 0 20px;
   }
 
   .container { max-width: var(--max); margin: 0 auto; }
 
-  .pill-header {
-    padding: 56px 0 32px;
-    border-bottom: 2px solid var(--accent);
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 40px;
   }
 
-  .pill-tag {
+  .tag {
+    display: inline-block;
     font-family: 'Outfit', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-
-  .pill-title {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: clamp(26px, 5vw, 36px);
-    line-height: 1.2;
-    color: var(--text);
-    margin-bottom: 24px;
-  }
-
-  .pill-answer {
-    background: var(--accent-light);
-    border-left: 4px solid var(--accent);
-    padding: 18px 22px;
-    border-radius: 0 8px 8px 0;
-  }
-
-  .pill-answer p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text);
-  }
-
-  .text-block { margin: 36px 0; }
-  .text-block p { margin-bottom: 16px; font-weight: 300; }
-
-  .applet {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    margin: 40px 0;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  }
-
-  .applet-title {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .applet-hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-
-  .applet-caption {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 16px;
-    font-style: italic;
-  }
-
-  /* ── TIMELINE ── */
-  .tl-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .tl-item {
-    display: grid;
-    grid-template-columns: 74px 20px 1fr;
-    gap: 0;
-    cursor: pointer;
-  }
-
-  .tl-date {
-    font-family: 'Bricolage Grotesque', serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent);
-    padding: 10px 8px 10px 0;
-  }
-
-  .tl-line {
-    position: relative;
-    display: flex;
-    justify-content: center;
-  }
-
-  .tl-line::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--accent-mid);
-  }
-
-  .tl-item:last-child .tl-line::before { bottom: 50%; }
-  .tl-item:first-child .tl-line::before { top: 50%; }
-
-  .tl-dot {
-    position: relative;
-    z-index: 1;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--accent-mid);
-    margin-top: 14px;
-    transition: all 0.15s;
-  }
-
-  .tl-item.open .tl-dot, .tl-item:hover .tl-dot {
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-light);
-  }
-
-  .tl-body { padding: 10px 0 10px 14px; }
-
-  .tl-label {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .tl-detail {
-    display: none;
-    font-size: 13.5px;
-    color: #555;
-    line-height: 1.55;
-    margin-top: 6px;
-    padding-right: 4px;
-  }
-
-  .tl-item.open .tl-detail { display: block; }
-  .tl-item.open .tl-label { color: var(--accent); }
-
-  /* ── CHART ── */
-  .chart-box { position: relative; height: 280px; }
-
-  /* ── FLOOD COMPARATOR ── */
-  .rain-toggle {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  .rain-btn {
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: white;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .rain-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-
-  .rain-visual {
-    background: #faf4f3;
-    border-radius: 10px;
-    padding: 20px 20px 8px;
-  }
-
-  .rain-row { margin-bottom: 18px; }
-
-  .rain-row-label {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .rain-row-label span:last-child { color: var(--accent); font-weight: 700; }
-
-  .rain-track {
-    height: 22px;
-    background: #eee2e0;
-    border-radius: 5px;
-    overflow: hidden;
-  }
-
-  .rain-fill {
-    height: 100%;
-    border-radius: 5px;
-    transition: width 0.5s ease;
-  }
-
-  .rain-fill.design { background: linear-gradient(90deg, #898e94, #bdc3c7); }
-  .rain-fill.actual { background: linear-gradient(90deg, var(--accent), #e67e60); }
-
-  .rain-multiplier {
-    text-align: center;
-    margin-top: 8px;
-    font-size: 13.5px;
-    color: var(--text);
-  }
-
-  .rain-multiplier strong {
-    font-family: 'Bricolage Grotesque', serif;
-    color: var(--accent);
-    font-size: 20px;
-  }
-
-  .takeaway {
-    margin: 48px 0 32px;
-    padding: 24px 28px;
-    border-top: 2px solid var(--border);
-    border-bottom: 2px solid var(--border);
-  }
-
-  .takeaway p {
-    font-family: 'Bricolage Grotesque', serif;
-    font-style: italic;
-    font-size: 19px;
-    line-height: 1.5;
-    color: var(--text);
-  }
-
-  .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
-
-  .footer-title {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
   }
 
-  .footer ul { list-style: none; }
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
 
-  .footer li {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    padding-left: 14px;
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
     position: relative;
   }
 
-  .footer li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 11px;
-  }
-
-  .reading-time {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .reading-time::before {
-    content: '';
+  .risposta-box::before {
+    content: "La risposta";
     display: block;
-    width: 18px; height: 1px;
-    background: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
   }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
+
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -319,200 +249,149 @@
 <body>
 <div class="container">
 
-  <nav style="max-width:640px;margin:0 auto;padding:1.5rem 0 1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e4dc;margin-bottom:2rem;">
-    <a href="index.html" style="font-family:'Bricolage Grotesque',serif;font-size:1rem;font-weight:700;color:#0f6b66;text-decoration:none;"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <span style="font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:0.1em;">4 min</span>
-  </nav>
-
-  <header class="pill-header">
-    <div class="pill-tag"><img class="icona-tema" src="icone/storia-diga-assuan.svg" alt="">Storia</div>
-    <h1 class="pill-title">Perché è stata costruita la diga di Assuan?</h1>
-    <div class="reading-time">4 minuti di lettura</div>
-    <div class="pill-answer">
-      <p>Per domare le piene del Nilo, che alternavano carestie e alluvioni imprevedibili, e garantire acqua ed elettricità tutto l'anno. Il prezzo fu alto: circa 100.000 nubiani sfollati e i templi di Abu Simbel salvati tagliandoli in oltre mille blocchi.</p>
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/storia-diga-assuan.svg" alt="">Storia</div>
+    <h1>Perché è stata costruita la diga di Assuan?</h1>
+    <div class="risposta-box">
+      <p>Per domare le piene del Nilo, che alternavano carestie e alluvioni, e avere acqua ed elettricità tutto l'anno. Nel 1970 dava circa metà dell'elettricità egiziana. Il prezzo fu alto: tra 100.000 e 120.000 nubiani trasferiti, il limo fertile intrappolato nel lago e i templi di Abu Simbel salvati solo tagliandoli in blocchi e rimontandoli 65 metri più in alto.</p>
     </div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
-  <div class="text-block">
-    <p>Fino al 1970 il Nilo faceva quello che voleva. Una piena debole significava carestia; una piena troppo forte spazzava via case e raccolti. La prima diga di Assuan, costruita dagli inglesi tra il 1899 e il 1902, si rivelò presto insufficiente: serviva un'opera molto più grande per controllare davvero il fiume.</p>
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="La grande diga di Assuan che trattiene il lago Nasser, con le statue colossali di Abu Simbel sulla riva più in alto">
+<rect width="680" height="320" fill="#f6dfb8"/><circle cx="110" cy="70" r="34" fill="#f2b33d"/>
+<rect x="0" y="150" width="680" height="70" fill="#3f8fb0"/><path d="M0 150 h680 v10 h-680z" fill="#5aa4c2"/>
+<path d="M0 110 l80 -10 l60 20 l60 -14 l60 16 v40 h-260z" fill="#e2b979"/>
+<g transform="translate(80 90) scale(0.9)"><rect x="-22" y="-10" width="44" height="70" fill="#d9a066"/><rect x="0" y="-10" width="22" height="70" fill="#c48850"/>
+<circle cx="0" cy="-26" r="16" fill="#d9a066"/><path d="M0 -42 a16 16 0 0 1 0 32z" fill="#c48850"/><path d="M-20 -30 h40 l-6 -18 h-28z" fill="#e8c08a"/><path d="M0 -48 h14 l6 18 h-20z" fill="#d4a46e"/><rect x="-22" y="20" width="44" height="8" fill="#b77a44"/></g><g transform="translate(140 92) scale(0.9)"><rect x="-22" y="-10" width="44" height="70" fill="#d9a066"/><rect x="0" y="-10" width="22" height="70" fill="#c48850"/>
+<circle cx="0" cy="-26" r="16" fill="#d9a066"/><path d="M0 -42 a16 16 0 0 1 0 32z" fill="#c48850"/><path d="M-20 -30 h40 l-6 -18 h-28z" fill="#e8c08a"/><path d="M0 -48 h14 l6 18 h-20z" fill="#d4a46e"/><rect x="-22" y="20" width="44" height="8" fill="#b77a44"/></g><g transform="translate(200 96) scale(0.9)"><rect x="-22" y="-10" width="44" height="70" fill="#d9a066"/><rect x="0" y="-10" width="22" height="70" fill="#c48850"/>
+<circle cx="0" cy="-26" r="16" fill="#d9a066"/><path d="M0 -42 a16 16 0 0 1 0 32z" fill="#c48850"/><path d="M-20 -30 h40 l-6 -18 h-28z" fill="#e8c08a"/><path d="M0 -48 h14 l6 18 h-20z" fill="#d4a46e"/><rect x="-22" y="20" width="44" height="8" fill="#b77a44"/></g>
+<path d="M330 150 h60 l40 120 h-140z" fill="#a9a9a0"/><path d="M360 150 h30 l40 120 h-70z" fill="#8f8f86"/>
+<rect x="290" y="146" width="140" height="8" fill="#6d6d66"/>
+<rect x="430" y="230" width="250" height="40" fill="#3f8fb0"/><path d="M430 230 q30 -8 60 0 t60 0 t60 0 t60 0" stroke="#5aa4c2" stroke-width="4" fill="none"/>
+<rect x="0" y="270" width="680" height="50" fill="#d9b77e"/><path d="M0 220 h300 l20 50 h-320z" fill="#e2c48e"/>
+<rect x="470" y="190" width="70" height="40" fill="#e6d3b3"/><rect x="505" y="190" width="35" height="40" fill="#d2bb92"/><path d="M480 190 v-40 M480 150 l20 20 M480 150 l-20 20" stroke="#6d6d66" stroke-width="3"/>
+</svg>
+  </figure>
+  <div class="testo">
+    <p>Chi visita l'Egitto finisce quasi sempre ad Abu Simbel, davanti a quattro statue gigantesche di Ramses II scolpite nella roccia. Quello che molti non sanno è che le statue non sono più dove le avevano scolpite. Negli anni Sessanta sono state tagliate a pezzi e rimontate più in alto. Il motivo è una diga, e la domanda è: perché costruirla?</p>
+    <p>Per millenni l'Egitto è vissuto al ritmo delle piene del Nilo. Ogni estate il fiume usciva dagli argini e lasciava sui campi un limo fertile. Ma la piena era imprevedibile. Se era troppo debole, i campi restavano asciutti e arrivava la fame. Se era troppo forte, travolgeva villaggi, argini e canali. Gli inglesi costruirono una prima diga ad Assuan tra il 1898 e il 1902, ma non bastava a domare il fiume.</p>
   </div>
-
-  <!-- APPLET 1: Timeline -->
+  <div class="testo">
+    <p>Il nuovo Egitto di Nasser voleva una diga molto più grande. Stati Uniti e Regno Unito promisero di finanziarla, poi nel luglio 1956 si tirarono indietro. Una settimana dopo, il 26 luglio, Nasser nazionalizzò il Canale di Suez, anche per pagarsi la diga da solo. Fu la scintilla della crisi di Suez. A quel punto intervenne l'Unione Sovietica, con prestiti, ingegneri e macchinari. I lavori durarono dal 1960 al 1970.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">157 km³</div>
+    <div class="cifra-testo">L'acqua che il lago Nasser può contenere: circa quattro volte il bacino della diga di Hoover</div>
+  </div>
+  <div class="testo">
+    <p>La diga mantenne le promesse. Le piene furono domate, l'acqua per i campi arrivò tutto l'anno e le dodici turbine produssero elettricità per un paese intero. Nel 1970 la diga dava circa metà dell'elettricità dell'Egitto. Poi la popolazione e i consumi sono cresciuti, e la sua quota è scesa.</p>
+  </div>
   <div class="applet">
-    <div class="applet-title">Dal 1899 al 1971 — come nacque la Grande Diga di Assuan</div>
-    <div class="applet-hint">Clicca su una data per leggere cosa accadde.</div>
-
-    <div class="tl-wrap" id="tlWrap"></div>
-
-    <div class="applet-caption">Fonte: Britannica, "Aswan High Dam"; Institution of Civil Engineers, "Nile Water Control"; UNESCO, "International Campaign to Save the Monuments of Nubia".</div>
-  </div>
-
-  <div class="text-block">
-    <p>Quando Stati Uniti e Regno Unito ritirarono il finanziamento promesso nel 1956, l'Egitto di Nasser reagì nazionalizzando il Canale di Suez per pagare la diga con mezzi propri — la scintilla della crisi di Suez. Fu l'URSS a colmare il vuoto: prestiti, ingegneri e macchinari pesanti resero possibile un cantiere durato dieci anni, costato circa un miliardo di dollari.</p>
-  </div>
-
-  <!-- APPLET 2: Grafico sfollati -->
-  <div class="applet">
-    <div class="applet-title">Quante persone furono sfollate dal lago Nasser?</div>
-    <div class="applet-hint">Le stime cambiano a seconda che si contino solo i nubiani egiziani, quelli sudanesi, o il totale complessivo.</div>
-
-    <div class="chart-box"><canvas id="displacedChart"></canvas></div>
-
-    <div class="applet-caption">Fonte: ResearchGate, "Aswan High Dam Resettlement of Egyptian Nubians"; Project Unsettled, "Histories of Nubian Displacement"; stime aggregate riportate da fonti geografiche e storiche sul lago Nasser (consultate luglio 2026).</div>
-  </div>
-
-  <div class="text-block">
-    <p>La diga garantì elettricità — i suoi 12 turbine arrivarono a coprire circa metà del fabbisogno elettrico egiziano — acqua costante per l'irrigazione e la fine delle carestie legate alle piene. Ma sommerse 500 km di valle abitata dai nubiani da millenni, e i templi di Abu Simbel furono salvati solo grazie a una campagna UNESCO con 50 paesi coinvolti: tagliati in oltre 1.000 blocchi fino a 30 tonnellate l'uno, ricostruiti 65 metri più in alto e 200 metri più indietro.</p>
-  </div>
-
-  <!-- APPLET 3: Comparatore piene -->
-  <div class="applet">
-    <div class="applet-title">Quanto era imprevedibile il Nilo prima della diga?</div>
-    <div class="applet-hint">Confronta il volume di un anno di piena scarsa con quello di un anno di piena abbondante.</div>
-
-    <div class="rain-toggle" id="rainToggle">
-      <button class="rain-btn active" data-loc="magro">Anno magro (1913-14)</button>
-      <button class="rain-btn" data-loc="grasso">Anno grasso (1878-79)</button>
+    <div class="applet-header">
+      <div class="applet-titolo">La diga e l'elettricità</div>
+      <div class="applet-istruzione">Quota dell'elettricità egiziana prodotta dalla Grande Diga.</div>
     </div>
-
-    <div class="rain-visual">
-      <div class="rain-row">
-        <div class="rain-row-label"><span>Volume della piena annuale</span><span id="actualVal">12 miliardi m³</span></div>
-        <div class="rain-track"><div class="rain-fill actual" id="actualBar" style="width:8%"></div></div>
-      </div>
-      <div class="rain-row">
-        <div class="rain-row-label"><span>Riferimento: anno grasso 1878-79</span><span id="designVal">155 miliardi m³</span></div>
-        <div class="rain-track"><div class="rain-fill design" id="designBar" style="width:100%"></div></div>
-      </div>
-      <div class="rain-multiplier"><strong id="multVal">13×</strong> di differenza tra l'anno più povero e quello più ricco d'acqua</div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonti: Wikipedia, Aswan Dam; SERC, Carleton College, The Nile River and Aswan Dam.</div>
+  </div>
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Nel 1970", 50, "#2f9db5", "circa 50%"], ["Nel 1998", 15, "#2f9db5", "circa 15%"]], "nota": "La diga produce sempre la stessa energia, ma l’Egitto ne consuma molta di più."}], "max": 60, "dec": 0, "suf": "%", "pre": ""}</script>
+  <div class="testo">
+    <p>Il prezzo, però, fu alto. Il lago Nasser, lungo circa 500 chilometri, sommerse la bassa Nubia, abitata da millenni. Tra 100.000 e 120.000 persone furono trasferite, in Egitto e in Sudan. E sotto l'acqua sarebbero finiti anche i templi di Abu Simbel.</p>
+  </div>
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Il Nilo della diga</div>
+      <div class="applet-istruzione">Tocca un luogo.</div>
     </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 994" role="img" aria-label="Il Nilo della diga"><rect width="620" height="995" fill="#cfe0ec"/><path d="M8.5 68.9L12.4 70.8L17.0 70.1L27.3 65.6L30.8 76.5L33.1 77.9L50.7 78.3L54.5 80.3L63.4 81.2L68.4 79.3L71.6 79.2L75.8 81.9L79.6 82.1L101.7 90.1L103.5 94.1L118.4 101.4L130.9 100.8L155.3 90.2L163.0 85.4L175.6 75.9L176.8 73.6L179.0 74.1L181.2 73.1L184.8 70.0L183.2 69.4L184.2 68.0L185.9 68.9L199.1 57.6L198.9 60.1L201.1 61.7L207.1 63.0L204.6 65.9L206.6 67.7L209.8 65.9L209.4 66.8L210.8 67.4L213.5 64.7L214.0 65.3L214.6 63.5L216.1 65.9L217.2 63.0L216.0 62.4L212.4 63.5L213.5 62.4L207.7 62.4L213.3 60.2L218.0 56.1L220.8 50.0L220.4 43.4L222.0 46.7L224.6 48.1L222.5 46.5L221.3 44.0L221.8 42.5L229.1 46.4L235.3 46.3L269.2 35.7L242.4 48.9L237.0 49.9L235.8 51.6L237.4 52.7L242.3 52.8L244.4 52.2L246.1 50.0L250.7 52.9L252.4 49.9L255.6 47.8L258.6 49.3L261.5 48.9L262.9 50.2L266.6 48.1L266.6 46.9L269.8 48.7L273.5 41.6L276.8 41.7L279.1 43.9L280.5 43.8L281.3 42.8L279.9 42.1L281.4 41.7L279.9 39.8L273.0 36.0L269.5 35.9L278.8 33.9L288.4 36.3L314.4 48.1L329.2 44.8L339.0 40.1L342.0 40.2L344.5 41.4L350.7 51.8L364.2 60.9L361.8 60.4L354.2 55.8L355.8 56.4L355.2 55.4L348.4 52.3L346.3 48.7L348.2 48.6L342.4 41.1L340.2 40.4L339.4 41.6L338.3 41.0L338.3 42.1L337.2 41.6L336.7 43.4L338.3 43.4L339.4 49.3L336.5 46.3L335.1 48.1L337.8 48.1L337.5 49.8L339.4 50.5L335.6 51.1L336.7 52.3L335.4 54.6L337.8 55.8L333.0 55.3L332.9 59.5L330.9 60.6L330.7 61.8L332.0 62.8L332.5 61.8L334.8 62.4L335.9 64.7L339.9 67.1L341.5 64.7L341.5 67.1L340.4 67.7L341.5 67.7L341.0 68.9L343.1 68.2L343.0 70.3L347.7 66.5L349.5 67.1L348.4 67.1L349.5 68.2L350.5 67.1L351.6 67.7L351.6 73.4L350.0 75.3L352.6 74.2L354.2 77.2L352.2 78.9L355.2 79.1L355.2 80.7L357.0 81.8L359.0 80.7L357.1 80.1L356.3 78.3L360.1 79.5L359.5 78.3L361.1 78.3L360.6 77.2L361.6 76.5L362.7 77.2L363.0 75.6L366.9 77.3L369.8 76.1L370.7 74.6L369.1 71.8L371.2 71.8L371.6 68.0L369.7 64.2L370.7 63.5L365.3 62.4L364.8 60.9L374.4 63.0L375.4 65.5L379.0 66.8L386.0 73.5L388.2 77.2L395.4 81.1L407.8 79.4L420.6 73.0L413.8 77.7L400.4 81.9L404.2 81.9L403.1 83.1L405.4 83.1L406.8 81.9L408.4 82.5L418.0 77.7L419.9 78.4L419.0 79.5L419.8 79.3L421.7 78.3L419.6 77.7L420.6 76.8L423.8 78.9L424.3 80.7L423.2 80.7L427.0 81.5L428.1 80.1L427.0 78.9L430.7 77.7L431.2 74.8L428.6 76.5L428.6 77.7L422.7 77.2L425.1 76.9L428.6 72.4L434.7 69.4L436.1 69.4L433.9 70.6L438.5 76.2L435.5 77.2L437.5 79.7L436.6 82.5L443.4 81.2L441.3 80.1L446.6 77.7L447.2 78.9L448.4 78.4L449.8 79.5L449.8 77.8L450.9 77.7L447.7 77.2L456.2 76.5L455.5 75.0L457.7 74.5L457.7 73.0L472.1 76.5L492.5 72.3L507.4 66.6L521.0 58.2L530.8 48.6L540.9 36.4L551.0 20.3L560.3 0.0L620.0 0.0L620.0 378.5L615.4 372.4L611.8 364.9L608.5 362.8L606.3 356.3L600.3 348.9L593.9 344.8L598.8 342.8L598.0 340.9L593.8 340.6L585.3 335.3L582.8 335.8L583.6 337.1L581.1 335.8L575.7 338.9L570.4 338.3L569.3 339.5L569.1 337.0L570.9 335.9L568.6 335.6L566.1 339.5L565.1 338.9L567.2 335.9L563.5 337.6L563.5 336.5L562.4 337.1L560.1 336.0L558.7 333.5L557.6 334.7L556.6 334.0L556.0 335.9L553.9 337.1L555.5 339.5L553.9 339.5L553.0 342.8L551.3 343.0L550.7 337.3L548.3 337.5L548.1 335.9L552.3 331.8L552.4 330.4L554.7 330.9L554.1 328.3L555.5 327.6L556.0 322.3L557.1 322.9L557.1 321.7L556.0 321.7L559.2 317.3L561.2 310.2L566.0 300.1L564.1 288.2L568.7 274.0L569.0 268.8L567.7 267.8L570.1 262.4L570.7 258.7L569.8 255.3L574.2 239.3L576.8 237.6L576.3 233.0L577.8 232.9L577.0 230.1L578.3 228.1L578.8 220.3L581.1 214.5L579.4 211.5L577.8 210.9L574.3 216.9L570.4 218.4L567.2 224.6L566.2 225.0L566.7 225.7L560.8 232.3L561.5 234.1L560.2 242.0L557.6 245.0L556.0 250.0L556.9 260.2L553.9 262.0L553.4 263.7L553.9 271.1L551.8 272.6L551.8 277.3L552.8 279.0L552.2 282.0L543.3 299.2L544.3 301.8L540.1 306.3L535.3 319.0L536.3 323.5L535.8 325.5L539.0 330.5L536.8 338.6L538.2 341.0L537.5 347.8L534.8 348.3L532.5 352.2L529.4 353.1L528.6 357.6L527.9 358.4L525.4 357.9L523.8 362.8L520.3 363.7L520.9 365.5L523.7 365.6L523.1 366.7L524.2 368.5L523.1 367.9L523.1 369.1L518.5 364.1L509.8 362.9L508.0 361.7L502.8 355.4L496.3 350.7L494.4 351.3L493.3 349.0L492.8 349.5L487.8 344.5L485.4 343.6L485.5 341.4L481.7 339.1L478.5 331.8L475.4 330.0L474.2 325.5L470.0 320.0L459.9 314.0L454.9 306.9L449.9 303.3L446.1 298.6L447.2 298.6L446.6 295.8L445.3 295.6L444.7 296.7L446.1 298.0L444.0 296.4L441.3 287.3L443.9 279.6L439.8 273.3L439.1 261.3L440.0 260.1L437.5 256.5L436.1 256.5L432.3 253.6L431.0 250.5L423.0 241.8L417.4 238.2L416.0 233.5L413.8 231.9L412.1 228.1L412.1 223.5L406.2 219.8L405.2 218.7L405.7 217.4L404.7 218.8L405.2 219.8L404.2 219.8L404.9 212.6L404.0 209.1L401.5 207.4L402.3 195.8L399.0 190.6L395.6 188.0L397.2 186.1L397.2 183.7L393.0 179.0L394.1 176.9L392.3 174.9L393.5 174.2L393.5 171.8L392.0 174.9L393.0 177.8L391.7 176.1L388.5 176.1L385.7 178.7L385.4 183.0L388.2 184.3L379.2 195.8L377.0 199.8L376.5 204.7L374.9 207.4L378.0 212.9L389.7 222.6L394.6 229.0L397.8 238.2L399.8 249.7L399.9 251.5L397.2 255.1L397.2 261.6L400.9 266.0L401.5 269.6L406.8 276.1L409.5 276.6L411.3 278.4L416.1 295.6L420.6 298.0L424.2 302.5L426.5 303.3L430.2 310.5L429.6 311.0L434.5 315.7L436.1 320.8L442.7 329.2L445.0 330.5L445.6 333.3L448.2 334.2L452.5 338.3L452.9 341.3L460.5 344.2L466.0 349.2L469.2 354.6L472.1 363.7L470.5 363.7L469.7 361.8L464.1 359.0L462.9 360.9L466.8 367.1L469.5 366.4L467.9 370.9L470.8 373.2L472.1 376.2L469.5 373.2L469.5 375.1L468.4 373.4L467.1 373.5L464.7 376.2L466.5 377.1L470.0 382.7L469.5 385.7L475.3 389.2L479.9 402.5L491.2 411.1L491.2 415.3L490.2 416.5L491.1 421.6L496.1 427.0L496.1 430.8L500.0 438.0L503.4 441.0L503.4 446.1L500.6 445.0L499.7 446.7L500.0 454.2L498.5 459.5L499.2 462.0L504.8 465.6L530.0 518.3L546.1 542.2L552.8 555.7L556.6 567.8L561.4 574.5L566.3 586.6L576.5 604.6L577.7 609.7L580.5 613.1L581.4 620.8L586.2 625.3L589.7 635.7L593.7 641.6L592.5 648.1L595.6 649.3L599.5 656.7L611.6 666.9L614.5 675.2L620.0 681.8L620.0 694.5L618.8 698.4L619.3 702.5L618.0 708.8L618.7 711.0L620.0 711.2L620.0 731.4L619.2 734.8L620.0 737.0L620.0 993.7L0.0 993.7L0.0 68.2L6.8 69.7ZM501.9 450.2L504.0 457.3L500.3 450.2ZM507.7 392.8L506.2 393.0L500.4 388.5L498.6 389.3L497.1 386.8L498.6 385.7L501.0 385.9L506.0 388.7ZM555.0 351.7L556.6 349.2L560.5 349.3L560.5 352.6L558.4 353.6ZM551.8 352.5L543.9 351.7L542.2 349.5L542.0 345.6L543.8 344.2L545.2 344.9L545.9 346.0L542.7 347.8L544.7 348.6L548.3 348.1ZM463.1 74.2L447.2 67.7L449.6 67.8L457.7 70.5ZM446.6 67.1L434.2 66.8L421.2 73.6L434.4 65.6Z" fill="#e9e0c8" fill-rule="evenodd"/><path d="M367.5 806.0L368.0 805.5L365.6 804.8L365.1 804.2L365.9 803.1L364.7 802.9L363.7 802.2L362.8 801.4L361.6 800.8L360.3 800.6L359.0 801.0L356.5 802.8L356.1 803.0L355.7 803.1L355.3 803.1L354.7 803.2L354.8 803.5L354.9 804.0L354.8 804.3L354.1 804.5L353.6 804.4L353.1 804.5L352.6 804.9L352.2 806.1L352.4 806.8L352.9 807.5L353.2 809.0L351.6 808.2L350.3 807.8L349.1 808.1L347.6 809.3L346.4 811.0L346.3 812.3L346.9 813.6L347.3 815.6L345.0 814.0L344.4 814.1L344.1 815.6L344.3 815.3L345.2 818.5L346.8 821.5L345.0 821.2L344.2 821.8L343.7 822.8L342.8 823.2L341.3 823.8L340.6 825.2L340.4 826.9L340.4 828.6L335.9 827.8L334.2 828.0L335.1 829.2L334.6 829.8L335.6 830.4L336.4 831.4L336.7 832.6L336.2 833.9L335.0 834.6L334.2 834.0L333.7 833.0L333.0 832.1L330.8 831.6L328.7 832.0L324.4 834.5L325.3 835.9L325.0 836.6L324.0 836.4L322.9 835.1L322.8 835.8L322.3 837.4L321.3 836.3L321.1 837.2L320.7 837.9L320.0 838.3L319.2 838.6L321.5 840.5L321.8 841.0L322.0 842.1L322.5 842.7L323.4 843.0L324.4 842.8L323.0 843.4L321.5 843.1L320.0 842.5L318.6 842.2L317.5 842.6L313.3 845.7L313.5 846.3L313.5 846.6L313.4 846.9L313.3 847.5L312.4 847.1L311.4 847.7L305.4 853.2L301.7 859.5L301.1 861.1L300.9 863.4L301.3 867.9L301.1 870.0L300.6 871.7L297.9 876.5L297.1 877.4L296.9 877.7L296.8 878.1L296.8 879.3L296.9 879.5L294.8 881.8L294.3 882.7L294.3 883.2L294.1 883.7L293.2 884.3L293.0 884.1L292.3 883.2L292.1 883.0L291.6 883.2L291.3 883.6L291.0 884.1L291.0 884.3L290.2 884.2L289.6 884.0L289.1 884.1L288.4 884.8L287.9 885.6L287.8 886.3L287.9 887.0L288.4 887.8L286.8 889.5L285.3 893.8L283.6 894.9L282.0 895.1L280.7 895.7L279.5 896.6L278.3 897.9L278.8 896.4L279.6 894.8L280.6 893.6L282.0 893.1L283.5 893.0L284.2 892.5L285.3 888.5L285.1 887.0L284.8 885.7L284.7 884.3L285.1 882.9L285.7 881.7L286.1 880.6L285.7 879.5L286.9 879.9L287.6 879.9L288.2 879.5L288.9 878.9L289.3 878.3L289.4 876.8L289.7 876.3L290.1 876.0L291.1 875.6L291.5 875.4L293.1 874.0L297.4 867.5L297.9 865.2L297.9 860.0L299.6 854.7L299.6 853.6L299.3 852.5L299.0 851.7L300.8 851.5L302.3 850.3L303.6 848.4L304.6 846.3L305.7 845.0L311.2 841.6L322.3 830.9L321.3 830.4L322.3 829.9L324.5 829.6L325.0 829.2L323.4 824.4L324.7 824.1L325.9 824.6L327.1 825.4L327.8 825.4L328.4 824.6L329.2 823.8L329.8 823.5L329.9 823.0L329.8 822.5L329.6 822.0L329.3 821.5L332.4 823.1L334.1 823.3L334.6 821.5L333.6 820.7L328.5 818.2L323.1 812.9L322.1 811.1L322.4 810.0L323.0 809.1L322.9 807.8L323.5 808.6L324.1 809.6L324.8 810.5L325.8 810.8L326.7 811.0L327.9 811.5L329.0 812.0L329.8 812.6L331.2 814.7L331.9 815.5L333.0 815.2L334.0 814.7L335.1 814.4L336.1 814.7L336.7 815.6L337.6 814.8L337.6 814.2L337.0 813.8L336.2 813.7L336.3 812.2L336.9 811.1L338.0 810.5L339.4 810.2L340.2 809.8L339.3 807.8L340.4 807.3L343.6 806.9L345.5 805.6L348.9 801.3L348.4 800.8L350.0 800.4L352.1 800.6L353.6 800.1L353.7 797.8L354.7 798.5L355.8 798.9L356.8 798.8L357.7 797.7L358.7 796.9L359.9 796.7L361.0 796.2L361.6 794.3L361.8 795.1L362.0 795.8L361.9 796.5L361.6 797.2L364.6 797.8L366.2 797.6L367.5 796.6L368.2 797.6L368.7 800.0L369.4 801.1L369.8 801.4L370.8 802.0L371.2 802.5L370.9 803.3L370.7 804.0L370.9 804.6L371.5 805.0L372.6 805.6L372.8 806.1L372.7 808.1L372.8 808.5L373.7 809.2L374.8 809.7L376.0 809.9L377.1 809.6L378.7 808.2L379.7 806.2L380.5 804.1L381.6 802.2L383.3 800.9L387.8 798.6L388.8 797.2L391.1 797.9L392.1 796.2L392.5 793.5L392.5 791.3L393.1 787.6L393.0 786.5L392.7 786.1L392.1 785.5L391.6 784.7L391.4 783.6L392.8 784.4L394.0 784.7L395.2 784.3L396.5 783.3L397.4 782.0L398.1 780.4L398.1 779.0L397.2 778.2L397.6 777.5L398.0 776.8L399.1 775.6L399.2 775.0L398.5 773.6L398.5 772.9L400.8 772.1L401.5 771.6L399.9 771.1L399.9 770.5L401.6 770.3L402.5 768.9L402.7 767.0L402.0 765.2L402.7 764.4L402.9 763.3L402.9 762.2L403.1 761.1L404.5 760.9L404.9 760.8L405.1 760.3L404.6 759.3L404.6 758.7L408.4 753.7L409.2 753.5L409.9 755.2L410.8 753.2L411.5 752.6L412.3 753.3L413.2 755.2L414.1 753.8L413.6 752.9L412.8 752.1L412.7 751.0L413.3 750.2L414.9 749.9L415.8 749.2L416.5 750.1L417.2 752.3L418.0 752.8L418.9 752.3L419.2 751.2L419.2 750.1L419.0 749.2L418.0 747.5L416.2 745.7L414.2 744.5L412.7 744.4L413.0 743.3L413.8 742.1L415.6 740.1L416.2 739.1L417.0 737.4L417.4 735.7L416.9 734.5L415.8 734.5L413.4 736.3L412.4 736.8L411.3 736.3L410.5 735.0L409.9 733.5L409.2 732.4L408.9 732.6L407.8 732.3L406.8 731.8L406.8 731.5L406.2 731.8L404.6 733.3L404.4 733.9L404.3 734.7L404.2 735.4L403.6 735.6L403.0 735.8L402.4 736.1L401.2 737.1L398.7 738.1L396.3 737.2L391.9 733.8L393.6 732.9L397.1 732.4L398.8 731.8L399.3 731.4L400.0 730.6L400.4 730.3L400.7 730.3L401.6 730.8L402.0 730.9L405.7 729.2L406.0 729.2L405.8 729.0L404.9 728.2L404.2 727.9L403.3 727.9L402.4 727.6L402.0 727.0L401.4 725.8L400.3 725.8L399.5 727.0L399.9 729.1L398.1 729.0L396.9 727.9L396.2 726.3L396.2 724.3L398.1 724.8L399.4 723.3L400.3 721.3L401.0 720.2L401.7 719.9L402.4 719.4L403.1 719.0L403.9 719.3L405.0 721.9L405.2 722.6L405.3 723.6L405.6 724.3L406.0 724.9L406.8 725.6L407.3 725.9L408.2 726.2L408.9 726.7L409.5 727.4L410.0 728.2L410.6 728.9L411.6 729.1L412.3 728.7L412.5 728.1L412.2 727.3L411.6 726.7L412.9 726.0L413.6 725.5L413.9 725.0L414.2 724.0L414.2 723.3L414.2 722.6L414.2 722.0L415.7 718.0L415.8 716.7L414.8 717.5L414.0 717.2L412.1 715.5L414.9 715.8L416.3 713.9L416.8 710.9L416.9 707.8L416.7 706.4L416.2 704.9L415.3 703.7L413.6 702.2L413.2 701.1L412.7 700.7L411.9 700.5L410.3 700.4L409.4 700.1L411.1 699.4L412.3 699.9L413.4 700.2L414.7 698.9L415.4 697.4L416.2 694.0L416.9 692.3L417.7 694.1L417.6 695.5L417.2 696.8L416.9 698.3L417.1 699.1L418.1 700.0L418.4 700.7L418.4 701.4L418.1 701.7L417.8 702.1L418.0 703.0L418.8 704.4L420.8 706.7L421.6 710.5L422.7 711.2L424.1 711.6L425.4 712.5L424.0 712.6L424.2 713.7L425.3 715.1L426.5 716.1L425.9 716.4L425.5 716.8L425.1 717.3L424.9 717.8L425.1 718.0L425.4 718.2L425.7 718.4L425.9 718.7L425.7 719.1L425.4 719.3L425.1 719.4L424.9 719.6L424.3 722.6L424.3 723.8L423.8 723.8L423.2 722.6L421.1 721.8L420.6 720.8L420.0 722.0L419.3 722.9L418.7 723.9L418.2 726.7L418.4 727.1L419.3 727.3L419.9 727.6L420.4 728.3L421.2 729.7L422.7 728.5L422.5 729.1L422.3 730.3L422.2 730.9L422.6 730.7L423.4 730.5L423.8 730.3L424.2 731.9L425.6 733.0L427.2 733.2L428.6 732.6L429.1 733.3L427.5 734.2L425.8 734.5L424.0 734.4L422.2 733.8L419.3 732.5L418.1 732.6L418.4 734.5L419.0 735.1L419.6 735.4L420.3 735.6L420.9 735.9L421.2 736.5L420.8 736.9L420.2 737.3L420.1 738.0L421.0 739.4L422.3 740.3L423.0 741.0L422.2 741.5L422.7 743.3L423.6 744.0L424.3 743.6L423.8 742.1L425.1 742.1L425.7 742.9L426.5 745.1L425.1 745.7L424.1 746.3L424.0 747.3L424.9 748.7L425.6 749.4L425.8 749.5L426.1 749.3L427.0 749.2L427.7 749.5L427.6 750.2L427.0 751.6L426.7 752.4L426.4 753.2L426.1 753.9L426.2 754.5L426.6 755.1L427.1 755.5L427.5 756.1L427.5 756.9L426.9 758.4L425.7 758.5L422.7 757.5L422.9 757.0L423.1 756.1L423.2 755.7L422.4 755.8L421.6 755.7L420.8 755.6L420.1 755.2L419.7 755.7L419.4 756.3L419.2 756.9L419.0 757.5L420.1 757.9L420.7 759.0L421.1 760.4L421.7 761.7L423.5 763.9L424.0 765.2L423.0 765.8L420.5 765.0L417.9 763.7L415.6 763.2L414.2 764.7L414.2 765.9L414.6 767.1L415.8 769.3L416.0 770.0L415.9 770.6L416.0 771.1L416.4 771.7L417.0 772.0L418.5 772.1L421.3 774.1L422.1 775.1L421.9 776.2L420.7 777.0L420.3 777.5L420.4 778.3L420.7 779.0L421.0 779.4L421.4 779.4L422.2 778.9L422.9 780.2L424.2 780.7L425.7 780.9L427.0 781.2L431.2 784.8L429.3 785.1L426.3 784.6L423.4 783.6L421.7 782.4L421.4 783.6L421.4 784.0L421.7 784.8L420.7 784.2L417.4 780.7L411.5 776.7L411.0 776.2L410.7 775.6L410.1 775.4L409.3 775.4L408.9 775.3L408.8 774.6L408.9 771.7L406.1 772.8L405.2 773.5L406.1 774.0L406.6 774.7L406.7 775.5L406.2 776.5L407.3 776.5L406.9 777.3L406.4 777.7L405.9 777.6L405.2 777.0L405.4 778.6L405.2 780.3L404.2 783.6L403.3 782.0L402.4 781.5L402.0 782.3L402.5 784.2L401.7 784.1L400.3 783.7L399.6 783.6L399.1 783.8L397.9 784.5L397.2 784.8L397.8 785.5L397.9 786.0L397.8 787.2L396.5 785.5L396.2 784.8L395.5 785.8L395.1 786.9L395.1 788.2L395.1 789.5L395.9 789.1L396.4 789.4L396.7 790.0L396.8 791.0L396.0 791.4L395.5 791.8L395.1 792.4L395.1 795.4L395.0 796.6L394.3 797.4L394.1 798.4L392.6 800.1L386.6 802.3L386.1 803.8L384.7 804.0L383.6 804.6L381.6 807.0L381.1 808.2L380.3 811.4L379.7 812.0L375.4 811.8L374.4 812.0L374.0 813.1L373.7 816.6L373.4 817.9L374.9 818.4L375.4 818.5L374.1 819.2L373.1 818.7L372.2 817.8L370.9 817.3L370.3 817.6L369.3 819.0L368.6 819.1L368.2 818.6L367.8 817.7L367.5 816.1L369.6 815.9L371.5 814.8L372.8 813.0L373.4 810.8L372.6 811.2L371.8 811.4L371.0 811.4L370.1 811.4L370.3 811.0L370.5 810.0L370.7 809.6L369.4 809.3L367.5 807.7L366.4 807.8Z" fill="#9cc3dc"/><path d="M619.3 54.7L615.5 58.6L613.4 58.2L612.7 56.6L612.4 52.3L611.8 48.7L612.3 45.6L611.7 42.0L612.1 40.4L612.9 39.0L613.4 37.5L613.4 36.5L612.8 34.4L612.9 33.3L613.2 32.5L615.0 29.7L616.5 26.3L618.2 23.3L620.0 21.6L620.0 54.7Z" fill="#9cc3dc"/><path d="M618.9 78.8L618.2 78.9L616.8 78.9L613.5 78.3L612.3 77.7L611.7 76.7L611.3 74.2L609.4 71.2L609.0 68.2L609.9 66.1L612.3 66.5L612.6 66.0L613.9 64.7L617.0 67.5L618.1 68.2L620.0 68.9L620.0 78.0Z" fill="#9cc3dc"/><path d="M391.4 155.9L391.4 155.5L391.2 155.3L390.9 154.7L390.4 155.3L390.4 153.0L390.0 152.9L389.9 153.0L389.6 152.7L389.1 152.0L388.5 151.3L386.9 149.9L386.5 149.8L384.8 151.3L384.5 151.8L384.2 152.0L383.4 151.7L382.6 151.3L380.8 149.4L379.6 148.6L376.7 147.6L375.4 147.0L374.4 146.0L372.8 143.8L371.7 142.9L372.5 140.5L372.8 139.9L372.4 138.3L374.0 137.1L377.6 135.8L378.7 136.3L379.2 137.5L382.3 141.5L382.7 141.8L383.1 142.2L383.4 142.9L383.6 143.8L383.5 144.5L383.5 145.2L383.9 145.8L383.6 146.7L384.4 147.6L385.6 148.4L386.7 148.8L389.6 149.2L390.4 149.8L391.4 151.2L391.6 151.0L391.6 150.9L391.7 150.7L391.9 150.5L392.1 150.8L392.1 150.9L392.2 151.0L392.5 151.2L392.5 151.6L392.3 151.7L392.1 151.6L391.9 151.7L393.0 152.4L392.5 152.4L392.4 152.6L392.5 153.0L393.2 154.5L392.9 156.4L392.2 157.3Z" fill="#9cc3dc"/><path d="M416.9 692.4L416.8 693.3L416.7 695.2L416.4 697.3L415.7 700.5L416.3 702.7L417.6 705.2L418.6 707.8L419.9 709.9L419.9 713.0L417.7 720.5L416.4 723.1L415.9 725.9L415.5 729.6L415.1 731.1L415.8 732.2L417.1 733.6L418.0 735.2L418.6 738.4L418.4 740.9L419.4 743.5L421.5 746.4L422.0 748.7L421.8 751.2L420.8 752.7L417.0 756.0L415.9 758.2L414.0 760.0L410.8 760.7L409.3 763.5L407.1 768.2L404.7 770.8L403.4 772.9L401.7 778.2L400.5 780.2L398.9 782.1L397.9 783.2L397.0 783.6L395.9 784.4L394.7 785.5L393.9 787.3L394.1 790.1L394.0 793.0L393.5 795.5L393.0 797.4L391.8 798.4L389.8 799.1L387.7 800.4L385.9 801.7L384.0 802.9L382.7 804.0L381.4 806.0L380.0 808.5L379.3 810.0L377.7 810.5L375.1 810.6L372.9 810.0L371.3 809.3L370.1 807.6L369.9 805.1L368.4 802.8L365.5 800.3L363.1 799.2L359.2 799.7L356.7 800.5L354.5 801.4L351.2 803.2L348.3 805.2L343.6 809.9L342.1 812.1L340.7 814.6L339.7 817.5L339.3 820.9L338.0 823.2L335.4 824.9L332.1 826.1L329.9 827.1L327.4 829.4L317.9 837.1L312.4 843.3L309.0 846.6L305.5 849.5L303.7 851.2L301.8 854.3L300.3 857.6L299.4 862.3L298.6 867.8L297.9 870.8L295.8 874.4L294.1 877.1L290.4 879.6L288.5 881.6L286.8 884.3L286.3 885.7L286.1 888.1L285.5 890.4L284.9 892.4L283.6 893.9L281.4 894.6L279.7 895.7L278.8 897.1L278.3 897.9" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M416.9 692.4L417.0 690.6L416.4 685.0L416.6 683.5L417.4 680.4L417.4 678.8L416.4 675.2L416.2 674.1L416.4 671.3L416.7 670.1L418.5 666.8L419.0 665.1L419.2 663.3L419.1 655.8L419.3 655.0L419.8 654.2L420.4 653.1L419.9 652.6L418.4 652.1L416.8 649.0L417.2 645.5L420.1 638.5L420.8 635.2L421.1 631.8L420.6 624.8L419.6 621.4L416.8 615.9L415.8 613.1L415.8 611.1L417.1 608.6L417.4 606.8L417.1 603.6L416.4 600.5L415.2 597.7L413.6 595.8L406.2 591.6L402.0 588.0L396.5 584.9L394.0 583.0L392.1 580.4L391.4 576.9L391.9 570.1L391.7 568.2L391.0 566.8L389.3 564.5L387.3 560.9L386.2 557.4L386.6 554.2L389.3 552.0L393.0 550.9L394.9 549.9L400.4 539.4L401.6 537.9L403.3 537.2L405.1 537.1L406.8 536.7L408.0 535.6L408.4 533.7L407.8 532.4L405.7 530.1L405.2 528.7L405.5 526.6L406.1 525.3L407.9 523.0L409.2 520.0L409.7 517.9L409.2 516.2L408.5 514.6L408.3 510.6L407.9 508.8L406.9 507.7L405.5 506.5L403.9 505.6L401.3 504.7L400.3 503.6L399.1 502.9L397.2 503.5L396.6 504.2L396.3 505.0L396.0 505.8L395.7 506.4L395.0 506.6L392.9 506.9L392.5 507.3L391.5 508.0L383.8 508.4L382.4 508.8L381.1 509.8L379.4 511.5L377.8 512.6L376.6 512.1L375.4 511.2L373.9 511.2L372.6 512.4L372.1 513.9L371.3 515.3L369.4 515.9L368.0 515.4L367.5 514.1L367.3 512.4L367.0 510.6L366.3 509.6L365.2 508.5L364.0 507.5L363.0 507.0L361.6 506.1L359.0 500.5L357.8 499.6L356.6 499.3L353.4 499.3L353.2 500.4L352.9 502.4L352.0 503.8L350.0 502.9L349.5 501.4L350.2 497.7L349.7 496.1L346.0 492.0L340.4 488.2L339.9 487.2L339.3 485.5L337.8 484.4L336.2 483.5L335.1 482.7L334.1 479.5L333.9 471.7L332.5 469.7L331.4 469.5L330.8 469.7L329.3 470.9L328.2 471.4L327.5 471.5L325.8 471.5L325.4 470.4L326.6 464.4L325.7 463.1L324.2 463.1L322.5 463.4L321.0 462.9L320.5 462.3L320.3 461.8L320.2 461.0L320.2 460.0L319.9 458.8L319.3 458.0L317.5 456.7L313.5 452.0L311.8 449.4L310.6 446.7L309.4 441.8L308.6 440.1L307.5 438.5L300.8 432.8L298.6 430.0L294.8 423.5L294.3 420.2L292.9 418.4L290.8 417.7L288.1 417.6L286.6 417.0L285.8 415.6L285.3 414.1L284.9 413.5L284.4 413.3L283.9 413.1L283.4 413.2L282.2 414.2L281.6 414.5L280.8 414.6L280.1 414.6L280.0 413.8L280.0 409.9L279.9 408.7L278.8 408.2L275.5 407.9L274.0 407.6L273.0 406.7L271.9 404.5L270.9 403.4L268.6 402.1L268.4 401.3L269.2 399.9L266.7 398.9L264.1 397.4L261.8 395.7L260.2 393.9L259.5 392.3L259.8 391.4L260.4 390.4L260.8 388.9L260.5 387.2L259.6 384.2L259.7 382.1L260.2 380.5L261.6 377.5L261.9 375.9L262.1 375.4L262.7 374.9L263.2 374.3L263.5 373.5L263.3 372.6L262.6 370.6L262.4 369.6L262.4 362.8L262.1 362.4L260.6 361.6L260.2 361.1L260.1 360.3L259.5 359.2L259.2 358.4L259.0 356.8L259.2 355.4L259.5 354.1L259.7 352.8L259.6 347.9L259.0 345.1L258.9 343.2L258.6 342.4L258.3 341.9L257.2 340.7L257.0 340.3L256.4 339.5L252.8 336.5L252.1 335.4L251.6 334.1L251.3 332.7L251.2 330.9L251.3 330.1L251.4 329.3L251.7 328.5L252.4 327.7L252.1 326.5L251.2 324.6L250.9 323.0L251.2 317.8L251.4 317.4L251.7 317.0L252.1 316.4L252.4 314.8L252.6 314.0L253.0 313.3L253.4 312.8L257.1 309.8L257.6 308.9L257.7 308.4L258.5 307.0L258.6 306.0L258.6 304.9L258.3 304.4L257.9 304.0L257.6 303.3L257.3 301.8L257.5 300.4L257.9 299.1L258.1 297.7L258.2 296.9L258.3 296.1L258.5 295.4L258.9 294.8L259.2 294.0L259.0 293.3L258.7 292.5L258.6 291.5L259.2 290.2L260.1 289.1L260.9 287.8L261.5 284.5L261.9 283.5L263.5 281.4L264.1 280.0L264.2 278.6L264.0 275.2L264.3 274.0L265.0 272.5L266.6 270.1L272.1 264.2L273.5 261.9L274.6 258.5L275.4 256.7L276.4 256.0L277.3 255.6L280.4 253.0L282.8 249.5L283.6 248.6L284.5 247.2L284.7 246.8L284.8 245.6L285.1 245.0L285.4 244.7L288.0 240.1L288.4 239.1L287.7 229.1L287.8 228.1L288.1 227.7L288.5 227.2L288.8 226.4L288.9 225.2L288.7 224.2L288.0 223.2L287.8 222.2L287.9 221.5L288.3 221.0L288.8 220.5L289.4 219.8L290.2 218.3L291.5 213.3L292.0 212.7L292.5 212.4L293.0 212.0L293.2 210.9L292.3 208.4L292.1 207.4L292.2 205.2L292.7 203.5L293.6 202.3L294.8 201.4L293.0 199.0L292.3 197.7L292.1 195.9L292.4 194.1L293.7 191.5L294.3 189.6L294.2 186.4L293.6 182.8L292.6 179.5L291.5 177.2L289.6 175.0L288.7 173.7L288.4 172.2L289.6 162.9L289.6 162.1" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M219.9 993.7L219.4 991.7L218.0 989.3L216.9 986.6L217.5 983.7L218.9 981.0L221.1 978.0L221.8 976.5L222.4 975.0L222.5 973.7L221.8 972.5L220.7 971.5L220.0 970.4L220.1 968.9L220.8 967.7L221.7 966.6L222.8 966.0L225.5 966.5L230.5 965.4L233.2 965.1L235.8 964.5L237.7 962.8L238.4 959.4L238.5 952.7L238.8 952.3L239.8 951.5L240.1 950.8L240.2 949.0L240.6 948.1L242.4 946.9L247.9 944.2L249.1 942.5L248.4 939.6L247.1 937.6L246.4 935.6L247.5 932.8L249.3 931.0L253.4 928.2L255.2 926.6L256.5 925.8L259.3 925.9L260.5 925.4L261.6 924.5L264.0 923.1L265.0 922.1L268.1 918.5L269.1 917.6L270.3 916.3L270.8 914.8L268.3 911.3L269.7 908.9L274.0 905.6L275.5 904.0L276.6 902.1L278.3 897.9" stroke="#7fb0d0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="pin" data-mappa="m2" data-k="0" tabindex="0"><circle class="anello" cx="417.0" cy="693.9" r="14"/><circle class="cuore" cx="417.0" cy="693.9" r="9"/><text x="437.0" y="700.9" text-anchor="start" style="font-size:21px">Grande Diga</text></g><g class="pin" data-mappa="m2" data-k="1" tabindex="0"><circle class="anello" cx="320.1" cy="834.7" r="14"/><circle class="cuore" cx="320.1" cy="834.7" r="9"/><text x="300.1" y="841.7" text-anchor="end" style="font-size:21px">Abu Simbel</text></g><g class="pin" data-mappa="m2" data-k="2" tabindex="0"><circle class="anello" cx="298.4" cy="881.4" r="14"/><circle class="cuore" cx="298.4" cy="881.4" r="9"/><text x="318.4" y="898.4" text-anchor="start" style="font-size:21px">Wadi Halfa</text></g><g class="pin" data-mappa="m2" data-k="3" tabindex="0"><circle class="anello" cx="271.3" cy="69.1" r="14"/><circle class="cuore" cx="271.3" cy="69.1" r="9"/><text x="291.3" y="76.1" text-anchor="start" style="font-size:21px">Delta del Nilo</text></g><g class="pin" data-mappa="m2" data-k="4" tabindex="0"><circle class="anello" cx="289.8" cy="169.4" r="14"/><circle class="cuore" cx="289.8" cy="169.4" r="9"/><text x="269.8" y="176.4" text-anchor="end" style="font-size:21px">Il Cairo</text></g></svg>
+      <div><div class="luogo-scheda" id="m2"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Fonti: Wikipedia, Aswan Dam e International Campaign to Save the Monuments of Nubia; UNESCO.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m2">[{"anno": "1960-1970", "tit": "La Grande Diga di Assuan", "txt": "Costruita tra il 1960 e il 1970 con crediti e ingegneri sovietici. Dodici turbine da 175 megawatt."}, {"anno": "1964-1968", "tit": "Abu Simbel", "txt": "I templi furono tagliati in blocchi fino a 30 tonnellate e ricostruiti 65 metri più in alto e 200 metri più indietro."}, {"anno": "", "tit": "La Nubia sommersa", "txt": "Il lago Nasser, lungo circa 500 km, ha sommerso la bassa Nubia fino al Sudan. Tra 100.000 e 120.000 persone sono state trasferite."}, {"anno": "", "tit": "Il delta e il mare", "txt": "Senza il limo del fiume, al largo del delta la pesca delle sardine crollò: da 18.000 tonnellate nel 1962 a 460 nel 1968."}, {"anno": "1956", "tit": "Il Cairo, luglio 1956", "txt": "Dopo il ritiro dei finanziamenti americani, il 26 luglio 1956 Nasser nazionalizza il Canale di Suez, anche per pagare la diga."}]</script>
+  <div class="testo">
+    <p>Per salvarli l'UNESCO lanciò una campagna internazionale a cui contribuirono più di 50 paesi. Tra il 1964 e il 1968 i templi furono tagliati in grandi blocchi, in media di 20 tonnellate, alcuni fino a 30. Poi furono rimontati su una collina artificiale, 65 metri più in alto e 200 metri più lontani dal fiume. Il lavoro costò circa 40 milioni di dollari di allora.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">65 m</div>
+    <div class="cifra-testo">Quanto più in alto sono stati rimontati i templi di Abu Simbel, blocco dopo blocco</div>
+  </div>
+  <div class="testo">
+    <p>C'è poi un costo meno visibile. Il limo che per millenni aveva concimato i campi ora si ferma sul fondo del lago. I contadini devono comprare fertilizzanti, e il delta, senza sedimenti nuovi, in alcuni punti sprofonda. Anche il mare se ne è accorto: il limo portava nutrienti al largo del delta, e le sardine sparirono quasi del tutto.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Le sardine del delta</div>
+      <div class="applet-istruzione">Pescato di sardine al largo del delta del Nilo, in tonnellate.</div>
+    </div>
+    <div class="barre" id="b3"></div>
+    <p class="barre-nota" id="b3n"></p>
+    <div class="applet-fonte">Fonte: Wikipedia, Aswan Dam.</div>
+  </div>
+<script type="application/json" class="spec-barre" data-id="b3">{"stati": [{"label": "", "rows": [["1962", 18000, "#2f9db5", "18.000"], ["1968", 460, "#b5452f", "460"], ["1992", 8590, "#2f9db5", "8.590"]], "nota": "Dopo il crollo la pesca si è ripresa, ma non è tornata ai livelli di prima."}], "max": 19000, "dec": 0, "suf": "", "pre": ""}</script>
 
-    <div class="applet-caption">Fonte: Wikipedia, "Flooding of the Nile" (dati storici su piene annuali del Nilo, anni di riferimento 1878-79 e 1913-14); Science in the Arts and History Project, Smith College, sulle carestie legate a piene deboli.</div>
+  <div class="frase-finale">
+    <p>La prossima volta che vedi una foto di Abu Simbel, ricorda che stai guardando un tempio rimontato pezzo per pezzo per fare posto a un lago.</p>
   </div>
 
-  <div class="text-block">
-    <p>Il limo che per millenni aveva fertilizzato gratis i campi ora resta sul fondo del lago Nasser: gli agricoltori egiziani devono comprare fertilizzanti chimici, la pesca di sardine nel Mediterraneo crollò da 35.000 a meno di 9.000 tonnellate l'anno tra il 1962 e il 1969, e il delta del Nilo si erode di circa 1,8 metri l'anno senza più sedimenti a rimpiazzarlo.</p>
-  </div>
-
-  <div class="takeaway">
-    <p>La Grande Diga di Assuan non si è limitata ad addomesticare un fiume: ha scambiato l'incertezza millenaria delle piene con un conto preciso, pagabile in limo perso, terre sommerse e un tempio spostato di sessantacinque metri.</p>
-  </div>
-
-  <footer class="footer">
-    <div class="footer-title">Fonti dei dati</div>
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
     <ul>
-      <li>Britannica, "Aswan High Dam" (consultato luglio 2026) — storia, dimensioni, capacità del lago Nasser, produzione elettrica</li>
-      <li>Institution of Civil Engineers (ICE), "Nile Water Control: Managing Africa's Lifeline"</li>
-      <li>ResearchGate, Fahim, H. (studio e successivi aggiornamenti), "Aswan High Dam Resettlement of Egyptian Nubians"</li>
-      <li>Project Unsettled, "Histories of Nubian Displacement" (dati su reinsediamento in Egitto e Sudan)</li>
-      <li>UNESCO, "International Campaign to Save the Monuments of Nubia" — relazione sulla campagna per Abu Simbel (1960-1980)</li>
-      <li>Wikipedia, "Flooding of the Nile" (consultato luglio 2026) — dati storici sulle piene annuali, anni di riferimento 1878-79 e 1913-14</li>
-      <li>Encyclopedia.com / Carleton College SERC, "The Nile River and Aswan Dam" — dati su erosione del delta e crollo della pesca di sardine</li>
+      <li>Wikipedia, <em>Aswan Dam</em> (storia, finanziamenti, costi, turbine, Nubiani trasferiti, pesca delle sardine): <a href="https://en.wikipedia.org/wiki/Aswan_Dam">en.wikipedia.org</a></li>
+      <li>Wikipedia, <em>International Campaign to Save the Monuments of Nubia</em> (blocchi, spostamento, costo e paesi della campagna di Abu Simbel): <a href="https://en.wikipedia.org/wiki/International_Campaign_to_Save_the_Monuments_of_Nubia">en.wikipedia.org</a></li>
+      <li>UNESCO World Heritage Centre, <em>The story of Abu Simbel</em>: <a href="https://whc.unesco.org/en/story-abu-simbel">whc.unesco.org</a></li>
+      <li>SERC, Carleton College, <em>The Nile River and Aswan Dam</em> (elettricità, capacità del lago, sprofondamento del delta): <a href="https://serc.carleton.edu/integrate/teaching_materials/water_science_society/student_materials/887">serc.carleton.edu</a></li>
+      <li>Wikipedia, <em>Flooding of the Nile</em> (piene scarse e carestie, piene eccessive): <a href="https://en.wikipedia.org/wiki/Flooding_of_the_Nile">en.wikipedia.org</a></li>
     </ul>
-  </footer>
+  </div>
 
 </div>
 
 <script>
-// ─────────────────────────────────────────────
-// APPLET 1 — Timeline
-// ─────────────────────────────────────────────
-(function() {
-  const events = [
-    { date: '1899-1902', label: 'La prima diga di Assuan', detail: 'Gli inglesi costruiscono la prima diga di Assuan, ma si rivela presto troppo piccola per controllare davvero le piene del Nilo. Viene sopraelevata due volte nei decenni successivi, senza risolvere il problema.' },
-    { date: '1954', label: 'Nasser rilancia il progetto', detail: 'Gamal Abdel Nasser diventa presidente e riprende l\'idea di una diga molto più grande a monte di Assuan, per controllare il fiume, irrigare nuove terre e produrre elettricità per industrializzare il paese.' },
-    { date: '1956', label: 'Stati Uniti e Regno Unito ritirano i fondi', detail: 'Washington e Londra revocano il finanziamento promesso, in risposta agli accordi militari egiziani con il blocco sovietico. Nasser reagisce nazionalizzando il Canale di Suez per finanziare la diga con le proprie risorse: è la scintilla della crisi di Suez.' },
-    { date: '1958-1959', label: 'Arriva l\'aiuto sovietico', detail: 'L\'Unione Sovietica accetta di finanziare il progetto e fornire ingegneri e macchinari pesanti, colmando il vuoto lasciato dal ritiro occidentale.' },
-    { date: '9 gen 1960', label: 'Iniziano i lavori', detail: 'Parte la costruzione della Grande Diga di Assuan (Sadd el-Aali), un\'opera lunga 3.830 metri e alta 111 metri.' },
-    { date: '1963-1964', label: 'Comincia il trasferimento dei nubiani', detail: 'Circa 50.000 nubiani egiziani vengono trasferiti verso Kom Ombo e Nubaria, mentre in Sudan altre decine di migliaia di persone vengono reinsediate a New Halfa: in totale il lago Nasser sommergerà circa 500 km di valle abitata.' },
-    { date: '1964-1968', label: 'Si salvano i templi di Abu Simbel', detail: 'Una campagna UNESCO con squadre di oltre 50 paesi taglia i due templi in più di 1.000 blocchi fino a 30 tonnellate l\'uno, e li ricostruisce 65 metri più in alto e 200 metri più indietro rispetto al sito originale.' },
-    { date: '21 lug 1970', label: 'Fine dei lavori', detail: 'Dopo dieci anni di cantiere e circa un miliardo di dollari di spesa, la costruzione della diga si conclude. Il lago Nasser che si forma ha una capacità di 169 miliardi di metri cubi d\'acqua.' },
-    { date: '15 gen 1971', label: 'Inaugurazione ufficiale', detail: 'La diga viene inaugurata ufficialmente. Da quel momento le piene annuali del Nilo, che avevano scandito la vita in Egitto per millenni, cessano di esistere nella loro forma naturale.' }
-  ];
-
-  const wrap = document.getElementById('tlWrap');
-  events.forEach((ev, i) => {
-    const item = document.createElement('div');
-    item.className = 'tl-item';
-    item.innerHTML = `
-      <div class="tl-date">${ev.date}</div>
-      <div class="tl-line"><div class="tl-dot"></div></div>
-      <div class="tl-body">
-        <div class="tl-label">${ev.label}</div>
-        <div class="tl-detail">${ev.detail}</div>
-      </div>
-    `;
-    item.addEventListener('click', () => item.classList.toggle('open'));
-    wrap.appendChild(item);
-  });
-  wrap.children[0].classList.add('open');
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 2 — Grafico sfollati
-// ─────────────────────────────────────────────
-(function() {
-  const ctx = document.getElementById('displacedChart');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Nubiani egiziani\n(Kom Ombo / Nubaria)', 'Nubiani sudanesi\n(New Halfa)', 'Stima aggregata totale\n(lago Nasser)'],
-      datasets: [{
-        label: 'Persone sfollate',
-        data: [50000, 54000, 120000],
-        backgroundColor: ['#cb7d6d', '#cb7d6d', '#b5452f'],
-        borderRadius: 4,
-        maxBarThickness: 56
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false },
-        tooltip: { callbacks: { label: (c) => c.parsed.y.toLocaleString('it-IT') + ' persone circa' } } },
-      scales: {
-        y: { beginAtZero: true, ticks: { callback: (v) => (v/1000) + 'k' }, grid: { color: '#f0ebe6' } },
-        x: { ticks: { font: { size: 10.5 } }, grid: { display: false } }
-      }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
   });
-})();
-
-// ─────────────────────────────────────────────
-// APPLET 3 — Comparatore piene
-// ─────────────────────────────────────────────
-(function() {
-  const data = {
-    magro: { design: 155, actual: 12, designLabel: '155 miliardi m³', actualLabel: '12 miliardi m³' },
-    grasso: { design: 12, actual: 155, designLabel: '12 miliardi m³', actualLabel: '155 miliardi m³' }
-  };
-
-  const designBar = document.getElementById('designBar');
-  const actualBar = document.getElementById('actualBar');
-  const designVal = document.getElementById('designVal');
-  const actualVal = document.getElementById('actualVal');
-  const multVal = document.getElementById('multVal');
-  const btns = document.querySelectorAll('.rain-btn');
-
-  function render(loc) {
-    const d = data[loc];
-    const maxVal = Math.max(d.design, d.actual);
-    designBar.style.width = (d.design / maxVal * 100) + '%';
-    actualBar.style.width = (d.actual / maxVal * 100) + '%';
-    designVal.textContent = d.designLabel;
-    actualVal.textContent = d.actualLabel;
-    multVal.textContent = (Math.max(d.design, d.actual) / Math.min(d.design, d.actual)).toFixed(0) + '×';
-  }
-
-  btns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      btns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      render(btn.dataset.loc);
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
     });
+    show(0);
   });
-
-  render('magro');
 })();
 </script>
 </body>
