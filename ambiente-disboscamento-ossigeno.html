@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Disboscando perdiamo l'ossigeno da respirare?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,9 +12,9 @@
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #3f6b2f;
-    --accent-light: #e4eae2;
-    --accent-mid: #79976d;
+    --accent: #4f8a3a;
+    --accent-light: #e5ede1;
+    --accent-mid: #84ad75;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -26,7 +26,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -42,7 +42,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -55,7 +55,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -110,7 +110,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -122,7 +122,7 @@
   .toggle-wrap { display: flex; gap: 8px; margin-bottom: 20px; }
   .toggle-btn {
     flex: 1;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
@@ -155,7 +155,7 @@
   .range-val { font-size: 14px; font-weight: 600; color: var(--accent); min-width: 80px; text-align: right; }
 
   .calc-result { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 16px 18px; border-radius: 0 4px 4px 0; margin-top: 8px; }
-  .calc-result .risultato-num { font-family: 'Newsreader', serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .calc-result .risultato-num { font-family: 'Bricolage Grotesque', serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
   .calc-result .risultato-txt { font-size: 14px; color: var(--text); line-height: 1.45; }
 
   .calc-comparativo { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -165,10 +165,10 @@
   .comp-card .c-val { font-size: 15px; font-weight: 700; color: var(--text); }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -193,7 +193,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Ambiente</div>
+    <div class="tag"><img class="icona-tema" src="icone/ambiente-disboscamento-ossigeno.svg" alt="">Ambiente</div>
     <h1>Disboscando perdiamo l'ossigeno da respirare?</h1>
     <div class="risposta-box">
       <p>No: il mito che le foreste — Amazzonia in testa — producano gran parte del nostro ossigeno è sbagliato. Il loro contributo netto è vicino allo zero, e la riserva atmosferica è troppo enorme perché il disboscamento la intacchi in modo percepibile.</p>
@@ -328,7 +328,7 @@ new Chart(ctxCascata, {
     labels: ['Mito virale (2019)', 'Fotosintesi terrestre (Amazzonia)', 'Quota globale reale (oceano incluso)', 'Contributo netto reale'],
     datasets: [{
       data: [20, 14, 7.5, 0.3],
-      backgroundColor: ['#9b2226','#79976d','#3f6b2f','#145a32'],
+      backgroundColor: ['#9b2226','#84ad75','#4f8a3a','#145a32'],
       borderRadius: 4,
       borderSkipped: false
     }]
@@ -345,8 +345,8 @@ new Chart(ctxCascata, {
       } } }
     },
     scales: {
-      x: { beginAtZero: true, max: 22, grid: { color: '#f0ece4' }, ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 12 }, color: '#575d66', callback: v => v + '%' } },
-      y: { grid: { display: false }, ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 12 }, color: '#1c1c2e' } }
+      x: { beginAtZero: true, max: 22, grid: { color: '#f0ece4' }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#575d66', callback: v => v + '%' } },
+      y: { grid: { display: false }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#1c1c2e' } }
     }
   }
 });

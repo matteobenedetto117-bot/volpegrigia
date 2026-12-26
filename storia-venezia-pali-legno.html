@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché Venezia è costruita su pali di legno che reggono da secoli?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #9b2226;
-    --accent-light: #f1e0e1;
-    --accent-mid: #b96467;
+    --accent: #b5452f;
+    --accent-light: #f4e3e0;
+    --accent-mid: #cb7d6d;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -117,7 +117,7 @@
   .palo-modi { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .palo-modo {
     flex: 1; min-width: 140px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 9px 8px; cursor: pointer; transition: all 0.15s;
@@ -127,7 +127,7 @@
   .palo-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .palo-btn {
     flex: 1; min-width: 130px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 10px 8px; cursor: pointer; transition: all 0.15s;
@@ -140,7 +140,7 @@
   .palo-dati { display: grid; gap: 8px; }
   .dato { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; }
   .dato span { display: block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .dato strong { font-family: 'Newsreader', serif; font-size: 20px; color: var(--accent); font-weight: 700; }
+  .dato strong { font-family: 'Bricolage Grotesque', serif; font-size: 20px; color: var(--accent); font-weight: 700; }
   .palo-esito { font-size: 13.5px; line-height: 1.5; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 10px 11px; }
 
   /* ── APPLET 2 · METRO QUADRO ── */
@@ -153,7 +153,7 @@
   .mq-svg { display: block; width: 100%; height: auto; }
   .mq-out { display: grid; gap: 8px; }
   .mq-riga { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 9px 11px; font-size: 13px; color: var(--muted); line-height: 1.4; }
-  .mq-riga b { display: block; font-family: 'Newsreader', serif; font-size: 21px; color: var(--accent); font-weight: 700; line-height: 1.2; }
+  .mq-riga b { display: block; font-family: 'Bricolage Grotesque', serif; font-size: 21px; color: var(--accent); font-weight: 700; line-height: 1.2; }
   .mq-verdetto { margin-top: 14px; }
 
   /* ── APPLET 3 · LIVELLO DELL'ACQUA ── */
@@ -168,7 +168,7 @@
   .tl-nodo {
     flex: 1 0 auto; min-width: 92px;
     background: none; border: none; cursor: pointer;
-    font-family: 'IBM Plex Sans', sans-serif; padding: 0; position: relative;
+    font-family: 'Outfit', sans-serif; padding: 0; position: relative;
   }
   .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
   .tl-nodo:last-child::after { display: none; }
@@ -182,15 +182,15 @@
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
 
   .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -217,7 +217,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Storia</div>
+    <div class="tag"><img class="icona-tema" src="icone/storia-venezia-pali-legno.svg" alt="">Storia</div>
     <h1>Perché Venezia è costruita su pali di legno che reggono da secoli?</h1>
     <div class="risposta-box">
       <p>Perché stanno sempre sott'acqua — ma non nel modo che si racconta di solito. Il primo studio interdisciplinare sulle fondazioni veneziane ha smontato l'idea che senza ossigeno il legno sia intoccabile: i batteri anaerobi lo mangiano davvero. Regge il sistema, non il singolo palo: acqua e fango riempiono i vuoti che si aprono, e la maggior parte dei tronchi non sostiene per la punta, comprime il fango attorno a sé.</p>
@@ -494,7 +494,7 @@ function aggiornaMq() {
   document.getElementById('mqVolte').textContent = (volte >= 10 ? Math.round(volte) : volte.toFixed(1).replace('.', ',')) + ' volte';
 
   var svg = document.getElementById('mqSvg');
-  var s = '<rect x="0" y="0" width="220" height="220" fill="#faf8f4" stroke="#9b2226" stroke-width="2"></rect>';
+  var s = '<rect x="0" y="0" width="220" height="220" fill="#faf8f4" stroke="#b5452f" stroke-width="2"></rect>';
   var cella = 220 / n, r = d * 1.1;
   for (var i = 0; i < n; i++) {
     for (var j = 0; j < n; j++) {

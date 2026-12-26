@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pagare in contanti conviene davvero al negoziante?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #1f4e79;
-    --accent-light: #e0e6ec;
-    --accent-mid: #6283a1;
+    --accent: #2f5f9e;
+    --accent-light: #e0e7f0;
+    --accent-mid: #6d8fbb;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -26,7 +26,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -42,7 +42,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -55,7 +55,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -106,7 +106,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -118,7 +118,7 @@
   .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .scelta-btn {
     flex: 1; min-width: 130px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
@@ -131,10 +131,10 @@
   /* ── APPLET 2 · LO SCONTRINO ── */
   .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
   .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .scontrino-importo strong { font-family: 'Newsreader', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
   .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
   .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-  .scontrino-esempio { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
   .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
   .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
   .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
@@ -153,7 +153,7 @@
   .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
   .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-  .flusso-cella strong { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
   /* ── APPLET 4 · LINEA DEL TEMPO ── */
   .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
@@ -170,13 +170,13 @@
   .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
   .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
   .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
-  .tl-titolo { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -201,7 +201,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Economia</div>
+    <div class="tag"><img class="icona-tema" src="icone/economia-contanti-negoziante.svg" alt="">Economia</div>
     <h1>Pagare in contanti conviene davvero al negoziante?</h1>
     <div class="risposta-box">
       <p>Quasi mai. Per la Banca d'Italia (dati 2022) ogni euro incassato in contanti costa al negoziante l'1,05%: quasi il doppio dello 0,57% delle carte, tra versamenti, trasporto valori, ammanchi e sicurezza. Il contante sembra più economico solo se si contano i singoli pagamenti invece degli euro incassati. Al cliente, invece, alla cassa ogni mezzo costa uguale: la legge vieta di fargli pagare un supplemento.</p>
@@ -303,7 +303,7 @@
       <div class="applet-titolo">Quattordici anni di regole e di prezzi</div>
       <div class="applet-istruzione">Clicca una tappa, o scorri con le frecce. In blu le leggi, in oro le mosse del mercato.</div>
     </div>
-    <div class="tl-legenda"><span><i style="border-color:#1f4e79"></i>Legge o regolamento</span><span><i style="border-color:#b7950b"></i>Mercato e dati</span></div>
+    <div class="tl-legenda"><span><i style="border-color:#2f5f9e"></i>Legge o regolamento</span><span><i style="border-color:#b7950b"></i>Mercato e dati</span></div>
     <div class="tl-wrap"><div class="tl-track" id="tlTrack"><div class="tl-linea"></div></div></div>
     <div class="box-testo"><div class="tl-titolo" id="tlTitolo"></div><div id="tlTesto"></div></div>
     <div class="tl-nav">
@@ -374,7 +374,7 @@ function rgPila(x, valore, scala, colore, etichetta, vincente) {
     html += '<ellipse cx="' + x + '" cy="' + y + '" rx="46" ry="9" fill="' + colore + '" stroke="#fff" stroke-width="1.5"></ellipse>';
   }
   var top = base - (n - 1) * passo;
-  html += '<text x="' + x + '" y="' + (top - 18) + '" text-anchor="middle" font-family="Newsreader, serif" font-size="22" font-weight="900" fill="' + colore + '">' + etichetta + '</text>';
+  html += '<text x="' + x + '" y="' + (top - 18) + '" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="900" fill="' + colore + '">' + etichetta + '</text>';
   if (vincente) {
     html += '<text x="' + x + '" y="' + (top - 44) + '" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#3f6b2f" letter-spacing="1">COSTA MENO</text>';
   }
@@ -389,7 +389,7 @@ function rgDisegna() {
   var html = '';
   html += '<line x1="40" y1="218" x2="560" y2="218" stroke="#c9d6e2" stroke-width="2"></line>';
   html += rgPila(170, c, scala, '#b7950b', fmt(c), c < k);
-  html += rgPila(430, k, scala, '#1f4e79', fmt(k), k < c);
+  html += rgPila(430, k, scala, '#2f5f9e', fmt(k), k < c);
   html += '<text x="170" y="242" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#575d66">Contanti</text>';
   html += '<text x="430" y="242" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#575d66">Carte</text>';
   document.getElementById('rgSvg').innerHTML = html;
@@ -405,9 +405,9 @@ function rgDisegna() {
 var scMezzi = [
   { k: 'contante', nome: 'Contanti', nota: 'stima Banca d\'Italia', col: '#b7950b', elettronico: false,
     costo: function (x, p) { return x * (p ? 0.0140 : 0.0105); } },
-  { k: 'media', nome: 'Carte, media del mercato', nota: 'Banca d\'Italia', col: '#6283a1', elettronico: true,
+  { k: 'media', nome: 'Carte, media del mercato', nota: 'Banca d\'Italia', col: '#6d8fbb', elettronico: true,
     costo: function (x, p) { return x * (p ? 0.0059 : 0.0057); } },
-  { k: 'sumup', nome: 'Carta, POS senza canone', nota: 'SumUp 1,95%', col: '#1f4e79', elettronico: true,
+  { k: 'sumup', nome: 'Carta, POS senza canone', nota: 'SumUp 1,95%', col: '#2f5f9e', elettronico: true,
     costo: function (x) { return x * 0.0195; } },
   { k: 'plus', nome: 'Carta, POS con canone', nota: 'SumUp Plus, 0 fino a 10 €', col: '#1f618d', elettronico: true,
     costo: function (x) { return x <= 10 ? 0 : x * 0.0095; } },
@@ -467,13 +467,13 @@ var FL = {
   },
   debito: {
     cliente: 0, negozio: 0.39,
-    frecce: [ ['cl', 'ne', '20,00 € con carta', '#1f4e79'], ['ne', 'ba', 'commissione: 0,39 €', '#1f4e79'], ['ba', 'bc', 'interscambio: max 0,04 €', '#6283a1'] ],
+    frecce: [ ['cl', 'ne', '20,00 € con carta', '#2f5f9e'], ['ne', 'ba', 'commissione: 0,39 €', '#2f5f9e'], ['ba', 'bc', 'interscambio: max 0,04 €', '#6d8fbb'] ],
     nomi: { bc: 'Banca del cliente', ba: 'Gestore POS e circuito' },
     txt: "Con il POS senza canone a 1,95% il negozio lascia 39 centesimi. Di questi, la banca che ha emesso la carta del cliente può ricevere al massimo 4 centesimi: dal 2015 un regolamento europeo limita la commissione interbancaria allo 0,2% per le carte di debito. Il resto se lo dividono il gestore del POS e il circuito: la quota di ciascuno non è pubblica. Al cliente il pagamento non costa nulla."
   },
   credito: {
     cliente: 0, negozio: 0.39,
-    frecce: [ ['cl', 'ne', '20,00 € con carta', '#1f4e79'], ['ne', 'ba', 'commissione: 0,39 €', '#1f4e79'], ['ba', 'bc', 'interscambio: max 0,06 €', '#6283a1'] ],
+    frecce: [ ['cl', 'ne', '20,00 € con carta', '#2f5f9e'], ['ne', 'ba', 'commissione: 0,39 €', '#2f5f9e'], ['ba', 'bc', 'interscambio: max 0,06 €', '#6d8fbb'] ],
     nomi: { bc: 'Banca del cliente', ba: 'Gestore POS e circuito' },
     txt: "Con la carta di credito il massimale europeo sale allo 0,3%: 6 centesimi su 20 euro alla banca del cliente. Molti contratti fanno pagare di più le carte di credito e soprattutto quelle aziendali, che il regolamento non copre. Il cliente però paga sempre 20 euro esatti: un sovrapprezzo per la carta di credito è vietato dall'articolo 62 del Codice del consumo."
   },

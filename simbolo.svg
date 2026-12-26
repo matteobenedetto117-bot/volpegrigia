@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" aria-label="La Clessidra">
   <title>La Clessidra</title>
-  <defs><clipPath id="vetro-s"><path d="M22 12 C22 42 45 58 47 70 C45 82 22 98 22 128 H78 C78 98 55 82 53 70 C55 58 78 42 78 12 Z"/></clipPath></defs>
-  <g fill="#16161a">
-    <rect x="6" y="2" width="88" height="10" rx="1.5"/>
-    <rect x="6" y="128" width="88" height="10" rx="1.5"/>
-    <rect x="10" y="12" width="5" height="116"/>
-    <rect x="85" y="12" width="5" height="116"/>
+  <defs><clipPath id="vs"><path d="M24 14 C24 42 45 58 47 70 C45 82 24 98 24 126 H76 C76 98 55 82 53 70 C55 58 76 42 76 14 Z"/></clipPath></defs>
+  <path d="M24 14 C24 42 45 58 47 70 C45 82 24 98 24 126 H76 C76 98 55 82 53 70 C55 58 76 42 76 14 Z" fill="#dcebee"/>
+  <g clip-path="url(#vs)">
+    <rect x="50" y="0" width="50" height="140" fill="#c3dbe0"/>
+    <rect x="0" y="46" width="50" height="26" fill="#f2b33d"/><rect x="50" y="46" width="50" height="26" fill="#d8962c"/>
+    <path d="M10 126 C26 110 42 102 50 100 V126 Z" fill="#f2b33d"/><path d="M50 100 C58 102 74 110 90 126 H50 Z" fill="#d8962c"/>
   </g>
-  <g fill="#a8741a" clip-path="url(#vetro-s)">
-    <rect x="0" y="46" width="100" height="26"/>
-    <path d="M10 128 C26 112 42 104 50 102 C58 104 74 112 90 128 Z"/>
-  </g>
-  <rect x="49.2" y="70" width="1.6" height="33" fill="#a8741a"/>
-  <path d="M22 12 C22 42 45 58 47 70 C45 82 22 98 22 128 H78 C78 98 55 82 53 70 C55 58 78 42 78 12 Z" fill="none" stroke="#16161a" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="48.8" y="70" width="2.4" height="31" fill="#f2b33d"/>
+  <rect x="11" y="14" width="7" height="112" fill="#a86f3c"/><rect x="14.5" y="14" width="3.5" height="112" fill="#8a5630"/>
+  <rect x="82" y="14" width="7" height="112" fill="#8a5630"/>
+  <rect x="4" y="2" width="92" height="12" rx="2" fill="#a86f3c"/><rect x="4" y="9" width="92" height="5" fill="#8a5630"/>
+  <rect x="4" y="126" width="92" height="12" rx="2" fill="#a86f3c"/><rect x="4" y="133" width="92" height="5" fill="#8a5630"/>
 </svg>

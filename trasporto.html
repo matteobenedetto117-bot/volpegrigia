@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Qual è il mezzo di trasporto più pericoloso?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,9 +12,9 @@
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #9b2226;
-    --accent-light: #f1e0e1;
-    --accent-mid: #b96467;
+    --accent: #d07a2c;
+    --accent-light: #f8ebdf;
+    --accent-mid: #dea26b;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -26,7 +26,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -43,7 +43,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -56,7 +56,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -133,7 +133,7 @@
   }
 
   .applet-titolo {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: 20px;
     font-weight: 700;
     color: var(--text);
@@ -168,7 +168,7 @@
 
   .toggle-btn {
     padding: 7px 13px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 600;
     border: 1.5px solid var(--border);
@@ -254,7 +254,7 @@
   }
 
   .calc-result .risultato-num {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: 28px;
     font-weight: 700;
     color: var(--accent);
@@ -327,7 +327,7 @@
   }
 
   .milestone-anno {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: 18px;
     font-weight: 700;
     color: var(--accent);
@@ -349,7 +349,7 @@
   }
 
   .frase-finale p {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: 20px;
     font-style: italic;
     line-height: 1.55;
@@ -363,7 +363,7 @@
   }
 
   .fonti h3 {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -426,7 +426,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Società</div>
+    <div class="tag"><img class="icona-tema" src="icone/trasporto.svg" alt="">Società</div>
     <h1>Qual è il mezzo di trasporto più pericoloso?</h1>
     <div class="risposta-box">
       <p>L'auto, senza dubbio. Ma la risposta cambia radicalmente a seconda di come si misura il rischio — e capire questa differenza cambia il modo in cui pensiamo alla sicurezza.</p>
@@ -552,17 +552,17 @@ const datiMetriche = {
   km: {
     label: "Morti per miliardo di km percorsi",
     valori: [3.1, 0.2, 0.03, 0.04, 108],
-    colori: ['#9b2226','#1f4e79','#0f6b66','#6b2d6f','#c8805d']
+    colori: ['#d07a2c','#1f4e79','#0f6b66','#6b2d6f','#c8805d']
   },
   ore: {
     label: "Morti per miliardo di ore di viaggio",
     valori: [130, 30, 3.5, 5, 1640],
-    colori: ['#9b2226','#1f4e79','#0f6b66','#6b2d6f','#c8805d']
+    colori: ['#d07a2c','#1f4e79','#0f6b66','#6b2d6f','#c8805d']
   },
   viaggi: {
     label: "Morti per miliardo di viaggi",
     valori: [40, 180, 5, 3, 1000],
-    colori: ['#9b2226','#1f4e79','#0f6b66','#6b2d6f','#c8805d']
+    colori: ['#d07a2c','#1f4e79','#0f6b66','#6b2d6f','#c8805d']
   }
 };
 
@@ -609,14 +609,14 @@ function initChartMezzi() {
           beginAtZero: true,
           grid: { color: '#f0ece4' },
           ticks: {
-            font: { family: "'IBM Plex Sans', sans-serif", size: 12 },
+            font: { family: "'Outfit', sans-serif", size: 12 },
             color: '#575d66'
           }
         },
         y: {
           grid: { display: false },
           ticks: {
-            font: { family: "'IBM Plex Sans', sans-serif", size: 13 },
+            font: { family: "'Outfit', sans-serif", size: 13 },
             color: '#1c1c2e'
           }
         }
@@ -724,13 +724,13 @@ function initTimeline() {
       labels: timelineData.anni,
       datasets: [{
         data: timelineData.morti,
-        borderColor: '#9b2226',
+        borderColor: '#d07a2c',
         backgroundColor: 'rgba(192,57,43,0.08)',
         borderWidth: 2.5,
         pointBackgroundColor: timelineData.anni.map(a =>
-          milestones.some(m => m.anno === a) ? '#9b2226' : '#fadbd8'
+          milestones.some(m => m.anno === a) ? '#d07a2c' : '#fadbd8'
         ),
-        pointBorderColor: '#9b2226',
+        pointBorderColor: '#d07a2c',
         pointBorderWidth: 2,
         pointRadius: timelineData.anni.map(a =>
           milestones.some(m => m.anno === a) ? 7 : 4
@@ -758,15 +758,15 @@ function initTimeline() {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 12 }, color: '#575d66' }
+          ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#575d66' }
         },
         y: {
           grid: { color: '#f0ece4' },
-          ticks: { font: { family: "'IBM Plex Sans', sans-serif", size: 12 }, color: '#575d66' },
+          ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#575d66' },
           title: {
             display: true,
             text: 'Morti per milione di ab.',
-            font: { family: "'IBM Plex Sans', sans-serif", size: 11 },
+            font: { family: "'Outfit', sans-serif", size: 11 },
             color: '#575d66'
           }
         }

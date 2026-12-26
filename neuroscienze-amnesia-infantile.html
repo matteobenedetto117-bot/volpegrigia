@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché non ricordiamo nulla dei primi 2-3 anni di vita?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #46408c;
-    --accent-light: #e5e4ef;
-    --accent-mid: #7e79ae;
+    --accent: #7458b0;
+    --accent-light: #eae6f3;
+    --accent-mid: #9e8ac8;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -118,7 +118,7 @@
   .gd-btn, .exp-btn {
     flex: 1;
     min-width: 132px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -149,13 +149,13 @@
   .exp-wrap { display: flex; gap: 8px; flex-wrap: wrap; }
   .exp-esito { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; margin: 16px 0 5px; }
   .exp-esito strong { color: var(--text); }
-  .exp-esito span { font-family: 'Newsreader', serif; font-size: 19px; font-weight: 700; color: var(--accent); }
+  .exp-esito span { font-family: 'Bricolage Grotesque', serif; font-size: 19px; font-weight: 700; color: var(--accent); }
   .exp-track { background: #f3f1ec; border-radius: 3px; height: 18px; overflow: hidden; margin-bottom: 14px; }
   .exp-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
 
   /* ── APPLET 3 · PRIMO RICORDO ── */
   .pr-slider { width: 100%; margin: 4px 0 10px; accent-color: var(--accent); }
-  .pr-valore { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 700; color: var(--accent); text-align: center; margin-bottom: 4px; }
+  .pr-valore { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 700; color: var(--accent); text-align: center; margin-bottom: 4px; }
   .pr-svg { display: block; width: 100%; height: auto; background: #faf6fb; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 14px; }
 
   /* ── APPLET 4 · LINEA DEL TEMPO ── */
@@ -166,7 +166,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     padding: 0;
     position: relative;
   }
@@ -183,15 +183,15 @@
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
 
   .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -215,7 +215,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Neuroscienze</div>
+    <div class="tag"><img class="icona-tema" src="icone/neuroscienze-amnesia-infantile.svg" alt="">Neuroscienze</div>
     <h1>Perché non ricordiamo nulla dei primi 2-3 anni di vita?</h1>
     <div class="risposta-box">
       <p>Non perché il cervello dei neonati non registri: nel 2025 una risonanza magnetica su bambini svegli ha mostrato che già a un anno l'ippocampo codifica ricordi di singoli episodi. Il problema viene dopo: nell'ippocampo che cresce, migliaia di neuroni nuovi riscrivono di continuo i circuiti, e la traccia — mai messa in parole — resta lì ma non si lascia più ritrovare.</p>
@@ -311,9 +311,9 @@
       <g id="prMarker"></g>
       <text x="20" y="132" font-family="sans-serif" font-size="9.5" fill="#9b8aa3">zona in cui i ricordi dichiarati sono per lo più ricostruiti</text>
       <g id="prCursore">
-        <line id="prLinea" x1="140" y1="34" x2="140" y2="110" stroke="#46408c" stroke-width="2"></line>
-        <circle id="prPallino" cx="140" cy="110" r="6" fill="#46408c"></circle>
-        <text id="prEtichetta" x="140" y="28" font-family="sans-serif" font-size="11" font-weight="bold" fill="#46408c" text-anchor="middle">tu</text>
+        <line id="prLinea" x1="140" y1="34" x2="140" y2="110" stroke="#7458b0" stroke-width="2"></line>
+        <circle id="prPallino" cx="140" cy="110" r="6" fill="#7458b0"></circle>
+        <text id="prEtichetta" x="140" y="28" font-family="sans-serif" font-size="11" font-weight="bold" fill="#7458b0" text-anchor="middle">tu</text>
       </g>
     </svg>
     <div class="box-testo" id="prTesto"></div>
@@ -390,7 +390,7 @@ function disegnaBase() {
   var trac = document.getElementById('gdTraccia');
   trac.innerHTML = '';
   for (var k = 0; k < NODI.length; k++) {
-    trac.innerHTML += '<circle cx="' + NODI[k][0] + '" cy="' + NODI[k][1] + '" r="7.5" fill="#46408c"></circle>';
+    trac.innerHTML += '<circle cx="' + NODI[k][0] + '" cy="' + NODI[k][1] + '" r="7.5" fill="#7458b0"></circle>';
   }
   disegnaLink();
 }
@@ -399,7 +399,7 @@ function disegnaLink() {
   var g = document.getElementById('gdLink');
   var s = '';
   for (var i = 0; i < 5; i++) {
-    var col = linkVivo[i] ? '#46408c' : '#e2ddd8';
+    var col = linkVivo[i] ? '#7458b0' : '#e2ddd8';
     var dash = linkVivo[i] ? '' : ' stroke-dasharray="3 4"';
     s += '<line x1="' + NODI[i][0] + '" y1="' + NODI[i][1] + '" x2="' + NODI[i+1][0] + '" y2="' + NODI[i+1][1] + '" stroke="' + col + '" stroke-width="' + (linkVivo[i] ? 3 : 2) + '"' + dash + '></line>';
   }

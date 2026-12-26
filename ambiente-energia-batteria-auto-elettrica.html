@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quanta energia serve per costruire una batteria di auto elettrica?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #3f6b2f;
-    --accent-light: #e4eae2;
-    --accent-mid: #79976d;
+    --accent: #4f8a3a;
+    --accent-light: #e5ede1;
+    --accent-mid: #84ad75;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -117,7 +117,7 @@
   .linea-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .linea-btn {
     flex: 1; min-width: 150px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 10px; cursor: pointer; transition: all 0.15s;
   }
@@ -126,7 +126,7 @@
   .linea-svg { display: block; min-width: 880px; height: auto; }
   .linea-svg .staz { cursor: pointer; }
   .rep-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .rep-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .rep-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .rep-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .rep-energia { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
   .rep-pallini { display: inline-flex; gap: 4px; }
@@ -141,12 +141,12 @@
   .fab-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
   .fab-btn {
     flex: 1; min-width: 100px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 8px; cursor: pointer; transition: all 0.15s;
   }
   .fab-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .calc-out { font-family: 'Newsreader', serif; font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.1; }
+  .calc-out { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1.1; }
   .calc-out-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
   .equiv { display: grid; gap: 8px; }
   .equiv-riga { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; }
@@ -159,7 +159,7 @@
   .leva-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .leva-btn {
     flex: 1; min-width: 96px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 8px; cursor: pointer; transition: all 0.15s;
   }
@@ -171,14 +171,14 @@
   .stack-legenda span { display: inline-flex; align-items: center; gap: 6px; }
   .stack-legenda i { width: 11px; height: 11px; border-radius: 2px; display: block; }
   .tot-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px; background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
-  .tot-num { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 900; color: var(--accent); }
+  .tot-num { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; color: var(--accent); }
   .tot-lab { font-size: 13.5px; color: var(--text); text-align: right; }
 
   /* ── APPLET 4 · ODOMETRO ── */
   .scen-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .scen-btn {
     flex: 1; min-width: 150px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 10px 8px; cursor: pointer; transition: all 0.15s;
   }
@@ -188,17 +188,17 @@
   .odo-letture { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .odo-cell { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
   .odo-cell .k { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
-  .odo-cell .v { font-family: 'Newsreader', serif; font-size: 22px; font-weight: 700; }
+  .odo-cell .v { font-family: 'Bricolage Grotesque', serif; font-size: 22px; font-weight: 700; }
   .odo-cell.bev { border-color: var(--accent); }
   .odo-cell.bev .k { color: var(--accent); }
   .odo-cell.ice .k { color: #9b2226; }
   .odo-esito { font-size: 14.5px; line-height: 1.6; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -225,7 +225,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Ambiente</div>
+    <div class="tag"><img class="icona-tema" src="icone/ambiente-energia-batteria-auto-elettrica.svg" alt="">Ambiente</div>
     <h1>Quanta energia serve per costruire una batteria di auto elettrica, prima ancora che parta?</h1>
     <div class="risposta-box">
       <p>Tra 20 e 40 kWh di energia per ogni kWh di cella prodotta, senza contare i materiali: per un pacco da 75 kWh fanno 1.500-3.000 kWh, cioè da mezzo anno a un anno intero di elettricità di una famiglia italiana. Aggiungendo miniere e raffinazione si arriva a 61-106 kg di CO<sub>2</sub> equivalente per kWh di batteria — un debito che, secondo l'ICCT, l'auto ripaga in circa 17.000 km.</p>
@@ -330,7 +330,7 @@
     </div>
     <div class="stack-legenda">
       <span><i style="background:#575d66"></i> Materiali a monte: <strong id="valMat">59</strong>&nbsp;kg/kWh</span>
-      <span><i style="background:#3f6b2f"></i> Produzione della cella: <strong id="valFab">25</strong>&nbsp;kg/kWh</span>
+      <span><i style="background:#4f8a3a"></i> Produzione della cella: <strong id="valFab">25</strong>&nbsp;kg/kWh</span>
     </div>
     <div class="tot-riga">
       <div class="tot-num" id="totNum">84</div>
@@ -473,8 +473,8 @@ function mostraReparto(i) {
   repAttivo = i;
   for (var k = 0; k < reparti.length; k++) {
     var attivo = (k === i);
-    document.getElementById('box' + k).setAttribute('fill', attivo ? '#3f6b2f' : '#ffffff');
-    document.getElementById('box' + k).setAttribute('stroke', attivo ? '#3f6b2f' : '#d8d3ca');
+    document.getElementById('box' + k).setAttribute('fill', attivo ? '#4f8a3a' : '#ffffff');
+    document.getElementById('box' + k).setAttribute('stroke', attivo ? '#4f8a3a' : '#d8d3ca');
     document.getElementById('num' + k).setAttribute('fill', attivo ? '#ffffff' : '#575d66');
     document.getElementById('lab' + k).setAttribute('fill', attivo ? '#ffffff' : '#575d66');
   }
@@ -622,13 +622,13 @@ function disegnaOdo() {
   }
   h += '<line x1="' + ml + '" y1="' + py(0) + '" x2="' + (W - mr) + '" y2="' + py(0) + '" stroke="#d8d3ca" stroke-width="1.5"></line>';
   h += '<line x1="' + px(0) + '" y1="' + py(cum(s, 'ice', 0)) + '" x2="' + px(KMAX) + '" y2="' + py(cum(s, 'ice', KMAX)) + '" stroke="#9b2226" stroke-width="2.5"></line>';
-  h += '<line x1="' + px(0) + '" y1="' + py(cum(s, 'bev', 0)) + '" x2="' + px(KMAX) + '" y2="' + py(cum(s, 'bev', KMAX)) + '" stroke="#3f6b2f" stroke-width="2.5"></line>';
+  h += '<line x1="' + px(0) + '" y1="' + py(cum(s, 'bev', 0)) + '" x2="' + px(KMAX) + '" y2="' + py(cum(s, 'bev', KMAX)) + '" stroke="#4f8a3a" stroke-width="2.5"></line>';
   var kbe = (s.prodBev - s.prodIce) / (s.useIce - s.useBev) * 1000;
   h += '<line x1="' + px(kbe) + '" y1="' + py(0) + '" x2="' + px(kbe) + '" y2="' + mt + '" stroke="#1c1c2e" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"></line>';
   h += '<circle cx="' + px(kbe) + '" cy="' + py(cum(s, 'bev', kbe)) + '" r="5" fill="#1c1c2e"></circle>';
   h += '<text x="' + Math.min(px(kbe) + 9, W - mr - 130) + '" y="' + (mt + 12) + '" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1c1c2e">sorpasso: ' + Math.round(kbe / 1000) + '.000 km</text>';
-  h += '<line id="odoMark" x1="0" y1="' + mt + '" x2="0" y2="' + py(0) + '" stroke="#3f6b2f" stroke-width="1.5" opacity="0.55"></line>';
-  h += '<circle id="odoPtBev" cx="0" cy="0" r="4.5" fill="#3f6b2f"></circle>';
+  h += '<line id="odoMark" x1="0" y1="' + mt + '" x2="0" y2="' + py(0) + '" stroke="#4f8a3a" stroke-width="1.5" opacity="0.55"></line>';
+  h += '<circle id="odoPtBev" cx="0" cy="0" r="4.5" fill="#4f8a3a"></circle>';
   h += '<circle id="odoPtIce" cx="0" cy="0" r="4.5" fill="#9b2226"></circle>';
   h += '<text x="' + (W - mr) + '" y="' + (H - 6) + '" text-anchor="end" font-family="sans-serif" font-size="10.5" fill="#9a938a">chilometri percorsi — tonnellate di CO2e accumulate</text>';
   document.getElementById('odoSvg').innerHTML = h;

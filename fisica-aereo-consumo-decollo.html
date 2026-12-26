@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché un aereo consuma più carburante nei primi minuti di decollo che in ore di crociera?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #a8741a;
-    --accent-light: #f3ecdf;
-    --accent-mid: #c29e5f;
+    --accent: #2f9db5;
+    --accent-light: #e0f0f4;
+    --accent-mid: #6dbacb;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent-mid); text-decoration: none; }
@@ -118,7 +118,7 @@
   .volo-btn {
     flex: 1;
     min-width: 130px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -138,7 +138,7 @@
   .volo-quadri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .volo-q { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 9px 8px; text-align: center; }
   .volo-q-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-  .volo-q-val { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.25; }
+  .volo-q-val { font-family: 'Bricolage Grotesque', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.25; }
   .volo-q-sub { font-size: 11px; color: var(--muted); }
 
   .volo-registro {
@@ -160,7 +160,7 @@
   .lto-tab {
     flex: 1;
     min-width: 100px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -190,9 +190,9 @@
   .mot-quadri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .mot-q { background: #faf8f4; border: 1px solid var(--border); border-radius: 5px; padding: 9px 8px; text-align: center; }
   .mot-q-lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
-  .mot-q-val { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.3; }
+  .mot-q-val { font-family: 'Bricolage Grotesque', serif; font-size: 21px; font-weight: 700; color: var(--accent-mid); line-height: 1.3; }
   .mot-tacche { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-  .mot-tacca { flex: 1; min-width: 88px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border); border-radius: 4px; padding: 7px 6px; cursor: pointer; }
+  .mot-tacca { flex: 1; min-width: 88px; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border); border-radius: 4px; padding: 7px 6px; cursor: pointer; }
   .mot-tacca.attivo { background: var(--accent-mid); border-color: var(--accent-mid); color: #fff; }
 
   /* ── APPLET 4 · BUDGET ENERGETICO ── */
@@ -202,7 +202,7 @@
   .bud-btn {
     display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
     text-align: left;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px; font-weight: 600;
     color: var(--muted);
     background: #f3f1ec;
@@ -216,10 +216,10 @@
   .bud-btn em { font-style: normal; font-weight: 700; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -246,7 +246,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Fisica</div>
+    <div class="tag"><img class="icona-tema" src="icone/fisica-aereo-consumo-decollo.svg" alt="">Fisica</div>
     <h1>Perché un aereo consuma più carburante nei primi minuti di decollo che in ore di crociera?</h1>
     <div class="risposta-box">
       <p>Non è vero — ma quasi. Al <em>ritmo</em> sì: sotto i 950 metri di quota un A320 beve 2,1 kg di cherosene al secondo, in crociera 0,65, tre volte meno. Al <em>totale</em> no, e non c'è partita: la corsa di decollo dura 42 secondi e brucia 88 kg, cioè quanto due minuti e un quarto di crociera. È la salita fino a quota, non il decollo, a costare davvero: due tonnellate.</p>

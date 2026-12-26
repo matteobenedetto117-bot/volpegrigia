@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Come funziona l'effetto Magnus nei tiri a effetto nel calcio?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #0f6b66;
-    --accent-light: #ddeaea;
-    --accent-mid: #579794;
+    --accent: #1f8a7a;
+    --accent-light: #ddedeb;
+    --accent-mid: #62ada2;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -109,7 +109,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -122,7 +122,7 @@
   .campo-btn {
     flex: 1;
     min-width: 140px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -141,7 +141,7 @@
   .toggle-btn {
     flex: 1;
     min-width: 100px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
@@ -196,14 +196,14 @@
   }
 
   .calc-result { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 16px 18px; border-radius: 0 4px 4px 0; margin-top: 8px; }
-  .calc-result .risultato-num { font-family: 'Newsreader', serif; font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .calc-result .risultato-num { font-family: 'Bricolage Grotesque', serif; font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
   .calc-result .risultato-txt { font-size: 14px; color: var(--text); line-height: 1.45; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -227,7 +227,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Scienze</div>
+    <div class="tag"><img class="icona-tema" src="icone/scienze-effetto-magnus-calcio.svg" alt="">Scienze</div>
     <h1>Come funziona l'effetto Magnus nei tiri a effetto nel calcio?</h1>
     <div class="risposta-box">
       <p>La rotazione del pallone crea una differenza di pressione dell'aria tra i due lati: la palla viene spinta verso il lato a pressione più bassa. Più forte è la rotazione, più la traiettoria si incurva.</p>
@@ -260,7 +260,7 @@
         <circle cx="176" cy="150" r="9" fill="#1c1c2e"></circle>
         <circle cx="196" cy="148" r="9" fill="#1c1c2e"></circle>
         <circle cx="216" cy="150" r="9" fill="#1c1c2e"></circle>
-        <path id="traiettoria" d="M 60 220 Q 60 220 60 220" fill="none" stroke="#0f6b66" stroke-width="2.5" stroke-dasharray="5 4"></path>
+        <path id="traiettoria" d="M 60 220 Q 60 220 60 220" fill="none" stroke="#1f8a7a" stroke-width="2.5" stroke-dasharray="5 4"></path>
         <circle id="pallone" cx="60" cy="220" r="6" fill="#1c1c2e"></circle>
       </svg>
     </div>

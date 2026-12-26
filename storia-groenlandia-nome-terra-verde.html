@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché la Groenlandia si chiama "Terra Verde" se è quasi tutta ghiacciata?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #9b2226;
-    --accent-light: #f1e0e1;
-    --accent-mid: #b96467;
+    --accent: #b5452f;
+    --accent-light: #f4e3e0;
+    --accent-mid: #cb7d6d;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -117,7 +117,7 @@
   .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
   .tl-nodo {
     flex: 1 0 auto; min-width: 92px; background: none; border: none; cursor: pointer;
-    font-family: 'IBM Plex Sans', sans-serif; padding: 0; position: relative;
+    font-family: 'Outfit', sans-serif; padding: 0; position: relative;
   }
   .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
   .tl-nodo:last-child::after { display: none; }
@@ -131,7 +131,7 @@
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
 
   .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
@@ -140,7 +140,7 @@
   .mappa-wrap { background: #eef3f6; border-radius: 6px; overflow: hidden; }
   .mappa-svg { display: block; width: 100%; height: auto; }
   .mese-slider { width: 100%; margin: 4px 0 16px; accent-color: var(--accent); }
-  .mese-nome { font-family: 'Newsreader', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 10px; }
+  .mese-nome { font-family: 'Bricolage Grotesque', serif; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 10px; }
   .clima-riga { display: flex; justify-content: space-between; font-size: 13.5px; padding: 5px 0; border-bottom: 1px dotted var(--border); }
   .clima-riga strong { color: var(--text); font-weight: 600; }
   .clima-riga span { color: var(--muted); }
@@ -149,7 +149,7 @@
   /* ── APPLET 3 · CAROTA DI GHIACCIO ── */
   .sito-wrap { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
   .sito-btn {
-    flex: 1; min-width: 130px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px;
+    flex: 1; min-width: 130px; font-family: 'Outfit', sans-serif; font-size: 13.5px;
     font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
@@ -159,14 +159,14 @@
   .carota-svg { display: block; width: 100%; height: auto; }
   .carota-seg { cursor: pointer; }
   .carota-dett { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; min-height: 190px; }
-  .carota-dett h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+  .carota-dett h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
   .carota-prof { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
   .carota-dett p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
 
   /* ── APPLET 4 · FINE DELLA COLONIA ── */
   .fine-wrap { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
   .fine-btn {
-    flex: 1; min-width: 110px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px;
+    flex: 1; min-width: 110px; font-family: 'Outfit', sans-serif; font-size: 13.5px;
     font-weight: 600; color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 8px; cursor: pointer; transition: all 0.15s;
   }
@@ -183,12 +183,12 @@
   /* ── APPLET 5 · DUE ISOLE ── */
   .isole-btn-wrap { display: flex; gap: 8px; margin-bottom: 18px; }
   .isole-btn {
-    flex: 1; font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; font-weight: 600;
+    flex: 1; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
   .isole-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .isole-nome { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .isole-nome { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.2; }
   .isole-lett { font-size: 14px; color: var(--muted); margin-bottom: 14px; font-style: italic; }
   .isole-barra-riga { margin-bottom: 12px; }
   .isole-barra-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
@@ -200,10 +200,10 @@
   .isole-storia { font-size: 14px; line-height: 1.6; color: var(--text); margin-top: 14px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -230,7 +230,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Storia</div>
+    <div class="tag"><img class="icona-tema" src="icone/storia-groenlandia-nome-terra-verde.svg" alt="">Storia</div>
     <h1>Perché la Groenlandia si chiama "Terra Verde" se è quasi tutta ghiacciata?</h1>
     <div class="risposta-box">
       <p>Perché è pubblicità — ma non è una bugia. Erik il Rosso, bandito dall'Islanda per omicidio nel 982, passò tre inverni a esplorare i fiordi del sud e li chiamò <em>Grœnland</em>: «perché», dice la saga, «gli uomini avrebbero avuto molta più voglia di andarci se la terra avesse avuto un bel nome». Quei fiordi sono davvero verdi: a Brattahlíð, la fattoria di Erik, la media di luglio è di 11,2 °C. Ma sono un ritaglio di costa, e per tre mesi l'anno: l'81% dell'isola sta sotto una calotta di ghiaccio.</p>
@@ -272,8 +272,8 @@
           <path id="terraBase" d="M100 12 L130 18 L150 32 L162 55 L168 85 L170 115 L160 150 L148 180 L132 210 L118 240 L106 268 L98 288 L90 268 L78 240 L66 212 L52 182 L42 150 L36 118 L34 88 L40 58 L54 32 L76 16 Z" fill="#b0a99c"></path>
           <path id="fasciaSud" d="M160 150 L148 180 L132 210 L118 240 L106 268 L98 288 L90 268 L78 240 L66 212 L52 182 L42 150 L100 138 Z" fill="#b0a99c"></path>
           <path id="calotta" d="M100 32 L124 38 L142 52 L152 72 L156 98 L156 124 L148 154 L136 182 L124 206 L112 230 L104 246 L98 232 L88 208 L76 182 L64 154 L56 124 L54 98 L58 72 L70 50 L84 36 Z" fill="#f4fbff" stroke="#dbeaf2" stroke-width="1"></path>
-          <circle cx="96" cy="262" r="4" fill="#9b2226" stroke="#fff" stroke-width="1.5"></circle>
-          <text x="104" y="266" font-family="sans-serif" font-size="9" fill="#9b2226">Brattahlíð</text>
+          <circle cx="96" cy="262" r="4" fill="#b5452f" stroke="#fff" stroke-width="1.5"></circle>
+          <text x="104" y="266" font-family="sans-serif" font-size="9" fill="#b5452f">Brattahlíð</text>
           <text x="100" y="118" font-family="sans-serif" font-size="9" fill="#8fb0c2" text-anchor="middle">calotta</text>
           <text x="100" y="130" font-family="sans-serif" font-size="9" fill="#8fb0c2" text-anchor="middle">81%</text>
         </svg>
@@ -537,7 +537,7 @@ function disegnaCarota(s) {
     r.setAttribute('x', 20); r.setAttribute('y', fasce[i].y);
     r.setAttribute('width', 60); r.setAttribute('height', fasce[i].h);
     r.setAttribute('fill', fasce[i].col);
-    r.setAttribute('stroke', '#9b2226');
+    r.setAttribute('stroke', '#b5452f');
     r.setAttribute('stroke-width', i === 0 ? 2.5 : 0.6);
     r.setAttribute('class', 'carota-seg');
     r.setAttribute('data-f', i);

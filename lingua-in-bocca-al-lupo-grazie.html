@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché a "in bocca al lupo" non si deve mai rispondere "grazie"?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #b04a17;
-    --accent-light: #f4e6df;
-    --accent-mid: #c8805d;
+    --accent: #c4951c;
+    --accent-light: #f6efdd;
+    --accent-mid: #d6b560;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -117,7 +117,7 @@
   .fauci-scena { background: #fdf4ec; border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
   .fauci-svg { display: block; width: 100%; height: auto; }
   .fauci-battuta {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: 19px;
     font-weight: 700;
     color: var(--accent);
@@ -129,7 +129,7 @@
   .fauci-btn {
     flex: 1;
     min-width: 118px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
@@ -157,7 +157,7 @@
     padding: 6px 0 18px;
   }
   .anat-pezzo {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(22px, 6vw, 30px);
     font-weight: 700;
     color: var(--text);
@@ -176,7 +176,7 @@
     font-size: 13.5px; color: var(--muted); flex-wrap: wrap;
   }
   .anat-switch button {
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     background: #f3f1ec; border: 1.5px solid var(--border); border-radius: 4px;
     padding: 7px 14px; cursor: pointer; color: var(--muted); transition: all 0.15s;
   }
@@ -192,7 +192,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     padding: 0;
     position: relative;
   }
@@ -209,7 +209,7 @@
   .tl-nodo.attivo .tl-anno { color: var(--accent); }
 
   .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Newsreader', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
   .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
 
@@ -218,7 +218,7 @@
   .sc-btn {
     flex: 1;
     min-width: 88px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
@@ -231,7 +231,7 @@
   }
   .sc-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
   .sc-scheda { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .sc-frase { font-family: 'Newsreader', serif; font-size: 21px; font-weight: 700; color: var(--accent); line-height: 1.25; margin-bottom: 4px; }
+  .sc-frase { font-family: 'Bricolage Grotesque', serif; font-size: 21px; font-weight: 700; color: var(--accent); line-height: 1.25; margin-bottom: 4px; }
   .sc-lett { font-size: 14.5px; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
   .sc-scambio { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: 14px; align-items: baseline; }
   .sc-etic { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -239,16 +239,16 @@
   .sc-val strong { color: var(--accent); }
   .sc-nascosta {
     background: none; border: 1.5px dashed var(--border); border-radius: 4px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); cursor: pointer; padding: 4px 12px; transition: all 0.15s;
   }
   .sc-nascosta:hover { border-color: var(--accent); color: var(--accent); }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -275,7 +275,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Lingua</div>
+    <div class="tag"><img class="icona-tema" src="icone/lingua-in-bocca-al-lupo-grazie.svg" alt="">Lingua</div>
     <h1>Perché a "in bocca al lupo" non si deve mai rispondere "grazie"?</h1>
     <div class="risposta-box">
       <p>Perché non è un augurio: è uno scongiuro. La formula funziona per antifrasi — si nomina il pericolo peggiore proprio per allontanarlo — e va chiusa con un'altra formula magica, «Crepi!», non con un ringraziamento. Dire «grazie» significa accettare il lupo invece di ucciderlo: l'incantesimo resta a metà.</p>

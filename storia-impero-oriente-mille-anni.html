@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché l'impero romano d'Occidente cadde nel 476 ma quello d'Oriente sopravvisse altri mille anni?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #9b2226;
-    --accent-light: #f1e0e1;
-    --accent-mid: #b96467;
+    --accent: #b5452f;
+    --accent-light: #f4e3e0;
+    --accent-mid: #cb7d6d;
     --est: #16708a;
     --est-light: #e0eef3;
     --muted: #575d66;
@@ -27,7 +27,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -43,7 +43,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -56,7 +56,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(26px, 5.4vw, 40px);
     font-weight: 900;
     line-height: 1.15;
@@ -107,7 +107,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -123,14 +123,14 @@
   .fr-hit { stroke: transparent; stroke-width: 22; fill: none; }
   .fr-linea { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-width 0.15s, opacity 0.15s; opacity: 0.55; pointer-events: none; }
   .fr-seg.attivo .fr-linea { stroke-width: 8.5; opacity: 1; }
-  .fr-etich { font-family: 'IBM Plex Sans', sans-serif; font-size: 11.5px; font-weight: 600; pointer-events: none; }
+  .fr-etich { font-family: 'Outfit', sans-serif; font-size: 11.5px; font-weight: 600; pointer-events: none; }
   .fr-seg .fr-etich { pointer-events: auto; }
   .fr-seg:hover .fr-linea { opacity: 1; }
 
   .conteggio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
   .conteggio-cella { border: 1.5px solid var(--border); border-radius: 4px; padding: 10px 12px; background: #faf8f4; }
   .conteggio-cella .ct-lab { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .conteggio-cella .ct-num { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 900; line-height: 1.1; }
+  .conteggio-cella .ct-num { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; line-height: 1.1; }
   .conteggio-cella .ct-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
   .conteggio-cella.occ { border-color: var(--accent); }
   .conteggio-cella.occ .ct-num { color: var(--accent); }
@@ -144,7 +144,7 @@
   .reg-col.occ h5 { color: var(--accent); }
   .reg-btn {
     display: block; width: 100%; text-align: left;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 7px 10px; margin-bottom: 6px; cursor: pointer; transition: all 0.15s;
@@ -153,7 +153,7 @@
   .reg-col.ori .reg-btn.attivo { background: var(--est); border-color: var(--est); color: #fff; }
   .reg-col.occ .reg-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .reg-lat { font-family: 'Newsreader', serif; font-size: 16px; font-style: italic; line-height: 1.5; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
+  .reg-lat { font-family: 'Bricolage Grotesque', serif; font-size: 16px; font-style: italic; line-height: 1.5; color: var(--text); background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
   .reg-lat b { font-style: normal; font-weight: 700; color: var(--accent); background: #f9e3e0; padding: 0 3px; border-radius: 2px; }
   .reg-lat.ori b { color: var(--est); background: var(--est-light); }
   .reg-esito { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
@@ -162,12 +162,12 @@
 
   /* ── APPLET 3 · REGISTRO CONTABILE ── */
   .crisi { border: 1px solid var(--border); border-radius: 6px; padding: 13px 14px; margin-bottom: 10px; background: #faf8f4; }
-  .crisi-tit { font-family: 'Newsreader', serif; font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
+  .crisi-tit { font-family: 'Bricolage Grotesque', serif; font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
   .crisi-dom { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
   .crisi-scelte { display: flex; gap: 8px; flex-wrap: wrap; }
   .crisi-btn {
     flex: 1; min-width: 130px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #fff;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 9px 10px; cursor: pointer; transition: all 0.15s;
@@ -179,7 +179,7 @@
   .crisi-esito .storico { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--muted); border-radius: 2px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
 
   .libro { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; background: #fff; border: 1.5px solid var(--accent); border-radius: 6px; padding: 14px 16px; margin: 14px 0 0; }
-  .libro-tot { font-family: 'Newsreader', serif; font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; }
+  .libro-tot { font-family: 'Bricolage Grotesque', serif; font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; }
   .libro-lab { font-size: 13px; color: var(--muted); line-height: 1.4; }
   .libro-barra { grid-column: 1 / -1; margin-top: 10px; }
   .libro-riga { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
@@ -192,21 +192,21 @@
   .mura-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .mura-btn {
     flex: 1; min-width: 140px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 10px; cursor: pointer; transition: all 0.15s;
   }
   .mura-btn.primario { background: var(--accent); border-color: var(--accent); color: #fff; }
   .mura-btn:disabled { opacity: 0.4; cursor: default; }
-  .mura-quota { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5px; font-weight: 600; fill: #5d6b73; }
-  .mura-nome { font-family: 'IBM Plex Sans', sans-serif; font-size: 11.5px; font-weight: 600; fill: #34495e; }
+  .mura-quota { font-family: 'Outfit', sans-serif; font-size: 10.5px; font-weight: 600; fill: #5d6b73; }
+  .mura-nome { font-family: 'Outfit', sans-serif; font-size: 11.5px; font-weight: 600; fill: #34495e; }
 
   /* ── APPLET 5 · ESPLORATORE DI DATE ── */
   .date-lista { display: grid; gap: 8px; margin-bottom: 18px; }
   .date-btn {
     text-align: left;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
     color: var(--muted); background: #f3f1ec;
     border: 1.5px solid var(--border); border-radius: 4px;
     padding: 10px 14px; cursor: pointer; transition: all 0.15s;
@@ -220,10 +220,10 @@
   .perc-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -251,7 +251,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Storia</div>
+    <div class="tag"><img class="icona-tema" src="icone/storia-impero-oriente-mille-anni.svg" alt="">Storia</div>
     <h1>Perché l'impero romano d'Occidente cadde nel 476 ma quello d'Oriente sopravvisse altri mille anni?</h1>
     <div class="risposta-box">
       <p>Perché non erano due metà simmetriche: l'Oriente aveva un fronte terrestre in meno da presidiare, le province fiscalmente più solide e una capitale che nessun esercito espugnò per mille anni, mentre l'Occidente perse l'Africa nel 439 e finì con imperatori nominati e deposti dai propri generali. E il 476 stesso è una data costruita a posteriori: a scriverla come «la fine» fu un cronista di Costantinopoli, quasi sessant'anni dopo.</p>
@@ -293,18 +293,18 @@
 
         <g class="fr-seg attivo" data-i="0">
           <path class="fr-hit" d="M42 60 L108 60"></path>
-          <path class="fr-linea" d="M42 60 L108 60" stroke="#9b2226"></path>
-          <text x="114" y="40" class="fr-etich" fill="#9b2226">Britannia</text>
+          <path class="fr-linea" d="M42 60 L108 60" stroke="#b5452f"></path>
+          <text x="114" y="40" class="fr-etich" fill="#b5452f">Britannia</text>
         </g>
         <g class="fr-seg" data-i="1">
           <path class="fr-hit" d="M160 134 L156 70"></path>
-          <path class="fr-linea" d="M160 134 L156 70" stroke="#9b2226"></path>
-          <text x="148" y="110" class="fr-etich" fill="#9b2226" text-anchor="end">Reno</text>
+          <path class="fr-linea" d="M160 134 L156 70" stroke="#b5452f"></path>
+          <text x="148" y="110" class="fr-etich" fill="#b5452f" text-anchor="end">Reno</text>
         </g>
         <g class="fr-seg" data-i="2">
           <path class="fr-hit" d="M170 66 Q236 76 298 94"></path>
-          <path class="fr-linea" d="M170 66 Q236 76 298 94" stroke="#9b2226"></path>
-          <text x="196" y="46" class="fr-etich" fill="#9b2226">Danubio superiore</text>
+          <path class="fr-linea" d="M170 66 Q236 76 298 94" stroke="#b5452f"></path>
+          <text x="196" y="46" class="fr-etich" fill="#b5452f">Danubio superiore</text>
         </g>
         <g class="fr-seg" data-i="3">
           <path class="fr-hit" d="M342 96 Q398 84 456 98"></path>
@@ -318,13 +318,13 @@
         </g>
         <g class="fr-seg" data-i="5">
           <path class="fr-hit" d="M118 292 Q212 302 306 294"></path>
-          <path class="fr-linea" d="M118 292 Q212 302 306 294" stroke="#9b2226"></path>
-          <text x="118" y="282" class="fr-etich" fill="#9b2226">Africa</text>
+          <path class="fr-linea" d="M118 292 Q212 302 306 294" stroke="#b5452f"></path>
+          <text x="118" y="282" class="fr-etich" fill="#b5452f">Africa</text>
         </g>
         <circle cx="470" cy="142" r="5" fill="#16708a"></circle>
         <text x="462" y="146" class="fr-etich" fill="#16708a" text-anchor="end">Costantinopoli</text>
-        <circle cx="206" cy="140" r="4.5" fill="#9b2226"></circle>
-        <text x="198" y="144" class="fr-etich" fill="#9b2226" text-anchor="end">Roma</text>
+        <circle cx="206" cy="140" r="4.5" fill="#b5452f"></circle>
+        <text x="198" y="144" class="fr-etich" fill="#b5452f" text-anchor="end">Roma</text>
       </svg>
     </div>
     <div class="box-testo" id="frTesto"></div>
@@ -435,13 +435,13 @@
 
         <!-- assedianti -->
         <g id="assediante">
-          <circle cx="40" cy="190" r="10" fill="#9b2226"></circle>
-          <rect x="35" y="200" width="10" height="18" fill="#9b2226"></rect>
+          <circle cx="40" cy="190" r="10" fill="#b5452f"></circle>
+          <rect x="35" y="200" width="10" height="18" fill="#b5452f"></rect>
           <line x1="54" y1="168" x2="54" y2="218" stroke="#7b2b20" stroke-width="3.5"></line>
         </g>
         <g id="bandiera" opacity="0">
           <line x1="40" y1="140" x2="40" y2="182" stroke="#7b2b20" stroke-width="2.5"></line>
-          <path d="M40 140 L72 149 L40 158 Z" fill="#9b2226"></path>
+          <path d="M40 140 L72 149 L40 158 Z" fill="#b5452f"></path>
         </g>
       </svg>
     </div>
@@ -684,7 +684,7 @@ function aggiornaLibro() {
     var attivo = scelte[b] === 'a';
     html += '<div class="libro-riga"><span>' + barre[b].lab + '</span>' +
       '<div class="libro-track"><div class="libro-fill" style="width:' +
-      (attivo ? (barre[b].val / 130000 * 100) : 0) + '%;background:' + (attivo ? '#9b2226' : '#e8e4de') + '"></div></div></div>';
+      (attivo ? (barre[b].val / 130000 * 100) : 0) + '%;background:' + (attivo ? '#b5452f' : '#e8e4de') + '"></div></div></div>';
   }
   if (fatte === 3) {
     html += '<div class="libro-riga" style="grid-template-columns:1fr;margin-top:8px;color:#1c1c2e;font-size:13.5px;line-height:1.6">' +

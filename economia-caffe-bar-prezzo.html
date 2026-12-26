@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché un caffè al bar costa 20 volte il prezzo della materia prima?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     --bg: #fdfcf9;
     --text: #1c1c2e;
-    --accent: #1f4e79;
-    --accent-light: #e0e6ec;
-    --accent-mid: #6283a1;
+    --accent: #2f5f9e;
+    --accent-light: #e0e7f0;
+    --accent-mid: #6d8fbb;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
@@ -25,7 +25,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 17px;
     line-height: 1.7;
     padding: 0 20px;
@@ -41,7 +41,7 @@
 
   .tag {
     display: inline-block;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -54,7 +54,7 @@
   }
 
   h1 {
-    font-family: 'Newsreader', serif;
+    font-family: 'Bricolage Grotesque', serif;
     font-size: clamp(28px, 6vw, 42px);
     font-weight: 900;
     line-height: 1.15;
@@ -105,7 +105,7 @@
 
   .applet-header { margin-bottom: 6px; }
   .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .applet-titolo { font-family: 'Newsreader', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
   .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
   .applet-fonte a { color: var(--accent); text-decoration: none; }
@@ -119,7 +119,7 @@
   .filiera-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .filiera-btn {
     flex: 1; min-width: 140px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 10px; cursor: pointer; transition: all 0.15s;
   }
@@ -129,13 +129,13 @@
   .filiera-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .filiera-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
   .filiera-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-  .filiera-cella strong { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 900; color: var(--accent); line-height: 1.1; }
+  .filiera-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; color: var(--accent); line-height: 1.1; }
 
   /* ── APPLET 2 · CRONOMETRO ── */
   .crono-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
   .crono-btn {
     flex: 1; min-width: 130px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 10px; cursor: pointer; transition: all 0.15s;
   }
@@ -143,7 +143,7 @@
   .crono-display { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .crono-num { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 12px; text-align: center; }
   .crono-num span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-  .crono-num strong { font-family: 'Newsreader', serif; font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .crono-num strong { font-family: 'Bricolage Grotesque', serif; font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
   .crono-barra { background: #f3f1ec; border-radius: 3px; height: 12px; overflow: hidden; margin-bottom: 14px; }
   .crono-fill { height: 100%; background: var(--accent); width: 0%; }
   .crono-lista { display: grid; gap: 4px; font-size: 13.5px; }
@@ -159,7 +159,7 @@
   .tazza-legenda { display: grid; gap: 5px; align-content: start; }
   .tazza-voce {
     display: flex; align-items: center; gap: 8px; text-align: left;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     background: #faf8f4; border: 1.5px solid var(--border); border-radius: 4px;
     padding: 6px 9px; cursor: pointer; color: var(--muted); transition: all 0.15s; width: 100%;
   }
@@ -171,7 +171,7 @@
   /* ── APPLET 4 · IL BANCO DI PROVA ── */
   .shock-lista { display: grid; gap: 7px; margin-bottom: 18px; }
   .shock-btn {
-    text-align: left; font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; font-weight: 600;
+    text-align: left; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
     border-radius: 4px; padding: 9px 13px; cursor: pointer; transition: all 0.15s;
   }
@@ -179,7 +179,7 @@
   .shock-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .shock-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 11px; text-align: center; }
   .shock-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
-  .shock-cella strong { font-family: 'Newsreader', serif; font-size: 26px; font-weight: 900; line-height: 1.1; color: var(--accent); }
+  .shock-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; line-height: 1.1; color: var(--accent); }
   .shock-cella strong.perdita { color: #9b2226; }
   .shock-scala { position: relative; background: #f3f1ec; border-radius: 3px; height: 18px; margin-bottom: 12px; overflow: hidden; }
   .shock-zero { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--muted); left: 25%; z-index: 2; }
@@ -187,10 +187,10 @@
   .shock-barra.perdita { background: #9b2226; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
-  .frase-finale p { font-family: 'Newsreader', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
 
   .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
-  .fonti h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .fonti ul { list-style: none; display: grid; gap: 6px; }
   .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
   .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -216,7 +216,7 @@
 
   <header>
     <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
-    <div class="tag">Economia</div>
+    <div class="tag"><img class="icona-tema" src="icone/economia-caffe-bar-prezzo.svg" alt="">Economia</div>
     <h1>Perché un caffè al bar costa 20 volte il prezzo della materia prima?</h1>
     <div class="risposta-box">
       <p>Venti è una stima prudente: sono circa trenta. Il caffè verde che finisce in una tazzina vale quattro o cinque centesimi, l'espresso al bar 1,26 euro di media. Ma la materia prima è la voce meno interessante del conto: in un bar tipo il caffè in grani pesa 25 centesimi su 1,40, il barista che lo macina, lo estrae e lo serve ne pesa 55.</p>
@@ -236,7 +236,7 @@
     </div>
     <svg class="filiera-svg" id="filieraSvg" viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
       <line x1="60" y1="120" x2="540" y2="120" stroke="#d5e4ef" stroke-width="3"></line>
-      <line id="filieraProgress" x1="60" y1="120" x2="60" y2="120" stroke="#1f4e79" stroke-width="3"></line>
+      <line id="filieraProgress" x1="60" y1="120" x2="60" y2="120" stroke="#2f5f9e" stroke-width="3"></line>
       <g id="filieraStazioni"></g>
       <g id="filieraChicco">
         <ellipse cx="60" cy="120" rx="9" ry="12" fill="#6b4423"></ellipse>
@@ -402,10 +402,10 @@ function mostraStazione(i) {
   var s = stazioni[i];
   for (var k = 0; k < stazioni.length; k++) {
     var passata = k <= i;
-    document.getElementById('stazC' + k).setAttribute('fill', k === i ? '#1f4e79' : (passata ? '#d5e4ef' : '#f7fafd'));
-    document.getElementById('stazC' + k).setAttribute('stroke', passata ? '#1f4e79' : '#c9d6e2');
-    document.getElementById('stazN' + k).setAttribute('fill', k === i ? '#ffffff' : (passata ? '#1f4e79' : '#8fa9bd'));
-    document.getElementById('stazL' + k).setAttribute('fill', k === i ? '#1f4e79' : '#575d66');
+    document.getElementById('stazC' + k).setAttribute('fill', k === i ? '#2f5f9e' : (passata ? '#d5e4ef' : '#f7fafd'));
+    document.getElementById('stazC' + k).setAttribute('stroke', passata ? '#2f5f9e' : '#c9d6e2');
+    document.getElementById('stazN' + k).setAttribute('fill', k === i ? '#ffffff' : (passata ? '#2f5f9e' : '#8fa9bd'));
+    document.getElementById('stazL' + k).setAttribute('fill', k === i ? '#2f5f9e' : '#575d66');
   }
   document.getElementById('filieraProgress').setAttribute('x2', s.x);
   document.getElementById('filieraChicco').setAttribute('transform', 'translate(' + (s.x - 60) + ',0)');
@@ -502,11 +502,11 @@ var voci = [
     txt: "Tre voci minuscole che insieme non arrivano a tre centesimi e mezzo: 1,3 centesimi di energia (compreso lo standby della macchina, tenuta accesa 24 ore su 24), 1 centesimo per lavare la tazzina tra acqua, detergente e ammortamento della lavastoviglie, 1 centesimo per la bustina di zucchero da 5 grammi." },
   { k: 'iva',      lab: 'IVA al 10%',         eur: 0.127, col: '#575d66',
     txt: "Su 1,40 € di scontrino, 12,7 centesimi non entrano mai nella cassa del bar: transitano e basta. Il corrispettivo netto su cui il locale costruisce il conto economico è 1,273 €. È il motivo per cui un aumento di listino di dieci centesimi ne porta al bar poco più di nove." },
-  { k: 'fissi',    lab: 'Costi fissi',        eur: 0.162, col: '#6283a1',
+  { k: 'fissi',    lab: 'Costi fissi',        eur: 0.162, col: '#6d8fbb',
     txt: "Affitto, TARI, commercialista, assicurazioni, manutenzioni, usura dei macchinari, occupazione di suolo pubblico: circa 56.800 € l'anno per il bar tipo dello studio, di cui un sesto attribuito alla sola caffetteria &mdash; il resto pesa su colazioni, pranzi e aperitivi. Spalmati sulle tazzine fanno 16,2 centesimi l'una." },
   { k: 'caffe',    lab: 'Caffè in grani',     eur: 0.246, col: '#6b4423',
     txt: "La materia prima vera: 24,6 centesimi per i 7 grammi macinati. È meno di un quinto dello scontrino, e dentro ci sono già il viaggio dal Brasile, la tostatura, il confezionamento e il margine della torrefazione. Il chicco verde da cui tutto parte ne vale meno di cinque." },
-  { k: 'lavoro',   lab: 'Manodopera',         eur: 0.555, col: '#1f4e79',
+  { k: 'lavoro',   lab: 'Manodopera',         eur: 0.555, col: '#2f5f9e',
     txt: "La voce più grossa, quasi 40 centesimi su ogni euro incassato: cento secondi medi di lavoro a 20 €/h lordi. Non è lo stipendio netto del barista &mdash; sono contributi, ferie, malattia, TFR, corsi di sicurezza obbligatori. Costa il doppio esatto del caffè che c'è nella tazza." }
 ];
 var vociOrdine = ['lavoro', 'caffe', 'fissi', 'iva', 'mino', 'utile']; /* dal basso verso l'alto */

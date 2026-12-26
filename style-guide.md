@@ -49,30 +49,33 @@ Sono il cuore di ogni pillola. Ogni pillola ne ha **almeno 3, idealmente 4**, di
 
 ## Stile visivo
 
-- **Sfondo**: `#ffffff` (riquadri `#f5f4f0`) — **testo**: `#17171b` — impianto da quotidiano: filetti sottili, doppio filetto sotto la testata, niente angoli arrotondati né box colorati pieni
-- **Font**: Newsreader (serif) per titoli, sommario e corpo del testo; IBM Plex Sans per interfaccia delle applet, didascalie e dati. Da Google Fonts
+- **Sfondo**: bianco `#ffffff`, riquadri delle applet `#f1f4f7` — **testo**: blu notte `#1d2433`, testo secondario `#4a5263` (mai grigio chiaro)
+- **Font**: Bricolage Grotesque per titoli e frase finale, Outfit per tutto il resto, da Google Fonts. Niente caratteri con grazie
 - **Foglio comune**: ogni pagina carica `clessidra.css` subito prima di `</head>` (dopo il proprio `<style>`), più la favicon `simbolo.svg`. È quel foglio a dare l'aspetto della testata: non duplicarne le regole nella pagina
 - **Logo**: `logo.svg` (marchio con scritta) e `simbolo.svg` (solo la clessidra). In cima a ogni articolo il link alla home è `<a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>`
-- **Layout**: max-width 680px negli articoli, centrato, responsive mobile-first
-- **Densità**: tanto spazio bianco tra i blocchi — ogni applet respira
-- Riusa sempre le stesse classi CSS di base delle pillole esistenti (`.tag`, `.risposta-box`, `.meta`, `.testo`, `.applet`, `.applet-header`, `.applet-titolo`, `.applet-istruzione`, `.applet-fonte`, `.frase-finale`, `.fonti`, `.home-link`) per coerenza strutturale — copia il blocco `<style>` da `lingua-al-verde-origine.html` come base e aggiungi solo le classi nuove che ti servono per l'applet specifica (es. `.asta-scena`, `.ipo-lista`, `.tl-track`: nomi descrittivi del contenuto, non rinominare le classi strutturali di base che già esistono).
+- **Icona dell'articolo**: ogni pillola ha un'icona vettoriale propria in `icone/<nome-file-senza-.html>.svg`, 64×64, che rappresenta il contenuto (non la categoria). Stile: illustrazione piatta e geometrica a tinte piene, senza contorni, volume con taglio netto luce/ombra, fondo quadrato arrotondato (rx 10) nel colore della categoria, crema `#fbf3e4`/`#e6d3b3` al posto del bianco, accento `#f2b33d`/`#d4902a`. L'icona compare nel tag in testa all'articolo (`<div class="tag"><img class="icona-tema" src="icone/….svg" alt="">Categoria</div>`) e nella card in home (`<img class="icona" …>`)
+- **Layout**: max-width 700px negli articoli
+
+### Tratti da evitare (fanno riconoscere un sito generato da un'IA)
+
+Sfondi crema o color avena, titoli serif grandi o in corsivo, etichette in maiuscoletto o maiuscolo spaziato sopra i titoli ("eyebrow"), numerazioni decorative (01, 02…), bordi colorati sul lato sinistro dei box, testo centrato, separatori a puntini (·), testo grigio chiaro, emoji al posto delle icone, frecce decorative, gradienti viola/indaco, effetti vetro e bagliori. Nelle frasi: niente trattini lunghi (—) usati come pausa, niente formule "non è X, è Y", niente slogan a frasi brevi.
 
 ### Registro colori per categoria
 
-Riusa sempre lo stesso colore per la stessa categoria. Se una pillola introduce una categoria non ancora presente in questa tabella, scegli un colore distinto e coerente con la palette, poi **aggiungi la riga a questa tabella** (nel commit della pillola) così le pillole future restano coerenti.
+Riusa sempre lo stesso colore per la stessa categoria: è il colore del fondo dell'icona, del filetto sopra la card in home, del nome della categoria e di `--accent` nell'articolo (con `--accent-light` = colore schiarito all'85%). Se una pillola introduce una categoria nuova, scegli un colore ben distinto da questi, poi **aggiungi la riga a questa tabella** (nel commit della pillola).
 
 | Categoria | Colore |
 |---|---|
-| Scienze | `#0f6b66` |
-| Economia | `#1f4e79` |
-| Ambiente | `#3f6b2f` |
-| Civica/Società | `#9b2226` |
-| Storia | `#9b2226` |
-| Salute | `#6b2d6f` |
-| Lingua | `#b04a17` |
-| Demografia | `#575d66` |
-| Neuroscienze | `#46408c` |
-| Fisica | `#a8741a` |
+| Storia | `#b5452f` |
+| Società | `#d07a2c` |
+| Lingua | `#c4951c` |
+| Economia | `#2f5f9e` |
+| Scienze | `#1f8a7a` |
+| Ambiente | `#4f8a3a` |
+| Fisica | `#2f9db5` |
+| Salute | `#b2456e` |
+| Neuroscienze | `#7458b0` |
+| Demografia | `#8a5f3c` |
 
 ## Cosa NON fare
 
@@ -116,7 +119,8 @@ File da mantenere nel repo:
 - Almeno 3 applet (idealmente 4), tutte di tipo diverso e pensate su misura per l'argomento — nessuna sarebbe intercambiabile con un'altra pillola
 - Il testo ha 5-8 paragrafi brevi, ognuno con almeno un fatto/nome/data/citazione concreta, mai riempitivo
 - La sezione "Fonti dei dati" è presente, compilata, con autore/titolo/anno puntuali — se manca un dato reale, non pubblicare l'applet corrispondente
-- `index.html` aggiornato con la nuova card in cima (con `data-categoria` e `data-autore`, tag senza `#` colorato con `style="color:…"`) e contatore articoli incrementato
+- `index.html` aggiornato con la nuova card in cima (con `style="--c:<colore categoria>"`, `data-categoria`, `data-autore`, `<img class="icona" src="icone/….svg">`, tag senza `#` colorato con `style="color:…"`) e contatore articoli incrementato
 - `articoli.json` aggiornato con la nuova voce, campo `autore` compreso
+- Icona vettoriale dell'articolo creata in `icone/` e usata sia nell'articolo sia nella card in home
 - Nome file coerente con la naming convention e non duplicato
 - Coerenza stilistica verificata con `lingua-al-verde-origine.html` (classi CSS di base riusate, stesso impianto visivo)

@@ -5,110 +5,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>La Clessidra</title>
   <link rel="icon" href="simbolo.svg" type="image/svg+xml"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg:     #ffffff;
-      --text:   #17171b;
-      --muted:  #5f5f66;
-      --border: #d8d6d0;
-      --carta:  #f5f4f0;
-      --max:    1040px;
-      --serif:  'Newsreader', Georgia, serif;
-      --sans:   'IBM Plex Sans', Arial, sans-serif;
+      --text:   #1d2433;
+      --muted:  #4a5263;
+      --border: #dde1e7;
+      --fondo:  #f1f4f7;
+      --max:    1080px;
+      --titoli: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+      --testo:  'Outfit', Arial, sans-serif;
     }
 
     html { scroll-behavior: smooth; }
     [hidden] { display: none !important; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 1rem;
-      line-height: 1.6;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--testo); font-size: 17px; line-height: 1.55; }
 
     .pagina { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
 
     /* ── TESTATA ── */
-    .testata { padding-top: 18px; text-align: center; }
-    .testata-riga {
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      font-size: 12px; color: var(--muted); letter-spacing: 0.02em;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    .testata {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+      padding: 26px 0 18px; border-bottom: 4px solid var(--text);
     }
-    .testata-riga a { color: var(--text); text-decoration: none; font-weight: 500; }
-    .testata-riga a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .logo { display: block; width: min(460px, 82vw); height: auto; margin: 30px auto 22px; }
-    .testata-ambiti {
-      font-family: var(--serif); font-variant: small-caps; font-size: 18px; letter-spacing: 0.12em;
-      padding: 8px 0; border-top: 3px double var(--text); border-bottom: 1px solid var(--text);
-    }
+    .testata h1 { line-height: 0; }
+    .logo { display: block; width: min(380px, 78vw); height: auto; }
+    .testata-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 15px; color: var(--muted); }
+    .testata-info a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .testata-info a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── RICERCA E FILTRI ── */
-    .cerca { display: grid; gap: 12px; padding: 22px 0 18px; border-bottom: 1px solid var(--border); }
+    .cerca { display: grid; gap: 14px; padding: 22px 0 20px; }
     .cerca-input {
-      width: 100%; max-width: 520px; font: inherit; font-size: 15px; color: var(--text);
-      background: var(--carta); border: none; border-bottom: 2px solid var(--text); border-radius: 0;
-      padding: 10px 12px; outline: none;
+      width: 100%; max-width: 560px; font: inherit; font-size: 17px; color: var(--text);
+      background: var(--fondo); border: 2px solid transparent; border-radius: 10px;
+      padding: 11px 14px; outline: none;
     }
-    .cerca-input:focus { background: #ecebe6; }
-    .filtri { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .cerca-input:focus { border-color: var(--text); background: #fff; }
+    .filtri { display: flex; flex-wrap: wrap; gap: 8px; }
     .filtro {
-      font-family: var(--serif); font-variant: small-caps; font-size: 16px; letter-spacing: 0.04em;
-      cursor: pointer; background: none; border: none; color: var(--muted); padding: 2px 0;
-      border-bottom: 2px solid transparent; text-transform: lowercase;
+      font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+      padding: 6px 13px; border-radius: 8px; border: none;
+      background: var(--chiaro, var(--fondo)); color: var(--c, var(--text));
     }
-    .filtro:hover { color: var(--text); }
-    .filtro.attivo { color: var(--c, var(--text)); border-bottom-color: var(--c, var(--text)); font-weight: 600; }
+    .filtro:hover { filter: brightness(0.96); }
+    .filtro.attivo { background: var(--c, var(--text)); color: #fff; }
 
-    .pillole-header {
-      display: flex; justify-content: space-between; align-items: baseline;
-      padding: 14px 0 4px; font-size: 12px; color: var(--muted);
-    }
-    .pillole-header-label { font-family: var(--serif); font-variant: small-caps; font-size: 16px; color: var(--text); letter-spacing: 0.06em; text-transform: lowercase; }
+    .pillole-header { display: flex; justify-content: flex-end; padding: 0 0 8px; font-size: 14px; color: var(--muted); }
+    .pillole-header-label { display: none; }
 
     /* ── ARTICOLI ── */
     .pillole { padding-bottom: 4rem; }
-    .griglia { display: grid; grid-template-columns: 1fr; }
+    .griglia { display: grid; grid-template-columns: 1fr; gap: 0 40px; }
     .pillola {
-      display: block; text-decoration: none; color: inherit;
-      padding: 22px 0 24px; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto auto 1fr; gap: 0 18px; align-items: start;
+      text-decoration: none; color: inherit;
+      padding: 18px 0 24px; border-top: 4px solid var(--c, var(--border));
     }
-    .pillola-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-    .pillola-tag {
-      font-family: var(--serif); font-variant: small-caps; text-transform: lowercase;
-      font-size: 16px; font-weight: 600; letter-spacing: 0.05em; background: none !important;
-    }
-    .pillola-date, .pillola-readtime { font-size: 12px; color: var(--muted); }
+    .icona { width: 64px; height: 64px; display: block; grid-row: 1 / span 3; }
+    .pillola-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+    .pillola-tag { font-size: 15px; font-weight: 700; }
+    .pillola-date, .pillola-readtime { font-size: 14px; color: var(--muted); }
     .pillola-readtime { margin-left: auto; }
     .pillola-domanda {
-      font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.15;
-      letter-spacing: -0.01em; margin-bottom: 8px;
+      font-family: var(--titoli); font-size: 23px; font-weight: 700; line-height: 1.15;
+      letter-spacing: -0.015em; margin-bottom: 8px;
     }
-    .pillola:hover .pillola-domanda { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    .pillola-risposta { font-family: var(--serif); font-size: 16.5px; line-height: 1.5; color: #3b3b42; }
+    .pillola:hover .pillola-domanda { color: var(--c); }
+    .pillola-risposta { font-size: 16px; line-height: 1.5; color: var(--muted); }
     .pillola-arrow { display: none; }
 
-    @media (min-width: 860px) {
-      .griglia { grid-template-columns: 1fr 1fr; column-gap: 44px; }
-      .pillola.apertura { grid-column: 1 / -1; padding: 30px 0 32px; border-bottom: 1px solid var(--text); }
-      .pillola.apertura .pillola-domanda { font-size: 40px; max-width: 820px; }
-      .pillola.apertura .pillola-risposta { font-size: 19px; max-width: 760px; }
+    @media (min-width: 880px) {
+      .griglia { grid-template-columns: 1fr 1fr; }
+      .pillola.apertura { grid-column: 1 / -1; grid-template-columns: 120px 1fr; gap: 0 28px; padding: 24px 0 34px; }
+      .pillola.apertura .icona { width: 120px; height: 120px; }
+      .pillola.apertura .pillola-domanda { font-size: 38px; font-weight: 800; max-width: 820px; }
+      .pillola.apertura .pillola-risposta { font-size: 18.5px; color: var(--text); max-width: 780px; }
+    }
+    @media (max-width: 520px) {
+      .pillola { grid-template-columns: 48px 1fr; gap: 0 14px; }
+      .icona { width: 48px; height: 48px; }
+      .testata-info { align-items: flex-start; }
     }
 
-    .empty { padding: 2.5rem 0; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 18px; }
+    .empty { padding: 2.5rem 0; color: var(--muted); font-size: 17px; }
 
     /* ── PIEDE ── */
-    footer {
-      display: flex; align-items: center; gap: 10px;
-      padding: 18px 0 40px; border-top: 3px double var(--text);
-      font-size: 12px; color: var(--muted);
-    }
-    footer img { width: 12px; height: auto; }
+    footer { display: flex; align-items: center; gap: 10px; padding: 20px 0 40px; border-top: 4px solid var(--text); font-size: 14px; color: var(--muted); }
+    footer img { width: 14px; height: auto; }
   </style>
 </head>
 <body>
@@ -117,12 +105,11 @@
 
 <!-- ── TESTATA ── -->
 <header class="testata">
-  <div class="testata-riga">
+  <h1><img class="logo" src="logo.svg" alt="La Clessidra"/></h1>
+  <div class="testata-info">
     <span id="data-oggi"></span>
     <a href="redazione.html">La redazione</a>
   </div>
-  <h1><img class="logo" src="logo.svg" alt="La Clessidra"/></h1>
-  <div class="testata-ambiti">storia · scienza · cultura</div>
 </header>
 
 <!-- ── PILLOLE ── -->
@@ -142,9 +129,10 @@
   <div class="griglia">
 
   <!-- PILLOLA 35 — Pagare in contanti conviene davvero al negoziante -->
-  <a class="pillola" data-categoria="Economia" data-autore="" href="economia-contanti-negoziante.html">
+  <a class="pillola" style="--c:#2f5f9e" data-categoria="Economia" data-autore="" href="economia-contanti-negoziante.html">
+    <img class="icona" src="icone/economia-contanti-negoziante.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#1f4e79;">Economia</span>
+      <span class="pillola-tag" style="color:#2f5f9e">Economia</span>
       <span class="pillola-date">Dicembre 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -154,9 +142,10 @@
   </a>
 
   <!-- PILLOLA 34 — Perché l'impero d'Occidente cadde nel 476 ma quello d'Oriente sopravvisse mille anni -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-impero-oriente-mille-anni.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-impero-oriente-mille-anni.html">
+    <img class="icona" src="icone/storia-impero-oriente-mille-anni.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Novembre 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -166,9 +155,10 @@
   </a>
 
   <!-- PILLOLA 33 — Perché alcune specie animali si stanno rimpicciolendo per il cambiamento climatico -->
-  <a class="pillola" data-categoria="Ambiente" data-autore="" href="ambiente-animali-rimpicciolimento-clima.html">
+  <a class="pillola" style="--c:#4f8a3a" data-categoria="Ambiente" data-autore="" href="ambiente-animali-rimpicciolimento-clima.html">
+    <img class="icona" src="icone/ambiente-animali-rimpicciolimento-clima.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#3f6b2f;">Ambiente</span>
+      <span class="pillola-tag" style="color:#4f8a3a">Ambiente</span>
       <span class="pillola-date">Ottobre 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -178,9 +168,10 @@
   </a>
 
   <!-- PILLOLA 32 — Le vitamine in pillola funzionano come quelle nel cibo -->
-  <a class="pillola" data-categoria="Salute" data-autore="" href="salute-vitamine-pillola-cibo.html">
+  <a class="pillola" style="--c:#b2456e" data-categoria="Salute" data-autore="" href="salute-vitamine-pillola-cibo.html">
+    <img class="icona" src="icone/salute-vitamine-pillola-cibo.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#6b2d6f;">Salute</span>
+      <span class="pillola-tag" style="color:#b2456e">Salute</span>
       <span class="pillola-date">Settembre 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -190,9 +181,10 @@
   </a>
 
   <!-- PILLOLA 31 — Perché il miele non scade mai -->
-  <a class="pillola" data-categoria="Scienze" data-autore="" href="scienze-miele-non-scade.html">
+  <a class="pillola" style="--c:#1f8a7a" data-categoria="Scienze" data-autore="" href="scienze-miele-non-scade.html">
+    <img class="icona" src="icone/scienze-miele-non-scade.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#0f6b66;">Scienze</span>
+      <span class="pillola-tag" style="color:#1f8a7a">Scienze</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -202,9 +194,10 @@
   </a>
 
   <!-- PILLOLA 30 — Perché Venezia regge sui pali di legno -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-venezia-pali-legno.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-venezia-pali-legno.html">
+    <img class="icona" src="icone/storia-venezia-pali-legno.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -214,9 +207,10 @@
   </a>
 
   <!-- PILLOLA 29 — Perché gli anelli olimpici hanno quei cinque colori -->
-  <a class="pillola" data-categoria="Società" data-autore="" href="societa-anelli-olimpici-colori.html">
+  <a class="pillola" style="--c:#d07a2c" data-categoria="Società" data-autore="" href="societa-anelli-olimpici-colori.html">
+    <img class="icona" src="icone/societa-anelli-olimpici-colori.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Società</span>
+      <span class="pillola-tag" style="color:#d07a2c">Società</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -226,9 +220,10 @@
   </a>
 
   <!-- PILLOLA 28 — Perché un aereo consuma di più al decollo -->
-  <a class="pillola" data-categoria="Fisica" data-autore="" href="fisica-aereo-consumo-decollo.html">
+  <a class="pillola" style="--c:#2f9db5" data-categoria="Fisica" data-autore="" href="fisica-aereo-consumo-decollo.html">
+    <img class="icona" src="icone/fisica-aereo-consumo-decollo.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#a8741a;">Fisica</span>
+      <span class="pillola-tag" style="color:#2f9db5">Fisica</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -238,9 +233,10 @@
   </a>
 
   <!-- PILLOLA 27 — Perché la Groenlandia si chiama Terra Verde -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-groenlandia-nome-terra-verde.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-groenlandia-nome-terra-verde.html">
+    <img class="icona" src="icone/storia-groenlandia-nome-terra-verde.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -250,9 +246,10 @@
   </a>
 
   <!-- PILLOLA 26 — Perché ci si ammala di più d'inverno -->
-  <a class="pillola" data-categoria="Salute" data-autore="" href="salute-raffreddore-inverno.html">
+  <a class="pillola" style="--c:#b2456e" data-categoria="Salute" data-autore="" href="salute-raffreddore-inverno.html">
+    <img class="icona" src="icone/salute-raffreddore-inverno.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#6b2d6f;">Salute</span>
+      <span class="pillola-tag" style="color:#b2456e">Salute</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -262,9 +259,10 @@
   </a>
 
   <!-- PILLOLA 25 — Da dove viene "fare orecchie da mercante" -->
-  <a class="pillola" data-categoria="Lingua" data-autore="" href="lingua-orecchie-da-mercante.html">
+  <a class="pillola" style="--c:#c4951c" data-categoria="Lingua" data-autore="" href="lingua-orecchie-da-mercante.html">
+    <img class="icona" src="icone/lingua-orecchie-da-mercante.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#b04a17;">Lingua</span>
+      <span class="pillola-tag" style="color:#c4951c">Lingua</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -274,9 +272,10 @@
   </a>
 
   <!-- PILLOLA 24 — Quanta plastica viene davvero riciclata -->
-  <a class="pillola" data-categoria="Ambiente" data-autore="" href="ambiente-riciclo-plastica-reale.html">
+  <a class="pillola" style="--c:#4f8a3a" data-categoria="Ambiente" data-autore="" href="ambiente-riciclo-plastica-reale.html">
+    <img class="icona" src="icone/ambiente-riciclo-plastica-reale.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#3f6b2f;">Ambiente</span>
+      <span class="pillola-tag" style="color:#4f8a3a">Ambiente</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -286,9 +285,10 @@
   </a>
 
   <!-- PILLOLA 23 — Perché un caffè al bar costa 20 volte la materia prima -->
-  <a class="pillola" data-categoria="Economia" data-autore="" href="economia-caffe-bar-prezzo.html">
+  <a class="pillola" style="--c:#2f5f9e" data-categoria="Economia" data-autore="" href="economia-caffe-bar-prezzo.html">
+    <img class="icona" src="icone/economia-caffe-bar-prezzo.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#1f4e79;">Economia</span>
+      <span class="pillola-tag" style="color:#2f5f9e">Economia</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -298,9 +298,10 @@
   </a>
 
   <!-- PILLOLA 22 — Perché lo sbadiglio è contagioso -->
-  <a class="pillola" data-categoria="Scienze" data-autore="" href="scienze-sbadiglio-contagioso.html">
+  <a class="pillola" style="--c:#1f8a7a" data-categoria="Scienze" data-autore="" href="scienze-sbadiglio-contagioso.html">
+    <img class="icona" src="icone/scienze-sbadiglio-contagioso.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#0f6b66;">Scienze</span>
+      <span class="pillola-tag" style="color:#1f8a7a">Scienze</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -310,9 +311,10 @@
   </a>
 
   <!-- PILLOLA 21 — Perché il Titanic non aveva scialuppe per tutti -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-titanic-scialuppe.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-titanic-scialuppe.html">
+    <img class="icona" src="icone/storia-titanic-scialuppe.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -322,9 +324,10 @@
   </a>
 
   <!-- PILLOLA 20 — Perché a "in bocca al lupo" non si risponde "grazie" -->
-  <a class="pillola" data-categoria="Lingua" data-autore="" href="lingua-in-bocca-al-lupo-grazie.html">
+  <a class="pillola" style="--c:#c4951c" data-categoria="Lingua" data-autore="" href="lingua-in-bocca-al-lupo-grazie.html">
+    <img class="icona" src="icone/lingua-in-bocca-al-lupo-grazie.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#b04a17;">Lingua</span>
+      <span class="pillola-tag" style="color:#c4951c">Lingua</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -334,9 +337,10 @@
   </a>
 
   <!-- PILLOLA 19 — Perché con l'età dormiamo meno e peggio -->
-  <a class="pillola" data-categoria="Salute" data-autore="" href="salute-sonno-invecchiamento.html">
+  <a class="pillola" style="--c:#b2456e" data-categoria="Salute" data-autore="" href="salute-sonno-invecchiamento.html">
+    <img class="icona" src="icone/salute-sonno-invecchiamento.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#6b2d6f;">Salute</span>
+      <span class="pillola-tag" style="color:#b2456e">Salute</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -346,9 +350,10 @@
   </a>
 
   <!-- PILLOLA 18 — Energia per costruire una batteria di auto elettrica -->
-  <a class="pillola" data-categoria="Ambiente" data-autore="" href="ambiente-energia-batteria-auto-elettrica.html">
+  <a class="pillola" style="--c:#4f8a3a" data-categoria="Ambiente" data-autore="" href="ambiente-energia-batteria-auto-elettrica.html">
+    <img class="icona" src="icone/ambiente-energia-batteria-auto-elettrica.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#3f6b2f;">Ambiente</span>
+      <span class="pillola-tag" style="color:#4f8a3a">Ambiente</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -358,9 +363,10 @@
   </a>
 
   <!-- PILLOLA 17 — Perché il target d'inflazione è il 2% e non lo 0% -->
-  <a class="pillola" data-categoria="Economia" data-autore="" href="economia-inflazione-target-2-percento.html">
+  <a class="pillola" style="--c:#2f5f9e" data-categoria="Economia" data-autore="" href="economia-inflazione-target-2-percento.html">
+    <img class="icona" src="icone/economia-inflazione-target-2-percento.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#1f4e79;">Economia</span>
+      <span class="pillola-tag" style="color:#2f5f9e">Economia</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -370,9 +376,10 @@
   </a>
 
   <!-- PILLOLA 16 — Amnesia infantile: perché non ricordiamo i primi anni -->
-  <a class="pillola" data-categoria="Neuroscienze" data-autore="" href="neuroscienze-amnesia-infantile.html">
+  <a class="pillola" style="--c:#7458b0" data-categoria="Neuroscienze" data-autore="" href="neuroscienze-amnesia-infantile.html">
+    <img class="icona" src="icone/neuroscienze-amnesia-infantile.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#46408c;">Neuroscienze</span>
+      <span class="pillola-tag" style="color:#7458b0">Neuroscienze</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -382,9 +389,10 @@
   </a>
 
   <!-- PILLOLA 15 — Popolazione mondiale nei prossimi 100 anni -->
-  <a class="pillola" data-categoria="Demografia" data-autore="" href="demografia-popolazione-mondiale-2100.html">
+  <a class="pillola" style="--c:#8a5f3c" data-categoria="Demografia" data-autore="" href="demografia-popolazione-mondiale-2100.html">
+    <img class="icona" src="icone/demografia-popolazione-mondiale-2100.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#575d66;">Demografia</span>
+      <span class="pillola-tag" style="color:#8a5f3c">Demografia</span>
       <span class="pillola-date">Agosto 2026</span>
       <span class="pillola-readtime">5 min</span>
     </div>
@@ -394,9 +402,10 @@
   </a>
 
   <!-- PILLOLA 14 — Perché si dice "sono al verde" -->
-  <a class="pillola" data-categoria="Lingua" data-autore="" href="lingua-al-verde-origine.html">
+  <a class="pillola" style="--c:#c4951c" data-categoria="Lingua" data-autore="" href="lingua-al-verde-origine.html">
+    <img class="icona" src="icone/lingua-al-verde-origine.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#b04a17;">Lingua</span>
+      <span class="pillola-tag" style="color:#c4951c">Lingua</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -406,9 +415,10 @@
   </a>
 
   <!-- PILLOLA 13 — Terremoto di Messina 1908 -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-terremoto-messina-1908.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-terremoto-messina-1908.html">
+    <img class="icona" src="icone/storia-terremoto-messina-1908.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -418,9 +428,10 @@
   </a>
 
   <!-- PILLOLA 12 — Vulcani e temperatura globale -->
-  <a class="pillola" data-categoria="Scienze" data-autore="" href="scienze-vulcani-temperatura-globale.html">
+  <a class="pillola" style="--c:#1f8a7a" data-categoria="Scienze" data-autore="" href="scienze-vulcani-temperatura-globale.html">
+    <img class="icona" src="icone/scienze-vulcani-temperatura-globale.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#0f6b66;">Scienze</span>
+      <span class="pillola-tag" style="color:#1f8a7a">Scienze</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -430,9 +441,10 @@
   </a>
 
   <!-- PILLOLA 11 — Diga di Assuan -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-diga-assuan.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-diga-assuan.html">
+    <img class="icona" src="icone/storia-diga-assuan.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -442,9 +454,10 @@
   </a>
 
   <!-- PILLOLA 10 — Diga di Banqiao -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="storia-diga-banqiao.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="storia-diga-banqiao.html">
+    <img class="icona" src="icone/storia-diga-banqiao.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -454,9 +467,10 @@
   </a>
 
   <!-- PILLOLA 9 — Sanguisughe in medicina -->
-  <a class="pillola" data-categoria="Salute" data-autore="" href="salute-sanguisughe-medicina.html">
+  <a class="pillola" style="--c:#b2456e" data-categoria="Salute" data-autore="" href="salute-sanguisughe-medicina.html">
+    <img class="icona" src="icone/salute-sanguisughe-medicina.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#6b2d6f;">Salute</span>
+      <span class="pillola-tag" style="color:#b2456e">Salute</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -466,9 +480,10 @@
   </a>
 
   <!-- PILLOLA 8 — Parassiti che spingono gli insetti a suicidarsi -->
-  <a class="pillola" data-categoria="Scienze" data-autore="" href="scienze-parassiti-insetti-suicidi.html">
+  <a class="pillola" style="--c:#1f8a7a" data-categoria="Scienze" data-autore="" href="scienze-parassiti-insetti-suicidi.html">
+    <img class="icona" src="icone/scienze-parassiti-insetti-suicidi.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#0f6b66;">Scienze</span>
+      <span class="pillola-tag" style="color:#1f8a7a">Scienze</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -478,9 +493,10 @@
   </a>
 
   <!-- PILLOLA 7 — Effetto Magnus nel calcio -->
-  <a class="pillola" data-categoria="Scienze" data-autore="" href="scienze-effetto-magnus-calcio.html">
+  <a class="pillola" style="--c:#1f8a7a" data-categoria="Scienze" data-autore="" href="scienze-effetto-magnus-calcio.html">
+    <img class="icona" src="icone/scienze-effetto-magnus-calcio.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#0f6b66;">Scienze</span>
+      <span class="pillola-tag" style="color:#1f8a7a">Scienze</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">3 min</span>
     </div>
@@ -490,9 +506,10 @@
   </a>
 
   <!-- PILLOLA 6 — Voli low cost da 20 euro -->
-  <a class="pillola" data-categoria="Economia" data-autore="" href="economia-voli-low-cost-20-euro.html">
+  <a class="pillola" style="--c:#2f5f9e" data-categoria="Economia" data-autore="" href="economia-voli-low-cost-20-euro.html">
+    <img class="icona" src="icone/economia-voli-low-cost-20-euro.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#1f4e79;">Economia</span>
+      <span class="pillola-tag" style="color:#2f5f9e">Economia</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">3 min</span>
     </div>
@@ -502,9 +519,10 @@
   </a>
 
   <!-- PILLOLA 5 — Disboscamento e ossigeno -->
-  <a class="pillola" data-categoria="Ambiente" data-autore="" href="ambiente-disboscamento-ossigeno.html">
+  <a class="pillola" style="--c:#4f8a3a" data-categoria="Ambiente" data-autore="" href="ambiente-disboscamento-ossigeno.html">
+    <img class="icona" src="icone/ambiente-disboscamento-ossigeno.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#3f6b2f;">Ambiente</span>
+      <span class="pillola-tag" style="color:#4f8a3a">Ambiente</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">4 min</span>
     </div>
@@ -514,9 +532,10 @@
   </a>
 
   <!-- PILLOLA 4 — Meccanizzazione agricola -->
-  <a class="pillola" data-categoria="Ambiente" data-autore="" href="ambiente-meccanizzazione-agricola.html">
+  <a class="pillola" style="--c:#4f8a3a" data-categoria="Ambiente" data-autore="" href="ambiente-meccanizzazione-agricola.html">
+    <img class="icona" src="icone/ambiente-meccanizzazione-agricola.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#3f6b2f;">Ambiente</span>
+      <span class="pillola-tag" style="color:#4f8a3a">Ambiente</span>
       <span class="pillola-date">Luglio 2026</span>
       <span class="pillola-readtime">3 min</span>
     </div>
@@ -526,9 +545,10 @@
   </a>
 
   <!-- PILLOLA 3 — Mezzi di trasporto -->
-  <a class="pillola" data-categoria="Società" data-autore="" href="trasporto.html">
+  <a class="pillola" style="--c:#d07a2c" data-categoria="Società" data-autore="" href="trasporto.html">
+    <img class="icona" src="icone/trasporto.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Società</span>
+      <span class="pillola-tag" style="color:#d07a2c">Società</span>
       <span class="pillola-date">Aprile 2026</span>
       <span class="pillola-readtime">3 min</span>
     </div>
@@ -538,9 +558,10 @@
   </a>
 
   <!-- PILLOLA 2 — Calendario gregoriano -->
-  <a class="pillola" data-categoria="Storia" data-autore="" href="calendario.html">
+  <a class="pillola" style="--c:#b5452f" data-categoria="Storia" data-autore="" href="calendario.html">
+    <img class="icona" src="icone/calendario.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#9b2226;">Storia</span>
+      <span class="pillola-tag" style="color:#b5452f">Storia</span>
       <span class="pillola-date">Aprile 2026</span>
       <span class="pillola-readtime">3 min</span>
     </div>
@@ -550,9 +571,10 @@
   </a>
 
   <!-- PILLOLA 1 — Quando si è formata la vita? -->
-  <a class="pillola" data-categoria="Scienze" data-autore="" href="vita.html">
+  <a class="pillola" style="--c:#1f8a7a" data-categoria="Scienze" data-autore="" href="vita.html">
+    <img class="icona" src="icone/vita.svg" alt=""/>
     <div class="pillola-meta">
-      <span class="pillola-tag" style="color:#0f6b66;">Scienze</span>
+      <span class="pillola-tag" style="color:#1f8a7a">Scienze</span>
       <span class="pillola-date">Aprile 2026</span>
       <span class="pillola-readtime">3 min</span>
     </div>
@@ -582,6 +604,11 @@
   function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   carte.forEach(function (c) { c._testo = norm(c.textContent); });
 
+  function chiaro(c) {
+    var m = c.match(/\d+/g); if (!m) return '';
+    return 'rgb(' + m.slice(0, 3).map(function (x) { return Math.round(+x + (255 - x) * 0.85); }).join(',') + ')';
+  }
+
   function costruisci(box, chiave, valori, colori) {
     if (!valori.length) return;
     box.hidden = false;
@@ -590,7 +617,7 @@
       b.type = 'button';
       b.className = 'filtro' + (v === '' ? ' attivo' : '');
       b.textContent = v === '' ? (chiave === 'tema' ? 'Tutte' : 'Tutti') : v;
-      if (colori && colori[v]) b.style.setProperty('--c', colori[v]);
+      if (colori && colori[v]) { b.style.setProperty('--c', colori[v]); b.style.setProperty('--chiaro', chiaro(colori[v])); }
       b.addEventListener('click', function () {
         stato[chiave] = v;
         box.querySelectorAll('.filtro').forEach(function (x) { x.classList.toggle('attivo', x === b); });
