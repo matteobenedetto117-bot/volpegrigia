@@ -13,12 +13,12 @@
     --text: #1c1c2e;
     --accent: #d07a2c;
     --accent-light: #f8ebdf;
-    --accent-mid: #dea26b;
+    --accent-mid: #e3af80;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
-    --spento: #d4cfc7;
   }
 
   html { scroll-behavior: smooth; }
@@ -114,100 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · TAVOLOZZA ── */
-  .tav-svg { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto 6px; }
-  .tav-anello { cursor: pointer; transition: stroke 0.35s ease; }
-  .tav-anello:hover { opacity: 0.75; }
-  .tav-bianco {
-    display: flex; align-items: center; gap: 8px; justify-content: center;
-    font-size: 12.5px; color: var(--muted); margin-bottom: 16px; text-align: center;
-  }
-  .tav-bianco i { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1.5px solid var(--border); display: inline-block; flex: 0 0 auto; }
-
-  .tav-conta {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    font-size: 13px; color: var(--muted); margin-bottom: 6px;
-  }
-  .tav-conta strong { font-family: 'Bricolage Grotesque', serif; font-size: 26px; color: var(--accent); }
-  .tav-barra { background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; margin-bottom: 18px; }
-  .tav-barra i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.45s ease; }
-
-  .tav-griglia { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; margin-bottom: 16px; }
-  .tav-naz { opacity: 0.42; transition: opacity 0.35s ease; }
-  .tav-naz.ok { opacity: 1; }
-  .tav-naz-nome { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
-  .tav-naz.ok .tav-naz-nome { color: var(--text); }
-  .tav-bandiera { display: flex; height: 16px; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
-  .tav-bandiera span { flex: 1; background: var(--spento); transition: background 0.35s ease; }
-  .tav-reset {
-    font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 7px 14px; cursor: pointer;
-  }
-
-  /* ── APPLET 2 · MAPPA ── */
-  .map-toggle { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .map-btn {
-    flex: 1; min-width: 150px;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
     font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
     color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 10px; cursor: pointer; transition: all 0.15s; line-height: 1.35;
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .map-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .map-wrap { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-bottom: 14px; }
-  .map-svg { display: block; width: 100%; height: auto; }
-  .map-svg path { transition: fill 0.5s ease; }
-  .map-svg text { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; transition: fill 0.5s ease; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* ── APPLET 3 · LINEA DEL TEMPO ── */
-  .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo {
-    flex: 1 0 auto; min-width: 96px; background: none; border: none; cursor: pointer;
-    font-family: 'Outfit', sans-serif; padding: 0; position: relative;
-  }
-  .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
-  .tl-nodo:last-child::after { display: none; }
-  .tl-punto {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: #fff; border: 2.5px solid var(--border);
-    margin: 8px auto 8px; position: relative; z-index: 1; transition: all 0.15s;
-  }
-  .tl-nodo.attivo .tl-punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
-  .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
-  .tl-nodo.attivo .tl-anno { color: var(--accent); }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .tl-dettaglio { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* ── APPLET 4 · SETACCIO ── */
-  .set-scelta { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
-  .set-btn {
-    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 8px 12px; cursor: pointer; transition: all 0.15s;
-  }
-  .set-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .set-scena { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: start; margin-bottom: 14px; }
-  .set-flag-wrap { background: #faf8f4; border: 1px solid var(--border); border-radius: 4px; padding: 10px; }
-  .set-flag-wrap svg { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
-  .set-flag-wrap svg * { transition: fill 0.4s ease, stroke 0.4s ease; }
-  .set-flag-wrap.setacciato .ok { fill: #edeae4; }
-  .set-flag-wrap.setacciato .ok-stroke { stroke: #edeae4; }
-  .set-flag-wrap.setacciato .ko { stroke: #1c1c2e; stroke-width: 2.5; stroke-dasharray: 5 3; }
-  .set-verdetto { font-size: 14px; line-height: 1.6; color: var(--text); }
-  .set-verdetto h5 { font-family: 'Bricolage Grotesque', serif; font-size: 16px; font-weight: 700; margin-bottom: 5px; }
-  .set-esito { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; margin-bottom: 8px; }
-  .set-esito.dentro { background: #e4f1e6; color: #1e7a3c; }
-  .set-esito.fuori { background: var(--accent-light); color: var(--accent); }
-  .set-campione { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 9px; }
-  .set-campione i { width: 22px; height: 22px; border-radius: 3px; border: 1px solid var(--border); display: inline-block; flex: 0 0 auto; }
-  .set-azione {
-    width: 100%; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 600;
-    color: #fff; background: var(--accent); border: 1.5px solid var(--accent);
-    border-radius: 4px; padding: 10px; cursor: pointer; margin-top: 10px;
-  }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
+
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -226,10 +189,56 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .tav-griglia { grid-template-columns: 1fr; }
-    .map-btn { min-width: 100%; }
-    .set-scena { grid-template-columns: 1fr; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -242,130 +251,74 @@
     <div class="tag"><img class="icona-tema" src="icone/societa-anelli-olimpici-colori.svg" alt="">Società</div>
     <h1>Perché gli anelli olimpici hanno proprio quei cinque colori?</h1>
     <div class="risposta-box">
-      <p>Non per i continenti: quella corrispondenza è arrivata dopo, è stata stampata nel manuale ufficiale del CIO nel 1949 ed è stata cancellata dal Comitato esecutivo nel gennaio 1951. Coubertin scelse blu, giallo, nero, verde e rosso — più il bianco dello sfondo — per una ragione da tipografo: con sei colori, scriveva nell'agosto 1913, si riproducono quelli «di tutte le nazioni senza eccezione». Nessun anello ha mai avuto un continente assegnato.</p>
+      <p>Non per i continenti. Pierre de Coubertin scelse blu, giallo, nero, verde e rosso, più il bianco dello sfondo, perché nel 1913 con quei sei colori si potevano disegnare le bandiere di tutte le nazioni. La tabella dei colori assegnati ai continenti comparve in un manuale del CIO nel 1949 e fu ritirata nel 1951.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Su un banco da tipografo cinque barattoli d'inchiostro, blu, giallo, nero, verde e rosso, accanto a un foglio bianco">
+<rect width="680" height="320" fill="#fbe9d8"/>
+<rect x="60" y="30" width="560" height="90" rx="6" fill="#fbf3e4"/><rect x="340" y="30" width="280" height="90" fill="#f1e6d2"/>
+<text x="340" y="70" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="#1d2433">+ il bianco del foglio</text>
+<text x="340" y="100" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="16" fill="#5b4a3a">sei colori per tutte le bandiere</text>
+<rect y="240" width="680" height="80" fill="#a86f3c"/><rect y="240" width="680" height="10" fill="#8a5630"/>
+<rect x="70" y="150" width="80" height="90" rx="8" fill="#e6d3b3"/><rect x="110" y="150" width="40" height="90" fill="#d2bb92"/><ellipse cx="110" cy="150" rx="40" ry="10" fill="#0081c8"/><path d="M110 140 a40 10 0 0 1 0 20z" fill="#006aa5"/><rect x="80" y="180" width="60" height="34" rx="3" fill="#fbf3e4"/><text x="110" y="203" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#1d2433">blu</text><rect x="180" y="150" width="80" height="90" rx="8" fill="#e6d3b3"/><rect x="220" y="150" width="40" height="90" fill="#d2bb92"/><ellipse cx="220" cy="150" rx="40" ry="10" fill="#fcb131"/><path d="M220 140 a40 10 0 0 1 0 20z" fill="#d9962a"/><rect x="190" y="180" width="60" height="34" rx="3" fill="#fbf3e4"/><text x="220" y="203" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#1d2433">giallo</text><rect x="290" y="150" width="80" height="90" rx="8" fill="#e6d3b3"/><rect x="330" y="150" width="40" height="90" fill="#d2bb92"/><ellipse cx="330" cy="150" rx="40" ry="10" fill="#1d1d1d"/><path d="M330 140 a40 10 0 0 1 0 20z" fill="#000000"/><rect x="300" y="180" width="60" height="34" rx="3" fill="#fbf3e4"/><text x="330" y="203" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#1d2433">nero</text><rect x="400" y="150" width="80" height="90" rx="8" fill="#e6d3b3"/><rect x="440" y="150" width="40" height="90" fill="#d2bb92"/><ellipse cx="440" cy="150" rx="40" ry="10" fill="#00a651"/><path d="M440 140 a40 10 0 0 1 0 20z" fill="#00873f"/><rect x="410" y="180" width="60" height="34" rx="3" fill="#fbf3e4"/><text x="440" y="203" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#1d2433">verde</text><rect x="510" y="150" width="80" height="90" rx="8" fill="#e6d3b3"/><rect x="550" y="150" width="40" height="90" fill="#d2bb92"/><ellipse cx="550" cy="150" rx="40" ry="10" fill="#ee334e"/><path d="M550 140 a40 10 0 0 1 0 20z" fill="#c9283f"/><rect x="520" y="180" width="60" height="34" rx="3" fill="#fbf3e4"/><text x="550" y="203" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="15" fill="#1d2433">rosso</text>
+</svg>
+  </figure>
   <div class="testo">
-    <p>La versione che tutti abbiamo imparato è precisa e ordinata: blu l'Europa, giallo l'Asia, nero l'Africa, verde l'Oceania, rosso l'America. Non è un'invenzione di internet — quella tabella è esistita davvero, a pagina 18 del manuale ufficiale del Comitato Internazionale Olimpico del 1949. È durata poco: due anni dopo il CIO l'ha ritirata perché non riusciva a provarla.</p>
+    <p>Lo scorso inverno, con i Giochi di Milano Cortina, i cinque anelli erano dappertutto: sui cartelloni, sulle magliette, nelle vetrine. E quasi tutti, se glielo chiedi, sanno cosa vogliono dire. Ce l'hanno insegnato a scuola: ogni anello è un continente. Blu l'Europa, giallo l'Asia, nero l'Africa, verde l'Oceania, rosso l'America.</p>
+    <p>È una spiegazione ordinata e facile da ricordare. Ha solo un difetto: il Comitato Olimpico Internazionale l'ha cancellata più di settant'anni fa, perché non riusciva a dimostrarla. Allora da dove vengono quei colori?</p>
   </div>
-
+  <div class="testo">
+    <p>Bisogna tornare al 1913 e a Pierre de Coubertin, il barone francese che aveva fatto rinascere le Olimpiadi. Il 15 luglio di quell'anno, a Parigi, disegnò e colorò a mano cinque cerchi intrecciati su un foglio di carta intestata. Il mese dopo presentò il simbolo in una rivista, e spiegò la sua idea con un ragionamento da tipografo. I cinque colori degli anelli, più il bianco dello sfondo, «riproducono quelli di tutte le nazioni senza eccezione».</p>
+    <p>Per convincere i lettori, Coubertin fece anche l'elenco delle bandiere che si potevano disegnare con quella tavolozza: Svezia, Grecia, Francia, Inghilterra, Stati Uniti, Germania, Belgio, Italia, Ungheria, Spagna, Brasile, Australia, Giappone e Cina. Proviamo a togliere un colore e vediamo cosa succede.</p>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
       <div class="applet-titolo">La tavolozza di Coubertin</div>
-      <div class="applet-istruzione">Clicca gli anelli uno alla volta per accendere i colori: sotto si completano le bandiere che Coubertin elenca di suo pugno nel testo del 1913. Servono tutti e cinque — più il bianco.</div>
+      <div class="applet-istruzione">Togli un colore e guarda quali bandiere restano.</div>
     </div>
-    <svg class="tav-svg" id="tavSvg" viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="I cinque anelli olimpici, cliccabili">
-      <circle class="tav-anello" data-col="blu" cx="110" cy="55" r="40" fill="none" stroke="#d4cfc7" stroke-width="11"></circle>
-      <circle class="tav-anello" data-col="nero" cx="200" cy="55" r="40" fill="none" stroke="#d4cfc7" stroke-width="11"></circle>
-      <circle class="tav-anello" data-col="rosso" cx="290" cy="55" r="40" fill="none" stroke="#d4cfc7" stroke-width="11"></circle>
-      <circle class="tav-anello" data-col="giallo" cx="155" cy="95" r="40" fill="none" stroke="#d4cfc7" stroke-width="11"></circle>
-      <circle class="tav-anello" data-col="verde" cx="245" cy="95" r="40" fill="none" stroke="#d4cfc7" stroke-width="11"></circle>
-    </svg>
-    <div class="tav-bianco"><i></i> il sesto colore è il bianco dello sfondo — sempre acceso</div>
-    <div class="tav-conta"><span>Bandiere completabili con la tavolozza accesa</span><strong id="tavConta">0/14</strong></div>
-    <div class="tav-barra"><i id="tavBarra"></i></div>
-    <div class="tav-griglia" id="tavGriglia"></div>
-    <button class="tav-reset" onclick="tavReset()">Spegni tutto e ricomincia</button>
-    <div class="applet-fonte">
-      Le quattordici bandiere sono esattamente quelle che Pierre de Coubertin nomina nell'articolo di presentazione del simbolo, <em>Revue Olympique</em> («Olympique»), agosto 1913: «le bleu et jaune de Suède, le bleu et blanc de Grèce, les tricolores français, anglais, américain, allemand, belge, italien, hongrois, le jaune et rouge d'Espagne voisinent avec les innovations brésilienne ou australienne, avec le vieux Japon et la jeune Chine». Sono nella versione in uso nel 1913 (Impero tedesco, Regno d'Italia, Repubblica di Cina) e schematizzate ai soli colori dominanti: stemmi e dettagli araldici non sono rappresentati.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-svg="s1" data-k="0">Senza il nero</button><button class="scelta-btn" data-svg="s1" data-k="1">Senza il verde</button><button class="scelta-btn" data-svg="s1" data-k="2">Tutti e sei</button></div>
+    <svg class="sez-svg" id="s1" viewBox="0 0 620 260" role="img" aria-label="La tavolozza di Coubertin"></svg>
+    <p class="barre-nota" id="s1n"></p>
+    <div class="applet-fonte">Le quattordici bandiere citate da P. de Coubertin nella «Revue Olympique» dell'agosto 1913, nella versione di allora, ridotte ai colori principali.</div>
   </div>
-
+<script type="application/json" class="spec-svg" data-id="s1">[{"svg": "<g transform=\"translate(20 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"18\" y=\"0\" width=\"8\" height=\"40\" fill=\"#fcb131\"/><rect x=\"0\" y=\"16\" width=\"60\" height=\"8\" fill=\"#fcb131\"/></g><text x=\"62\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Svezia</text><g transform=\"translate(140 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"4.444444444444445\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"8.88888888888889\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"17.77777777777778\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"22.22222222222222\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"31.111111111111114\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"35.55555555555556\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"22\" fill=\"#0081c8\"/><rect x=\"9\" y=\"0\" width=\"6\" height=\"22\" fill=\"#ffffff\"/><rect x=\"0\" y=\"8\" width=\"24\" height=\"6\" fill=\"#ffffff\"/></g><text x=\"182\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Grecia</text><g transform=\"translate(260 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#0081c8\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Francia</text><g transform=\"translate(380 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"24\" y=\"0\" width=\"12\" height=\"40\" fill=\"#ffffff\"/><rect x=\"0\" y=\"14\" width=\"60\" height=\"12\" fill=\"#ffffff\"/><rect x=\"27\" y=\"0\" width=\"6\" height=\"40\" fill=\"#ee334e\"/><rect x=\"0\" y=\"17\" width=\"60\" height=\"6\" fill=\"#ee334e\"/></g><text x=\"422\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Regno Unito</text><g transform=\"translate(500 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"5.714285714285714\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"11.428571428571429\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"17.142857142857142\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"22.857142857142858\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"28.571428571428573\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"34.285714285714285\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"0\" width=\"26\" height=\"23\" fill=\"#0081c8\"/></g><text x=\"542\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Stati Uniti</text><g transform=\"translate(20 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"13.333333333333334\" fill=\"#d9dde3\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"13.333333333333334\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"13.333333333333334\" fill=\"#ee334e\"/></g><text x=\"62\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#8a909a\">Germania ✕</text><g transform=\"translate(140 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#d9dde3\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#fcb131\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"182\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#8a909a\">Belgio ✕</text><g transform=\"translate(260 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#00a651\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Italia</text><g transform=\"translate(380 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"13.333333333333334\" fill=\"#ee334e\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"13.333333333333334\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"13.333333333333334\" fill=\"#00a651\"/></g><text x=\"422\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Ungheria</text><g transform=\"translate(500 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"10\" fill=\"#ee334e\"/><rect x=\"0\" y=\"10\" width=\"60\" height=\"20\" fill=\"#fcb131\"/><rect x=\"0\" y=\"30\" width=\"60\" height=\"10\" fill=\"#ee334e\"/></g><text x=\"542\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Spagna</text><g transform=\"translate(20 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#00a651\"/><polygon points=\"30,4 56,20 30,36 4,20\" fill=\"#fcb131\"/><circle cx=\"30\" cy=\"20\" r=\"9\" fill=\"#0081c8\"/></g><text x=\"62\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Brasile</text><g transform=\"translate(140 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#0081c8\"/><rect x=\"12\" y=\"0\" width=\"6\" height=\"20\" fill=\"#ffffff\"/><rect x=\"0\" y=\"7\" width=\"30\" height=\"6\" fill=\"#ffffff\"/><rect x=\"13.5\" y=\"0\" width=\"3\" height=\"20\" fill=\"#ee334e\"/><rect x=\"0\" y=\"8.5\" width=\"30\" height=\"3\" fill=\"#ee334e\"/><circle cx=\"15\" cy=\"30\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"45\" cy=\"12\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"28\" r=\"2.5\" fill=\"#ffffff\"/></g><text x=\"182\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Australia</text><g transform=\"translate(260 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#ffffff\"/><circle cx=\"30\" cy=\"20\" r=\"11\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Giappone</text><g transform=\"translate(380 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"8.0\" fill=\"#ee334e\"/><rect x=\"0\" y=\"8.0\" width=\"60\" height=\"8.0\" fill=\"#fcb131\"/><rect x=\"0\" y=\"16.0\" width=\"60\" height=\"8.0\" fill=\"#0081c8\"/><rect x=\"0\" y=\"24.0\" width=\"60\" height=\"8.0\" fill=\"#ffffff\"/><rect x=\"0\" y=\"32.0\" width=\"60\" height=\"8.0\" fill=\"#d9dde3\"/></g><text x=\"422\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#8a909a\">Cina ✕</text>", "nota": "Senza il nero non si fanno Germania, Belgio e Cina."}, {"svg": "<g transform=\"translate(20 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"18\" y=\"0\" width=\"8\" height=\"40\" fill=\"#fcb131\"/><rect x=\"0\" y=\"16\" width=\"60\" height=\"8\" fill=\"#fcb131\"/></g><text x=\"62\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Svezia</text><g transform=\"translate(140 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"4.444444444444445\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"8.88888888888889\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"17.77777777777778\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"22.22222222222222\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"31.111111111111114\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"35.55555555555556\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"22\" fill=\"#0081c8\"/><rect x=\"9\" y=\"0\" width=\"6\" height=\"22\" fill=\"#ffffff\"/><rect x=\"0\" y=\"8\" width=\"24\" height=\"6\" fill=\"#ffffff\"/></g><text x=\"182\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Grecia</text><g transform=\"translate(260 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#0081c8\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Francia</text><g transform=\"translate(380 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"24\" y=\"0\" width=\"12\" height=\"40\" fill=\"#ffffff\"/><rect x=\"0\" y=\"14\" width=\"60\" height=\"12\" fill=\"#ffffff\"/><rect x=\"27\" y=\"0\" width=\"6\" height=\"40\" fill=\"#ee334e\"/><rect x=\"0\" y=\"17\" width=\"60\" height=\"6\" fill=\"#ee334e\"/></g><text x=\"422\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Regno Unito</text><g transform=\"translate(500 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"5.714285714285714\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"11.428571428571429\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"17.142857142857142\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"22.857142857142858\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"28.571428571428573\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"34.285714285714285\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"0\" width=\"26\" height=\"23\" fill=\"#0081c8\"/></g><text x=\"542\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Stati Uniti</text><g transform=\"translate(20 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"13.333333333333334\" fill=\"#1d1d1d\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"13.333333333333334\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"13.333333333333334\" fill=\"#ee334e\"/></g><text x=\"62\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Germania</text><g transform=\"translate(140 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#1d1d1d\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#fcb131\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"182\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Belgio</text><g transform=\"translate(260 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#d9dde3\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#8a909a\">Italia ✕</text><g transform=\"translate(380 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"13.333333333333334\" fill=\"#ee334e\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"13.333333333333334\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"13.333333333333334\" fill=\"#d9dde3\"/></g><text x=\"422\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#8a909a\">Ungheria ✕</text><g transform=\"translate(500 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"10\" fill=\"#ee334e\"/><rect x=\"0\" y=\"10\" width=\"60\" height=\"20\" fill=\"#fcb131\"/><rect x=\"0\" y=\"30\" width=\"60\" height=\"10\" fill=\"#ee334e\"/></g><text x=\"542\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Spagna</text><g transform=\"translate(20 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#d9dde3\"/><polygon points=\"30,4 56,20 30,36 4,20\" fill=\"#fcb131\"/><circle cx=\"30\" cy=\"20\" r=\"9\" fill=\"#0081c8\"/></g><text x=\"62\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#8a909a\">Brasile ✕</text><g transform=\"translate(140 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#0081c8\"/><rect x=\"12\" y=\"0\" width=\"6\" height=\"20\" fill=\"#ffffff\"/><rect x=\"0\" y=\"7\" width=\"30\" height=\"6\" fill=\"#ffffff\"/><rect x=\"13.5\" y=\"0\" width=\"3\" height=\"20\" fill=\"#ee334e\"/><rect x=\"0\" y=\"8.5\" width=\"30\" height=\"3\" fill=\"#ee334e\"/><circle cx=\"15\" cy=\"30\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"45\" cy=\"12\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"28\" r=\"2.5\" fill=\"#ffffff\"/></g><text x=\"182\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Australia</text><g transform=\"translate(260 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#ffffff\"/><circle cx=\"30\" cy=\"20\" r=\"11\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Giappone</text><g transform=\"translate(380 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"8.0\" fill=\"#ee334e\"/><rect x=\"0\" y=\"8.0\" width=\"60\" height=\"8.0\" fill=\"#fcb131\"/><rect x=\"0\" y=\"16.0\" width=\"60\" height=\"8.0\" fill=\"#0081c8\"/><rect x=\"0\" y=\"24.0\" width=\"60\" height=\"8.0\" fill=\"#ffffff\"/><rect x=\"0\" y=\"32.0\" width=\"60\" height=\"8.0\" fill=\"#1d1d1d\"/></g><text x=\"422\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Cina</text>", "nota": "Senza il verde non si fanno Italia, Ungheria e Brasile."}, {"svg": "<g transform=\"translate(20 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"18\" y=\"0\" width=\"8\" height=\"40\" fill=\"#fcb131\"/><rect x=\"0\" y=\"16\" width=\"60\" height=\"8\" fill=\"#fcb131\"/></g><text x=\"62\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Svezia</text><g transform=\"translate(140 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"4.444444444444445\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"8.88888888888889\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"17.77777777777778\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"22.22222222222222\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"31.111111111111114\" width=\"60\" height=\"4.444444444444445\" fill=\"#ffffff\"/><rect x=\"0\" y=\"35.55555555555556\" width=\"60\" height=\"4.444444444444445\" fill=\"#0081c8\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"22\" fill=\"#0081c8\"/><rect x=\"9\" y=\"0\" width=\"6\" height=\"22\" fill=\"#ffffff\"/><rect x=\"0\" y=\"8\" width=\"24\" height=\"6\" fill=\"#ffffff\"/></g><text x=\"182\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Grecia</text><g transform=\"translate(260 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#0081c8\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Francia</text><g transform=\"translate(380 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"24\" y=\"0\" width=\"12\" height=\"40\" fill=\"#ffffff\"/><rect x=\"0\" y=\"14\" width=\"60\" height=\"12\" fill=\"#ffffff\"/><rect x=\"27\" y=\"0\" width=\"6\" height=\"40\" fill=\"#ee334e\"/><rect x=\"0\" y=\"17\" width=\"60\" height=\"6\" fill=\"#ee334e\"/></g><text x=\"422\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Regno Unito</text><g transform=\"translate(500 14) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"5.714285714285714\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"11.428571428571429\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"17.142857142857142\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"22.857142857142858\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"28.571428571428573\" width=\"60\" height=\"5.714285714285714\" fill=\"#ffffff\"/><rect x=\"0\" y=\"34.285714285714285\" width=\"60\" height=\"5.714285714285714\" fill=\"#ee334e\"/><rect x=\"0\" y=\"0\" width=\"26\" height=\"23\" fill=\"#0081c8\"/></g><text x=\"542\" y=\"88\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Stati Uniti</text><g transform=\"translate(20 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"13.333333333333334\" fill=\"#1d1d1d\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"13.333333333333334\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"13.333333333333334\" fill=\"#ee334e\"/></g><text x=\"62\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Germania</text><g transform=\"translate(140 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#1d1d1d\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#fcb131\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"182\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Belgio</text><g transform=\"translate(260 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#00a651\"/><rect x=\"20.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ffffff\"/><rect x=\"40.0\" y=\"0\" width=\"20.0\" height=\"40\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Italia</text><g transform=\"translate(380 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"13.333333333333334\" fill=\"#ee334e\"/><rect x=\"0\" y=\"13.333333333333334\" width=\"60\" height=\"13.333333333333334\" fill=\"#ffffff\"/><rect x=\"0\" y=\"26.666666666666668\" width=\"60\" height=\"13.333333333333334\" fill=\"#00a651\"/></g><text x=\"422\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Ungheria</text><g transform=\"translate(500 98) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"10\" fill=\"#ee334e\"/><rect x=\"0\" y=\"10\" width=\"60\" height=\"20\" fill=\"#fcb131\"/><rect x=\"0\" y=\"30\" width=\"60\" height=\"10\" fill=\"#ee334e\"/></g><text x=\"542\" y=\"172\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Spagna</text><g transform=\"translate(20 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#00a651\"/><polygon points=\"30,4 56,20 30,36 4,20\" fill=\"#fcb131\"/><circle cx=\"30\" cy=\"20\" r=\"9\" fill=\"#0081c8\"/></g><text x=\"62\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Brasile</text><g transform=\"translate(140 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#0081c8\"/><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#0081c8\"/><rect x=\"12\" y=\"0\" width=\"6\" height=\"20\" fill=\"#ffffff\"/><rect x=\"0\" y=\"7\" width=\"30\" height=\"6\" fill=\"#ffffff\"/><rect x=\"13.5\" y=\"0\" width=\"3\" height=\"20\" fill=\"#ee334e\"/><rect x=\"0\" y=\"8.5\" width=\"30\" height=\"3\" fill=\"#ee334e\"/><circle cx=\"15\" cy=\"30\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"45\" cy=\"12\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"28\" r=\"2.5\" fill=\"#ffffff\"/></g><text x=\"182\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Australia</text><g transform=\"translate(260 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0\" width=\"60\" height=\"40\" fill=\"#ffffff\"/><circle cx=\"30\" cy=\"20\" r=\"11\" fill=\"#ee334e\"/></g><text x=\"302\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Giappone</text><g transform=\"translate(380 182) scale(1.4)\"><rect x=\"-1\" y=\"-1\" width=\"62\" height=\"42\" fill=\"#c9ced6\"/><rect x=\"0\" y=\"0.0\" width=\"60\" height=\"8.0\" fill=\"#ee334e\"/><rect x=\"0\" y=\"8.0\" width=\"60\" height=\"8.0\" fill=\"#fcb131\"/><rect x=\"0\" y=\"16.0\" width=\"60\" height=\"8.0\" fill=\"#0081c8\"/><rect x=\"0\" y=\"24.0\" width=\"60\" height=\"8.0\" fill=\"#ffffff\"/><rect x=\"0\" y=\"32.0\" width=\"60\" height=\"8.0\" fill=\"#1d1d1d\"/></g><text x=\"422\" y=\"256\" text-anchor=\"middle\" font-family=\"Outfit, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d2433\">Cina</text>", "nota": "Con i sei colori si fanno tutte le quattordici bandiere citate da Coubertin."}]</script>
   <div class="testo">
-    <p>Quello che Coubertin fece davvero è documentato al giorno. Il 15 luglio 1913, a Parigi, disegnò e colorò a mano i cinque cerchi intrecciati su una lettera scritta su carta intestata del congresso convocato per il 1914: è il primo documento noto del simbolo. Nell'agosto seguente lo presentò in pubblico, e la frase che usò non parla di continenti ma di stampa: i sei colori così combinati, scrive, «riproducono quelli di tutte le nazioni senza eccezione».</p>
+    <p>Servono tutti, e nessuno avanza. L'ultima bandiera dell'elenco è la più curiosa: la Repubblica di Cina aveva adottato nel 1912 una bandiera a cinque strisce, rossa, gialla, blu, bianca e nera. Da sola usava cinque dei sei colori di Coubertin.</p>
+    <p>E i continenti? Quella tabella è esistita davvero, ma arrivò più tardi. Comparve nel 1949, a pagina 18 del manuale ufficiale del CIO, senza spiegare da dove venisse. Nel gennaio del 1951 il comitato esecutivo la ritirò. La Carta Olimpica dice ancora che gli anelli rappresentano l'unione dei cinque continenti, ma parla degli anelli, non dei colori: nessun colore è mai stato assegnato a un continente.</p>
   </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">L'atlante che il CIO ha cancellato</div>
-      <div class="applet-istruzione">Passa da un documento all'altro: nel manuale del 1949 ogni continente ha il suo anello, nella delibera del gennaio 1951 non ne ha più nessuno.</div>
-    </div>
-    <div class="map-toggle">
-      <button class="map-btn attivo" id="mapBtn0" onclick="mostraMappa(0)">Manuale ufficiale del CIO<br>1949 (ed. inglese 1950), p. 18</button>
-      <button class="map-btn" id="mapBtn1" onclick="mostraMappa(1)">Delibera del Comitato esecutivo<br>Bulletin du CIO n. 25, gennaio 1951</button>
-    </div>
-    <div class="map-wrap">
-      <svg class="map-svg" viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mappa schematica dei continenti">
-        <rect x="0" y="0" width="620" height="320" fill="#faf8f4"></rect>
-        <path id="cAmerica" d="M120,42 L176,54 L192,96 L162,120 L152,152 L168,178 L162,232 L142,292 L116,272 L110,216 L92,176 L68,140 L60,94 L86,58 Z" fill="#d4cfc7" stroke="#faf8f4" stroke-width="2"></path>
-        <path id="cEuropa" d="M300,52 L348,46 L362,72 L344,96 L306,102 L286,80 Z" fill="#d4cfc7" stroke="#faf8f4" stroke-width="2"></path>
-        <path id="cAfrica" d="M298,112 L346,108 L354,152 L336,204 L310,248 L288,216 L282,166 L286,132 Z" fill="#d4cfc7" stroke="#faf8f4" stroke-width="2"></path>
-        <path id="cAsia" d="M368,44 L508,38 L568,68 L588,112 L534,134 L470,122 L420,144 L386,122 L362,88 Z" fill="#d4cfc7" stroke="#faf8f4" stroke-width="2"></path>
-        <path id="cOceania" d="M498,218 L556,206 L586,238 L562,268 L512,260 L490,238 Z" fill="#d4cfc7" stroke="#faf8f4" stroke-width="2"></path>
-        <text id="tAmerica" x="128" y="170" text-anchor="middle" fill="#8b857c">America</text>
-        <text id="tEuropa" x="324" y="80" text-anchor="middle" fill="#8b857c">Europa</text>
-        <text id="tAfrica" x="316" y="172" text-anchor="middle" fill="#8b857c">Africa</text>
-        <text id="tAsia" x="474" y="92" text-anchor="middle" fill="#8b857c">Asia</text>
-        <text id="tOceania" x="538" y="242" text-anchor="middle" fill="#8b857c">Oceania</text>
-      </svg>
-    </div>
-    <div class="box-testo" id="mapTesto"></div>
-    <div class="applet-fonte">
-      Fonte: <em>Le Comité International Olympique et les Jeux olympiques modernes</em>, CIO, Losanna 1949, p. 18 (ed. inglese <em>The International Olympic Committee and the modern Olympic Games</em>, 1950, p. 18), dove l'attribuzione dei colori ai continenti compare per iscritto; <em>Decision adopted by the Executive Committee</em>, in «Bulletin du Comité International Olympique / Olympic Review» n. 25, Losanna, gennaio 1951, p. 32, che la cancella. La mappa è uno schema, non una carta geografica.
-    </div>
+  <div class="cifra">
+    <div class="cifra-num">1951</div>
+    <div class="cifra-testo">L'anno in cui il CIO ritirò la tabella che legava ogni colore a un continente, comparsa solo due anni prima</div>
   </div>
-
   <div class="testo">
-    <p>L'elenco che Coubertin infila nel 1913 non è retorica: è la verifica del suo stesso conto. E la chiusa — «il vecchio Giappone e la giovane Cina» — è più letterale di quanto sembri. La Repubblica di Cina aveva appena adottato, nel 1912, la bandiera detta <em>wǔsèqí</em>, «a cinque colori»: rosso, giallo, blu, bianco e nero. Cinque dei suoi sei colori stavano già tutti su una bandiera sola.</p>
+    <p>Il simbolo ha anche un'altra leggenda, quella dell'antica Grecia. Nel 1936, per i Giochi di Berlino, l'organizzatore Carl Diem fece scolpire a Delfi una pietra con i cinque anelli per la cerimonia della fiaccola, e la lasciò lì. Vent'anni dopo due scrittori americani la videro, la presero per un reperto antico e nel 1963 scrissero che il simbolo veniva dall'antichità. La pietra è ancora a Delfi, vicino alla biglietteria.</p>
+    <p>Una cosa, però, Coubertin non poteva prevederla. Dopo il 1913 sono nate bandiere con colori che nella sua tavolozza non ci sono: l'arancione dell'Irlanda e del Niger, lo zafferano dell'India, il rame di Cipro, il marrone del Qatar.</p>
   </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Come un calcolo tipografico è diventato una favola sui continenti</div>
-      <div class="applet-istruzione">Clicca una tappa per vedere che cosa è stato scritto, e da chi, in quella data.</div>
-    </div>
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-dettaglio" id="tlDettaglio"></div>
-    <div class="applet-fonte">
-      Cronologia ricostruita da: Karl Lennartz, <em>The Story of the Rings</em>, «Journal of Olympic History», vol. 10, n. 1, 2002, pp. 29-61 (in particolare pp. 31-32); Robert Knight Barney, <em>This Great Symbol</em>, «Olympic Review» n. 301, novembre 1992; schede <em>Olympic rings</em> e <em>Olympic flag</em> del Comitato Internazionale Olimpico, olympics.com.
-    </div>
-  </div>
-
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 175" role="img" aria-label="Cinque bandiere adottate dopo il 1913 con colori fuori dalla tavolozza: Irlanda, India, Niger, Cipro, Qatar"><rect width="680" height="175" rx="14" fill="#fbe9d8"/><g transform="translate(40 40) scale(1.5)"><rect x="-1" y="-1" width="62" height="42" fill="#c9ced6"/><rect x="0.0" y="0" width="20.0" height="40" fill="#00a651"/><rect x="20.0" y="0" width="20.0" height="40" fill="#ffffff"/><rect x="40.0" y="0" width="20.0" height="40" fill="#ff883e"/></g><text x="85" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Irlanda</text><text x="85" y="150" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" fill="#5b4a3a">1937</text><g transform="translate(165 40) scale(1.5)"><rect x="-1" y="-1" width="62" height="42" fill="#c9ced6"/><rect x="0" y="0.0" width="60" height="13.333333333333334" fill="#ff9933"/><rect x="0" y="13.333333333333334" width="60" height="13.333333333333334" fill="#ffffff"/><rect x="0" y="26.666666666666668" width="60" height="13.333333333333334" fill="#138808"/><circle cx="30" cy="20" r="5" fill="#000080"/></g><text x="210" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">India</text><text x="210" y="150" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" fill="#5b4a3a">1947</text><g transform="translate(290 40) scale(1.5)"><rect x="-1" y="-1" width="62" height="42" fill="#c9ced6"/><rect x="0" y="0.0" width="60" height="13.333333333333334" fill="#e05206"/><rect x="0" y="13.333333333333334" width="60" height="13.333333333333334" fill="#ffffff"/><rect x="0" y="26.666666666666668" width="60" height="13.333333333333334" fill="#0db02b"/><circle cx="30" cy="20" r="5" fill="#e05206"/></g><text x="335" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Niger</text><text x="335" y="150" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" fill="#5b4a3a">1959</text><g transform="translate(415 40) scale(1.5)"><rect x="-1" y="-1" width="62" height="42" fill="#c9ced6"/><rect x="0" y="0" width="60" height="40" fill="#ffffff"/><polygon points="14,14 26,10 40,12 48,18 36,22 20,22" fill="#d57800"/></g><text x="460" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Cipro</text><text x="460" y="150" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" fill="#5b4a3a">1960</text><g transform="translate(540 40) scale(1.5)"><rect x="-1" y="-1" width="62" height="42" fill="#c9ced6"/><rect x="0" y="0" width="60" height="40" fill="#8a1538"/><rect x="0" y="0" width="18" height="40" fill="#ffffff"/></g><text x="585" y="130" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="16" fill="#1d2433">Qatar</text><text x="585" y="150" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" fill="#5b4a3a">1971</text></svg>
+  </figure>
   <div class="testo">
-    <p>C'è anche un secondo ramo del mito, quello dell'antichità. Nel 1936 Carl Diem, organizzatore dei Giochi di Berlino e inventore della staffetta della fiamma, fece scolpire per la cerimonia di Delfi un cippo di pietra alto quasi un metro con i cinque anelli incisi sui fianchi, e lo lasciò lì. Vent'anni dopo Lynn e Gray Poole lo videro, lo presero per un reperto e nel 1963 scrissero che il simbolo veniva dalla Grecia antica. La pietra è ancora a Delfi, spostata vicino alla biglietteria e catalogata per quello che è.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Il setaccio dei sei colori</div>
-      <div class="applet-istruzione">Scegli una bandiera e passala al setaccio: tutto ciò che rientra nei sei colori di Coubertin sbiadisce, e resta solo quello che ne esce.</div>
-    </div>
-    <div class="set-scelta" id="setScelta"></div>
-    <div class="set-scena">
-      <div class="set-flag-wrap" id="setFlagWrap"></div>
-      <div class="set-verdetto" id="setVerdetto"></div>
-    </div>
-    <button class="set-azione" id="setAzione" onclick="setaccia()">Passa al setaccio</button>
-    <div class="applet-fonte">
-      Le bandiere sono riproduzioni schematiche, ridotte ai campi di colore principali (proporzioni e dettagli araldici semplificati). Le date sono quelle di adozione ufficiale da parte dello Stato. Selezione illustrativa e non esaustiva: serve a mostrare che i colori fuori tavolozza compaiono su bandiere nazionali <em>dopo</em> il 1913, non a censire tutte le bandiere del mondo. Fonte per date e colori: Encyclopædia Britannica, voci <em>flag of Ireland</em>, <em>flag of India</em>, <em>flag of Niger</em>, <em>flag of Cyprus</em>, <em>flag of Qatar</em>, <em>flag of Sweden</em>.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Il mito sopravvive anche perché la Carta Olimpica non lo smentisce mai fino in fondo: la Regola 8 dice ancora che il simbolo «rappresenta l'unione dei cinque continenti», ma parla degli anelli, non dei colori, e infatti nessun colore è assegnato a nulla. Della tavolozza è rimasto un dato tecnico: dal manuale grafico del 2010-2011 i cinque anelli sono Pantone 3005, 137, 426, 355 e 192, e si intersecano senza più contorni bianchi.</p>
+    <p>Il simbolo più riconoscibile del mondo, insomma, non nasce da un'allegoria dei continenti ma da un conto pratico: sei colori, nessuna bandiera esclusa. Era un'idea di universalità molto concreta, quasi da stampatore.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Il simbolo più riconoscibile del pianeta non nasce da un'allegoria dei continenti ma da un calcolo da tipografo: sei colori, nessuna bandiera esclusa. Che è, a pensarci, un'idea di universalità molto più concreta di quella che gli abbiamo attribuito dopo.</p>
+    <p>La prossima volta che qualcuno ti dice che il nero è l'Africa, prova a chiedergli di disegnare la bandiera del Belgio senza il nero.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>Pierre de Coubertin, articolo di presentazione del simbolo, <em>Revue Olympique</em> («Olympique»), agosto 1913 — testo francese: «De plus les six couleurs ainsi combinées reproduisent celles de toutes les nations sans exception […] Voilà vraiment un emblème international»</li>
-      <li>Karl Lennartz, <em>The Story of the Rings</em>, in «Journal of Olympic History», vol. 10, n. 1, 2002, pp. 29-61 — <a href="https://isoh.org/wp-content/uploads/JOH-Archives/JOHv10n1m.pdf">isoh.org</a></li>
+      <li>Pierre de Coubertin, articolo di presentazione del simbolo, <em>Revue Olympique</em> («Olympique»), agosto 1913: testo francese: «De plus les six couleurs ainsi combinées reproduisent celles de toutes les nations sans exception […] Voilà vraiment un emblème international»</li>
+      <li>Karl Lennartz, <em>The Story of the Rings</em>, in «Journal of Olympic History», vol. 10, n. 1, 2002, pp. 29-61: <a href="https://isoh.org/wp-content/uploads/JOH-Archives/JOHv10n1m.pdf">isoh.org</a></li>
       <li>Robert Knight Barney, <em>This Great Symbol</em>, in «Olympic Review» n. 301, novembre 1992: l'origine della forma degli anelli intrecciati dall'emblema a due anelli dell'USFSA</li>
       <li><em>Le Comité International Olympique et les Jeux olympiques modernes</em>, CIO, Losanna 1949, p. 18 (ed. inglese <em>The International Olympic Committee and the modern Olympic Games</em>, 1950, p. 18): l'assegnazione dei colori ai continenti</li>
       <li><em>Decision adopted by the Executive Committee</em>, in «Bulletin du Comité International Olympique / Olympic Review» n. 25, Losanna, gennaio 1951, p. 32: la cancellazione di quel paragrafo</li>
       <li>Lynn Poole e Gray Johnson Poole, <em>History of the Ancient Olympic Games</em>, Ivan Obolensky, New York 1963: la pietra di Carl Diem scambiata per un reperto antico</li>
-      <li>Comitato Internazionale Olimpico, schede <em>Olympic rings</em> e <em>Olympic flag</em> e <em>Carta Olimpica</em>, Regola 8 — <a href="https://www.olympics.com/ioc/olympic-rings">olympics.com</a></li>
-      <li>Voce <em>Olympic symbols</em>, Wikipedia in inglese, per la ricostruzione bibliografica e il testo francese del 1913 — <a href="https://en.wikipedia.org/wiki/Olympic_symbols">en.wikipedia.org</a></li>
+      <li>Comitato Internazionale Olimpico, schede <em>Olympic rings</em> e <em>Olympic flag</em> e <em>Carta Olimpica</em>, Regola 8: <a href="https://www.olympics.com/ioc/olympic-rings">olympics.com</a></li>
+      <li>Voce <em>Olympic symbols</em>, Wikipedia in inglese, per la ricostruzione bibliografica e il testo francese del 1913: <a href="https://en.wikipedia.org/wiki/Olympic_symbols">en.wikipedia.org</a></li>
       <li>Encyclopædia Britannica, voci <em>flag of Ireland</em>, <em>flag of India</em>, <em>flag of Niger</em>, <em>flag of Cyprus</em>, <em>flag of Qatar</em>, <em>flag of Sweden</em>, per date di adozione e colori</li>
     </ul>
   </div>
@@ -373,262 +326,46 @@
 </div>
 
 <script>
-/* ══ APPLET 01 · TAVOLOZZA ══════════════════════════════════════ */
-var COLORI = { blu: '#0081C8', giallo: '#FCB131', nero: '#1c1c2e', verde: '#00A651', rosso: '#EE334E' };
-var acceso = { blu: false, giallo: false, nero: false, verde: false, rosso: false };
-
-/* Bandiere nella versione in uso nel 1913, ridotte ai colori dominanti.
-   Il bianco è sempre disponibile: è lo sfondo della bandiera olimpica. */
-var NAZIONI = [
-  { nome: 'Svezia', col: ['blu', 'giallo'] },
-  { nome: 'Grecia', col: ['blu', 'bianco'] },
-  { nome: 'Francia', col: ['blu', 'bianco', 'rosso'] },
-  { nome: 'Regno Unito', col: ['blu', 'bianco', 'rosso'] },
-  { nome: 'Stati Uniti', col: ['blu', 'bianco', 'rosso'] },
-  { nome: 'Impero tedesco', col: ['nero', 'bianco', 'rosso'] },
-  { nome: 'Belgio', col: ['nero', 'giallo', 'rosso'] },
-  { nome: "Regno d'Italia", col: ['verde', 'bianco', 'rosso'] },
-  { nome: 'Ungheria', col: ['rosso', 'bianco', 'verde'] },
-  { nome: 'Spagna', col: ['rosso', 'giallo', 'rosso'] },
-  { nome: 'Brasile', col: ['verde', 'giallo', 'blu'] },
-  { nome: 'Australia', col: ['blu', 'bianco', 'rosso'] },
-  { nome: 'Giappone', col: ['bianco', 'rosso', 'bianco'] },
-  { nome: 'Cina (1912)', col: ['rosso', 'giallo', 'blu', 'bianco', 'nero'] }
-];
-
-function costruisciTavolozza() {
-  var g = document.getElementById('tavGriglia');
-  var html = '';
-  for (var i = 0; i < NAZIONI.length; i++) {
-    var seg = '';
-    for (var j = 0; j < NAZIONI[i].col.length; j++) {
-      seg += '<span data-c="' + NAZIONI[i].col[j] + '"></span>';
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / sp.max * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-    html += '<div class="tav-naz" data-n="' + i + '"><div class="tav-naz-nome">' + NAZIONI[i].nome +
-            '</div><div class="tav-bandiera">' + seg + '</div></div>';
-  }
-  g.innerHTML = html;
-
-  var anelli = document.querySelectorAll('.tav-anello');
-  for (var k = 0; k < anelli.length; k++) {
-    anelli[k].onclick = (function (el) {
-      return function () {
-        var c = el.getAttribute('data-col');
-        acceso[c] = !acceso[c];
-        el.setAttribute('stroke', acceso[c] ? COLORI[c] : '#d4cfc7');
-        aggiornaTavolozza();
-      };
-    })(anelli[k]);
-  }
-  aggiornaTavolozza();
-}
-
-function aggiornaTavolozza() {
-  var completate = 0;
-  var righe = document.querySelectorAll('.tav-naz');
-  for (var i = 0; i < NAZIONI.length; i++) {
-    var ok = true;
-    for (var j = 0; j < NAZIONI[i].col.length; j++) {
-      var c = NAZIONI[i].col[j];
-      if (c !== 'bianco' && !acceso[c]) { ok = false; }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-    if (ok) completate++;
-    righe[i].classList.toggle('ok', ok);
-    var seg = righe[i].querySelectorAll('.tav-bandiera span');
-    for (var s = 0; s < seg.length; s++) {
-      var cc = seg[s].getAttribute('data-c');
-      if (cc === 'bianco') seg[s].style.background = '#ffffff';
-      else seg[s].style.background = acceso[cc] ? COLORI[cc] : '#d4cfc7';
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
     }
-  }
-  document.getElementById('tavConta').textContent = completate + '/14';
-  document.getElementById('tavBarra').style.width = (completate / 14 * 100) + '%';
-}
-
-function tavReset() {
-  var anelli = document.querySelectorAll('.tav-anello');
-  for (var k = 0; k < anelli.length; k++) {
-    acceso[anelli[k].getAttribute('data-col')] = false;
-    anelli[k].setAttribute('stroke', '#d4cfc7');
-  }
-  aggiornaTavolozza();
-}
-
-/* ══ APPLET 02 · MAPPA ══════════════════════════════════════════ */
-var MAPPA = [
-  {
-    fill: { cAmerica: '#EE334E', cEuropa: '#0081C8', cAfrica: '#1c1c2e', cAsia: '#FCB131', cOceania: '#00A651' },
-    testo: 'Per due edizioni del manuale ufficiale il CIO mette nero su bianco l&rsquo;equazione: <strong>blu Europa, giallo Asia, nero Africa, verde Oceania e Australia, rosso America</strong> (Nord e Sud insieme). È da qui che la spiegazione entra nei libri di scuola di mezzo mondo &mdash; e da qui non se ne andrà più, nemmeno dopo essere stata ritirata.'
-  },
-  {
-    fill: { cAmerica: '#d4cfc7', cEuropa: '#d4cfc7', cAfrica: '#d4cfc7', cAsia: '#d4cfc7', cOceania: '#d4cfc7' },
-    testo: 'Nel gennaio 1951 il Comitato esecutivo del CIO delibera che <strong>non si è potuta trovare alcuna prova certa che quell&rsquo;attribuzione di colori fosse l&rsquo;idea originaria di Pierre de Coubertin</strong>, cancella il paragrafo e decide di non assegnare più alcun colore ai continenti. Da quel giorno la mappa è vuota: nessun anello ha un continente, e nessun continente ha un anello.'
-  }
-];
-
-function mostraMappa(i) {
-  document.getElementById('mapBtn0').classList.toggle('attivo', i === 0);
-  document.getElementById('mapBtn1').classList.toggle('attivo', i === 1);
-  var f = MAPPA[i].fill;
-  for (var id in f) { document.getElementById(id).setAttribute('fill', f[id]); }
-  var etichette = ['tAmerica', 'tEuropa', 'tAfrica', 'tAsia', 'tOceania'];
-  for (var e = 0; e < etichette.length; e++) {
-    document.getElementById(etichette[e]).setAttribute('fill', i === 0 ? '#ffffff' : '#8b857c');
-  }
-  document.getElementById('mapTesto').innerHTML = MAPPA[i].testo;
-}
-
-/* ══ APPLET 03 · LINEA DEL TEMPO ════════════════════════════════ */
-var tappe = [
-  { anno: '15 lug 1913', tit: 'Il foglio di Parigi',
-    txt: 'Coubertin scrive una lettera su carta intestata del congresso convocato per il 1914 e vi disegna a mano, colorandoli, i cinque cerchi intrecciati. È il primo documento noto del simbolo: non un bozzetto d&rsquo;agenzia, uno scarabocchio a margine di una lettera.' },
-  { anno: 'ago 1913', tit: 'La presentazione pubblica',
-    txt: 'Gli anelli compaiono sulla rivista «Olympique» con la spiegazione dell&rsquo;autore. Il numero cinque, precisa Coubertin, sta per «le cinque parti del mondo ormai conquistate all&rsquo;olimpismo»; i colori, invece, servono a un altro scopo.',
-    cit: '«De plus les six couleurs ainsi combinées reproduisent celles de toutes les nations sans exception […] Voilà vraiment un emblème international.»' },
-  { anno: '5 apr 1914', tit: 'Alessandria d&rsquo;Egitto',
-    txt: 'La bandiera con i cinque anelli sventola per la prima volta allo stadio Chatsby di Alessandria, in occasione dei Giochi pan-egiziani. Il debutto del simbolo avviene fuori dall&rsquo;Europa e fuori dai Giochi olimpici.' },
-  { anno: '17 giu 1914', tit: 'Congresso di Parigi',
-    txt: 'Anelli e bandiera vengono adottati ufficialmente al Congresso Olimpico di Parigi, convocato per i vent&rsquo;anni del movimento. L&rsquo;esordio ai Giochi era previsto per Berlino 1916: poche settimane dopo scoppia la guerra e quei Giochi non si tengono.' },
-  { anno: '1920', tit: 'Anversa',
-    txt: 'Con sei anni di ritardo la bandiera olimpica esordisce finalmente ai Giochi di Anversa. Quella issata allo stadio sparisce: verrà restituita al CIO solo nel 2000, dopo ottant&rsquo;anni, da un ex tuffatore statunitense che confessò di averla presa per scherzo.' },
-  { anno: '1936', tit: 'La pietra di Delfi',
-    txt: 'Carl Diem, organizzatore dei Giochi di Berlino, fa scolpire per la cerimonia della fiamma un cippo di pietra alto quasi un metro con gli anelli incisi sui fianchi, e lo lascia a Delfi. Nessuno lo rimuove.' },
-  { anno: '1949-50', tit: 'Il manuale del CIO',
-    txt: 'A pagina 18 del manuale ufficiale del CIO &mdash; edizione francese 1949, inglese 1950 &mdash; compare per iscritto l&rsquo;attribuzione di un colore a ciascun continente. È la fonte istituzionale della spiegazione che tutti conoscono.' },
-  { anno: 'gen 1951', tit: 'La delibera che cancella tutto',
-    txt: 'Il Comitato esecutivo del CIO ritira il paragrafo: non esiste prova che l&rsquo;attribuzione venisse da Coubertin, e si decide di non assegnare più alcun colore ai continenti. La correzione esce sul bollettino ufficiale &mdash; e non la legge quasi nessuno.',
-    cit: '«No definite proof could be found that this allocation of colours was P. de Coubertin&rsquo;s original idea […] the E.C. of the I.O.C. decided to cancel this paragraph and not to allocate any colours to the various continents.»' },
-  { anno: '1963', tit: 'Il libro dei Poole',
-    txt: 'Lynn e Gray Johnson Poole, che avevano visto la pietra di Diem a Delfi, pubblicano <em>History of the Ancient Olympic Games</em> e attribuiscono al simbolo un&rsquo;origine greca antica. Nasce il secondo mito: quello degli anelli come eredità dell&rsquo;antichità.' },
-  { anno: 'nov 1992', tit: 'Barney e i due anelli',
-    txt: 'Sulla «Olympic Review» lo storico americano Robert Barney propone la spiegazione oggi più accreditata sulla <em>forma</em>: i cerchi intrecciati verrebbero dall&rsquo;emblema a due anelli dell&rsquo;USFSA, l&rsquo;unione delle società sportive francesi in cui Coubertin aveva lavorato.' },
-  { anno: '2010-11', tit: 'La tavolozza diventa Pantone',
-    txt: 'Il nuovo manuale grafico del CIO fissa i codici colore (Pantone 3005 blu, 137 giallo, 426 nero, 355 verde, 192 rosso) e abolisce i contorni bianchi: da qui in poi gli anelli si intersecano davvero, senza stacchi.' }
-];
-
-function costruisciTimeline() {
-  var track = document.getElementById('tlTrack');
-  for (var i = 0; i < tappe.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'tl-nodo' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<div class="tl-punto"></div><span class="tl-anno">' + tappe[i].anno + '</span>';
-    b.onclick = (function (k) { return function () { mostraTappa(k); }; })(i);
-    track.appendChild(b);
-  }
-  mostraTappa(0);
-}
-
-function mostraTappa(i) {
-  var nodi = document.querySelectorAll('.tl-nodo');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  var t = tappe[i];
-  var html = '<h4>' + t.tit + '</h4><p>' + t.txt + '</p>';
-  if (t.cit) html += '<em class="cit">' + t.cit + '</em>';
-  document.getElementById('tlDettaglio').innerHTML = html;
-}
-
-/* ══ APPLET 04 · IL SETACCIO ════════════════════════════════════ */
-var BANDIERE = [
-  {
-    nome: 'Svezia', anno: '1906', dentro: true,
-    svg: '<rect class="ok" x="0" y="0" width="200" height="125" fill="#005293"/>' +
-         '<rect class="ok" x="0" y="52" width="200" height="21" fill="#FECB00"/>' +
-         '<rect class="ok" x="56" y="0" width="21" height="125" fill="#FECB00"/>',
-    fuori: null,
-    txt: 'Blu e giallo: i due colori che Coubertin cita per primi nel 1913. La bandiera svedese passa il setaccio senza lasciare residui &mdash; è esattamente il tipo di bandiera per cui la tavolozza era stata costruita.'
-  },
-  {
-    nome: 'Irlanda', anno: '1919 / 1937', dentro: false,
-    svg: '<rect class="ok" x="0" y="0" width="67" height="125" fill="#169B62"/>' +
-         '<rect class="ok" x="67" y="0" width="66" height="125" fill="#FFFFFF"/>' +
-         '<rect class="ko" x="133" y="0" width="67" height="125" fill="#FF883E"/>',
-    fuori: { nome: 'arancione', hex: '#FF883E' },
-    txt: 'L&rsquo;arancione ricorda i protestanti seguaci di Guglielmo d&rsquo;Orange, il verde la tradizione gaelica e cattolica, il bianco la pace fra i due. Il disegno esiste dal 1848, ma nel 1913 nessuno Stato lo issava: diventa bandiera della Repubblica d&rsquo;Irlanda nel 1919 ed è sancito dalla Costituzione del 1937.'
-  },
-  {
-    nome: 'India', anno: '1947', dentro: false,
-    svg: '<rect class="ko" x="0" y="0" width="200" height="42" fill="#FF9933"/>' +
-         '<rect class="ok" x="0" y="42" width="200" height="41" fill="#FFFFFF"/>' +
-         '<rect class="ok" x="0" y="83" width="200" height="42" fill="#138808"/>' +
-         '<circle class="ok-stroke" cx="100" cy="62.5" r="15" fill="none" stroke="#000088" stroke-width="2.5"/>',
-    fuori: { nome: 'zafferano (kesari)', hex: '#FF9933' },
-    txt: 'Adottata dall&rsquo;Assemblea costituente il 22 luglio 1947, tre settimane prima dell&rsquo;indipendenza. Lo zafferano in cima non è un giallo né un rosso: è un colore autonomo. Il verde in basso e il blu della ruota di Ashoka restano invece dentro la tavolozza del 1913.'
-  },
-  {
-    nome: 'Niger', anno: '1959', dentro: false,
-    svg: '<rect class="ko" x="0" y="0" width="200" height="42" fill="#E05206"/>' +
-         '<rect class="ok" x="0" y="42" width="200" height="41" fill="#FFFFFF"/>' +
-         '<rect class="ok" x="0" y="83" width="200" height="42" fill="#0DB02B"/>' +
-         '<circle class="ko" cx="100" cy="62.5" r="16" fill="#E05206"/>',
-    fuori: { nome: 'arancione', hex: '#E05206' },
-    txt: 'Adottata il 23 novembre 1959, alla vigilia dell&rsquo;indipendenza. L&rsquo;arancione in alto è il Sahara settentrionale, il verde in basso le terre coltivate del sud, il bianco il fiume Niger; il disco centrale è il sole. Due elementi su quattro escono dai sei colori.'
-  },
-  {
-    nome: 'Cipro', anno: '1960', dentro: false,
-    svg: '<rect class="ok" x="0" y="0" width="200" height="125" fill="#FFFFFF"/>' +
-         '<path class="ko" d="M58,42 L96,38 L128,44 L146,40 L152,50 L134,58 L112,56 L96,64 L74,60 L58,52 Z" fill="#D57800"/>' +
-         '<path class="ok-stroke" d="M84,78 Q100,88 116,78" fill="none" stroke="#4E5B31" stroke-width="2.5"/>' +
-         '<path class="ok-stroke" d="M88,86 Q100,94 112,86" fill="none" stroke="#4E5B31" stroke-width="2.5"/>',
-    fuori: { nome: 'rame', hex: '#D57800' },
-    txt: 'La sagoma dell&rsquo;isola è color rame: il metallo che a Cipro si estrae dall&rsquo;antichità e che dall&rsquo;isola prende il nome latino, <em>cuprum</em>. Adottata con l&rsquo;indipendenza dal Regno Unito nel 1960; i rami d&rsquo;ulivo verdi restano dentro la tavolozza, il rame no.'
-  },
-  {
-    nome: 'Qatar', anno: '1971', dentro: false,
-    svg: '<rect class="ok" x="0" y="0" width="200" height="125" fill="#FFFFFF"/>' +
-         '<path class="ko" d="M64,0 L82,7 L64,14 L82,21 L64,28 L82,35 L64,42 L82,49 L64,56 L82,62.5 L64,69 L82,76 L64,83 L82,90 L64,97 L82,104 L64,111 L82,118 L64,125 L200,125 L200,0 Z" fill="#8A1538"/>',
-    fuori: { nome: 'granata (maroon)', hex: '#8A1538' },
-    txt: 'Il campo non è rosso ma granata: la tradizione lo spiega con la tintura rossa naturale usata nel Golfo, che sotto il sole virava a questa tonalità. Adottata nel 1971, con nove punte dentellate che segnano l&rsquo;adesione del Qatar agli Stati della Tregua.'
-  }
-];
-
-var setSel = 0, setOn = false;
-
-function costruisciSetaccio() {
-  var s = document.getElementById('setScelta');
-  var html = '';
-  for (var i = 0; i < BANDIERE.length; i++) {
-    html += '<button class="set-btn' + (i === 0 ? ' attivo' : '') + '" onclick="scegliBandiera(' + i + ')">' + BANDIERE[i].nome + '</button>';
-  }
-  s.innerHTML = html;
-  scegliBandiera(0);
-}
-
-function scegliBandiera(i) {
-  setSel = i; setOn = false;
-  var btns = document.querySelectorAll('.set-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var b = BANDIERE[i];
-  var wrap = document.getElementById('setFlagWrap');
-  wrap.className = 'set-flag-wrap';
-  wrap.innerHTML = '<svg viewBox="0 0 200 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bandiera schematica: ' + b.nome + '">' + b.svg + '</svg>';
-  document.getElementById('setAzione').textContent = 'Passa al setaccio';
-  document.getElementById('setVerdetto').innerHTML =
-    '<h5>' + b.nome + ' <span style="font-weight:400;color:#575d66;font-size:13px;">· ' + b.anno + '</span></h5><p>' + b.txt + '</p>';
-}
-
-function setaccia() {
-  var b = BANDIERE[setSel];
-  var wrap = document.getElementById('setFlagWrap');
-  setOn = !setOn;
-  if (!setOn) { scegliBandiera(setSel); return; }
-  wrap.className = 'set-flag-wrap setacciato';
-  document.getElementById('setAzione').textContent = 'Togli il setaccio';
-  var esito = b.dentro
-    ? '<span class="set-esito dentro">Tutto dentro la tavolozza</span>'
-    : '<span class="set-esito fuori">Un colore resta fuori</span>';
-  var campione = b.fuori
-    ? '<div class="set-campione"><i style="background:' + b.fuori.hex + '"></i> ' + b.fuori.nome + ' &mdash; non è nessuno dei sei colori del 1913</div>'
-    : '<div class="set-campione">Nessun residuo: il setaccio non trattiene niente.</div>';
-  document.getElementById('setVerdetto').innerHTML =
-    '<h5>' + b.nome + ' <span style="font-weight:400;color:#575d66;font-size:13px;">· ' + b.anno + '</span></h5>' +
-    esito + '<p>' + b.txt + '</p>' + campione;
-}
-
-/* ── avvio ── */
-costruisciTavolozza();
-mostraMappa(0);
-costruisciTimeline();
-costruisciSetaccio();
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
