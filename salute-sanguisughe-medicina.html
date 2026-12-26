@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Perché si usavano le sanguisughe per curare malattie e perché si sono quasi estinte?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #b2456e;
     --accent-light: #f3e3e9;
-    --accent-mid: #c97d9a;
+    --accent-mid: #d18fa8;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -83,11 +83,7 @@
     margin-bottom: 6px;
   }
 
-  .risposta-box p {
-    font-size: 17px;
-    line-height: 1.55;
-    font-weight: 400;
-  }
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
 
   .meta {
     font-size: 13px;
@@ -116,63 +112,65 @@
   .applet-fonte a { color: var(--accent); text-decoration: none; }
   .applet-fonte a:hover { text-decoration: underline; }
 
-  /* LINEA DEL TEMPO */
-  .tl-wrap { display: grid; gap: 0; margin-bottom: 4px; }
-  .tl-evento {
-    display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 14px;
-    padding: 12px 0;
-    border-top: 1px solid var(--border);
-    cursor: pointer;
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .tl-evento:first-child { border-top: none; }
-  .tl-anno { font-family: 'Bricolage Grotesque', serif; font-weight: 700; font-size: 14.5px; color: var(--accent); padding-top: 2px; }
-  .tl-corpo { }
-  .tl-titolo { font-size: 14.5px; font-weight: 600; color: var(--text); }
-  .tl-dettaglio {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.6;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.25s ease, margin-top 0.25s ease;
-    margin-top: 0;
-  }
-  .tl-evento.aperto .tl-dettaglio { max-height: 160px; margin-top: 8px; }
-  .tl-evento.aperto .tl-titolo { color: var(--accent); }
-  .tl-hint { font-size: 12px; color: var(--muted); }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* TOGGLE CONFRONTO */
-  .toggle-wrap { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-  .toggle-btn {
-    flex: 1;
-    min-width: 100px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .toggle-btn.attivo { background: var(--accent); border-color: var(--accent); color: white; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .balance-wrap { display: grid; gap: 14px; margin-bottom: 18px; }
-  .balance-riga { display: grid; gap: 5px; }
-  .balance-label { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; }
-  .balance-label strong { color: var(--text); }
-  .balance-label span { text-align: right; color: var(--muted); }
-  .balance-track { background: #f3f1ec; border-radius: 3px; height: 20px; overflow: hidden; }
-  .balance-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  .toggle-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-  /* CHART */
-  .chart-wrap { position: relative; height: 260px; margin-bottom: 10px; }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -191,8 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .tl-evento { grid-template-columns: 70px 1fr; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -205,204 +254,131 @@
     <div class="tag"><img class="icona-tema" src="icone/salute-sanguisughe-medicina.svg" alt="">Salute</div>
     <h1>Perché si usavano le sanguisughe per curare malattie e perché si sono quasi estinte?</h1>
     <div class="risposta-box">
-      <p>Per secoli si è creduto che il sangue in eccesso causasse le malattie, e le sanguisughe erano lo strumento per toglierlo. La domanda in Europa diventò così enorme — decine di milioni di esemplari l'anno — che le popolazioni selvatiche crollarono quasi ovunque nell'Ottocento.</p>
+      <p>Perché per secoli si è creduto che le malattie venissero da un eccesso di sangue, e le sanguisughe servivano a toglierlo. Nell'Ottocento la moda esplose: la Francia ne importava fino a 33 milioni in un anno. La raccolta svuotò gli stagni di mezza Europa, e paludi bonificate e scomparsa dei cavalli fecero il resto: oggi la specie è «quasi minacciata».</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: luglio 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Il bancone di una farmacia dell'Ottocento con un grande vaso di vetro pieno di sanguisughe">
+<rect width="680" height="320" fill="#efdbe3"/>
+<rect x="0" y="40" width="680" height="10" fill="#c9a7b5"/><rect x="60" y="10" width="34" height="30" rx="4" fill="#2f9db5"/><rect x="77" y="10" width="17" height="30" fill="#00000000"/><rect x="110" y="10" width="34" height="30" rx="4" fill="#c4951c"/><rect x="127" y="10" width="17" height="30" fill="#00000000"/><rect x="160" y="10" width="34" height="30" rx="4" fill="#b2456e"/><rect x="177" y="10" width="17" height="30" fill="#00000000"/><rect x="470" y="10" width="34" height="30" rx="4" fill="#4f8a3a"/><rect x="487" y="10" width="17" height="30" fill="#00000000"/><rect x="520" y="10" width="34" height="30" rx="4" fill="#7458b0"/><rect x="537" y="10" width="17" height="30" fill="#00000000"/><rect x="570" y="10" width="34" height="30" rx="4" fill="#d07a2c"/><rect x="587" y="10" width="17" height="30" fill="#00000000"/>
+<rect x="0" y="250" width="680" height="70" fill="#8a5630"/><rect x="0" y="240" width="680" height="16" fill="#a86f3c"/>
+<path d="M230 90 h220 v10 q20 10 20 40 v90 q0 14 -14 14 h-232 q-14 0 -14 -14 v-90 q0 -30 20 -40z" fill="#cfe3e8"/>
+<path d="M340 90 h110 v10 q20 10 20 40 v90 q0 14 -14 14 h-116z" fill="#b9d3da"/>
+<rect x="216" y="160" width="248" height="78" fill="#a9c9d2"/><rect x="340" y="160" width="124" height="78" fill="#97bcc6"/>
+<rect x="222" y="66" width="236" height="26" rx="6" fill="#8a5630"/><rect x="340" y="66" width="118" height="26" fill="#6d4a2a"/>
+<g transform="translate(280 190) rotate(-10) scale(1)"><path d="M-30 0 q0 -10 30 -10 q30 0 34 10 q-4 10 -34 10 q-30 0 -30 -10z" fill="#3a2c3a"/><path d="M-28 2 q30 8 62 -2 q-4 10 -34 10 q-26 0 -28 -8z" fill="#2a1f2a"/><path d="M-20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M28 -9 v18" stroke="#4d3b4d" stroke-width="2"/><circle cx="34" cy="0" r="4" fill="#8a2f3a"/></g><g transform="translate(380 205) rotate(15) scale(1)"><path d="M-30 0 q0 -10 30 -10 q30 0 34 10 q-4 10 -34 10 q-30 0 -30 -10z" fill="#3a2c3a"/><path d="M-28 2 q30 8 62 -2 q-4 10 -34 10 q-26 0 -28 -8z" fill="#2a1f2a"/><path d="M-20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M28 -9 v18" stroke="#4d3b4d" stroke-width="2"/><circle cx="34" cy="0" r="4" fill="#8a2f3a"/></g><g transform="translate(320 222) rotate(0) scale(0.9)"><path d="M-30 0 q0 -10 30 -10 q30 0 34 10 q-4 10 -34 10 q-30 0 -30 -10z" fill="#3a2c3a"/><path d="M-28 2 q30 8 62 -2 q-4 10 -34 10 q-26 0 -28 -8z" fill="#2a1f2a"/><path d="M-20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M28 -9 v18" stroke="#4d3b4d" stroke-width="2"/><circle cx="34" cy="0" r="4" fill="#8a2f3a"/></g><g transform="translate(410 175) rotate(-25) scale(0.8)"><path d="M-30 0 q0 -10 30 -10 q30 0 34 10 q-4 10 -34 10 q-30 0 -30 -10z" fill="#3a2c3a"/><path d="M-28 2 q30 8 62 -2 q-4 10 -34 10 q-26 0 -28 -8z" fill="#2a1f2a"/><path d="M-20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M28 -9 v18" stroke="#4d3b4d" stroke-width="2"/><circle cx="34" cy="0" r="4" fill="#8a2f3a"/></g><g transform="translate(270 140) rotate(30) scale(0.8)"><path d="M-30 0 q0 -10 30 -10 q30 0 34 10 q-4 10 -34 10 q-30 0 -30 -10z" fill="#3a2c3a"/><path d="M-28 2 q30 8 62 -2 q-4 10 -34 10 q-26 0 -28 -8z" fill="#2a1f2a"/><path d="M-20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M-4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M4 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M12 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M20 -9 v18" stroke="#4d3b4d" stroke-width="2"/><path d="M28 -9 v18" stroke="#4d3b4d" stroke-width="2"/><circle cx="34" cy="0" r="4" fill="#8a2f3a"/></g>
+<rect x="270" y="108" width="140" height="34" rx="4" fill="#fbf3e4"/><text x="340" y="131" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="18" fill="#b2456e">HIRUDO</text>
+<rect x="520" y="200" width="90" height="40" rx="4" fill="#e6d3b3"/><rect x="565" y="200" width="45" height="40" fill="#d2bb92"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Per secoli la medicina occidentale si è basata sulla teoria dei quattro umori: sangue, bile gialla, bile nera e flemma. Malattia significava squilibrio, e il rimedio più diretto era togliere sangue — a mano, con un salasso, o lasciando che una sanguisuga lo facesse al posto del medico.</p>
+    <p>Nei film in costume c'è sempre il medico che, davanti a un malato, apre un vaso e gli appoggia addosso qualche sanguisuga. Ci sembra una scena da medioevo. In realtà la grande stagione delle sanguisughe è l'Ottocento, l'epoca dei treni e del telegrafo. Perché i medici le usavano? E come mai oggi in natura sono diventate rare?</p>
+    <p>Per secoli la medicina europea ha seguito la teoria dei quattro umori, sistemata dal medico greco Galeno nel II secolo: la salute era l'equilibrio fra sangue, bile gialla, bile nera e flemma. Se ci si ammalava, si pensava, c'era qualcosa in eccesso, e il modo più diretto per rimediare era togliere sangue. Con un taglio, il salasso, oppure con una sanguisuga.</p>
   </div>
-
+  <div class="testo">
+    <p>All'inizio dell'Ottocento a Parigi il medico François Broussais portò l'idea all'estremo: quasi ogni malattia nasceva da un'infiammazione, e la cura era togliere sangue. Nel suo ospedale ogni nuovo paziente riceveva 30 sanguisughe, qualunque fosse la diagnosi. La moda si diffuse in tutta Europa.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">30</div>
+    <div class="cifra-testo">Le sanguisughe che Broussais metteva a ogni nuovo paziente, qualunque fosse la malattia</div>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Duemila anni di sanguisughe in medicina</div>
-      <div class="applet-istruzione">Clicca su un evento per leggere il dettaglio.</div>
+      <div class="applet-titolo">Quante sanguisughe</div>
+      <div class="applet-istruzione">Sanguisughe usate o vendute in un anno.</div>
     </div>
-    <div class="tl-wrap" id="tlWrap">
-      <div class="tl-evento aperto" data-i="0">
-        <div class="tl-anno">~1500 a.C.</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">Le prime testimonianze</div>
-          <div class="tl-dettaglio">Raffigurazioni di sanguisughe usate a scopo terapeutico compaiono già nell'antico Egitto e, secoli dopo, nella medicina greco-romana.</div>
-        </div>
-      </div>
-      <div class="tl-evento" data-i="1">
-        <div class="tl-anno">II sec. d.C.</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">Galeno e la teoria degli umori</div>
-          <div class="tl-dettaglio">Il medico greco sistematizza l'idea che la salute dipenda dall'equilibrio tra sangue, bile gialla, bile nera e flemma: da qui il salasso come cura universale.</div>
-        </div>
-      </div>
-      <div class="tl-evento" data-i="2">
-        <div class="tl-anno">Primo '800</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">Broussais e la "medicina fisiologica"</div>
-          <div class="tl-dettaglio">Il francese François Broussais sostiene che ogni malattia nasca da un'infiammazione gastrointestinale: la cura è togliere sangue, in grandi quantità.</div>
-        </div>
-      </div>
-      <div class="tl-evento" data-i="3">
-        <div class="tl-anno">1832</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">Il picco: 57,5 milioni in un anno</div>
-          <div class="tl-dettaglio">La Francia importa 57,5 milioni di sanguisughe in un solo anno per soddisfare la domanda della "leech mania" europea.</div>
-        </div>
-      </div>
-      <div class="tl-evento" data-i="4">
-        <div class="tl-anno">Fine '800</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">La teoria dei germi cambia tutto</div>
-          <div class="tl-dettaglio">Pasteur e Koch mostrano che le malattie sono causate da microrganismi, non da squilibri di umori: il salasso di massa perde credibilità e crolla.</div>
-        </div>
-      </div>
-      <div class="tl-evento" data-i="5">
-        <div class="tl-anno">2004</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">Ritorno in corsia, ma diverso</div>
-          <div class="tl-dettaglio">La FDA statunitense riconosce la sanguisuga medicinale come dispositivo medico per la chirurgia ricostruttiva: primo animale vivo regolamentato come tale.</div>
-        </div>
-      </div>
-      <div class="tl-evento" data-i="6">
-        <div class="tl-anno">Oggi</div>
-        <div class="tl-corpo">
-          <div class="tl-titolo">Specie "quasi minacciata"</div>
-          <div class="tl-dettaglio">La sanguisuga medicinale europea (Hirudo medicinalis) è classificata Near Threatened dalla IUCN e protetta per legge in gran parte del suo areale.</div>
-        </div>
-      </div>
-    </div>
-    <div class="applet-fonte">
-      Fonti: ScienceInsights, <em>What Were Leeches Used For? From Bloodletting to Surgery</em>; National Geographic, <em>A bloody 19th-century health craze almost drove these creatures extinct</em>; IUCN Red List of Threatened Species, scheda <em>Hirudo medicinalis</em> (iucnredlist.org).
-    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonti: Science History Institute, Medicinal Leeches and Where to Find Them (Francia, Biopharm); NEH, Leech Mania (Parigi); Wikipedia, Hirudo medicinalis (Manchester).</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["Royal Infirmary di Manchester, 1831", 50000, "#b2456e", "50.000"], ["Ospedali di Parigi, in un anno", 5000000, "#b2456e", "oltre 5 milioni"], ["Importate dalla Francia, anno di punta", 33000000, "#7a2848", "33 milioni"], ["Allevate oggi da Biopharm", 60000, "#4f8a3a", "60.000"]], "nota": "Al culmine, la Francia ne comprava in un anno più di cinquecento volte quante ne alleva oggi il principale allevatore."}], "max": 34000000, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Il picco arrivò nell'Ottocento, spinto anche dal successo delle idee di Broussais: ogni febbre, mal di testa o infiammazione diventava un'occasione per applicare sanguisughe. La domanda esplose in tutta Europa, e con essa il commercio di animali vivi su scala industriale.</p>
+    <p>Per rifornire farmacie e ospedali si raccoglievano sanguisughe in ogni stagno. Già alla fine del Settecento in Irlanda, Inghilterra, Galles e Paesi Bassi erano quasi sparite. Allora si cominciò a importarle da sempre più lontano.</p>
   </div>
-
-  <div class="applet">
+  <div class="applet mappa-larga">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Dalla mania ottocentesca al mercato di oggi</div>
-      <div class="applet-istruzione">Il confronto tra il consumo al picco della "leech mania" e la produzione del principale fornitore occidentale attuale.</div>
+      <div class="applet-titolo">Le rotte delle sanguisughe</div>
+      <div class="applet-istruzione">Tocca un luogo.</div>
     </div>
-    <div class="chart-wrap"><canvas id="leechChart"></canvas></div>
-    <div class="applet-fonte">
-      Francia, sanguisughe importate nel 1832 (un solo anno): 57.500.000. Fonte: ScienceInsights / National Geographic, <em>A bloody 19th-century health craze almost drove these creatures extinct</em>. Biopharm (Galles), che oggi copre circa il 70% del mercato occidentale delle sanguisughe medicinali: circa 100.000 esemplari l'anno. Fonte: Science History Institute, <em>Medicinal Leeches and Where to Find Them</em>.
+    <div class="cartina">
+      <svg viewBox="0 0 620 454" role="img" aria-label="Le rotte delle sanguisughe"><rect width="620" height="455" fill="#cfe0ec"/><path d="M151.2 401.6L153.1 402.8L153.1 403.4L150.8 403.4ZM152.7 394.9L153.5 396.4L150.9 399.9L149.0 399.5L150.1 395.6ZM173.8 388.1L171.1 391.5L167.8 389.9L166.6 386.9L164.1 388.1L162.6 385.6L167.6 381.0L172.1 378.8L172.0 382.2L175.7 382.8ZM185.1 377.6L186.3 380.2L185.7 381.5L180.4 378.7L180.6 377.1ZM119.0 268.2L117.1 265.4L116.8 263.8L119.4 266.6ZM109.2 203.7L109.3 204.6L106.5 204.7L106.7 203.0ZM114.7 176.5L117.8 174.5L120.8 176.1L117.8 178.0ZM178.7 156.4L181.7 156.2L183.3 157.9L181.8 158.4ZM191.2 132.0L191.3 130.7L193.1 128.9L193.1 131.1ZM79.4 129.1L78.2 125.1L79.5 124.5L84.5 126.6L80.6 129.9ZM49.3 91.1L59.2 90.5L64.2 98.0L62.3 101.3L65.9 100.9L67.2 104.0L67.1 105.1L64.8 103.1L65.0 106.3L66.2 106.5L65.6 108.3L62.9 109.0L60.6 112.5L58.1 111.8L58.9 113.2L56.6 113.7L59.1 121.5L60.5 133.8L58.1 141.0L55.2 144.8L56.8 146.6L50.0 148.3L49.0 146.6L48.6 148.2L42.2 149.4L41.0 151.4L35.8 154.6L31.5 153.4L32.2 156.2L26.6 159.2L20.7 160.8L14.2 161.1L17.9 157.3L10.7 158.9L17.0 153.7L11.1 155.6L8.0 155.1L7.6 153.8L13.3 149.0L7.4 148.8L7.8 147.4L10.6 146.0L14.9 146.6L13.3 143.7L16.6 141.0L26.9 138.4L24.4 137.0L22.2 139.3L17.5 138.9L13.2 140.5L18.7 135.7L19.5 134.4L18.7 133.4L20.7 130.5L25.2 128.5L18.1 127.9L16.7 126.1L13.7 125.9L14.6 124.9L11.0 124.6L10.7 122.0L15.6 121.0L13.3 120.0L13.4 118.6L17.3 117.2L17.3 115.7L13.2 116.1L13.9 111.7L13.0 112.1L12.4 109.9L11.0 110.5L11.5 108.6L17.5 107.6L20.5 107.8L22.5 109.5L24.3 108.0L29.8 108.9L28.9 106.9L33.7 103.9L34.8 101.4L30.9 102.0L27.2 100.6L31.9 96.7L31.7 94.2L33.1 91.8L39.5 91.0L39.4 89.9L40.5 89.7L41.9 92.3L40.6 95.1L42.8 93.7L42.3 89.9L45.0 88.9L44.2 87.8L49.1 90.1L46.5 92.0L46.5 93.5L48.3 93.0ZM12.7 113.7L12.7 115.7L11.4 114.2L8.9 113.9ZM78.9 106.4L80.5 106.1L81.0 108.4L80.1 110.0L77.6 112.4L75.6 112.1ZM84.9 39.4L84.7 40.6L86.8 41.3L83.5 45.8L93.7 43.3L108.5 43.5L111.0 45.2L112.1 47.8L103.3 63.6L101.1 65.9L93.5 68.8L98.7 68.1L101.5 69.6L101.2 70.9L92.9 75.1L87.7 73.9L89.9 75.3L96.7 76.6L99.2 75.2L102.1 75.1L107.6 77.5L113.6 83.8L118.7 100.2L125.6 103.9L132.7 111.2L131.2 113.1L135.1 120.9L130.4 118.5L125.7 118.7L130.2 119.3L137.0 126.0L138.1 129.4L134.3 134.2L137.1 136.0L140.5 133.0L149.2 133.8L153.9 137.0L155.0 142.4L152.7 149.7L149.7 152.1L148.7 151.8L149.2 154.2L142.9 156.4L144.6 157.2L144.6 159.4L138.9 161.4L140.1 161.1L142.1 162.9L144.5 163.4L150.9 163.3L150.7 166.8L146.4 169.3L145.4 171.6L143.1 171.5L136.2 174.7L131.2 173.7L124.2 174.7L116.5 172.2L117.5 173.6L115.3 175.0L109.0 175.4L109.9 177.3L109.0 177.7L105.2 177.1L104.1 177.8L97.3 175.6L92.3 177.2L89.0 184.6L87.6 184.8L82.7 181.7L76.2 183.6L70.2 188.7L67.7 187.2L65.4 188.2L65.0 186.6L68.8 184.5L74.2 179.0L78.0 174.4L78.7 170.6L81.5 169.7L82.8 166.6L95.6 166.3L104.1 156.2L93.7 162.8L90.4 162.4L86.4 159.0L82.2 159.5L84.0 157.7L80.4 156.2L77.8 156.3L74.1 158.4L71.4 156.9L69.8 153.6L71.9 151.4L80.4 147.6L83.3 145.1L85.3 141.1L84.1 139.8L83.9 134.0L76.8 136.1L81.8 129.7L88.0 126.6L93.3 125.8L96.1 127.5L95.2 124.9L96.5 124.3L98.2 126.6L100.3 126.5L98.3 125.8L96.5 122.7L98.2 118.5L96.7 116.4L98.5 114.2L98.9 110.1L95.2 111.1L90.3 104.6L90.1 102.8L91.6 98.9L94.0 96.3L96.8 95.5L90.6 95.6L85.6 98.7L83.5 98.7L82.0 97.5L78.8 99.1L75.2 97.5L74.0 100.4L71.3 97.3L70.8 94.8L72.3 94.8L76.9 85.1L74.3 81.3L75.1 77.0L78.0 76.8L74.8 74.7L75.4 72.7L70.3 77.8L70.2 74.4L73.0 71.2L68.3 75.3L68.3 80.0L66.2 87.2L65.1 88.4L63.6 87.7L64.7 82.8L66.8 79.4L65.4 79.2L66.4 70.9L70.7 61.3L65.0 65.6L62.4 65.0L61.2 62.6L59.2 62.1L64.1 59.5L62.5 58.6L65.8 54.8L66.1 52.3L63.0 48.5L65.9 46.4L63.9 44.6L64.9 41.2L65.5 40.1L71.0 40.1L67.9 36.5L68.8 33.3L72.8 32.9L71.8 30.6L73.2 26.8L76.4 28.2L79.1 27.1L79.8 28.1L96.6 25.8L94.7 31.7ZM69.9 81.0L71.7 83.7L71.7 86.1L68.9 85.5L68.2 82.9ZM57.1 83.1L57.1 79.8L54.8 81.4L55.2 79.3L59.2 77.0L60.1 81.4ZM61.9 76.1L61.5 74.8L64.1 73.4L60.3 79.3L59.9 77.7ZM56.9 64.9L59.5 63.4L63.7 66.4L63.5 69.1L57.0 70.1L58.5 68.9L59.1 66.4ZM45.0 49.5L45.6 54.3L45.1 54.7L43.5 52.4L43.6 49.5ZM64.4 51.7L64.5 53.0L60.9 55.9L60.4 52.9L56.9 52.9L55.4 50.5L52.6 49.9L51.5 48.4L53.7 47.1L53.3 46.1L56.2 45.3L57.1 44.0L58.8 45.7L59.1 50.8ZM42.4 45.4L46.1 43.8L47.5 44.9L46.4 46.7L44.7 46.6ZM55.9 36.4L49.2 42.6L47.6 41.3L50.4 39.3L47.9 37.8L48.8 36.9L47.7 36.3L47.6 34.4L48.5 33.5L52.0 34.2L51.3 32.1L57.9 28.3L58.4 31.0L56.8 34.3L54.0 36.1ZM92.5 20.6L95.3 22.7L93.9 23.0ZM98.9 21.0L94.8 20.3L94.3 18.9L93.2 19.5L93.5 16.4L95.4 16.3L97.0 17.5L96.4 18.8L100.1 19.7ZM97.6 12.3L100.5 14.6L100.5 15.4L99.1 15.5L98.9 14.2L96.6 12.8ZM149.0 444.1L165.3 442.5L169.9 439.1L176.5 438.9L179.7 437.0L191.6 437.0L198.1 441.6L207.5 437.6L212.6 433.4L213.7 434.9L217.9 436.5L221.7 435.6L221.3 433.2L224.1 433.9L229.9 437.7L241.0 435.0L244.9 431.3L251.5 428.6L253.3 429.1L253.2 432.4L253.8 430.2L257.7 431.1L257.6 434.4L259.4 437.5L258.9 439.1L260.3 440.1L262.2 437.3L266.9 433.9L268.1 433.6L269.0 437.4L265.0 444.6L261.7 447.8L261.7 453.9L135.1 453.9L137.5 450.8L145.5 445.5ZM317.3 426.3L319.7 434.7L317.8 437.0L317.4 440.9L313.4 440.5L310.0 438.8L305.7 433.0L302.8 433.1L293.8 425.9L287.4 423.8L284.9 419.5L286.3 415.1L288.5 412.6L290.6 415.4L293.7 412.5L295.3 412.5L301.4 416.4L310.1 415.2L313.5 412.9L317.5 413.2L323.0 410.5L323.8 411.0L318.9 420.1ZM251.7 376.5L250.0 394.0L243.8 392.6L242.7 397.9L241.7 398.8L238.9 398.6L236.1 393.3L235.8 388.1L237.6 381.3L235.9 379.8L236.7 372.7L233.3 365.9L233.7 361.0L235.4 362.2L237.9 362.2L241.0 360.3L245.9 354.5L248.7 356.5L250.6 359.0L249.9 360.6L252.8 367.7L251.0 373.2ZM248.0 341.8L247.7 346.5L245.4 352.1L240.8 348.2L241.8 346.1L239.7 344.9L240.0 341.8L238.5 341.7L239.5 338.6L238.1 337.4L239.2 335.1L237.9 333.7L240.9 328.9L244.8 326.6L246.9 326.9L248.2 321.1L249.9 337.4ZM256.6 325.6L260.1 324.2L260.4 326.9L259.4 326.0L256.9 326.4ZM307.4 281.0L308.3 280.5L309.6 284.3L309.8 290.9L307.7 285.6ZM293.7 106.6L294.7 101.4L296.9 100.3L299.8 102.9L298.8 104.7L300.7 107.5L297.6 107.1L296.2 108.8ZM270.9 105.6L269.0 105.6L267.6 104.7L268.0 103.7L270.3 104.0ZM273.0 101.6L267.9 98.9L268.2 95.7L270.6 95.5L276.4 98.2L276.8 100.6ZM261.4 97.2L259.4 97.2L257.7 95.3L258.5 95.5ZM235.6 96.5L238.6 96.6L235.2 97.4L234.4 99.0L234.6 96.3L235.9 93.5L236.5 93.5ZM266.9 91.6L264.6 98.4L263.7 99.4L262.9 97.4ZM256.0 96.3L252.9 96.3L252.6 93.3L255.3 94.8ZM281.1 96.2L282.9 93.4L286.3 95.2ZM262.9 93.6L255.2 91.5L253.6 87.8L253.6 84.8L258.8 83.0L261.4 84.0L263.1 83.0L265.3 88.5L264.8 92.0ZM283.0 86.7L284.3 87.3L284.6 89.2L280.7 91.0L280.2 98.1L277.9 98.9L275.4 91.0L270.9 90.7L269.5 88.3L268.9 83.2L267.2 80.9L271.4 80.3L273.2 76.7L275.1 76.5L275.9 80.8L277.4 81.4L278.8 77.6L278.0 76.3L282.3 73.4L286.0 74.1L287.0 75.0L286.0 77.2L286.6 81.6L282.6 84.4ZM287.7 83.3L286.3 84.0L285.9 82.9L287.1 81.7ZM263.3 78.0L262.5 80.1L261.7 79.7L261.9 75.8ZM358.7 11.2L360.1 12.7L357.6 13.4L356.0 16.8L340.1 25.5L330.8 25.8L337.8 26.8L339.5 28.5L336.2 29.6L337.6 33.8L336.7 39.4L335.5 39.5L335.0 41.4L336.2 47.3L334.0 51.7L334.7 55.4L328.2 71.4L326.1 73.3L323.7 72.1L313.4 72.6L312.6 73.1L313.1 75.0L310.7 74.7L306.5 78.8L308.1 84.6L306.0 87.1L301.6 86.5L295.7 88.0L290.4 86.8L291.4 80.4L285.3 70.2L289.4 70.7L287.6 67.3L290.0 67.1L290.4 64.0L288.3 63.1L284.7 58.5L280.3 48.3L279.1 48.7L278.1 43.9L276.4 43.2L276.0 38.3L274.1 37.8L272.9 35.6L272.7 31.4L270.5 30.8L269.2 19.1L269.8 17.4L272.1 17.7L265.4 15.4L263.1 11.6L262.5 4.5L262.2 7.8L260.1 9.1L260.5 13.6L257.5 18.7L253.4 19.7L249.9 16.8L251.6 18.7L251.1 19.5L246.9 21.6L247.9 22.6L247.1 23.7L237.3 32.1L233.0 35.1L224.5 37.4L218.9 37.4L217.3 35.0L215.6 36.5L213.8 36.0L214.7 32.9L211.4 32.8L207.3 30.7L201.6 26.1L200.9 22.3L202.0 18.7L207.9 21.4L211.1 18.9L207.9 19.8L205.3 17.1L206.1 13.3L211.6 8.3L201.4 13.4L198.9 15.8L196.6 15.8L196.1 14.6L198.2 6.8L200.3 5.4L203.9 6.4L209.3 3.4L203.8 3.6L203.4 2.6L205.9 0.0L363.1 0.0L364.3 4.6L355.9 10.6L352.1 12.1L354.2 12.9ZM195.9 6.3L197.0 0.0L202.8 0.0L196.8 6.8ZM414.5 449.2L413.8 451.1L412.6 450.6L412.7 446.6ZM385.3 417.4L387.1 419.1L388.9 421.6L387.9 421.1L386.8 422.4L384.4 418.8ZM383.2 414.1L382.4 411.7L381.1 412.7L381.1 411.9L382.2 409.3L383.2 409.8L383.7 407.1L384.5 411.0L386.5 413.4L386.1 414.7ZM426.7 403.4L428.8 411.9L432.6 413.7L431.6 416.6L428.1 413.9L426.0 408.7L421.2 407.7L420.8 405.6L416.4 400.9L411.8 399.6L417.1 396.5L419.7 400.7ZM385.3 400.1L385.6 404.0L383.6 405.1L384.1 401.7ZM374.9 381.7L376.1 383.0L375.0 384.5L376.0 387.6L378.1 390.0L375.5 388.4L372.6 383.4ZM338.6 323.5L336.1 321.6L342.7 323.1L340.1 322.9ZM332.8 317.5L341.1 318.8L342.8 319.1L336.5 319.2ZM339.1 315.6L335.9 316.4L333.4 315.5L333.7 314.2ZM318.4 304.1L317.7 304.4L314.4 299.4L315.5 300.4ZM312.9 289.4L319.0 296.0L318.1 296.8L315.0 293.4ZM312.3 286.6L314.0 288.2L314.3 289.1L312.2 288.0ZM310.9 279.4L312.9 282.5L313.8 284.1L312.3 284.5L309.4 282.2ZM597.9 294.7L593.9 289.4L589.5 289.5L586.0 284.2L579.3 281.3L578.9 280.2L582.8 278.2L580.1 276.7L581.9 275.6L586.1 278.5L591.4 276.6L591.0 273.0L594.9 264.7L595.9 263.9L596.7 266.0L597.9 263.0L601.7 263.1L596.6 257.3L594.6 257.1L592.8 252.7L595.3 253.1L598.5 251.5L601.8 252.2L601.0 249.4L611.1 245.0L610.2 240.8L608.1 240.7L607.0 242.5L603.8 243.1L602.4 243.0L604.9 240.9L602.7 241.3L597.9 244.3L590.1 244.5L587.7 247.4L584.1 248.2L581.0 251.3L578.2 250.4L574.8 252.3L569.3 253.0L564.1 257.6L561.7 261.6L559.4 262.8L562.6 259.5L562.0 256.4L560.0 259.7L557.4 261.2L557.5 265.0L559.5 270.4L564.8 277.7L569.3 276.1L571.5 276.7L573.4 275.1L578.4 276.2L576.2 282.5L569.8 283.6L567.5 281.8L565.0 281.8L560.3 287.4L555.8 287.3L552.8 289.0L550.5 292.4L546.0 295.3L542.9 294.4L540.4 292.1L542.3 285.4L541.7 281.8L539.7 280.1L537.2 280.0L533.9 277.1L530.2 277.5L528.9 276.1L536.6 269.5L543.0 265.8L542.1 263.0L540.1 263.7L537.4 261.5L528.5 263.2L523.2 259.8L520.7 259.5L520.1 258.6L522.6 257.9L522.8 256.6L517.3 254.3L527.1 255.8L529.8 253.1L527.0 254.1L523.3 252.6L522.0 246.2L519.8 241.8L521.7 247.3L521.2 252.5L517.1 252.2L517.4 250.1L515.5 252.9L508.1 254.3L506.4 259.7L501.1 267.3L493.9 270.0L493.6 272.3L495.1 277.2L493.1 286.7L486.9 288.3L487.4 284.2L485.4 284.3L483.9 291.9L484.9 291.7L482.0 297.0L480.9 312.0L479.8 314.2L475.7 314.0L473.3 318.0L472.8 326.2L467.9 331.6L470.6 333.8L473.9 339.5L474.0 343.2L476.5 348.9L487.0 355.0L485.7 359.2L483.6 359.8L476.2 357.8L473.2 359.5L468.0 359.8L465.1 365.3L459.2 368.8L452.3 376.8L452.9 372.3L459.4 366.4L451.1 366.7L449.9 363.7L448.0 362.3L438.9 359.4L435.1 362.0L431.3 360.3L426.5 364.6L422.6 364.1L423.9 370.3L428.1 372.1L429.7 375.5L424.4 371.5L422.2 372.0L425.1 376.1L424.8 378.9L421.4 374.0L418.5 373.3L418.6 376.1L421.5 379.0L421.0 379.7L418.1 378.4L417.1 374.2L412.1 370.7L412.4 367.1L408.8 368.9L408.4 377.6L417.3 393.9L415.2 395.2L415.3 392.3L413.2 390.9L412.4 391.4L411.4 392.3L411.9 394.0L412.9 396.6L414.1 396.4L410.9 399.0L408.1 399.7L416.4 403.6L421.6 409.4L425.1 410.9L425.8 413.4L425.7 422.2L419.4 415.4L413.8 418.4L415.7 423.3L418.1 424.0L419.3 426.7L415.3 428.7L413.5 425.9L410.6 423.9L410.0 424.7L414.1 437.8L413.8 441.7L415.3 445.4L409.9 438.9L408.6 439.2L407.1 445.5L406.4 444.9L405.7 440.6L402.2 434.4L400.6 435.2L399.9 440.0L396.1 433.5L397.3 427.7L390.5 418.1L393.9 412.4L397.0 412.8L399.0 409.9L412.4 416.9L412.0 415.1L414.8 414.7L415.1 412.7L411.3 411.6L406.3 407.8L405.1 409.3L400.8 408.3L394.8 410.0L393.0 406.9L392.7 409.0L391.2 409.5L386.2 399.5L386.3 398.5L387.7 398.3L390.4 399.1L390.5 396.6L386.3 397.0L380.5 391.0L375.1 377.4L369.5 372.9L368.6 370.6L370.3 370.6L368.8 365.7L370.3 360.6L370.1 351.3L371.7 344.4L367.0 341.4L363.4 335.7L360.2 333.3L360.4 332.1L358.8 332.2L350.4 325.3L340.9 321.2L343.1 321.0L349.2 324.3L339.2 314.1L333.0 311.2L328.1 311.7L327.5 309.1L318.3 299.3L317.6 297.7L321.8 297.5L315.9 291.2L314.8 289.2L314.3 282.2L310.6 278.1L307.7 277.3L303.5 286.8L302.2 286.8L299.4 281.6L298.1 274.6L301.3 271.8L299.4 269.1L297.4 270.3L294.3 269.1L292.1 271.6L284.9 274.8L285.6 273.4L282.9 275.3L282.4 279.1L286.0 284.3L284.3 287.5L283.0 286.9L282.6 288.9L284.4 298.4L288.0 302.7L298.6 310.7L304.0 327.4L310.5 335.8L318.1 341.7L330.2 342.4L330.1 345.0L327.2 347.6L327.0 349.7L341.6 358.2L352.0 365.9L358.1 374.1L358.5 376.3L356.7 381.6L353.5 379.4L350.9 373.0L345.2 371.8L342.6 368.7L339.5 369.6L336.4 375.7L334.6 383.0L335.5 385.1L338.3 386.2L341.8 390.0L342.5 397.2L341.6 398.7L339.8 398.3L335.7 400.9L334.9 408.3L331.7 411.4L328.9 417.2L324.9 417.2L323.9 415.4L323.9 412.8L326.1 410.3L327.1 406.9L326.8 404.5L327.9 402.6L330.6 401.7L330.8 398.3L329.5 396.7L324.5 378.4L323.2 377.3L319.7 376.9L315.5 373.7L315.4 369.4L313.2 365.6L308.1 366.9L309.5 364.5L307.7 362.9L304.5 362.9L300.7 354.9L294.8 353.9L292.8 354.7L289.9 351.6L287.3 350.5L280.5 341.5L277.3 338.9L275.2 335.0L271.1 332.4L269.2 333.1L269.5 330.3L263.9 322.7L261.6 322.1L261.6 317.7L259.2 311.8L257.6 303.6L246.7 296.6L240.3 294.6L237.7 296.1L231.0 304.9L222.0 308.4L215.4 314.5L213.6 317.8L208.1 320.1L204.4 319.7L199.5 317.2L198.4 315.0L195.4 314.6L195.2 313.1L191.0 314.5L185.1 312.4L183.0 310.3L173.3 317.9L170.7 324.6L171.3 329.3L173.9 335.0L172.2 335.6L172.0 337.4L173.2 341.5L170.3 344.8L161.8 350.5L159.0 353.9L146.3 358.2L142.4 362.7L144.6 364.6L141.0 366.6L129.8 387.3L131.2 396.0L136.2 401.7L127.4 410.1L123.8 420.4L125.0 423.1L123.7 424.0L117.6 424.4L113.8 427.7L108.1 439.2L107.1 439.8L103.9 438.2L99.8 440.4L95.4 439.6L92.0 440.5L87.2 439.6L80.6 440.3L76.9 444.3L73.7 444.4L70.9 445.9L68.6 451.4L67.5 451.1L67.3 452.5L65.3 453.4L60.3 450.3L57.5 442.6L56.1 441.9L55.8 440.1L58.1 436.6L56.0 438.2L50.0 431.3L50.3 429.7L48.9 431.2L42.6 431.8L38.5 434.9L29.2 432.7L24.3 434.4L26.6 426.8L26.8 421.1L25.8 416.9L26.7 412.6L25.8 407.6L28.3 408.1L26.8 406.3L21.7 407.6L21.3 403.7L24.1 402.0L25.1 397.2L26.8 395.7L24.9 396.9L22.7 402.0L20.0 402.9L18.5 402.3L18.5 401.0L19.8 390.8L22.5 386.9L26.3 376.1L25.9 373.4L28.1 364.0L28.4 357.7L26.7 348.8L27.3 346.1L25.7 344.9L27.0 341.5L25.8 341.4L25.7 338.4L28.1 335.2L26.6 335.0L27.6 332.6L26.6 331.5L26.6 328.3L23.9 329.2L25.2 325.3L23.8 325.0L21.5 322.0L22.1 318.2L25.8 315.2L28.4 315.5L32.1 314.0L33.4 313.2L33.3 310.5L40.1 307.1L47.9 311.0L62.6 309.3L78.7 313.7L89.9 311.7L96.7 314.5L98.8 312.9L105.3 315.3L109.5 315.0L113.9 313.2L115.7 310.9L118.6 292.0L120.6 289.6L119.7 288.2L118.6 290.0L120.6 273.6L123.7 276.5L125.3 281.9L127.1 283.7L124.1 274.8L119.2 270.2L119.0 269.1L121.2 269.7L119.8 258.9L112.0 255.0L108.3 248.4L109.2 245.2L107.0 242.8L107.6 241.6L109.1 240.7L112.5 241.8L109.7 240.0L103.3 240.0L104.2 237.0L102.7 235.9L100.0 236.1L99.8 234.0L97.7 234.5L95.3 232.7L86.3 230.0L81.3 230.3L79.9 227.5L76.8 226.2L81.1 223.7L78.1 221.5L82.2 221.2L80.3 220.0L76.4 220.1L76.3 216.7L78.6 215.2L88.6 213.5L94.4 211.1L97.2 212.0L101.0 216.8L104.0 214.7L108.4 214.8L109.4 215.9L110.6 213.8L111.5 215.0L117.0 214.6L114.7 211.7L114.5 204.2L111.7 198.8L111.2 195.1L118.4 195.2L119.9 200.7L131.7 202.4L138.8 199.6L135.3 198.4L136.0 194.7L150.8 187.5L153.1 184.4L152.9 175.1L155.2 171.4L163.5 169.0L175.4 162.8L185.1 162.9L177.3 161.6L175.7 160.0L179.2 158.9L184.1 161.6L185.7 161.3L182.4 158.9L184.6 158.7L181.7 154.9L182.7 152.7L188.2 145.5L191.7 133.5L193.1 134.1L195.3 133.1L198.9 130.6L201.0 127.3L207.4 124.7L216.6 124.0L218.4 126.2L221.2 127.1L219.5 125.3L221.3 120.0L226.5 119.2L231.1 119.3L233.0 122.1L232.3 123.5L233.4 124.2L235.0 120.9L237.0 122.7L237.0 124.9L237.4 117.6L238.5 115.8L245.6 116.2L250.3 121.0L252.7 121.9L250.8 121.0L246.9 116.1L242.9 114.9L242.0 113.5L242.0 108.5L238.8 107.9L238.9 106.0L242.6 104.6L242.6 103.3L239.3 98.5L237.9 92.0L239.1 91.6L238.5 86.7L232.6 83.2L233.4 76.0L232.5 73.0L233.0 64.2L239.1 66.3L241.8 61.7L244.0 60.6L245.5 62.4L246.2 56.5L244.5 55.9L243.0 56.4L240.4 61.9L236.7 63.1L234.2 61.4L234.2 60.2L238.5 54.6L248.4 53.4L254.8 45.8L258.4 45.1L261.8 42.8L262.7 42.8L260.7 46.1L261.8 48.3L261.7 52.1L258.9 56.8L258.7 63.9L261.3 65.8L265.6 65.8L266.6 67.3L264.5 71.1L261.8 71.9L260.5 70.4L259.2 71.6L257.5 78.2L254.1 78.6L255.6 80.2L250.3 85.2L251.3 89.5L248.7 93.8L251.5 94.6L252.2 98.2L255.6 100.7L255.6 102.5L253.7 104.5L257.0 104.2L257.9 105.7L259.7 105.2L264.2 107.5L267.6 106.3L268.2 108.2L265.2 112.1L265.7 113.3L272.3 114.5L277.1 110.7L281.0 110.3L286.6 104.6L292.1 105.7L297.2 110.8L300.6 110.6L303.3 117.2L311.0 120.3L310.7 116.8L303.0 115.8L301.8 111.1L308.6 114.9L330.5 108.0L335.0 103.0L343.6 99.7L353.6 97.7L356.5 97.6L361.8 100.5L362.3 101.5L357.9 99.4L360.7 105.3L362.7 106.5L369.7 106.2L375.1 101.5L376.6 96.1L381.7 95.5L385.1 92.6L389.2 87.0L390.4 82.9L389.4 87.9L384.1 94.9L387.7 96.3L391.3 95.8L391.9 86.0L389.8 79.2L389.4 63.6L389.9 60.1L393.3 56.4L394.6 50.6L397.9 45.9L407.9 43.0L409.1 45.5L415.0 50.6L416.8 55.0L421.2 57.3L424.7 56.6L430.1 52.0L429.2 41.9L431.9 31.1L429.6 30.6L426.9 32.8L422.7 31.0L419.5 25.4L421.6 22.9L419.5 22.9L418.6 20.4L419.6 18.9L419.3 15.2L426.5 13.4L426.1 11.9L430.1 10.0L443.0 9.1L443.8 6.8L447.3 6.9L457.4 8.4L461.7 10.4L472.8 11.1L474.9 8.4L474.8 4.1L478.2 5.8L480.4 2.8L485.6 3.2L488.1 0.0L499.9 2.4L500.5 0.8L499.2 0.0L620.0 0.0L620.0 313.8L604.4 297.2ZM317.1 94.1L312.2 92.6L313.2 89.0L317.7 91.8ZM333.2 64.9L340.3 50.7L341.5 50.5L334.7 70.2L333.5 71.0ZM363.6 49.2L361.1 52.1L357.3 55.1L356.7 57.2L354.3 58.2L356.0 55.2L353.8 51.6L354.2 46.2L359.1 41.0L362.3 41.0L363.5 39.4L365.6 40.9L362.4 43.4L362.2 47.6ZM366.4 40.5L365.2 39.5L366.3 38.2L368.7 38.5L366.6 39.3ZM417.3 29.3L410.1 33.5L405.7 33.7L403.0 38.5L401.1 39.1L401.0 37.9L403.5 34.9L399.7 32.9L401.0 30.5L399.5 28.4L402.2 28.8L407.8 26.0L411.1 26.1ZM417.5 27.4L414.1 26.3L414.7 25.4L417.4 25.6ZM406.2 21.5L401.9 20.0L406.8 19.4L409.1 17.3L410.0 18.6L412.2 19.1L413.4 22.1L411.4 23.1L410.5 22.3L409.2 24.4L407.8 24.8ZM412.9 3.3L415.7 0.0L425.0 0.0L419.0 0.3L415.5 2.9ZM476.9 445.7L475.2 452.7L470.9 453.9L470.7 450.7L471.9 448.7ZM429.8 439.8L432.0 439.5L431.9 441.0L429.5 441.5ZM466.2 437.5L461.0 440.2L464.6 436.9ZM450.6 436.8L448.1 439.0L446.7 439.0L449.8 436.2ZM462.4 435.0L461.0 436.0L460.6 433.3ZM444.3 435.6L443.2 436.3L442.0 433.7L444.0 431.3L444.8 432.1ZM441.0 433.7L440.1 435.2L438.9 434.3L440.5 432.2ZM454.1 422.2L450.2 425.0L449.6 425.1L450.9 423.0ZM440.4 423.1L440.3 424.9L437.6 422.2L438.1 422.1ZM460.1 422.8L456.9 421.3L459.8 419.6L462.4 420.4L462.6 421.6ZM435.1 416.3L437.1 417.9L437.2 421.9L434.2 418.0L434.0 416.8ZM447.9 405.2L450.0 404.7L451.8 405.9L451.7 410.4L449.8 413.0L448.3 411.0L449.7 409.4ZM431.4 397.5L433.7 400.8L432.4 401.2L431.1 399.3ZM573.7 441.4L572.0 436.7L567.3 440.2L565.7 442.6L564.0 443.0L555.6 438.5L543.3 450.5L532.4 453.2L527.3 450.4L523.0 443.8L513.5 438.4L506.3 437.5L503.9 448.8L501.2 448.1L494.7 450.9L489.0 447.8L485.9 440.4L484.0 441.1L477.8 438.5L475.5 441.7L474.4 441.9L475.1 439.7L468.5 441.0L467.6 439.8L474.2 438.2L477.1 434.4L466.2 434.6L465.2 435.4L465.6 432.6L468.5 431.9L468.3 430.3L464.6 427.6L462.8 422.5L464.7 421.3L464.8 416.5L460.5 415.0L458.1 412.3L456.9 413.3L453.3 410.8L454.9 409.1L454.4 404.3L455.2 404.0L456.9 405.5L458.0 409.7L458.6 408.2L460.3 409.0L463.7 407.5L460.8 407.0L459.1 402.7L462.1 399.3L459.7 397.9L460.2 395.0L458.1 391.6L460.7 386.8L451.2 388.3L452.0 378.4L453.6 377.8L458.8 370.7L465.4 369.6L467.7 372.2L470.8 372.0L472.3 371.0L470.9 369.1L472.6 368.6L474.0 369.0L473.7 371.3L486.4 370.9L486.9 370.2L483.7 368.2L485.8 366.3L496.6 363.9L490.7 362.9L487.7 360.5L486.8 359.2L488.1 355.2L497.5 356.5L502.6 355.6L508.3 357.7L513.7 357.3L516.2 353.3L526.5 345.5L539.5 340.1L556.2 341.2L559.3 339.2L561.1 339.9L560.7 342.5L562.8 345.6L566.0 347.4L570.4 345.8L572.0 346.4L573.6 351.3L576.3 354.1L580.8 352.5L584.3 355.9L600.3 360.8L613.0 357.3L620.0 359.8L620.0 453.9L570.8 453.9L569.1 448.0ZM455.7 395.8L456.5 397.3L455.5 397.7L451.8 396.7L451.1 395.6L453.1 393.4L450.7 395.4L448.0 393.8L448.7 391.7L454.0 389.9L456.8 395.1L456.9 396.6ZM440.4 380.3L439.9 381.5L438.4 381.0L438.4 378.3L440.5 378.2L441.1 379.1L443.1 377.6L442.0 381.9ZM449.4 375.7L445.8 375.7L446.7 374.5L448.8 373.8ZM443.1 369.1L444.6 368.5L446.0 370.2L444.6 370.7ZM435.0 364.9L434.9 366.6L433.3 367.3L431.8 366.0L433.1 363.3ZM518.4 259.6L522.9 260.9L524.6 261.9L517.4 259.9L516.8 257.7Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m2" data-k="0" tabindex="0"><circle class="anello" cx="162.3" cy="210.7" r="14"/><circle class="cuore" cx="162.3" cy="210.7" r="9"/><text x="182.3" y="217.7" text-anchor="start" style="font-size:21px">Parigi</text></g><g class="pin" data-mappa="m2" data-k="1" tabindex="0"><circle class="anello" cx="106.5" cy="123.3" r="14"/><circle class="cuore" cx="106.5" cy="123.3" r="9"/><text x="126.5" y="122.3" text-anchor="start" style="font-size:21px">Manchester</text></g><g class="pin" data-mappa="m2" data-k="2" tabindex="0"><circle class="anello" cx="85.8" cy="158.5" r="14"/><circle class="cuore" cx="85.8" cy="158.5" r="9"/><text x="105.8" y="179.5" text-anchor="start" style="font-size:21px">Swansea</text></g><g class="pin" data-mappa="m2" data-k="3" tabindex="0"><circle class="anello" cx="365.2" cy="236.4" r="14"/><circle class="cuore" cx="365.2" cy="236.4" r="9"/><text x="385.2" y="243.4" text-anchor="start" style="font-size:21px">Ungheria</text></g><g class="pin" data-mappa="m2" data-k="4" tabindex="0"><circle class="anello" cx="486.0" cy="359.2" r="14"/><circle class="cuore" cx="486.0" cy="359.2" r="9"/><text x="466.0" y="366.2" text-anchor="end" style="font-size:21px">Impero ottomano</text></g><g class="pin" data-mappa="m2" data-k="5" tabindex="0"><circle class="anello" cx="591.1" cy="80.4" r="14"/><circle class="cuore" cx="591.1" cy="80.4" r="9"/><text x="571.1" y="87.4" text-anchor="end" style="font-size:21px">Russia</text></g></svg>
+      <div><div class="luogo-scheda" id="m2"></div></div>
     </div>
+    <div class="applet-fonte">Coste: Natural Earth. Fonti: Science History Institute; NEH, Leech Mania; Wikipedia, Hirudo medicinalis.</div>
   </div>
-
+<script type="application/json" class="spec-mappa" data-id="m2">[{"anno": "", "tit": "Parigi, la capitale della mania", "txt": "François Broussais, primario all'ospedale militare di Val-de-Grâce, metteva 30 sanguisughe a ogni nuovo paziente, qualunque fosse la malattia. Gli ospedali parigini ne usavano più di cinque milioni l'anno."}, {"anno": "1831", "tit": "Manchester, 1831", "txt": "La Royal Infirmary usò 50.000 sanguisughe in un anno: nel 1832 erano il 4,4% delle spese dell'ospedale."}, {"anno": "oggi", "tit": "Swansea, oggi", "txt": "Qui ha sede Biopharm, che alleva sanguisughe medicinali per gli ospedali: circa 60.000 l'anno."}, {"anno": "", "tit": "Ungheria", "txt": "I commercianti ungheresi esportavano circa 60 tonnellate di sanguisughe l'anno, e il paese prosciugò le sue paludi per rifornire il mercato."}, {"anno": "", "tit": "Impero ottomano", "txt": "Quando in Europa occidentale le sanguisughe finirono, la Francia le importò anche dall'Impero ottomano e dalla Russia."}, {"anno": "", "tit": "Impero russo", "txt": "Un altro grande fornitore delle farmacie europee."}]</script>
   <div class="testo">
-    <p>La raccolta fu così intensa da svuotare stagni e paludi in mezza Europa. Il crollo della teoria degli umori, con l'arrivo della medicina basata sui germi, chiuse l'era del salasso di massa — ma non fece sparire del tutto le sanguisughe dagli ospedali.</p>
+    <p>La moda finì a metà Ottocento, quando ci si accorse che il salasso non curava niente, e poi con la scoperta che molte malattie sono causate da microbi. Ma le sanguisughe non si sono mai riprese del tutto. Alla caccia dell'Ottocento si sono aggiunte le paludi bonificate e la scomparsa dei cavalli, il loro ospite preferito, sostituiti da trattori e automobili.</p>
+    <p>Oggi la sanguisuga medicinale europea è classificata «quasi minacciata» dalla Lista rossa dell'IUCN ed è protetta quasi ovunque nel suo areale. Il suo commercio internazionale è regolato dalla convenzione CITES.</p>
   </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Perché si usavano ieri, perché si usano oggi</div>
-      <div class="applet-istruzione">Confronta l'uso ottocentesco con quello della chirurgia ricostruttiva moderna.</div>
-    </div>
-    <div class="toggle-wrap">
-      <button class="toggle-btn attivo" id="btnIeri" onclick="mostraIeri()">Ottocento</button>
-      <button class="toggle-btn" id="btnOggi" onclick="mostraOggi()">Oggi</button>
-    </div>
-    <div class="balance-wrap">
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Indicazione principale</strong><span id="indVal">Quasi ogni malattia (febbre, infiammazioni, vaiolo...)</span></div>
-        <div class="balance-track"><div class="balance-fill" id="indBar" style="width:95%"></div></div>
-      </div>
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Base scientifica</strong><span id="baseVal">Teoria degli umori, nessuna verifica sperimentale</span></div>
-        <div class="balance-track"><div class="balance-fill" id="baseBar" style="width:10%"></div></div>
-      </div>
-    </div>
-    <div class="toggle-testo" id="toggleTesto3">Nell'Ottocento le sanguisughe venivano applicate per febbre, mal di testa, infiammazioni e persino il vaiolo: si credeva bastasse togliere sangue per riequilibrare il corpo. Non c'era alcuna prova che funzionasse, e spesso il salasso indeboliva ulteriormente il paziente.</div>
-    <div class="applet-fonte">
-      Fonti: FibonacciMD, <em>The History of Leeches in Medicine and the Era of the "Leech Mania"</em>; WebMD, <em>Blood-Sucking Leeches: Quack Medicine or Medical Miracle?</em>; U.S. Food and Drug Administration, autorizzazione delle sanguisughe medicinali come dispositivo medico (2004).
-    </div>
+  <div class="testo">
+    <p>E la sorpresa finale: in ospedale le sanguisughe sono tornate, per un motivo del tutto diverso. Nella chirurgia che riattacca un dito o un orecchio, a volte il sangue arriva ma non riesce a uscire, e il tessuto rischia di morire. Una sanguisuga lo fa defluire, e la sua saliva contiene circa 60 proteine, tra cui l'irudina, che impedisce al sangue di coagulare. Nel 2004 la FDA americana l'ha autorizzata come dispositivo medico.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">2004</div>
+    <div class="cifra-testo">L'anno in cui la FDA americana ha autorizzato la sanguisuga medicinale come dispositivo medico</div>
   </div>
 
   <div class="frase-finale">
-    <p>La sanguisuga non è mai cambiata: siamo stati noi, prima a fraintendere il sangue, poi a capire finalmente la sua saliva.</p>
+    <p>La prossima volta che vedi in un film un medico con le sanguisughe, ricorda che oggi le usano ancora i chirurghi, ma per salvare un dito riattaccato.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>ScienceInsights, <em>What Were Leeches Used For? From Bloodletting to Surgery</em>, scienceinsights.org</li>
-      <li>National Geographic, <em>A bloody 19th-century health craze almost drove these creatures extinct</em>, nationalgeographic.com</li>
-      <li>FibonacciMD, <em>The History of Leeches in Medicine and the Era of the "Leech Mania"</em>, fibonaccimd.com</li>
-      <li>IUCN Red List of Threatened Species, scheda <em>Hirudo medicinalis</em>, iucnredlist.org</li>
-      <li>Science History Institute, <em>Medicinal Leeches and Where to Find Them</em>, sciencehistory.org</li>
-      <li>WebMD, <em>Blood-Sucking Leeches: Quack Medicine or Medical Miracle?</em>, webmd.com</li>
-      <li>U.S. Food and Drug Administration — autorizzazione delle sanguisughe medicinali (Hirudo medicinalis) come dispositivo medico, giugno 2004</li>
+      <li>Science History Institute, Distillations, <em>Medicinal Leeches and Where to Find Them</em> (Broussais, importazioni francesi, rotte, Biopharm, usi moderni): <a href="https://www.sciencehistory.org/stories/magazine/medicinal-leeches-and-where-to-find-them/">sciencehistory.org</a></li>
+      <li>National Endowment for the Humanities, <em>Leech Mania</em> (Ungheria, ospedali di Parigi, declino della moda): <a href="https://www.neh.gov/article/leech-mania">neh.gov</a></li>
+      <li>Wikipedia, <em>Hirudo medicinalis</em> (stato IUCN, cause del declino, CITES, Manchester 1831, saliva e irudina): <a href="https://en.wikipedia.org/wiki/Hirudo_medicinalis">en.wikipedia.org</a></li>
+      <li>National Geographic, <em>A bloody 19th-century health craze almost drove these creatures extinct</em>: <a href="https://www.nationalgeographic.com/premium/article/leech-blood-health-craze-extinct">nationalgeographic.com</a></li>
+      <li>U.S. Food and Drug Administration, 510(k) K040187, sanguisughe medicinali come dispositivo medico, 2004: <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K040187">accessdata.fda.gov</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-document.getElementById('tlWrap').addEventListener('click', function(e) {
-  const ev = e.target.closest('.tl-evento');
-  if (!ev) return;
-  const giaAperto = ev.classList.contains('aperto');
-  document.querySelectorAll('.tl-evento').forEach(el => el.classList.remove('aperto'));
-  if (!giaAperto) ev.classList.add('aperto');
-});
-
-function mostraIeri() {
-  document.getElementById('btnIeri').classList.add('attivo');
-  document.getElementById('btnOggi').classList.remove('attivo');
-  document.getElementById('indVal').textContent = 'Quasi ogni malattia (febbre, infiammazioni, vaiolo...)';
-  document.getElementById('indBar').style.width = '95%';
-  document.getElementById('baseVal').textContent = 'Teoria degli umori, nessuna verifica sperimentale';
-  document.getElementById('baseBar').style.width = '10%';
-  document.getElementById('toggleTesto3').textContent = "Nell'Ottocento le sanguisughe venivano applicate per febbre, mal di testa, infiammazioni e persino il vaiolo: si credeva bastasse togliere sangue per riequilibrare il corpo. Non c'era alcuna prova che funzionasse, e spesso il salasso indeboliva ulteriormente il paziente.";
-}
-
-function mostraOggi() {
-  document.getElementById('btnOggi').classList.add('attivo');
-  document.getElementById('btnIeri').classList.remove('attivo');
-  document.getElementById('indVal').textContent = 'Congestione venosa dopo chirurgia ricostruttiva';
-  document.getElementById('indBar').style.width = '20%';
-  document.getElementById('baseVal').textContent = 'Dispositivo medico approvato (FDA, 2004), uso regolamentato';
-  document.getElementById('baseBar').style.width = '90%';
-  document.getElementById('toggleTesto3').textContent = "Oggi le sanguisughe sono usate quasi solo dopo interventi di chirurgia ricostruttiva: quando un lembo di pelle trapiantato non riesce a drenare il sangue, la sanguisuga lo aspira e la sua saliva — ricca di irudina, il più potente anticoagulante naturale conosciuto — mantiene il flusso fluido finché non si formano nuovi vasi.";
-}
-
-new Chart(document.getElementById('leechChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Francia, importazioni in un anno (1832)', 'Biopharm, GB — produzione annua oggi'],
-    datasets: [{
-      label: 'Numero di sanguisughe',
-      data: [57500000, 100000],
-      backgroundColor: ['#b2456e', '#c9a4d6'],
-      borderRadius: 4
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    indexAxis: 'y',
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        callbacks: {
-          label: (ctx) => ctx.parsed.x.toLocaleString('it-IT') + ' sanguisughe'
-        }
-      }
-    },
-    scales: {
-      x: {
-        title: { display: true, text: 'Numero di sanguisughe (scala lineare)' },
-        grid: { color: '#e8e4de' },
-        ticks: { callback: (v) => (v / 1000000) + 'M' }
-      },
-      y: { grid: { display: false }, ticks: { font: { size: 12 } } }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-  }
-});
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
