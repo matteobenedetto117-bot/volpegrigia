@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Disboscando perdiamo l'ossigeno da respirare?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #4f8a3a;
     --accent-light: #e5ede1;
-    --accent-mid: #84ad75;
+    --accent-mid: #95b989;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -83,11 +83,7 @@
     margin-bottom: 6px;
   }
 
-  .risposta-box p {
-    font-size: 17px;
-    line-height: 1.55;
-    font-weight: 400;
-  }
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
 
   .meta {
     font-size: 13px;
@@ -116,53 +112,65 @@
   .applet-fonte a { color: var(--accent); text-decoration: none; }
   .applet-fonte a:hover { text-decoration: underline; }
 
-  .chart-wrap { position: relative; height: 260px; }
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* TOGGLE CONFRONTO */
-  .toggle-wrap { display: flex; gap: 8px; margin-bottom: 20px; }
-  .toggle-btn {
-    flex: 1;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .toggle-btn.attivo { background: var(--accent); border-color: var(--accent); color: white; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  .balance-wrap { display: grid; gap: 10px; margin-bottom: 18px; }
-  .balance-riga { display: grid; gap: 5px; }
-  .balance-label { display: flex; justify-content: space-between; font-size: 13.5px; }
-  .balance-label strong { color: var(--text); }
-  .balance-track { background: #f3f1ec; border-radius: 3px; height: 20px; overflow: hidden; }
-  .balance-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s ease; }
-  .balance-fill.consumo { background: #145a32; }
-  .balance-fill.netto { background: var(--accent-mid); }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  .toggle-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
 
-  /* CALCOLATORE */
-  .calc-grid { display: grid; gap: 16px; margin-bottom: 20px; }
-  .calc-label { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-  .calc-row { display: flex; align-items: center; gap: 14px; }
-  input[type="range"] { -webkit-appearance: none; flex: 1; height: 4px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
-  .range-val { font-size: 14px; font-weight: 600; color: var(--accent); min-width: 80px; text-align: right; }
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
-  .calc-result { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 16px 18px; border-radius: 0 4px 4px 0; margin-top: 8px; }
-  .calc-result .risultato-num { font-family: 'Bricolage Grotesque', serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
-  .calc-result .risultato-txt { font-size: 14px; color: var(--text); line-height: 1.45; }
-
-  .calc-comparativo { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .comp-card { background: white; border: 1px solid var(--border); border-radius: 4px; padding: 10px; text-align: center; }
-  .comp-card .c-emoji { font-size: 20px; margin-bottom: 3px; }
-  .comp-card .c-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
-  .comp-card .c-val { font-size: 15px; font-weight: 700; color: var(--text); }
+  /* ── APPLET 4 · LINEA DEL TEMPO ── */
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -181,9 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .calc-comparativo { grid-template-columns: 1fr; }
-    .chart-wrap { height: 220px; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -196,189 +254,127 @@
     <div class="tag"><img class="icona-tema" src="icone/ambiente-disboscamento-ossigeno.svg" alt="">Ambiente</div>
     <h1>Disboscando perdiamo l'ossigeno da respirare?</h1>
     <div class="risposta-box">
-      <p>No: il mito che le foreste — Amazzonia in testa — producano gran parte del nostro ossigeno è sbagliato. Il loro contributo netto è vicino allo zero, e la riserva atmosferica è troppo enorme perché il disboscamento la intacchi in modo percepibile.</p>
+      <p>No. Una foresta come l'Amazzonia riconsuma quasi tutto l'ossigeno che produce, e l'ossigeno dell'aria si è accumulato in centinaia di milioni di anni. Anche se bruciasse tutta la vita sulla Terra, scenderebbe solo dal 20,9 al 20,4%. Il danno vero del disboscamento è il carbonio che finisce nell'aria e le specie che si perdono.</p>
     </div>
-    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: luglio 2026</div>
+    <div class="meta">Lettura: 4 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Una foresta su un fiume, con bollicine di ossigeno che salgono dagli alberi e tornano giù verso il suolo">
+<rect width="680" height="320" fill="#f3e3c6"/><rect y="220" width="680" height="100" fill="#4f8a3a"/>
+<path d="M0 280 q170 -30 340 0 t340 -10 v50 h-680z" fill="#3f6e8f"/>
+<g transform="translate(40 190) scale(1.0)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(110 204) scale(1.15)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(180 190) scale(1.3)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(250 204) scale(1.0)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(320 190) scale(1.15)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(390 204) scale(1.3)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(460 190) scale(1.0)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(530 204) scale(1.15)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(600 190) scale(1.3)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g><g transform="translate(670 204) scale(1.0)"><rect x="-6" y="0" width="12" height="40" fill="#6d4a2a"/><circle cx="0" cy="-10" r="30" fill="#5ba567"/><path d="M0 -40 a30 30 0 0 1 0 60 a37 30 0 0 0 0 -60z" fill="#4b9159"/></g>
+<g fill="#2f9db5"><circle cx="80" cy="70" r="7"/><circle cx="140" cy="95" r="10"/><circle cx="200" cy="120" r="7"/><circle cx="260" cy="70" r="10"/><circle cx="320" cy="95" r="7"/><circle cx="380" cy="120" r="10"/><circle cx="440" cy="70" r="7"/><circle cx="500" cy="95" r="10"/><circle cx="560" cy="120" r="7"/><circle cx="620" cy="70" r="10"/></g>
+<path d="M150 60 q20 -30 40 0" stroke="#2f9db5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M186 52 l6 12 l-12 0z" fill="#2f9db5"/>
+<path d="M480 50 q20 30 40 0" stroke="#b5452f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M484 58 l-6 -12 l12 0z" fill="#b5452f"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Durante gli incendi dell'Amazzonia del 2019 girò ovunque una frase: "i polmoni del pianeta producono il 20% del nostro ossigeno". La ripeterono telegiornali, politici come Macron e Kamala Harris, perfino le guide nei musei di scienze. Il problema è che è falsa — e di parecchio.</p>
+    <p>Nell'agosto 2019 l'Amazzonia bruciava, e sui social girava una frase: «il polmone del pianeta produce il 20% del nostro ossigeno». La scrisse il presidente francese Macron, la ripeté la senatrice americana Kamala Harris. Il pensiero viene spontaneo: se tagliamo e bruciamo le foreste, prima o poi resteremo senz'aria?</p>
+    <p>La risposta è no, e il motivo sta in un conto che quasi nessuno fa: quanto ossigeno una foresta produce, e quanto ne consuma.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Il mito del 20%, smontato passo dopo passo</div>
-      <div class="applet-istruzione">Ogni barra è una correzione scientifica successiva alla cifra virale.</div>
+      <div class="applet-titolo">Da 20% a quasi zero</div>
+      <div class="applet-istruzione">Quanto conta l'Amazzonia, aggiungendo un pezzo di conto alla volta.</div>
     </div>
-    <div class="chart-wrap"><canvas id="chartCascata"></canvas></div>
-    <div class="applet-fonte">
-      Fonte: Foley (1995), <em>Tellus B</em>; Beer et al. (2010), <em>Science</em> 329(5993); Malhi, "Does the Amazon provide 20% of our oxygen?" (Univ. di Oxford, 2019) — dati sintetizzati in McDonald, "Amazon Doesn't Produce 20% of Earth's Oxygen", FactCheck.org SciCheck (2019).
-    </div>
+    <div class="barre" id="b1"></div>
+    <p class="barre-nota" id="b1n"></p>
+    <div class="applet-fonte">Fonte: FactCheck.org, Q: Does the Amazon produce 20% of the world's oxygen?, 2019, con le stime di Y. Malhi (Università di Oxford) e J. Foley.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b1">{"stati": [{"label": "", "rows": [["La frase che girava nel 2019", 20, "#b5452f", "20%"], ["Quota della fotosintesi sulla terraferma", 14, "#d07a2c", "12-16%"], ["Quota della fotosintesi mondiale", 7.5, "#c4951c", "6-9%"], ["Ossigeno che resta nell’aria", 0.3, "#4f8a3a", "circa 0"]], "nota": "Metà della fotosintesi del pianeta avviene negli oceani. E quasi tutto l’ossigeno prodotto dalla foresta viene riconsumato."}], "max": 20, "dec": 0, "suf": "%", "pre": ""}</script>
   <div class="testo">
-    <p>La quota scende ogni volta che si aggiunge un pezzo mancante: l'Amazzonia produce il 12-16% della fotosintesi <em>sulla terraferma</em>, ma la terraferma è solo metà della fotosintesi globale — l'altra metà la fa il fitoplancton oceanico. E anche i vegetali "respirano" di notte, riconsumando ossigeno.</p>
+    <p>Il primo passo: le foreste tropicali fanno fra un quarto e un terzo della fotosintesi sulla terraferma, e l'Amazzonia ne fa circa metà, cioè il 12-16%. Il secondo passo: la terraferma fa solo metà della fotosintesi del pianeta, l'altra metà avviene negli oceani. Così si scende al 6-9%.</p>
+    <p>Il terzo passo è il più importante. Una pianta di giorno produce ossigeno, ma respira anche lei, giorno e notte. E quando foglie, rami e tronchi cadono, i microbi che li decompongono usano ossigeno. Per l'ecologo Yadvinder Malhi, dell'Università di Oxford, il contributo netto dell'Amazzonia all'ossigeno del mondo è «di fatto zero».</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Chi ha creato l'ossigeno che respiriamo oggi?</div>
-      <div class="applet-istruzione">Confronta il ciclo di oggi con l'accumulo geologico che ha reso l'aria respirabile.</div>
+      <div class="applet-titolo">Il bilancio di una foresta</div>
+      <div class="applet-istruzione">Scegli la scala del tempo.</div>
     </div>
-    <div class="toggle-wrap">
-      <button class="toggle-btn attivo" id="btnOggi" onclick="mostraOggi()">Il ciclo di oggi</button>
-      <button class="toggle-btn" id="btnPassato" onclick="mostraPassato()">L'accumulo geologico</button>
-    </div>
-    <div class="balance-wrap" id="balanceWrap">
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Ossigeno prodotto (fotosintesi)</strong><span>100</span></div>
-        <div class="balance-track"><div class="balance-fill" style="width:100%"></div></div>
-      </div>
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Ossigeno riconsumato (respirazione + decomposizione)</strong><span id="consumoVal">~100</span></div>
-        <div class="balance-track"><div class="balance-fill consumo" id="consumoBar" style="width:98%"></div></div>
-      </div>
-      <div class="balance-riga">
-        <div class="balance-label"><strong>Bilancio netto</strong><span id="nettoVal">≈ 0</span></div>
-        <div class="balance-track"><div class="balance-fill netto" id="nettoBar" style="width:2%"></div></div>
-      </div>
-    </div>
-    <div class="toggle-testo" id="toggleTesto">Ogni anno le piante e i microbi consumano quasi tutto l'ossigeno che producono: la metà o più se lo riprendono le piante stesse respirando di notte, il resto lo usano i microbi che decompongono foglie e legno morto. Il saldo netto di un ecosistema come l'Amazzonia è, nella pratica, vicino allo zero.</div>
-    <div class="applet-fonte">
-      Fonte: Malhi (Univ. di Oxford, 2019); Denning, "Amazon fires are destructive, but they aren't depleting Earth's oxygen supply", <em>The Conversation</em> (2019) — via FactCheck.org SciCheck.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-svg="s2" data-k="0">In un anno</button><button class="scelta-btn" data-svg="s2" data-k="1">In milioni di anni</button></div>
+    <svg class="sez-svg" id="s2" viewBox="0 0 620 220" role="img" aria-label="Il bilancio di una foresta"></svg>
+    <p class="barre-nota" id="s2n"></p>
+    <div class="applet-fonte">Proporzioni illustrative. Fonti: Y. Malhi e S. Denning, citati da FactCheck.org, 2019.</div>
   </div>
-
+<script type="application/json" class="spec-svg" data-id="s2">[{"svg": "<rect width=\"620\" height=\"220\" fill=\"#f3e3c6\"/><text x=\"20\" y=\"34\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"19\" fill=\"#23324a\">Ossigeno di una foresta in un anno</text><rect x=\"40\" y=\"85.00000000000001\" width=\"120\" height=\"114.99999999999999\" fill=\"#4f8a3a\"/><text x=\"100\" y=\"77.00000000000001\" text-anchor=\"middle\" font-family=\"Outfit\" font-weight=\"600\" font-size=\"15\" fill=\"#23324a\">prodotto</text><rect x=\"220\" y=\"85.11500000000001\" width=\"120\" height=\"114.88499999999999\" fill=\"#b5452f\"/><text x=\"280\" y=\"77.11500000000001\" text-anchor=\"middle\" font-family=\"Outfit\" font-weight=\"600\" font-size=\"15\" fill=\"#23324a\">riconsumato</text><rect x=\"400\" y=\"199.08\" width=\"120\" height=\"0.9199999999999999\" fill=\"#2f9db5\"/><text x=\"460\" y=\"189.08\" text-anchor=\"middle\" font-family=\"Outfit\" font-weight=\"600\" font-size=\"15\" fill=\"#23324a\">resta nell’aria</text>", "nota": "Quasi tutto l’ossigeno prodotto di giorno viene ripreso: dalle piante stesse e dai microbi che decompongono foglie e legno."}, {"svg": "<rect width=\"620\" height=\"220\" fill=\"#f3e3c6\"/><text x=\"20\" y=\"34\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"19\" fill=\"#23324a\">Ogni anno resta un briciolo, per centinaia di milioni di anni</text><rect x=\"40\" y=\"85.00000000000001\" width=\"120\" height=\"114.99999999999999\" fill=\"#4f8a3a\"/><text x=\"100\" y=\"77.00000000000001\" text-anchor=\"middle\" font-family=\"Outfit\" font-weight=\"600\" font-size=\"15\" fill=\"#23324a\">prodotto</text><rect x=\"220\" y=\"85.11500000000001\" width=\"120\" height=\"114.88499999999999\" fill=\"#b5452f\"/><text x=\"280\" y=\"77.11500000000001\" text-anchor=\"middle\" font-family=\"Outfit\" font-weight=\"600\" font-size=\"15\" fill=\"#23324a\">riconsumato</text><rect x=\"400\" y=\"199.08\" width=\"120\" height=\"0.9199999999999999\" fill=\"#2f9db5\"/><text x=\"460\" y=\"189.08\" text-anchor=\"middle\" font-family=\"Outfit\" font-weight=\"600\" font-size=\"15\" fill=\"#23324a\">resta nell’aria</text><g fill=\"#2f9db5\"><rect x=\"540\" y=\"196\" width=\"24\" height=\"10\"/><rect x=\"570\" y=\"182\" width=\"24\" height=\"10\"/><rect x=\"540\" y=\"168\" width=\"24\" height=\"10\"/><rect x=\"570\" y=\"154\" width=\"24\" height=\"10\"/><rect x=\"540\" y=\"140\" width=\"24\" height=\"10\"/><rect x=\"570\" y=\"126\" width=\"24\" height=\"10\"/><rect x=\"540\" y=\"112\" width=\"24\" height=\"10\"/><rect x=\"570\" y=\"98\" width=\"24\" height=\"10\"/><rect x=\"540\" y=\"84\" width=\"24\" height=\"10\"/><rect x=\"570\" y=\"70\" width=\"24\" height=\"10\"/><rect x=\"540\" y=\"56\" width=\"24\" height=\"10\"/><rect x=\"570\" y=\"42\" width=\"24\" height=\"10\"/></g>", "nota": "Circa una particella organica su un milione finisce sepolta senza decomporsi. L’ossigeno che aveva prodotto resta nell’aria. Sommato per tempi geologici, ha riempito l’atmosfera."}]</script>
   <div class="testo">
-    <p>Se le piante di oggi non creano ossigeno netto, da dove viene il 21% che respiriamo? Da un accumulo lentissimo: solo circa una particella organica su un milione finisce sepolta senza decomporsi — di solito sui fondali marini — lasciando indietro l'ossigeno che aveva prodotto da viva. In centinaia di milioni di anni, quella minuscola eccedenza ha riempito l'atmosfera.</p>
+    <p>Allora da dove viene il 21% di ossigeno che respiriamo? Da un accumulo lentissimo. Lo scienziato dell'atmosfera Scott Denning spiega che solo circa una particella organica su un milione finisce sepolta, di solito sui fondali, senza decomporsi. L'ossigeno che quella pianta aveva prodotto da viva resta nell'aria. Un briciolo all'anno, per centinaia di milioni di anni.</p>
+    <p>Il geologo Shanan Peters ha fatto il conto estremo: se bruciasse ogni essere vivente sulla Terra, umani esclusi, l'ossigeno nell'aria scenderebbe dal 20,9 al 20,4%.</p>
   </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Quanto ossigeno perderemmo disboscando davvero?</div>
-      <div class="applet-istruzione">Sposta lo slider per simulare una perdita di vegetazione, ancorata a uno scenario estremo reale.</div>
-    </div>
-
-    <div class="calc-grid">
-      <div>
-        <div class="calc-label">Quota dello scenario estremo simulata</div>
-        <div class="calc-row">
-          <input type="range" id="sliderOssigeno" min="0" max="100" step="5" value="50" oninput="aggiornaCalc()">
-          <span class="range-val" id="valOssigeno">50%</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="calc-result">
-      <div class="risultato-num" id="risultatoO2">—</div>
-      <div class="risultato-txt">livello di ossigeno atmosferico stimato (oggi: 20,9%)</div>
-    </div>
-
-    <div class="calc-comparativo">
-      <div class="comp-card">
-        <div class="c-emoji">🔥</div>
-        <div class="c-label">Se bruciasse tutta la vita non umana</div>
-        <div class="c-val">20,9% → 20,4%</div>
-      </div>
-      <div class="comp-card">
-        <div class="c-emoji">⛽</div>
-        <div class="c-label">Perdita naturale annua</div>
-        <div class="c-val">0,002%/anno</div>
-      </div>
-    </div>
-
-    <div class="applet-fonte">
-      Calcolo: lo scenario di riferimento (100%) è la stima del geologo Shanan Peters (Univ. of Wisconsin-Madison) secondo cui, se bruciasse ogni essere vivente della Terra tranne gli umani, l'ossigeno atmosferico scenderebbe dal 20,9% al 20,4% — via Brannen, "The Amazon Is Not Earth's Lungs", <em>The Atlantic</em> (2019). Lo slider è un'estrapolazione lineare illustrativa di quello scenario estremo, non un modello fisico preciso. Perdita naturale annua: Scripps Institution of Oceanography, Scripps O₂ Program.
-    </div>
+  <div class="cifra">
+    <div class="cifra-num">20,9 → 20,4%</div>
+    <div class="cifra-testo">L'ossigeno nell'aria se bruciasse tutta la vita sulla Terra, umani esclusi: un calo che non sentiremmo</div>
   </div>
-
   <div class="testo">
-    <p>Questo non significa che disboscare non abbia conseguenze. Le foreste restano riserve enormi di carbonio, regolano il clima locale, ospitano gran parte della biodiversità del pianeta. Solo, non sono la fonte dell'aria che respiriamo: quella viene soprattutto dall'oceano, e dal passato geologico.</p>
+    <p>L'ossigeno in effetti cala, ma per un altro motivo: bruciamo carbone, petrolio e gas. La Scripps Institution of Oceanography lo misura dagli anni Novanta. Si perdono circa 19 molecole su un milione all'anno, lo 0,002%. Anche consumando tutti i combustibili fossili, dice la Scripps, si perderebbe al massimo qualche per cento, in molti secoli.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">0,002%</div>
+    <div class="cifra-testo">L'ossigeno che l'atmosfera perde ogni anno, soprattutto per i combustibili fossili bruciati</div>
+  </div>
+  <div class="testo">
+    <p>Questo non vuol dire che tagliare le foreste vada bene. Il guaio vero è l'anidride carbonica. Una foresta contiene moltissimo carbonio: secondo Denning, se bruciassero tutte le foreste del mondo, la CO₂ nell'aria salirebbe di circa 100 parti per milione, quasi un quarto in più. E la foresta è casa di un numero enorme di specie. Per difenderla non serve il mito dell'ossigeno: bastano il clima e la vita che ospita.</p>
   </div>
 
   <div class="frase-finale">
-    <p>Non serve inventare un pericolo per l'ossigeno per giustificare la tutela delle foreste: bastano il clima che regolano e le specie che ospitano. La scienza sbagliata, anche quando serve una buona causa, resta scienza sbagliata.</p>
+    <p>La prossima volta che senti chiamare l'Amazzonia «polmone del pianeta», pensa piuttosto a un enorme magazzino di carbonio: è quello che rischiamo di svuotare.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>McDonald, J., <em>Amazon Doesn't Produce 20% of Earth's Oxygen</em>, FactCheck.org SciCheck (3 settembre 2019)</li>
-      <li>Zimmer, K., <em>Why the Amazon doesn't really produce 20% of the world's oxygen</em>, National Geographic (agg. 2025)</li>
-      <li>Malhi, Y., <em>Does the Amazon provide 20% of our oxygen?</em>, blog Travels in Ecosystem Science, Univ. di Oxford (2019)</li>
-      <li>Foley, J.A. (1995), <em>An equilibrium model of the terrestrial carbon budget</em>, Tellus B 47(3)</li>
-      <li>Beer, C. et al. (2010), <em>Terrestrial Gross Carbon Dioxide Uptake</em>, Science 329(5993)</li>
-      <li>Denning, S., <em>Amazon fires are destructive, but they aren't depleting Earth's oxygen supply</em>, The Conversation (2019)</li>
-      <li>Brannen, P., <em>The Amazon Is Not Earth's Lungs</em>, The Atlantic (2019) — stima di Shanan Peters, Univ. of Wisconsin-Madison</li>
-      <li>Scripps Institution of Oceanography, Scripps O₂ Program, FAQ: scrippso2.ucsd.edu</li>
-      <li>NASA Science / Smithsonian Ocean, sul contributo del fitoplancton all'ossigeno atmosferico (~50-80%)</li>
+      <li>FactCheck.org, <em>Q: Does the Amazon produce 20% of the world's oxygen?</em>, 2019: <a href="https://www.factcheck.org/?p=162738">factcheck.org</a></li>
+      <li>National Geographic, <em>Why the Amazon doesn't really produce 20% of the world's oxygen</em>, 2019: <a href="https://www.nationalgeographic.com/environment/article/why-amazon-doesnt-produce-20-percent-worlds-oxygen">nationalgeographic.com</a></li>
+      <li>University of Oxford, Department of Biology, <em>Rainforests are not the lungs of our planet</em>: <a href="https://nature.ox.ac.uk/research_stories/rainforests-are-not-the-lungs-of-our-planet/">nature.ox.ac.uk</a></li>
+      <li>Scripps Institution of Oceanography, Scripps O₂ Program, <em>Frequently Asked Questions</em>: <a href="https://scrippso2.ucsd.edu/faq">scrippso2.ucsd.edu</a></li>
+      <li>Scientific American, <em>Destructive Amazon Fires Do Not Threaten Earth's Oxygen, Expert Says</em>, 2019: <a href="https://www.scientificamerican.com/article/destructive-amazon-fires-do-not-threaten-earths-oxygen-expert-says/">scientificamerican.com</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-const ctxCascata = document.getElementById('chartCascata').getContext('2d');
-new Chart(ctxCascata, {
-  type: 'bar',
-  data: {
-    labels: ['Mito virale (2019)', 'Fotosintesi terrestre (Amazzonia)', 'Quota globale reale (oceano incluso)', 'Contributo netto reale'],
-    datasets: [{
-      data: [20, 14, 7.5, 0.3],
-      backgroundColor: ['#9b2226','#84ad75','#4f8a3a','#145a32'],
-      borderRadius: 4,
-      borderSkipped: false
-    }]
-  },
-  options: {
-    indexAxis: 'y',
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: ctx => {
-        const labels = ['20% (cifra diffusa nel 2019)', '12-16% della fotosintesi sulla terraferma', '6-9% su scala globale, oceano incluso', '≈ 0%, dopo respirazione e decomposizione'];
-        return ' ' + labels[ctx.dataIndex];
-      } } }
-    },
-    scales: {
-      x: { beginAtZero: true, max: 22, grid: { color: '#f0ece4' }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#575d66', callback: v => v + '%' } },
-      y: { grid: { display: false }, ticks: { font: { family: "'Outfit', sans-serif", size: 12 }, color: '#1c1c2e' } }
+(function () {
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
     }
-  }
-});
-
-function mostraOggi() {
-  document.getElementById('btnOggi').classList.add('attivo');
-  document.getElementById('btnPassato').classList.remove('attivo');
-  document.getElementById('consumoVal').textContent = '~98';
-  document.getElementById('consumoBar').style.width = '98%';
-  document.getElementById('nettoVal').textContent = '≈ 0';
-  document.getElementById('nettoBar').style.width = '2%';
-  document.getElementById('toggleTesto').textContent = "Ogni anno le piante e i microbi consumano quasi tutto l'ossigeno che producono: la metà o più se lo riprendono le piante stesse respirando di notte, il resto lo usano i microbi che decompongono foglie e legno morto. Il saldo netto di un ecosistema come l'Amazzonia è, nella pratica, vicino allo zero.";
-}
-
-function mostraPassato() {
-  document.getElementById('btnPassato').classList.add('attivo');
-  document.getElementById('btnOggi').classList.remove('attivo');
-  document.getElementById('consumoVal').textContent = '~99,9999';
-  document.getElementById('consumoBar').style.width = '99.9%';
-  document.getElementById('nettoVal').textContent = '~0,0001 (accumulato per 100+ milioni di anni)';
-  document.getElementById('nettoBar').style.width = '0.5%';
-  document.getElementById('toggleTesto').textContent = "Solo circa una particella organica su un milione — di solito fitoplancton marino — finisce sepolta senza decomporsi, di solito sui fondali oceanici. Quella minuscola eccedenza di ossigeno non riconsumato si è accumulata per centinaia di milioni di anni, fino a portare l'atmosfera al 21% di oggi.";
-}
-
-function aggiornaCalc() {
-  const pct = parseInt(document.getElementById('sliderOssigeno').value);
-  document.getElementById('valOssigeno').textContent = pct + '%';
-  const risultato = 20.9 - (pct / 100) * 0.5;
-  document.getElementById('risultatoO2').textContent = risultato.toFixed(2).replace('.', ',') + '%';
-}
-
-document.addEventListener('DOMContentLoaded', aggiornaCalc);
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
+})();
 </script>
 </body>
 </html>
