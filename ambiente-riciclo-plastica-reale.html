@@ -13,10 +13,11 @@
     --text: #1c1c2e;
     --accent: #4f8a3a;
     --accent-light: #e5ede1;
-    --accent-mid: #84ad75;
+    --accent-mid: #95b989;
     --muted: #575d66;
     --border: #e8e4de;
     --card-bg: #ffffff;
+    --contante: #b7950b;
     --max: 640px;
   }
 
@@ -113,96 +114,63 @@
 
   .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
 
-  /* ── APPLET 1 · LINEA DI SELEZIONE ── */
-  .sel-scelte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 16px; }
-  .sel-btn {
-    font-family: 'Outfit', sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--muted);
-    background: #f3f1ec;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    padding: 9px 6px;
-    cursor: pointer;
-    transition: all 0.15s;
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
   }
-  .sel-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .sel-nastro-wrap { background: #f4f8f5; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
-  .sel-svg { display: block; width: 100%; height: auto; }
-  .sel-avvia {
-    width: 100%;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13.5px; font-weight: 600;
-    background: var(--accent); border: 1.5px solid var(--accent); color: #fff;
-    border-radius: 4px; padding: 11px; cursor: pointer; margin-bottom: 14px;
-  }
-  .sel-avvia:disabled { opacity: 0.45; cursor: default; }
-  .sel-esito { font-size: 14.5px; line-height: 1.6; }
-  .sel-esito strong { display: block; font-family: 'Bricolage Grotesque', serif; font-size: 17px; margin-bottom: 4px; }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* ── APPLET 2 · PUNTO DI CALCOLO ── */
-  .pc-tubo { position: relative; margin: 6px 0 18px; }
-  .pc-svg { display: block; width: 100%; height: auto; }
-  .pc-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
-  .pc-btn {
-    font-family: 'Outfit', sans-serif;
-    font-size: 11.5px; font-weight: 600; line-height: 1.25;
-    color: var(--muted); background: #f3f1ec;
-    border: 1.5px solid var(--border); border-radius: 4px;
-    padding: 8px 4px; cursor: pointer; transition: all 0.15s;
-  }
-  .pc-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .pc-numerone { font-family: 'Bricolage Grotesque', serif; font-size: 52px; font-weight: 900; color: var(--accent); line-height: 1; text-align: center; margin-bottom: 2px; }
-  .pc-etichetta { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  /* ── APPLET 1 · DUE RIGHELLI ── */
+  .righello-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .righello-verdetto { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 12px; color: var(--accent); }
 
-  /* ── APPLET 3 · CODICI RESINA ── */
-  .rc-griglia { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 16px; }
-  .rc-cella { background: none; border: none; padding: 0; cursor: pointer; }
-  .rc-cella svg { display: block; width: 100%; height: auto; }
-  .rc-tri { fill: none; stroke: #b9b3a8; stroke-width: 4; }
-  .rc-num { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 600; fill: #b9b3a8; text-anchor: middle; }
-  .rc-cella.attivo .rc-tri { stroke: var(--accent); }
-  .rc-cella.attivo .rc-num { fill: var(--accent); }
-  .rc-sigla { display: block; text-align: center; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; margin-top: 2px; }
-  .rc-cella.attivo .rc-sigla { color: var(--accent); }
-  .rc-verdetto { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; margin-bottom: 8px; color: #fff; }
-  .rc-nome { font-family: 'Bricolage Grotesque', serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  /* ── APPLET 2 · LO SCONTRINO ── */
+  .scontrino-importo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .scontrino-importo span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .scontrino-importo strong { font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .scontrino-slider { width: 100%; accent-color: var(--accent); margin-bottom: 6px; }
+  .scontrino-esempi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .scontrino-esempio { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: #faf8f4; border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+  .scontrino-esempio:hover { border-color: var(--accent); color: var(--accent); }
+  .scontrino-opzioni { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13.5px; }
+  .scontrino-opzioni label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .scontrino-opzioni input { accent-color: var(--accent); }
+  .scontrino-lista { display: grid; gap: 9px; margin-bottom: 14px; }
+  .scontrino-riga { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .scontrino-nome { font-size: 13.5px; font-weight: 600; }
+  .scontrino-nome em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .scontrino-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .scontrino-traccia { grid-column: 1 / -1; background: #f3f1ec; border-radius: 3px; height: 10px; overflow: hidden; }
+  .scontrino-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+  .scontrino-riga.migliore .scontrino-val { color: #3f6b2f; }
+
+  /* ── APPLET 3 · DOVE VANNO I 20 EURO ── */
+  .flusso-svg { display: block; width: 100%; height: auto; background: #f7fafd; border-radius: 6px; margin: 6px 0 14px; }
+  .flusso-quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .flusso-cella { background: #faf8f4; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .flusso-cella span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .flusso-cella strong { font-family: 'Bricolage Grotesque', serif; font-size: 24px; font-weight: 900; color: var(--accent); line-height: 1.15; }
 
   /* ── APPLET 4 · LINEA DEL TEMPO ── */
-  .tl-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 0 18px; margin-bottom: 4px; }
-  .tl-nodo { flex: 1 0 auto; min-width: 78px; background: none; border: none; cursor: pointer; font-family: 'Outfit', sans-serif; padding: 0; position: relative; }
-  .tl-nodo::after { content: ""; position: absolute; top: 15px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
-  .tl-nodo:last-child::after { display: none; }
-  .tl-punto { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2.5px solid var(--border); margin: 8px auto 8px; position: relative; z-index: 1; transition: all 0.15s; }
-  .tl-nodo.attivo .tl-punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
-  .tl-anno { font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; display: block; }
-  .tl-nodo.attivo .tl-anno { color: var(--accent); }
-  .tl-dettaglio { background: #f7faf8; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
-  .tl-dettaglio h4 { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-  .tl-dettaglio p { font-size: 14.5px; line-height: 1.6; color: var(--text); }
-  .tl-dettaglio em.cit { display: block; margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--accent-mid); font-size: 14px; color: var(--muted); line-height: 1.55; }
-
-  /* ── APPLET 5 · CALCOLATORE ── */
-  .cal-regioni { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-  .cal-reg {
-    flex: 1; min-width: 80px;
-    font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 600;
-    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
-    border-radius: 4px; padding: 8px 6px; cursor: pointer; transition: all 0.15s;
-  }
-  .cal-reg.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .cal-slider-riga { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .cal-slider-riga input[type=range] { flex: 1; accent-color: var(--accent); }
-  .cal-kg { font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 900; color: var(--accent); min-width: 92px; text-align: right; }
-  .cal-barra { display: flex; height: 34px; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
-  .cal-seg { display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600; color: #fff; transition: width 0.35s ease; overflow: hidden; white-space: nowrap; }
-  .cal-legenda { display: grid; gap: 7px; }
-  .cal-voce { display: flex; align-items: baseline; gap: 9px; font-size: 14px; }
-  .cal-pallino { width: 11px; height: 11px; border-radius: 2px; flex: 0 0 auto; position: relative; top: 1px; }
-  .cal-voce b { font-variant-numeric: tabular-nums; }
-  .cal-voce span { color: var(--muted); font-size: 13.5px; }
+  .tl-wrap { overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+  .tl-track { position: relative; min-width: 560px; height: 92px; }
+  .tl-linea { position: absolute; left: 10px; right: 10px; top: 38px; height: 3px; background: #d5e4ef; }
+  .tl-punto { position: absolute; top: 29px; width: 21px; height: 21px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #8fa9bd; cursor: pointer; padding: 0; transition: all 0.15s; }
+  .tl-punto.regola { border-color: var(--accent); }
+  .tl-punto.mercato { border-color: var(--contante); }
+  .tl-punto.attivo { transform: scale(1.25); }
+  .tl-punto.regola.attivo { background: var(--accent); }
+  .tl-punto.mercato.attivo { background: var(--contante); }
+  .tl-anno { position: absolute; top: 58px; font-size: 11.5px; font-weight: 600; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tl-anno-su { top: 6px; }
+  .tl-legenda { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-legenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; margin-right: 5px; vertical-align: -1px; }
+  .tl-nav { display: flex; gap: 8px; margin-top: 12px; }
+  .tl-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 
   .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
   .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
@@ -221,11 +189,59 @@
   @media (max-width: 480px) {
     body { padding: 0 16px; }
     .applet { padding: 20px 16px 16px; }
-    .sel-scelte { grid-template-columns: repeat(2, 1fr); }
-    .pc-btns { grid-template-columns: repeat(2, 1fr); }
-    .rc-griglia { grid-template-columns: repeat(4, 1fr); }
-    .cal-reg { min-width: 44%; }
+    .scelta-btn { min-width: 100%; }
+    .flusso-cella strong { font-size: 21px; }
   }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .cartina { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .cartina svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .pin { cursor: pointer; outline: none; }
+  .pin circle.anello { fill: #fbf3e4; }
+  .pin circle.cuore { fill: var(--accent); transition: r .15s; }
+  .pin.attivo circle.cuore { fill: #f2b33d; }
+  .pin text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 27px; fill: #1d2433; }
+  .luogo-scheda h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px; color: var(--accent); }
+  .luogo-scheda p { font-size: 16px; line-height: 1.55; }
+  .luogo-anno { font-weight: 700; font-size: 14px; color: #4a5263; margin-bottom: 4px; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; font-weight: 500; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .luoghi-elenco { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .luoghi-elenco button { font: 600 13px 'Outfit', sans-serif; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .luoghi-elenco button.attivo { background: var(--accent); color: #fff; }
+  @media (max-width: 640px) { .cartina { grid-template-columns: 1fr; } .cartina svg { max-width: 340px; margin: 0 auto; } }
+  .taglia-svg, .mesi-svg { width: 100%; height: auto; display: block; }
+  .sez-svg { width: 100%; height: auto; display: block; }
+  .barra-riga { grid-template-columns: 150px 1fr auto; }
+  .barra-valore { min-width: 64px; white-space: nowrap; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 96px 1fr auto; } .barra-valore { font-size: 14px; } }
+  .punti-legenda { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .mappa-larga .cartina { grid-template-columns: 1fr; }
+  .mappa-larga .cartina svg { max-width: none !important; }
 </style>
 <link rel="stylesheet" href="clessidra.css">
 <link rel="icon" href="simbolo.svg" type="image/svg+xml">
@@ -238,459 +254,163 @@
     <div class="tag"><img class="icona-tema" src="icone/ambiente-riciclo-plastica-reale.svg" alt="">Ambiente</div>
     <h1>Quanta della plastica che ricicliamo viene davvero riciclata?</h1>
     <div class="risposta-box">
-      <p>Molto meno di quanto suggerisca il bidone. Nel mondo, secondo l'OCSE, torna a essere materia il 9% della plastica che buttiamo. In Italia il dato ufficiale sugli imballaggi sfiora il 50%, ma è la cifra migliore di una scala che dipende da dove metti il metro: nel 2024 sono state raccolte oltre 1,5 milioni di tonnellate e ne sono state riciclate 931.096 — il resto, in gran parte «plasmix», è finito bruciato nei forni dei cementifici.</p>
+      <p>Meno di quanto suggerisca il bidone. In Italia, nel 2024, su 1,5 milioni di tonnellate di imballaggi raccolti ne sono state riciclate 931.000: il resto, il «plasmix», è stato bruciato quasi tutto nei cementifici. Nel mondo, secondo l'OCSE, torna a essere materia il 9% della plastica gettata.</p>
     </div>
-    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: agosto 2026</div>
+    <div class="meta">Lettura: 5 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
   </header>
 
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un bidone giallo della plastica pieno di bottiglie, flaconi, una vaschetta nera e una busta di patatine">
+<rect width="680" height="320" fill="#e5efdc"/>
+<rect x="0" y="270" width="680" height="50" fill="#cfdcc2"/>
+<path d="M230 110 h220 l-18 190 h-184z" fill="#f2b33d"/><path d="M340 110 h110 l-18 190 h-92z" fill="#d4902a"/>
+<rect x="216" y="96" width="248" height="22" rx="6" fill="#e0a12f"/><rect x="340" y="96" width="124" height="22" rx="6" fill="#c4851f"/>
+<path d="M310 170 h60 v8 h-60z" fill="#c4851f"/>
+<rect x="262" y="34" width="30" height="66" rx="10" fill="#a9d4e6"/><rect x="270" y="22" width="14" height="14" fill="#2f9db5"/><rect x="277" y="34" width="15" height="66" fill="#8fc0d6"/>
+<rect x="300" y="54" width="40" height="46" rx="8" fill="#fbf3e4"/><rect x="310" y="44" width="16" height="12" fill="#4f8a3a"/><rect x="320" y="54" width="20" height="46" fill="#e6d3b3"/>
+<path d="M352 70 h70 l-6 28 h-58z" fill="#2c2a3a"/><path d="M387 70 h35 l-6 28 h-29z" fill="#1d1c28"/>
+<path d="M410 40 l46 8 l-6 52 l-44 -6z" fill="#b5452f"/><path d="M432 44 l24 4 l-6 52 l-22 -3z" fill="#953a27"/>
+<circle cx="430" cy="68" r="8" fill="#f2b33d"/>
+<rect x="246" y="300" width="22" height="10" fill="#3a3a3a"/><rect x="412" y="300" width="22" height="10" fill="#3a3a3a"/>
+<rect x="520" y="200" width="110" height="80" fill="#a9c0a0"/><path d="M520 200 h110 l-10 -14 h-90z" fill="#8fa886"/>
+<rect x="534" y="214" width="34" height="26" fill="#f2b33d"/><rect x="580" y="214" width="34" height="26" fill="#2f9db5"/><rect x="534" y="246" width="34" height="26" fill="#4f8a3a"/><rect x="580" y="246" width="34" height="26" fill="#d07a2c"/>
+<rect x="50" y="220" width="120" height="60" fill="#8a8a8a"/><rect x="62" y="150" width="22" height="70" fill="#7a7a7a"/><path d="M73 150 c-10 -20 12 -24 4 -44 c16 10 10 26 2 44z" fill="#bdbdbd"/>
+</svg>
+  </figure>
   <div class="testo">
-    <p>Il gesto è ormai automatico: nel 2024 gli italiani hanno messo nel bidone giallo oltre 1.500.000 tonnellate di imballaggi in plastica, 26 chili a testa, in 7.396 comuni che coprono il 97% della popolazione. Ma differenziare è solo il primo di cinque passaggi, e a ogni passaggio cade fuori qualcosa. La parola «riciclato» nasconde almeno quattro significati diversi, e danno quattro numeri diversi.</p>
+    <p>Sciacqui il vasetto dello yogurt, togli l'etichetta, lo schiacci e lo butti nel bidone giallo. Lo fanno quasi tutti: nel 2024 gli italiani ci hanno messo oltre un milione e mezzo di tonnellate di imballaggi, circa 26 chili a testa. Ma che fine fa, poi, quel vasetto? Diventa davvero un altro oggetto?</p>
+    <p>Il primo passaggio è un centro di selezione. Gli imballaggi corrono su un nastro e un lettore a infrarossi riconosce la plastica dalla luce che riflette. Un soffio d'aria li spinge nella balla giusta. Quello che la macchina non sa riconoscere, o che nessuno ricompra, finisce in un miscuglio chiamato plasmix.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">01</div>
-      <div class="applet-titolo">Il nastro del centro di selezione</div>
-      <div class="applet-istruzione">Scegli un oggetto, avvia il nastro e guarda che cosa decide il lettore a infrarossi: la balla da riciclare, oppure lo scivolo del plasmix.</div>
+      <div class="applet-titolo">Sul nastro</div>
+      <div class="applet-istruzione">Scegli che cosa buttare e guarda dove finisce.</div>
     </div>
-    <div class="sel-scelte" id="selScelte"></div>
-    <div class="sel-nastro-wrap">
-      <svg class="sel-svg" id="selSvg" viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="400" height="190" fill="#f4f8f5"></rect>
-        <!-- nastro -->
-        <rect x="10" y="96" width="380" height="9" rx="4" fill="#c8c2b6"></rect>
-        <g id="rulli"></g>
-        <!-- arco lettore NIR -->
-        <rect x="176" y="20" width="48" height="8" rx="3" fill="#6b7a72"></rect>
-        <rect x="176" y="28" width="6" height="30" fill="#6b7a72"></rect>
-        <rect x="218" y="28" width="6" height="30" fill="#6b7a72"></rect>
-        <text x="200" y="15" font-family="sans-serif" font-size="9" fill="#6b7a72" text-anchor="middle">lettore NIR</text>
-        <path id="raggio" d="M182 58 L218 58 L212 96 L188 96 Z" fill="#4f8a3a" opacity="0"></path>
-        <!-- soffio d'aria -->
-        <g id="soffio" opacity="0">
-          <path d="M196 120 L200 108 L204 120 Z" fill="#4f8a3a"></path>
-          <path d="M196 134 L200 122 L204 134 Z" fill="#4f8a3a" opacity="0.5"></path>
-        </g>
-        <!-- balla riciclo (in alto a destra) -->
-        <rect x="316" y="34" width="70" height="46" rx="4" fill="#e4f4ea" stroke="#4f8a3a" stroke-width="1.5"></rect>
-        <text x="351" y="55" font-family="sans-serif" font-size="9.5" fill="#4f8a3a" text-anchor="middle">balla</text>
-        <text x="351" y="67" font-family="sans-serif" font-size="9.5" fill="#4f8a3a" text-anchor="middle">da riciclare</text>
-        <!-- scivolo plasmix (in basso a destra) -->
-        <rect x="316" y="122" width="70" height="52" rx="4" fill="#f7e9e2" stroke="#b0553a" stroke-width="1.5"></rect>
-        <text x="351" y="142" font-family="sans-serif" font-size="9.5" fill="#b0553a" text-anchor="middle">plasmix</text>
-        <text x="351" y="154" font-family="sans-serif" font-size="9.5" fill="#b0553a" text-anchor="middle">→ cementificio</text>
-        <text x="351" y="166" font-family="sans-serif" font-size="9.5" fill="#b0553a" text-anchor="middle">o inceneritore</text>
-        <!-- oggetto -->
-        <g id="oggetto" transform="translate(30,78)">
-          <rect id="oggForma" x="-11" y="-11" width="22" height="22" rx="4" fill="#8fb8c9"></rect>
-        </g>
-      </svg>
-    </div>
-    <button class="sel-avvia" id="selAvvia" onclick="avviaNastro()">Avvia il nastro</button>
-    <div class="sel-esito" id="selEsito"></div>
-    <div class="applet-fonte">
-      Fonti: COREPLA, <em>Dati 2024</em> presentati all'Assemblea annuale del 21 maggio 2025 (33 centri di selezione e 75 impianti di riciclo in Italia; 513.393 tonnellate di plasmix prodotte nel 2024, di cui l'86,5% avviate a cementifici italiani ed esteri e il 13% a termovalorizzatori); Lanxess, <em>Black pigment for recyclable plastic packaging</em>, per l'effetto del nerofumo sui lettori nel vicino infrarosso, che rende non ordinabile fino al 10% delle plastiche in alcuni impianti. Il percorso mostrato è una ricostruzione semplificata di una linea di selezione reale: gli esiti dei singoli oggetti riflettono la pratica corrente, non un impianto specifico.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-svg="s1" data-k="0">Bottiglia d’acqua</button><button class="scelta-btn" data-svg="s1" data-k="1">Vaschetta nera</button><button class="scelta-btn" data-svg="s1" data-k="2">Busta di patatine</button></div>
+    <svg class="sez-svg" id="s1" viewBox="0 0 620 230" role="img" aria-label="Sul nastro"></svg>
+    <p class="barre-nota" id="s1n"></p>
+    <div class="applet-fonte">Ricostruzione semplificata di una linea di selezione. Fonti: COREPLA, Dati 2024; Lanxess, sul pigmento nero e i lettori a infrarossi.</div>
   </div>
-
+<script type="application/json" class="spec-svg" data-id="s1">[{"svg": "<rect width=\"620\" height=\"230\" fill=\"#eef3ea\"/>\n<rect x=\"20\" y=\"130\" width=\"420\" height=\"20\" rx=\"10\" fill=\"#6d6d6d\"/><circle cx=\"40\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"80\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"120\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"160\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"200\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"240\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"280\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"320\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"360\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"400\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/>\n<path d=\"M260 40 h60 v24 h-60z\" fill=\"#2c2a3a\"/><path d=\"M276 64 l-16 60 h80 l-16 -60z\" fill=\"#f4c76b\"/><text x=\"290\" y=\"34\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"13\" fill=\"#3a3a3a\">lettore a infrarossi</text>\n<g transform=\"translate(270 100)\"><rect x=\"0\" y=\"-36\" width=\"26\" height=\"60\" rx=\"9\" fill=\"#a9d4e6\"/><rect x=\"7\" y=\"-46\" width=\"12\" height=\"12\" fill=\"#2f9db5\"/><rect x=\"13\" y=\"-36\" width=\"13\" height=\"60\" fill=\"#8fc0d6\"/></g>\n<path d=\"M440 140 C480 140 490 70 540 70\" stroke=\"#4f8a3a\" stroke-width=\"6\" fill=\"none\"/><path d=\"M440 140 C480 140 490 200 540 200\" stroke=\"#b5452f\" stroke-width=\"2\" fill=\"none\"/>\n<rect x=\"540\" y=\"44\" width=\"64\" height=\"52\" fill=\"#4f8a3a\"/><text x=\"572\" y=\"76\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"13\" fill=\"#fbf3e4\">riciclo</text>\n<rect x=\"540\" y=\"174\" width=\"64\" height=\"52\" fill=\"#b5452f\"/><text x=\"572\" y=\"198\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"12\" fill=\"#fbf3e4\">plasmix</text><text x=\"572\" y=\"214\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"11\" fill=\"#fbf3e4\">al forno</text>\n<text x=\"20\" y=\"200\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"20\" fill=\"#4f8a3a\">Il lettore la riconosce: PET, va in balla</text>", "nota": "Le bottiglie in PET hanno una filiera vera, con chi le ricompra."}, {"svg": "<rect width=\"620\" height=\"230\" fill=\"#eef3ea\"/>\n<rect x=\"20\" y=\"130\" width=\"420\" height=\"20\" rx=\"10\" fill=\"#6d6d6d\"/><circle cx=\"40\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"80\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"120\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"160\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"200\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"240\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"280\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"320\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"360\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"400\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/>\n<path d=\"M260 40 h60 v24 h-60z\" fill=\"#2c2a3a\"/><path d=\"M276 64 l-16 60 h80 l-16 -60z\" fill=\"#f4c76b\"/><text x=\"290\" y=\"34\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"13\" fill=\"#3a3a3a\">lettore a infrarossi</text>\n<g transform=\"translate(270 100)\"><path d=\"M-14 0 h64 l-6 24 h-52z\" fill=\"#2c2a3a\"/><path d=\"M18 0 h32 l-6 24 h-26z\" fill=\"#1d1c28\"/></g>\n<path d=\"M440 140 C480 140 490 70 540 70\" stroke=\"#4f8a3a\" stroke-width=\"2\" fill=\"none\"/><path d=\"M440 140 C480 140 490 200 540 200\" stroke=\"#b5452f\" stroke-width=\"6\" fill=\"none\"/>\n<rect x=\"540\" y=\"44\" width=\"64\" height=\"52\" fill=\"#4f8a3a\"/><text x=\"572\" y=\"76\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"13\" fill=\"#fbf3e4\">riciclo</text>\n<rect x=\"540\" y=\"174\" width=\"64\" height=\"52\" fill=\"#b5452f\"/><text x=\"572\" y=\"198\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"12\" fill=\"#fbf3e4\">plasmix</text><text x=\"572\" y=\"214\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"11\" fill=\"#fbf3e4\">al forno</text>\n<text x=\"20\" y=\"200\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"20\" fill=\"#b5452f\">Invisibile: il nero assorbe la luce</text>", "nota": "Il pigmento nero assorbe il vicino infrarosso e per il lettore l’oggetto non esiste."}, {"svg": "<rect width=\"620\" height=\"230\" fill=\"#eef3ea\"/>\n<rect x=\"20\" y=\"130\" width=\"420\" height=\"20\" rx=\"10\" fill=\"#6d6d6d\"/><circle cx=\"40\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"80\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"120\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"160\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"200\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"240\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"280\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"320\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"360\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/><circle cx=\"400\" cy=\"140\" r=\"6\" fill=\"#4a4a4a\"/>\n<path d=\"M260 40 h60 v24 h-60z\" fill=\"#2c2a3a\"/><path d=\"M276 64 l-16 60 h80 l-16 -60z\" fill=\"#f4c76b\"/><text x=\"290\" y=\"34\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"13\" fill=\"#3a3a3a\">lettore a infrarossi</text>\n<g transform=\"translate(270 100)\"><path d=\"M-6 -30 l44 6 l-6 50 l-42 -6z\" fill=\"#b5452f\"/><path d=\"M16 -27 l22 3 l-6 50 l-20 -3z\" fill=\"#953a27\"/></g>\n<path d=\"M440 140 C480 140 490 70 540 70\" stroke=\"#4f8a3a\" stroke-width=\"2\" fill=\"none\"/><path d=\"M440 140 C480 140 490 200 540 200\" stroke=\"#b5452f\" stroke-width=\"6\" fill=\"none\"/>\n<rect x=\"540\" y=\"44\" width=\"64\" height=\"52\" fill=\"#4f8a3a\"/><text x=\"572\" y=\"76\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"13\" fill=\"#fbf3e4\">riciclo</text>\n<rect x=\"540\" y=\"174\" width=\"64\" height=\"52\" fill=\"#b5452f\"/><text x=\"572\" y=\"198\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"12\" fill=\"#fbf3e4\">plasmix</text><text x=\"572\" y=\"214\" text-anchor=\"middle\" font-family=\"Outfit\" font-size=\"11\" fill=\"#fbf3e4\">al forno</text>\n<text x=\"20\" y=\"200\" font-family=\"Bricolage Grotesque\" font-weight=\"700\" font-size=\"20\" fill=\"#b5452f\">Strati incollati: nessuno li separa</text>", "nota": "PET, alluminio e polipropilene incollati insieme: nessun impianto commerciale li divide."}]</script>
   <div class="testo">
-    <p>A decidere non è la buona volontà di chi differenzia, ma l'ottica e la chimica. I lettori dei centri di selezione riconoscono il polimero dalla luce che riflette nel vicino infrarosso: il nerofumo, il pigmento che colora le vaschette nere della carne, quella luce la assorbe quasi tutta, e l'oggetto per la macchina semplicemente non esiste. Le buste di patatine hanno un altro problema: sono lamine di PET, alluminio e polipropilene incollate insieme, e nessun impianto commerciale le separa.</p>
+    <p>Il plasmix non si ricicla: si brucia. In Italia finisce quasi tutto nei forni dei cementifici, che lo usano come combustibile. Ecco i conti del 2024 secondo COREPLA, il consorzio che gestisce gli imballaggi in plastica.</p>
   </div>
-
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">02</div>
-      <div class="applet-titolo">Dove metti il metro</div>
-      <div class="applet-istruzione">Sposta il punto di misura lungo la filiera: la domanda resta «quanto ricicliamo?», la risposta cambia di cinquanta punti.</div>
+      <div class="applet-titolo">Dal bidone al riciclo</div>
+      <div class="applet-istruzione">Tonnellate di imballaggi in plastica, Italia 2024.</div>
     </div>
-    <div class="pc-btns">
-      <button class="pc-btn attivo" onclick="mostraPunto(0)">1. Il bidone</button>
-      <button class="pc-btn" onclick="mostraPunto(1)">2. Uscita selezione</button>
-      <button class="pc-btn" onclick="mostraPunto(2)">3. Riciclo effettivo</button>
-      <button class="pc-btn" onclick="mostraPunto(3)">4. Ciclo chiuso</button>
-    </div>
-    <div class="pc-tubo">
-      <svg class="pc-svg" viewBox="0 0 400 76" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="34" width="372" height="20" rx="10" fill="#eceae4"></rect>
-        <rect id="pcRiempi" x="14" y="34" width="372" height="20" rx="10" fill="#4f8a3a" opacity="0.28"></rect>
-        <g id="pcTacche"></g>
-        <g id="pcMetro" transform="translate(386,0)">
-          <line x1="0" y1="18" x2="0" y2="70" stroke="#4f8a3a" stroke-width="2.5"></line>
-          <polygon points="-6,18 6,18 0,28" fill="#4f8a3a"></polygon>
-          <circle cx="0" cy="70" r="3.5" fill="#4f8a3a"></circle>
-        </g>
-      </svg>
-    </div>
-    <div class="pc-numerone" id="pcNum">100%</div>
-    <div class="pc-etichetta" id="pcEti">di quello che hai buttato nel bidone giallo</div>
-    <div class="box-testo" id="pcTesto"></div>
-    <div class="applet-fonte">
-      Fonti: COREPLA, <em>Dati 2024</em> (Assemblea annuale, 21 maggio 2025): 1.500.000 tonnellate raccolte, 931.096 riciclate. Greenpeace Italia, <em>Plastica, Italia campione del riciclo?</em>, novembre 2024: avvio a riciclo 55,1% nel 2022 contro un riciclo effettivo del 48% nel 2023, calcolato secondo i nuovi riferimenti comunitari. Ellen MacArthur Foundation, <em>The New Plastics Economy: Rethinking the Future of Plastics</em>, World Economic Forum, gennaio 2016, per il 2% a ciclo chiuso. Le percentuali si riferiscono a basi di calcolo diverse (raccolto, immesso al consumo, imballaggi globali) e vanno lette come ordini di grandezza confrontabili, non come una sola serie storica.
-    </div>
+    <div class="barre" id="b2"></div>
+    <p class="barre-nota" id="b2n"></p>
+    <div class="applet-fonte">Fonte: COREPLA, Dati 2024, Assemblea annuale del 21 maggio 2025.</div>
   </div>
-
+<script type="application/json" class="spec-barre" data-id="b2">{"stati": [{"label": "", "rows": [["Raccolte", 1500000, "#c4951c", "1,5 milioni"], ["Riciclate", 931096, "#4f8a3a", "931 mila"], ["Plasmix", 513393, "#b5452f", "513 mila"]], "nota": "Delle tonnellate raccolte, circa sei su dieci diventano nuova materia."}], "max": 1600000, "dec": 0, "suf": "", "pre": ""}</script>
   <div class="testo">
-    <p>Il punto di misura non è un dettaglio contabile: è una deroga scritta nelle regole europee. Quasi tutti gli Stati membri pesano il rifiuto all'uscita dell'impianto di selezione e non all'ingresso del riciclatore, cioè prima che si sappia quanto di quel materiale verrà davvero trasformato. Nel Rapporto di sostenibilità del CONAI gli audit indipendenti citati riguardano tre soli impianti — uno di compostaggio, uno di selezione e uno di riciclo — e sullo stesso punto la Corte dei conti europea, dopo un'indagine in Italia, Romania e Paesi Bassi, ha segnalato un alto rischio che parte dei rifiuti non venga riciclata come dichiarato.</p>
+    <p>Sei su dieci non sembra male. Ma dipende da dove si misura. Le regole europee permettono di pesare i rifiuti all'uscita del centro di selezione, prima di sapere quanto verrà davvero trasformato. Greenpeace ha confrontato i documenti ufficiali: il 55% «avviato a riciclo» nel 2022 diventava il 48% di riciclo effettivo con i nuovi criteri europei. E se si guarda tutto il mondo, la cifra crolla.</p>
   </div>
-
+  <div class="cifra">
+    <div class="cifra-num">9%</div>
+    <div class="cifra-testo">La plastica gettata nel mondo che torna davvero a essere materia, secondo l'OCSE (2022)</div>
+  </div>
+  <div class="testo">
+    <p>Poi c'è il triangolino con le frecce stampato sulle confezioni. Sembra dire «riciclabile», ma non lo promette affatto. Lo inventò nel 1988 l'associazione dei produttori di plastica: il numero dentro indica solo di che plastica è fatto l'oggetto. Nel 2013 lo standard internazionale ha sostituito le frecce con un triangolo pieno, proprio per evitare l'equivoco. Sulle confezioni le frecce però sono rimaste quasi ovunque.</p>
+    <p>Una parte dei rifiuti, infine, parte per l'estero. Le spedizioni contano negli obiettivi europei se i rifiuti vengono trattati in condizioni equivalenti a quelle dell'Unione. Una cosa facile da dichiarare, molto più difficile da controllare a migliaia di chilometri.</p>
+  </div>
+  <div class="applet mappa-larga">
+    <div class="applet-header">
+      <div class="applet-titolo">Dove va la plastica europea</div>
+      <div class="applet-istruzione">Tocca un paese per vedere quante tonnellate ha ricevuto nel 2024.</div>
+    </div>
+    <div class="cartina">
+      <svg viewBox="0 0 620 328" role="img" aria-label="Dove va la plastica europea"><rect width="620" height="329" fill="#cfe0ec"/><path d="M562.1 322.9L563.6 320.2L566.0 320.1L567.2 318.4L568.7 319.7L571.4 319.3L572.5 321.4ZM557.6 319.7L552.6 321.6L547.8 319.6L539.3 319.4L527.0 316.2L525.2 316.8L517.2 314.9L516.4 312.8L512.4 312.4L515.4 307.8L520.7 308.1L526.1 310.4L526.7 312.1L535.0 312.6L536.0 310.6L544.1 312.9L545.7 316.0L552.2 316.9ZM493.0 289.3L489.6 282.6L485.8 278.5L482.9 270.6L479.0 267.6L476.7 263.5L468.8 255.5L468.5 253.0L478.0 254.1L491.8 269.3L496.3 269.4L502.4 276.7L505.8 278.9L504.0 282.8L508.1 284.6L510.4 290.7L513.6 291.1L515.7 294.2L514.4 307.6L509.6 307.7L500.3 299.8ZM561.3 286.6L559.5 298.8L558.9 297.0L553.9 299.2L552.2 296.3L549.1 296.0L546.9 294.4L541.7 296.2L540.1 293.8L533.7 293.6L533.0 287.1L530.8 285.8L528.7 281.6L528.1 277.4L528.6 273.0L531.2 269.8L534.4 271.4L537.8 270.5L538.7 266.4L545.8 264.5L552.8 255.8L559.8 249.8L562.0 246.1L563.8 246.0L566.0 248.5L566.2 250.6L572.8 253.4L572.5 255.3L569.5 255.5L570.3 257.8L567.1 259.5L564.6 263.8L567.8 268.4L567.1 270.6L572.0 275.1L566.8 275.6L565.3 278.9L565.5 283.3ZM407.4 238.2L409.5 243.2L408.8 248.2L403.2 250.7L401.1 246.8L400.4 239.9L402.3 232.1ZM536.1 182.7L537.1 184.5L534.2 189.4L530.4 191.8L526.8 190.3L526.7 186.1L528.8 183.9ZM618.7 82.5L609.2 87.9L608.6 90.5L612.8 93.4L616.6 99.1L617.7 107.8L616.0 110.4L608.6 113.3L604.7 113.7L605.0 107.5L603.0 102.5L606.3 101.7L603.3 97.6L601.2 96.6L599.4 97.9L596.9 95.8L599.1 93.1L599.6 88.9L595.0 87.1L588.9 88.5L585.6 90.7L580.9 92.0L583.3 89.8L582.3 87.9L585.8 84.7L583.5 82.2L574.8 87.2L572.1 90.3L567.8 90.5L565.6 92.8L567.9 96.1L571.4 96.8L571.6 99.0L575.0 100.4L579.9 97.0L586.6 99.0L587.3 101.5L581.2 102.8L579.1 105.4L574.9 107.9L572.6 111.2L577.3 113.9L579.0 118.6L584.7 126.7L584.6 130.3L581.9 131.6L582.9 134.2L585.5 135.7L584.8 139.6L583.7 143.4L581.3 143.9L570.5 161.2L558.4 169.7L553.5 170.2L550.8 172.4L549.3 170.8L546.8 173.2L536.1 176.3L534.6 181.4L532.2 181.7L531.1 178.2L532.1 176.3L526.2 174.8L518.3 179.7L514.7 184.3L513.7 187.6L521.2 199.0L525.1 202.0L527.8 205.8L529.8 214.7L529.2 223.2L520.5 229.5L511.5 238.0L510.0 234.9L511.2 231.6L507.9 228.9L504.3 228.2L500.3 220.7L496.4 218.5L492.6 218.6L493.3 214.8L489.4 214.8L489.1 220.1L485.3 231.4L485.6 234.9L488.5 235.1L491.0 243.6L493.5 246.4L496.1 246.9L501.9 252.8L503.8 256.0L504.3 266.0L505.8 267.3L507.5 273.2L504.4 273.5L495.1 266.1L489.9 253.8L490.4 250.3L489.4 248.3L482.5 239.0L481.8 241.9L480.9 239.2L483.6 224.3L482.2 221.4L482.5 216.2L480.7 213.7L478.5 201.9L476.6 197.9L468.8 203.7L463.6 202.2L465.1 196.2L464.2 191.7L460.8 186.1L461.3 184.4L458.8 183.8L455.7 179.8L451.5 169.7L447.5 169.6L447.9 171.5L446.5 174.2L441.1 173.2L440.5 174.9L432.1 175.9L432.4 179.5L430.1 182.3L423.8 185.6L418.9 191.2L411.3 197.4L411.3 199.7L403.1 202.8L401.8 206.5L402.9 216.8L401.1 221.3L401.1 229.5L398.8 229.8L396.8 233.4L398.2 235.0L394.2 236.4L390.9 241.0L386.8 236.5L383.1 224.9L379.3 218.0L377.4 209.0L373.5 202.4L370.3 186.9L369.5 176.5L363.2 179.4L360.1 178.8L354.4 173.0L356.5 171.3L355.2 169.4L346.9 164.1L345.6 160.6L342.2 156.9L320.9 158.6L303.0 155.4L301.1 149.5L299.1 148.7L291.3 151.8L286.0 150.2L281.5 146.5L277.3 145.2L271.2 134.2L268.9 135.0L266.1 133.4L264.5 135.2L261.9 135.0L263.8 141.9L265.5 146.0L271.4 150.8L271.2 154.4L274.2 160.2L274.0 156.7L275.1 154.1L276.3 153.6L277.6 155.1L276.8 160.8L278.5 163.7L288.2 163.2L298.5 152.3L298.6 159.3L300.6 162.6L303.0 164.4L308.8 165.9L313.5 171.9L307.8 181.0L305.8 180.7L304.9 181.9L304.3 188.2L302.3 188.1L299.6 189.9L298.1 193.3L295.4 193.3L293.7 194.5L293.7 196.4L281.1 200.5L280.2 204.3L268.8 208.6L264.9 212.0L261.7 211.9L259.2 213.9L251.6 215.4L248.8 218.2L245.3 218.8L242.3 218.5L238.4 206.1L239.3 205.9L238.6 198.6L232.4 189.5L231.1 185.5L226.2 181.4L223.3 176.8L223.0 170.6L220.5 165.3L216.1 162.4L213.6 156.1L205.8 144.2L203.6 144.2L204.9 137.3L200.5 146.2L197.1 142.5L193.5 136.0L201.3 153.5L208.2 164.2L207.4 165.0L207.5 168.1L213.4 173.4L216.0 189.7L220.1 192.7L223.8 202.7L232.2 209.6L241.5 219.7L241.4 221.7L238.9 222.9L242.2 225.1L245.0 229.1L247.2 229.1L275.6 221.5L275.3 228.2L273.1 235.1L264.6 253.7L255.7 265.7L240.7 278.0L234.0 287.5L228.2 291.8L227.6 295.2L223.6 301.9L221.5 307.9L221.8 310.6L224.6 312.4L223.5 320.3L226.6 327.6L110.1 327.6L108.6 323.6L110.2 320.7L104.4 303.7L93.5 289.7L90.8 284.8L93.8 274.6L93.0 273.8L95.2 264.6L93.5 261.4L91.5 260.6L89.5 257.8L89.5 256.4L81.6 259.0L78.1 258.9L71.3 249.2L64.1 249.3L57.0 250.9L43.8 256.7L32.1 254.5L17.6 258.4L13.1 256.1L0.0 245.6L0.0 144.0L7.0 139.2L10.6 135.2L9.5 129.2L11.8 122.5L14.6 119.3L22.2 115.1L26.5 107.1L29.7 107.2L32.3 109.2L42.9 110.0L47.1 107.4L51.8 106.5L58.8 103.1L73.4 101.8L75.6 102.5L79.7 100.6L89.2 101.4L93.9 99.5L97.0 100.1L96.8 102.5L100.5 100.7L100.9 101.7L98.7 104.0L98.6 106.2L100.2 107.4L99.6 111.6L96.7 114.0L97.5 116.7L99.8 116.7L100.9 119.0L102.6 119.8L119.0 124.0L121.0 128.3L135.7 133.6L140.0 130.1L138.9 126.5L140.3 124.1L146.5 121.2L152.4 122.2L153.9 124.3L161.2 125.7L162.3 127.3L168.1 127.3L178.6 130.7L183.8 127.8L187.6 127.4L190.8 128.0L191.9 130.4L193.0 128.8L199.9 130.2L203.3 127.4L205.0 121.3L209.6 112.5L209.2 108.8L210.2 106.8L208.6 104.7L210.3 102.9L207.6 103.3L204.0 102.2L201.0 104.9L194.3 105.5L190.8 102.9L186.1 102.7L185.1 104.7L182.1 105.3L177.8 102.7L173.1 102.8L170.5 98.0L167.3 95.3L169.4 91.6L166.7 89.3L171.5 84.7L178.2 84.5L180.1 80.8L188.4 81.5L193.6 78.4L198.7 77.0L205.9 76.9L219.8 82.1L228.7 81.8L233.8 79.3L234.5 77.3L233.4 74.0L212.5 61.4L215.7 60.7L219.3 56.7L216.9 54.7L223.3 52.8L223.2 51.7L208.8 54.7L205.0 56.5L205.3 59.5L207.4 60.7L211.9 60.4L211.0 62.1L206.3 62.9L200.3 65.7L197.9 64.7L198.9 62.5L194.1 61.1L199.0 58.5L197.8 57.4L191.0 56.2L190.7 54.4L186.7 55.0L181.6 61.2L181.7 62.5L178.3 63.0L177.1 68.9L173.2 74.3L175.2 78.9L179.0 80.5L178.2 81.6L173.0 81.9L167.5 86.0L166.2 82.7L161.2 82.2L155.9 83.4L159.0 86.1L156.7 86.9L154.3 86.9L152.0 84.4L151.2 85.5L154.3 90.6L152.7 91.7L157.3 95.3L157.4 98.0L153.3 96.7L154.6 99.2L151.8 99.7L153.5 104.0L150.6 104.0L147.0 101.9L144.6 94.9L139.5 87.1L137.1 85.5L137.7 78.4L134.8 75.7L122.3 69.8L118.6 66.3L119.5 65.9L117.5 63.9L117.5 62.3L114.7 61.5L113.3 63.6L112.0 62.0L112.1 60.3L113.2 59.8L109.8 59.1L106.2 60.8L105.9 64.6L107.4 67.0L111.5 69.4L113.7 73.4L118.5 77.3L121.9 77.3L123.0 78.3L121.8 79.3L128.9 82.5L133.1 85.9L132.3 87.6L129.8 85.4L126.1 84.6L124.2 87.7L127.4 89.5L126.9 92.0L125.0 92.3L122.7 96.4L120.9 96.8L122.7 91.7L119.7 86.5L111.9 81.0L108.7 80.7L105.3 78.5L98.3 72.6L96.9 67.8L91.2 65.7L80.9 71.6L72.3 70.3L65.9 71.9L65.7 77.6L61.5 80.8L55.9 81.8L51.2 90.0L52.9 92.8L50.4 94.9L49.4 98.1L46.1 99.0L43.0 102.7L33.3 102.7L28.9 106.2L26.8 105.8L23.9 101.4L19.9 100.7L18.1 101.9L13.5 101.8L13.8 95.1L11.8 94.6L10.8 92.8L14.1 83.1L13.2 74.2L11.4 72.1L17.6 68.7L33.4 70.3L44.1 70.2L46.4 67.3L47.2 57.7L39.5 50.2L32.8 48.4L32.3 44.9L38.0 43.8L45.3 45.1L44.0 39.6L48.1 41.7L58.2 37.9L59.6 34.0L69.1 30.7L72.9 23.6L78.9 21.6L82.5 21.8L83.4 20.7L87.0 20.5L87.9 21.5L90.8 19.2L87.8 12.0L87.7 7.0L89.7 4.3L93.5 4.0L98.6 1.3L97.1 5.3L97.7 6.7L100.0 7.4L94.5 12.2L95.8 16.4L100.2 17.5L100.2 19.2L107.1 17.0L114.0 20.4L129.3 15.2L133.7 16.0L134.0 17.2L138.2 17.2L139.2 15.1L145.3 13.5L144.5 5.9L146.6 2.8L150.7 1.2L154.2 4.8L157.7 4.7L158.7 0.0L620.0 0.0L620.0 77.2L618.5 79.0ZM267.3 91.3L265.7 92.4L267.2 98.4L271.3 99.4L274.4 101.8L280.6 102.6L287.4 101.3L287.6 91.8L284.2 90.1L285.4 86.8L282.5 86.6L283.4 82.5L287.6 83.7L291.4 82.1L288.2 79.2L287.0 76.5L283.4 77.7L283.0 81.2L281.4 76.9L282.5 74.9L281.6 73.3L276.6 71.6L274.6 67.3L272.2 66.1L272.0 64.5L276.3 65.0L276.5 61.4L280.2 60.7L284.0 61.4L284.8 56.7L284.0 53.7L279.6 53.9L275.9 52.8L266.8 55.9L264.8 58.7L260.6 59.5L256.2 64.5L260.2 69.1L259.8 72.3L269.0 84.0L272.4 85.5L268.8 85.9ZM193.2 110.3L195.6 110.1L196.2 108.9L203.4 107.6L200.4 109.6L200.9 110.9L196.4 112.9L194.3 112.2ZM166.6 110.8L160.3 111.2L160.4 110.4L155.1 109.5L155.9 107.4L158.3 109.0L167.2 109.4ZM106.7 98.2L107.3 95.7L120.2 95.2L118.3 103.0ZM89.2 90.7L88.0 82.1L90.4 82.4L92.6 80.9L95.2 84.3L94.6 90.7L92.6 90.4L90.8 92.0ZM94.1 76.3L92.7 80.1L90.7 79.1L89.7 75.8L93.4 72.2ZM19.3 13.8L23.0 13.6L27.7 16.6L25.3 19.9L26.1 23.3L22.8 27.7L15.0 30.5L8.8 29.8L12.4 24.7L10.1 19.8ZM43.3 10.1L47.5 16.3L50.5 17.0L54.4 24.4L59.7 25.3L59.2 28.4L57.0 29.8L58.7 32.3L54.8 34.9L41.5 36.1L39.5 35.2L36.6 37.4L32.6 36.9L29.5 38.7L27.2 37.8L33.6 32.7L37.5 31.7L30.6 30.9L29.4 28.9L34.0 27.5L31.6 24.9L32.4 21.7L38.9 22.1L39.5 19.3L36.5 16.3L31.2 15.5L30.2 14.2L31.8 12.0L30.4 10.7L28.0 13.0L27.7 8.3L25.5 5.9L27.1 0.9L27.9 0.0L36.5 0.0L34.6 2.2L43.8 1.5L42.7 5.4L38.8 9.8ZM105.2 15.4L100.6 12.7L100.0 10.7L106.4 9.1L107.8 11.5ZM107.5 8.2L102.6 0.0L125.2 0.0L124.2 4.6L121.7 9.1L116.4 8.7L114.0 12.5L108.9 12.7ZM575.5 327.6L571.8 325.5L575.9 324.5L579.7 327.4ZM598.5 321.1L608.4 319.9L598.6 324.7L596.2 327.6L591.7 327.6L593.7 324.2ZM582.2 320.5L585.1 320.2L589.0 318.4L588.4 321.1L581.8 322.5L576.0 321.9L576.0 320.1L579.5 319.1ZM606.4 297.7L603.3 296.8L602.5 294.7L606.9 294.5L608.0 296.1ZM611.9 293.1L620.0 293.7L620.0 296.0L610.8 295.8ZM576.5 281.9L580.4 286.2L582.8 284.0L590.9 282.4L590.6 284.6L588.7 283.9L586.8 286.7L582.9 288.6L587.1 294.8L586.3 296.4L590.2 302.0L590.1 305.1L587.8 306.6L586.1 304.9L588.2 300.9L583.9 302.8L582.8 301.5L583.4 299.6L580.3 296.8L580.6 292.1L577.7 293.5L578.2 306.1L575.4 306.8L573.6 305.3L574.8 300.9L574.1 296.3L572.3 296.2L571.0 292.9L572.8 289.8L575.6 278.7L580.2 273.1L589.1 275.2L594.1 275.0L598.5 271.5L599.2 272.6L595.7 277.4L592.4 278.3L588.2 277.3L577.1 278.3ZM609.9 280.7L608.6 274.5L611.0 268.9L611.3 271.6L613.9 272.0L614.3 274.0L614.0 278.2L611.8 277.7L611.1 280.6L612.9 283.2L611.7 283.8ZM601.2 250.3L599.9 252.5L594.8 249.7L593.5 246.2L594.9 244.0L592.1 241.7L590.7 243.7L588.7 243.5L585.4 246.2L584.7 244.8L586.4 240.7L591.6 237.5L593.1 239.7L596.4 238.4L597.1 236.3L600.2 236.1L600.0 232.4L603.5 234.7L604.9 244.8L603.4 249.2L601.8 244.3L599.8 246.7ZM575.0 228.6L569.8 234.5L564.0 239.1L571.9 229.4L574.2 224.6ZM588.7 230.0L589.2 227.0L591.6 226.7L590.9 230.0L594.1 225.3L593.7 229.9L589.4 236.0L586.7 232.6ZM585.1 229.1L584.6 222.1L587.2 223.6L590.0 223.6L589.9 225.6L587.9 227.7ZM597.1 227.2L595.8 227.0L595.1 224.0L597.7 224.4L597.6 222.6L595.0 218.9L599.2 219.0L600.4 220.8L601.6 226.2L598.2 224.9L599.4 229.5L597.3 230.6ZM581.8 220.6L580.0 218.2L577.8 214.5L581.5 214.7L583.0 216.5ZM586.2 201.1L583.6 202.7L582.9 206.6L583.9 210.4L588.1 210.4L593.6 213.0L594.1 219.0L589.1 214.1L588.0 215.9L585.2 213.0L581.3 213.7L579.1 212.7L580.7 209.4L579.4 208.3L578.8 210.1L576.6 207.3L575.8 200.6L577.6 202.2L578.0 194.6L579.5 190.3L584.8 191.6L586.1 190.4L585.8 193.6L587.3 197.1ZM584.9 159.0L581.5 169.6L579.6 173.6L577.3 169.5L576.8 165.9L582.9 157.6ZM617.4 119.0L620.0 118.1L620.0 122.7L619.2 122.3Z" fill="#e9e0c8" fill-rule="evenodd"/><g class="pin" data-mappa="m3" data-k="0" tabindex="0"><circle class="anello" cx="196.0" cy="87.2" r="14"/><circle class="cuore" cx="196.0" cy="87.2" r="9"/><text x="216.0" y="94.2" text-anchor="start" style="font-size:21px">Turchia</text></g><g class="pin" data-mappa="m3" data-k="1" tabindex="0"><circle class="anello" cx="496.4" cy="264.5" r="14"/><circle class="cuore" cx="496.4" cy="264.5" r="9"/><text x="476.4" y="271.5" text-anchor="end" style="font-size:21px">Malesia</text></g><g class="pin" data-mappa="m3" data-k="2" tabindex="0"><circle class="anello" cx="545.8" cy="291.5" r="14"/><circle class="cuore" cx="545.8" cy="291.5" r="9"/><text x="525.8" y="298.5" text-anchor="end" style="font-size:21px">Indonesia</text></g><g class="pin" data-mappa="m3" data-k="3" tabindex="0"><circle class="anello" cx="521.8" cy="202.3" r="14"/><circle class="cuore" cx="521.8" cy="202.3" r="9"/><text x="501.8" y="209.3" text-anchor="end" style="font-size:21px">Vietnam</text></g><g class="pin" data-mappa="m3" data-k="4" tabindex="0"><circle class="anello" cx="96.1" cy="38.5" r="14"/><circle class="cuore" cx="96.1" cy="38.5" r="9"/><text x="116.1" y="45.5" text-anchor="start" style="font-size:21px">Unione europea</text></g></svg>
+      <div><div class="luogo-scheda" id="m3"></div></div>
+    </div>
+    <div class="applet-fonte">Coste: Natural Earth. Dati: Eurostat, commercio di rifiuti plastici 2024.</div>
+  </div>
+<script type="application/json" class="spec-mappa" data-id="m3">[{"anno": "426.000 t", "tit": "Turchia: prima destinazione", "txt": "Nel 2024 la Turchia ha ricevuto 426.000 tonnellate di rifiuti plastici dall’Unione europea."}, {"anno": "344.000 t", "tit": "Malesia", "txt": "Seconda destinazione nel 2024, con 344.000 tonnellate."}, {"anno": "208.000 t", "tit": "Indonesia", "txt": "Terza destinazione, con 208.000 tonnellate."}, {"anno": "187.000 t", "tit": "Vietnam", "txt": "Quarta destinazione, con 187.000 tonnellate."}, {"anno": "1,5 milioni t", "tit": "Da dove partono", "txt": "Nel 2024 l’Unione europea ha spedito fuori dai suoi confini 1,5 milioni di tonnellate di rifiuti plastici, il 13% in più dell’anno prima."}]</script>
+  <div class="testo">
+    <p>Riciclare non è inutile. Funziona bene su una fetta stretta: bottiglie in PET e flaconi in HDPE, che qualcuno è disposto a ricomprare. Anche lì però il cerchio non si chiude del tutto. A ogni fusione le catene della plastica si accorciano, e quasi tutte reggono due o tre giri. Delle scaglie ottenute dalle bottiglie, in Europa solo il 31% torna a essere una bottiglia: il resto diventa fibra, poi panchina, poi combustibile.</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">31%</div>
+    <div class="cifra-testo">Le scaglie di bottiglie in PET che in Europa tornano a essere bottiglie (ESPER, 2022)</div>
+  </div>
   <div class="applet">
     <div class="applet-header">
-      <div class="applet-numero">03</div>
-      <div class="applet-titolo">Il triangolo che non promette nulla</div>
-      <div class="applet-istruzione">Clicca un numero: scoprirai che il simbolo dice di che plastica è fatta la confezione, non che qualcuno la ricicli.</div>
+      <div class="applet-titolo">I tuoi chili</div>
+      <div class="applet-istruzione">Che fine fanno, in proporzione ai dati nazionali, i chili che metti nel bidone giallo in un anno.</div>
     </div>
-    <div class="rc-griglia" id="rcGriglia"></div>
-    <div class="box-testo">
-      <span class="rc-verdetto" id="rcVerdetto"></span>
-      <div class="rc-nome" id="rcNome"></div>
-      <div id="rcTesto"></div>
-    </div>
-    <div class="applet-fonte">
-      Fonti: i codici furono introdotti nel 1988 dalla Society of the Plastics Industry (oggi Plastics Industry Association); la revisione dello standard ASTM D7611 del 2013 ha sostituito le tre frecce inseguenti con un triangolo pieno, ma il vecchio simbolo resta il più diffuso. La stessa associazione ha poi riconosciuto che l'uso del codice come strumento di comunicazione al consumatore è «inappropriato»; l'EPA statunitense ha proposto di considerare il simbolo ingannevole (E&amp;E News/Politico, <em>EPA looks to toss 'deceptive' plastics recycling symbol</em>). Sugli sbocchi di mercato reali: The Last Beach Cleanup e Beyond Plastics, <em>The Real Truth About the U.S. Plastics Recycling Rate</em>, maggio 2022.
-    </div>
+    <div class="scelta-riga"><button class="scelta-btn attivo" data-barre="b4" data-k="0">Italia</button><button class="scelta-btn" data-barre="b4" data-k="1">Veneto</button><button class="scelta-btn" data-barre="b4" data-k="2">Sardegna</button></div>
+    <div class="barre" id="b4"></div>
+    <p class="barre-nota" id="b4n"></p>
+    <div class="applet-fonte">Calcolo proporzionale sui dati COREPLA 2024: 62,1% riciclato; del resto l'86,5% ai cementifici e il 13% ai termovalorizzatori. Medie regionali di raccolta: COREPLA. È una stima, non il destino misurato dei rifiuti di una regione.</div>
   </div>
-
-  <div class="testo">
-    <p>Quel triangolo è la sintesi di tutta la vicenda. Lo inventò nel 1988 la Society of the Plastics Industry, l'associazione dei produttori: dentro c'è un numero che identifica il polimero, intorno ci sono tre frecce che inseguono, cioè il simbolo universale del riciclo. Nel 2013 lo standard ASTM ha sostituito le frecce con un triangolo pieno proprio per togliere l'equivoco, ma sulle confezioni le frecce sono ancora dappertutto — e su un vasetto in PS numero 6 non significano niente.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">04</div>
-      <div class="applet-titolo">Cinquant'anni di una promessa</div>
-      <div class="applet-istruzione">Clicca una tappa: in diversi casi l'industria aveva già messo per iscritto quello che oggi mostrano le statistiche.</div>
-    </div>
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-dettaglio" id="tlDettaglio"></div>
-    <div class="applet-fonte">
-      Fonti: Laura Sullivan, <em>How Big Oil Misled The Public Into Believing Plastic Would Be Recycled</em>, NPR, 11 settembre 2020, e il documentario <em>Plastic Wars</em>, PBS Frontline/NPR, 31 marzo 2020, per i documenti interni del 1974 e le dichiarazioni di Larry Thomas; OCSE, <em>Global Plastics Outlook: Economic Drivers, Environmental Impacts and Policy Options</em>, febbraio 2022; Eurostat, dati sui rifiuti da imballaggio 2023 e sull'export di rifiuti plastici 2024.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>C'è poi il capitolo che non si vede dal bidone: l'esportazione. Nel 2024 l'Unione europea ha spedito fuori dai propri confini 1,5 milioni di tonnellate di rifiuti plastici, il 13% in più dell'anno prima, con la Turchia prima destinataria a 426.000 tonnellate e la Malesia seconda a 344.000. I rifiuti esportati possono essere conteggiati negli obiettivi europei se trattati in condizioni equivalenti a quelle UE: una condizione che, a qualche migliaio di chilometri di distanza, è molto più facile da dichiarare che da verificare.</p>
-  </div>
-
-  <div class="applet">
-    <div class="applet-header">
-      <div class="applet-numero">05</div>
-      <div class="applet-titolo">I tuoi 26 chili</div>
-      <div class="applet-istruzione">Scegli la tua regione o muovi il cursore: la barra applica alla tua raccolta annuale le proporzioni nazionali del 2024.</div>
-    </div>
-    <div class="cal-regioni" id="calRegioni"></div>
-    <div class="cal-slider-riga">
-      <input type="range" id="calRange" min="5" max="45" step="0.1" value="26" oninput="aggiornaCalc(this.value, null)">
-      <div class="cal-kg" id="calKg">26,0 kg</div>
-    </div>
-    <div class="cal-barra">
-      <div class="cal-seg" id="segRic" style="background:#4f8a3a;"></div>
-      <div class="cal-seg" id="segCem" style="background:#b0553a;"></div>
-      <div class="cal-seg" id="segTer" style="background:#d3a04a;"></div>
-    </div>
-    <div class="cal-legenda" id="calLegenda"></div>
-    <div class="applet-fonte">
-      Fonti: COREPLA, <em>Dati 2024</em>: 1.500.000 tonnellate raccolte e 931.096 riciclate (62,1% del raccolto); del materiale non riciclato, l'86,5% è stato bruciato nei cementifici — 41,9% in Italia e 44,46% all'estero — il 13% nei termovalorizzatori e lo 0,06% è finito in discarica. Medie regionali di raccolta pro capite: Sardegna 36,4 kg, Veneto 30,9 kg, Liguria 29,6 kg, media nazionale oltre 26 kg. Il calcolo applica le proporzioni nazionali alla raccolta individuale: è una stima proporzionale, non il destino misurato dei rifiuti di una singola regione.
-    </div>
-  </div>
-
-  <div class="testo">
-    <p>Nulla di tutto questo significa che il riciclo sia una finzione: significa che funziona bene su una fetta stretta e non funziona sul resto. Le bottiglie in PET e i flaconi in HDPE hanno una filiera vera, con acquirenti che pagano; e anche lì il cerchio non si chiude del tutto, perché a ogni ciclo termico le catene del polimero si accorciano e la maggior parte delle plastiche regge due o tre giri. È la differenza tra un materiale che torna se stesso e un materiale che scende una rampa: dalla bottiglia alla fibra, dalla fibra alla panchina, dalla panchina al forno.</p>
-  </div>
+<script type="application/json" class="spec-barre" data-id="b4">{"stati": [{"label": "Italia", "rows": [["Riciclati", 16.1, "#4f8a3a"], ["Bruciati nei cementifici", 8.5, "#b5452f"], ["Bruciati nei termovalorizzatori", 1.3, "#d07a2c"]], "nota": "Su 26 kg raccolti a testa in un anno."}, {"label": "Veneto", "rows": [["Riciclati", 19.2, "#4f8a3a"], ["Bruciati nei cementifici", 10.1, "#b5452f"], ["Bruciati nei termovalorizzatori", 1.5, "#d07a2c"]], "nota": "Su 30,9 kg raccolti a testa in un anno."}, {"label": "Sardegna", "rows": [["Riciclati", 22.6, "#4f8a3a"], ["Bruciati nei cementifici", 11.9, "#b5452f"], ["Bruciati nei termovalorizzatori", 1.8, "#d07a2c"]], "nota": "Su 36,4 kg raccolti a testa in un anno."}], "max": 24, "dec": 1, "suf": " kg", "pre": ""}</script>
 
   <div class="frase-finale">
-    <p>Il bidone giallo non mente: separa davvero. Ma separa solo ciò che qualcuno, più a valle, sa già ricomprare — e quella parte la decide chi progetta la confezione, non chi la butta.</p>
+    <p>La prossima volta che butti una vaschetta nera nel bidone giallo, ricordati che il lettore del centro di selezione non la vedrà nemmeno.</p>
   </div>
 
   <div class="fonti">
     <h3>Fonti dei dati</h3>
     <ul>
-      <li>OCSE, <em>Global Plastics Outlook: Economic Drivers, Environmental Impacts and Policy Options</em>, febbraio 2022 — 9% dei rifiuti plastici effettivamente riciclati, 19% inceneriti, ~50% in discarica controllata, 22% in discariche incontrollate, bruciati all'aperto o dispersi; rifiuti plastici da 156 Mt (2000) a 353 Mt (2019) — <a href="https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en.html">oecd.org</a></li>
-      <li>Ellen MacArthur Foundation e World Economic Forum, <em>The New Plastics Economy: Rethinking the Future of Plastics</em>, gennaio 2016 — degli imballaggi in plastica il 14% è raccolto, il 2% riciclato a ciclo chiuso, l'8% declassato a usi inferiori, il 4% perso nel processo — <a href="https://www.ellenmacarthurfoundation.org/the-new-plastics-economy-rethinking-the-future-of-plastics">ellenmacarthurfoundation.org</a></li>
-      <li>COREPLA, <em>Dati 2024</em>, presentati all'Assemblea annuale del Consorzio, 21 maggio 2025 — 1.500.000 t raccolte (+4%), oltre 26 kg pro capite, 931.096 t riciclate, 7.396 comuni e 97% della popolazione, 33 centri di selezione e 75 impianti di riciclo, 513.393 t di plasmix — <a href="https://www.corepla.it/">corepla.it</a></li>
-      <li>Greenpeace Italia, <em>Plastica, Italia campione del riciclo?</em>, inchiesta sui documenti ufficiali di COREPLA e CONAI, 13 novembre 2024 — 55,1% di avvio a riciclo nel 2022 contro 48% di riciclo effettivo nel 2023; ~700.000 t/anno avviate a riciclo e ~500.000 t di scarti tra 2021 e 2023; audit indipendenti su soli tre impianti — <a href="https://www.greenpeace.org/italy/storia/25455/italia-riciclo-plastica/">greenpeace.org/italy</a></li>
-      <li>Eurostat, <em>Plastic packaging waste in the EU: 35.3 kg per person</em>, 22 ottobre 2025 (dati 2023) — 42,1% di riciclo degli imballaggi in plastica nell'UE; Belgio 59,5%, Lettonia 59,2%, Slovacchia 54,1%; Ungheria 23,0%, Francia 25,7%, Austria 26,9%; il cambio di metodologia del 2020 ha abbassato il dato UE di 3,4 punti — <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251022-1">ec.europa.eu/eurostat</a></li>
-      <li>Eurostat, dati sul commercio di rifiuti plastici 2024 — 1,5 Mt esportate dall'UE (+13% sul 2023), Turchia 426.000 t, Malesia 344.000 t, Indonesia 208.000 t, Vietnam 187.000 t</li>
-      <li>The Last Beach Cleanup e Beyond Plastics, <em>The Real Truth About the U.S. Plastics Recycling Rate</em>, maggio 2022 — 5-6% di riciclo negli Stati Uniti nel 2021 (era 8,7% nel 2018), 85% in discarica, 10% incenerito — <a href="https://www.beyondplastics.org/reports/the-real-truth-about-the-us-plastics-recycling-rate">beyondplastics.org</a></li>
-      <li>Laura Sullivan, <em>How Big Oil Misled The Public Into Believing Plastic Would Be Recycled</em>, NPR, 11 settembre 2020, e <em>Plastic Wars</em>, PBS Frontline/NPR, 31 marzo 2020 — documento industriale del 1974 e dichiarazioni di Larry Thomas, ex presidente della Society of the Plastics Industry — <a href="https://www.npr.org/2020/09/11/897692090/how-big-oil-misled-the-public-into-believing-plastic-would-be-recycled">npr.org</a></li>
+      <li>OCSE, <em>Global Plastics Outlook: Economic Drivers, Environmental Impacts and Policy Options</em>, febbraio 2022: 9% dei rifiuti plastici effettivamente riciclati, 19% inceneriti, ~50% in discarica controllata, 22% in discariche incontrollate, bruciati all'aperto o dispersi; rifiuti plastici da 156 Mt (2000) a 353 Mt (2019): <a href="https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en.html">oecd.org</a></li>
+      <li>Ellen MacArthur Foundation e World Economic Forum, <em>The New Plastics Economy: Rethinking the Future of Plastics</em>, gennaio 2016: degli imballaggi in plastica il 14% è raccolto, il 2% riciclato a ciclo chiuso, l'8% declassato a usi inferiori, il 4% perso nel processo: <a href="https://www.ellenmacarthurfoundation.org/the-new-plastics-economy-rethinking-the-future-of-plastics">ellenmacarthurfoundation.org</a></li>
+      <li>COREPLA, <em>Dati 2024</em>, presentati all'Assemblea annuale del Consorzio, 21 maggio 2025: 1.500.000 t raccolte (+4%), oltre 26 kg pro capite, 931.096 t riciclate, 7.396 comuni e 97% della popolazione, 33 centri di selezione e 75 impianti di riciclo, 513.393 t di plasmix: <a href="https://www.corepla.it/">corepla.it</a></li>
+      <li>Greenpeace Italia, <em>Plastica, Italia campione del riciclo?</em>, inchiesta sui documenti ufficiali di COREPLA e CONAI, 13 novembre 2024: 55,1% di avvio a riciclo nel 2022 contro 48% di riciclo effettivo nel 2023; ~700.000 t/anno avviate a riciclo e ~500.000 t di scarti tra 2021 e 2023; audit indipendenti su soli tre impianti: <a href="https://www.greenpeace.org/italy/storia/25455/italia-riciclo-plastica/">greenpeace.org/italy</a></li>
+      <li>Eurostat, <em>Plastic packaging waste in the EU: 35.3 kg per person</em>, 22 ottobre 2025 (dati 2023): 42,1% di riciclo degli imballaggi in plastica nell'UE; Belgio 59,5%, Lettonia 59,2%, Slovacchia 54,1%; Ungheria 23,0%, Francia 25,7%, Austria 26,9%; il cambio di metodologia del 2020 ha abbassato il dato UE di 3,4 punti: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251022-1">ec.europa.eu/eurostat</a></li>
+      <li>Eurostat, dati sul commercio di rifiuti plastici 2024: 1,5 Mt esportate dall'UE (+13% sul 2023), Turchia 426.000 t, Malesia 344.000 t, Indonesia 208.000 t, Vietnam 187.000 t</li>
+      <li>The Last Beach Cleanup e Beyond Plastics, <em>The Real Truth About the U.S. Plastics Recycling Rate</em>, maggio 2022: 5-6% di riciclo negli Stati Uniti nel 2021 (era 8,7% nel 2018), 85% in discarica, 10% incenerito: <a href="https://www.beyondplastics.org/reports/the-real-truth-about-the-us-plastics-recycling-rate">beyondplastics.org</a></li>
+      <li>Laura Sullivan, <em>How Big Oil Misled The Public Into Believing Plastic Would Be Recycled</em>, NPR, 11 settembre 2020, e <em>Plastic Wars</em>, PBS Frontline/NPR, 31 marzo 2020: documento industriale del 1974 e dichiarazioni di Larry Thomas, ex presidente della Society of the Plastics Industry: <a href="https://www.npr.org/2020/09/11/897692090/how-big-oil-misled-the-public-into-believing-plastic-would-be-recycled">npr.org</a></li>
       <li>ASTM D7611, revisione 2013, sui codici di identificazione delle resine introdotti nel 1988 dalla Society of the Plastics Industry; E&amp;E News/Politico, <em>EPA looks to toss 'deceptive' plastics recycling symbol</em></li>
-      <li>Lanxess, <em>Black pigment for recyclable plastic packaging</em>, sull'assorbimento del vicino infrarosso da parte del nerofumo e sulla quota di plastiche non ordinabili negli impianti di selezione — <a href="https://lanxess.com/en/products/brands/bayferrox/news/black-pigment-for-recyclable-plastic-packaging">lanxess.com</a></li>
-      <li>ESPER, <em>Il PET è la plastica più riciclabile e riciclata, ma potrebbe essere più circolare</em>, 18 febbraio 2022 — delle scaglie ottenute dalle bottiglie in Europa solo il 31% torna a essere bottiglia — <a href="https://esper.it/2022/02/18/il-pet-e-la-plastica-piu-riciclabile-e-riciclata-ma-potrebbe-essere-piu-circolare/">esper.it</a></li>
+      <li>Lanxess, <em>Black pigment for recyclable plastic packaging</em>, sull'assorbimento del vicino infrarosso da parte del nerofumo e sulla quota di plastiche non ordinabili negli impianti di selezione: <a href="https://lanxess.com/en/products/brands/bayferrox/news/black-pigment-for-recyclable-plastic-packaging">lanxess.com</a></li>
+      <li>ESPER, <em>Il PET è la plastica più riciclabile e riciclata, ma potrebbe essere più circolare</em>, 18 febbraio 2022: delle scaglie ottenute dalle bottiglie in Europa solo il 31% torna a essere bottiglia: <a href="https://esper.it/2022/02/18/il-pet-e-la-plastica-piu-riciclabile-e-riciclata-ma-potrebbe-essere-piu-circolare/">esper.it</a></li>
     </ul>
   </div>
 
 </div>
 
 <script>
-/* ── APPLET 01 · NASTRO DI SELEZIONE ── */
-var oggetti = [
-  { nome: 'Bottiglia<br>d\'acqua', col: '#8fb8c9', w: 16, h: 30, r: 7, esito: 'riciclo',
-    txt: "<strong>Riconosciuta: PET trasparente</strong>È il flusso migliore che esista. Le balle di PET incolore hanno un prezzo di mercato e un acquirente garantito, e il lettore le identifica in pochi millisecondi. In Europa, però, delle scaglie ricavate dalle bottiglie solo il 31% torna a essere una bottiglia: il resto diventa fibra tessile, reggette, vaschette." },
-  { nome: 'Flacone del<br>detersivo', col: '#c9d2c1', w: 22, h: 28, r: 5, esito: 'riciclo',
-    txt: "<strong>Riconosciuto: HDPE</strong>Polimero unico, parete spessa, colore chiaro: il caso facile. L'HDPE dei flaconi è il secondo flusso con una filiera industriale vera in Italia, e rientra come nuovi flaconi per detergenza o come tubi. È anche il motivo per cui il tappo va lasciato attaccato: da solo, in mezzo al nastro, un tappo è troppo piccolo per essere ordinato." },
-  { nome: 'Vaschetta nera<br>della carne', col: '#2b2b2b', w: 26, h: 16, r: 3, esito: 'plasmix',
-    txt: "<strong>Non riconosciuta: invisibile al lettore</strong>La vaschetta può essere in PET perfettamente riciclabile, ma è colorata con nerofumo, che assorbe quasi tutto il vicino infrarosso. Per il sensore lì non passa niente: nessuno spettro, nessuna classificazione, nessun soffio d'aria. Esistono pigmenti neri alternativi che riflettono l'infrarosso, ma sono ancora una scelta del produttore, non un obbligo." },
-  { nome: 'Busta di<br>patatine', col: '#c9a227', w: 28, h: 20, r: 2, esito: 'plasmix',
-    txt: "<strong>Riconosciuta come «multistrato»</strong>Sotto il dito ci sono tre materiali laminati insieme: PET per la stampa, un velo di alluminio per la barriera alla luce, polipropilene per la saldatura. Nessun impianto commerciale li separa a costi sostenibili, e un solo polimero contaminato manda fuori specifica un intero lotto. Va nel plasmix." },
-  { nome: 'Tubetto di<br>dentifricio', col: '#dfe7ee', w: 14, h: 30, r: 6, esito: 'plasmix',
-    txt: "<strong>Riconosciuto come «multistrato»</strong>Stesso problema della busta, aggravato dal residuo di prodotto che resta dentro. I tubetti monomateriale in polietilene esistono da qualche anno e sono ordinabili dai lettori, ma finché sullo scaffale convivono le due versioni l'impianto tratta l'intera categoria come frazione eterogenea." },
-  { nome: 'Vasetto di<br>yogurt', col: '#f0eae0', w: 20, h: 22, r: 4, esito: 'plasmix',
-    txt: "<strong>Riconosciuto: PS — ma non comprato da nessuno</strong>Qui il lettore funziona benissimo: legge polistirene e lo classifica. Il problema è a valle. Il PS ha pochissimi riciclatori e prezzi che non ripagano la selezione, quindi in gran parte non viene nemmeno separato e scivola nel plasmix. Riconoscibile non vuol dire riciclabile: vuol dire solo che la macchina sa che cos'è." }
-];
-var selIdx = 0, selAnim = null;
-
-function costruisciScelte() {
-  var c = document.getElementById('selScelte');
-  for (var i = 0; i < oggetti.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'sel-btn' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = oggetti[i].nome;
-    b.onclick = (function (k) { return function () { scegliOggetto(k); }; })(i);
-    c.appendChild(b);
-  }
-  scegliOggetto(0);
-}
-
-function scegliOggetto(i) {
-  if (selAnim) { cancelAnimationFrame(selAnim); selAnim = null; }
-  selIdx = i;
-  var btns = document.querySelectorAll('.sel-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var o = oggetti[i];
-  var f = document.getElementById('oggForma');
-  f.setAttribute('width', o.w); f.setAttribute('height', o.h);
-  f.setAttribute('x', -o.w / 2); f.setAttribute('y', -o.h / 2);
-  f.setAttribute('rx', o.r); f.setAttribute('fill', o.col);
-  f.setAttribute('stroke', '#8a8378'); f.setAttribute('stroke-width', '1');
-  document.getElementById('oggetto').setAttribute('transform', 'translate(30,' + (96 - o.h / 2) + ')');
-  document.getElementById('raggio').setAttribute('opacity', 0);
-  document.getElementById('soffio').setAttribute('opacity', 0);
-  document.getElementById('selEsito').innerHTML = '<span style="color:#575d66">Premi «Avvia il nastro» per far passare l\'oggetto sotto il lettore.</span>';
-  document.getElementById('selAvvia').disabled = false;
-}
-
-function avviaNastro() {
-  if (selAnim) return;
-  var o = oggetti[selIdx];
-  var yBase = 96 - o.h / 2;
-  var t0 = performance.now(), DUR = 3200;
-  document.getElementById('selAvvia').disabled = true;
-  document.getElementById('selEsito').innerHTML = '<span style="color:#575d66">Il nastro corre…</span>';
-  function passo(ts) {
-    var t = Math.min((ts - t0) / DUR, 1);
-    var x, y;
-    if (t < 0.45) {                       // corsa verso il lettore
-      var u = t / 0.45;
-      x = 30 + u * (200 - 30); y = yBase;
-      document.getElementById('raggio').setAttribute('opacity', u > 0.75 ? 0.35 : 0);
-    } else if (t < 0.58) {                // lettura
-      x = 200; y = yBase;
-      document.getElementById('raggio').setAttribute('opacity', o.esito === 'riciclo' ? 0.6 : 0.12);
-    } else {                              // smistamento
-      var v = (t - 0.58) / 0.42;
-      document.getElementById('raggio').setAttribute('opacity', Math.max(0.6 * (1 - v * 3), 0));
-      if (o.esito === 'riciclo') {
-        document.getElementById('soffio').setAttribute('opacity', v < 0.4 ? 1 : 0);
-        x = 200 + v * (351 - 200);
-        y = yBase + v * v * (57 - yBase);
-      } else {
-        x = 200 + v * (351 - 200);
-        y = yBase + v * v * (148 - yBase);
-      }
-    }
-    document.getElementById('oggetto').setAttribute('transform', 'translate(' + x + ',' + y + ')');
-    if (t < 1) { selAnim = requestAnimationFrame(passo); }
-    else {
-      selAnim = null;
-      document.getElementById('soffio').setAttribute('opacity', 0);
-      document.getElementById('selAvvia').disabled = false;
-      document.getElementById('selEsito').innerHTML = o.txt;
-    }
-  }
-  selAnim = requestAnimationFrame(passo);
-}
-
-/* rulli decorativi sotto il nastro */
 (function () {
-  var g = document.getElementById('rulli'), s = '';
-  for (var x = 26; x < 390; x += 26) s += '<circle cx="' + x + '" cy="109" r="5" fill="#ded8cd"></circle>';
-  g.innerHTML = s;
+  function fmt(v, sp) { var s = v.toFixed(sp.dec).replace('.', ','); var p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (sp.pre || '') + p.join(',') + (sp.suf || ''); }
+  document.querySelectorAll('.spec-barre').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      var st = sp.stati[k];
+      document.getElementById(id).innerHTML = st.rows.map(function (r) {
+        return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + Math.max(Math.abs(r[1]) / (st.max || sp.max) * 100, 1) + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + (r[3] || fmt(r[1], sp)) + '</span></div>';
+      }).join('');
+      document.getElementById(id + 'n').textContent = st.nota || '';
+      document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-barre="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-svg').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    function show(k) {
+      document.getElementById(id).innerHTML = sp[k].svg;
+      document.getElementById(id + 'n').textContent = sp[k].nota || '';
+      document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.classList.toggle('attivo', +b.getAttribute('data-k') === k); });
+    }
+    document.querySelectorAll('[data-svg="' + id + '"]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-k')); }); });
+    show(0);
+  });
+  document.querySelectorAll('.spec-mappa').forEach(function (el) {
+    var sp = JSON.parse(el.textContent), id = el.getAttribute('data-id');
+    var pins = document.querySelectorAll('.pin[data-mappa="' + id + '"]');
+    function show(k) {
+      pins.forEach(function (p) { p.classList.toggle('attivo', +p.getAttribute('data-k') === k); });
+      var l = sp[k];
+      document.getElementById(id).innerHTML = (l.anno ? '<div class="luogo-anno">' + l.anno + '</div>' : '') + '<h4>' + l.tit + '</h4><p>' + l.txt + '</p>';
+    }
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () { show(+p.getAttribute('data-k')); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(+p.getAttribute('data-k')); });
+    });
+    show(0);
+  });
 })();
-
-/* ── APPLET 02 · PUNTO DI CALCOLO ── */
-var punti = [
-  { pos: 0.055, fill: 1.00, num: '100%', eti: 'di quello che hai buttato nel bidone giallo',
-    txt: "È l'unica percentuale che dipende davvero da te: nel 2024 in Italia sono state 1.500.000 tonnellate, oltre 26 chili a testa. Da qui in avanti non decide più il cittadino — decidono il progetto della confezione e il prezzo dei polimeri." },
-  { pos: 0.42, fill: 0.551, num: '55,1%', eti: '«avvio a riciclo» — il dato italiano del 2022',
-    txt: "È il numero su cui l'Italia ha costruito la propria fama di campione. Misura il materiale che <em>esce</em> dai centri di selezione con destinazione riciclo, ed è pesato prima che il riciclatore lo lavori: comprende quindi anche la quota che verrà scartata più avanti. Tra il 2021 e il 2023 COREPLA ha avviato a riciclo circa 700.000 tonnellate l'anno, producendo però anche circa 500.000 tonnellate di scarti." },
-  { pos: 0.72, fill: 0.48, num: '48%', eti: 'riciclo effettivo 2023, con le nuove regole UE',
-    txt: "Le regole europee entrate a regime nel 2020 spostano il metro più a valle: conta solo ciò che entra davvero in un'operazione di riciclo. Ricalcolato così, il 55,1% del 2022 diventa il 48% del 2023 — sette punti evaporati senza che sia cambiato nulla sul nastro. Nel 2024 COREPLA dichiara 931.096 tonnellate riciclate, sfiorando l'obiettivo UE del 50% con un anno di anticipo." },
-  { pos: 0.965, fill: 0.02, num: '2%', eti: 'imballaggi che tornano imballaggi, nel mondo',
-    txt: "L'ultimo metro è il più severo: quanta plastica torna a essere un prodotto dello stesso valore. Su scala globale la Ellen MacArthur Foundation contava, già nel 2016, il 14% degli imballaggi raccolto, l'8% declassato a usi inferiori, il 4% perso nel processo — e il 2% rientrato in un ciclo chiuso." }
-];
-
-function costruisciTacche() {
-  var g = document.getElementById('pcTacche'), s = '';
-  for (var i = 0; i < punti.length; i++) {
-    var x = 14 + punti[i].pos * 372;
-    s += '<line x1="' + x + '" y1="30" x2="' + x + '" y2="58" stroke="#b9b3a8" stroke-width="1.5"></line>';
-    s += '<text x="' + x + '" y="70" font-family="sans-serif" font-size="9" fill="#9a948a" text-anchor="middle">' + (i + 1) + '</text>';
-  }
-  g.innerHTML = s;
-}
-
-function mostraPunto(i) {
-  var btns = document.querySelectorAll('.pc-btn');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', k === i);
-  var p = punti[i];
-  document.getElementById('pcMetro').setAttribute('transform', 'translate(' + (14 + p.pos * 372) + ',0)');
-  document.getElementById('pcRiempi').setAttribute('width', Math.max(p.fill * 372, 8));
-  document.getElementById('pcNum').textContent = p.num;
-  document.getElementById('pcEti').textContent = p.eti;
-  document.getElementById('pcTesto').innerHTML = p.txt;
-}
-
-/* ── APPLET 03 · CODICI RESINA ── */
-var codici = [
-  { n: 1, sigla: 'PET', nome: 'Polietilene tereftalato', col: '#4f8a3a', verd: 'Filiera reale',
-    txt: "Bottiglie di acqua e bibite, vaschette trasparenti. È la plastica più riciclata al mondo e l'unica con un mercato che paga bene le balle incolori. Anche qui, però, il cerchio non si chiude: in Europa solo il 31% delle scaglie ricavate dalle bottiglie torna a essere bottiglia." },
-  { n: 2, sigla: 'HDPE', nome: 'Polietilene ad alta densità', col: '#4f8a3a', verd: 'Filiera reale',
-    txt: "Flaconi di detersivo e shampoo, taniche, tappi. Polimero unico, parete spessa, facile da leggere e da lavare: insieme al PET è il secondo dei due soli flussi italiani con impianti che se lo contendono." },
-  { n: 3, sigla: 'PVC', nome: 'Cloruro di polivinile', col: '#b0553a', verd: 'Quasi nessuno sbocco',
-    txt: "Tubi, infissi, blister dei farmaci. Contiene cloro: se finisce per errore in un lotto di PET, durante l'estrusione libera acido cloridrico e manda fuori specifica l'intera partita. Per questo negli impianti è cercato per essere <em>eliminato</em>, non per essere recuperato." },
-  { n: 4, sigla: 'LDPE', nome: 'Polietilene a bassa densità', col: '#d3a04a', verd: 'Sbocco parziale',
-    txt: "Pellicole, sacchetti, film da imballaggio. Il film industriale trasparente, raccolto pulito e in grandi quantità, si ricicla senza problemi. Il sacchetto domestico sporco è un'altra storia: è leggero, si avvolge attorno ai vagli rotanti e viene scartato prima ancora di arrivare al lettore." },
-  { n: 5, sigla: 'PP', nome: 'Polipropilene', col: '#d3a04a', verd: 'Sbocco parziale',
-    txt: "Tappi, vaschette del gelato, contenitori per alimenti, cassette. La filiera esiste e sta crescendo, ma il materiale è spesso pigmentato, multiforme e a contatto con residui alimentari: la quota che diventa granulo di qualità resta molto inferiore a quella raccolta." },
-  { n: 6, sigla: 'PS', nome: 'Polistirene', col: '#b0553a', verd: 'Quasi nessuno sbocco',
-    txt: "Vasetti di yogurt, vaschette del pesce, polistirolo espanso. Leggerissimo — quindi costosissimo da trasportare in rapporto al peso — e con pochissimi acquirenti: viene riconosciuto dai lettori ma raramente vale la pena separarlo. Destinazione tipica: plasmix." },
-  { n: 7, sigla: 'ALTRO', nome: 'Tutto il resto', col: '#b0553a', verd: 'Non è un materiale',
-    txt: "Il 7 non identifica un polimero: è la casella «altro». Ci finiscono policarbonato, poliuretano, ABS, bioplastiche e soprattutto i multistrato — buste, tubetti, cartoni per bevande. Per definizione non può avere una filiera dedicata, perché non si sa che cosa ci sia dentro." }
-];
-
-function costruisciCodici() {
-  var g = document.getElementById('rcGriglia');
-  for (var i = 0; i < codici.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'rc-cella' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<svg viewBox="0 0 60 56" xmlns="http://www.w3.org/2000/svg">' +
-      '<polygon class="rc-tri" points="30,6 54,48 6,48"></polygon>' +
-      '<text class="rc-num" x="30" y="42">' + codici[i].n + '</text></svg>' +
-      '<span class="rc-sigla">' + codici[i].sigla + '</span>';
-    b.onclick = (function (k) { return function () { mostraCodice(k); }; })(i);
-    g.appendChild(b);
-  }
-  mostraCodice(0);
-}
-
-function mostraCodice(i) {
-  var celle = document.querySelectorAll('.rc-cella');
-  for (var k = 0; k < celle.length; k++) celle[k].classList.toggle('attivo', k === i);
-  var c = codici[i];
-  var v = document.getElementById('rcVerdetto');
-  v.textContent = c.verd;
-  v.style.background = c.col;
-  document.getElementById('rcNome').textContent = c.n + ' · ' + c.nome;
-  document.getElementById('rcTesto').innerHTML = c.txt;
-}
-
-/* ── APPLET 04 · LINEA DEL TEMPO ── */
-var tappe = [
-  { anno: '1974', tit: 'Il dubbio messo per iscritto',
-    txt: "In un discorso interno all'industria, un dirigente del settore scrive che il riciclo della plastica difficilmente potrà reggersi da solo. Il documento resterà in archivio per quarantasei anni, fino all'inchiesta di NPR e Frontline.",
-    cit: "«There is serious doubt that [recycling plastic] can ever be made viable on an economic basis» — «Ci sono seri dubbi che il riciclo della plastica possa mai essere reso sostenibile su basi economiche»" },
-  { anno: '1988', tit: 'Nasce il triangolo',
-    txt: "La Society of the Plastics Industry introduce i codici di identificazione delle resine: i numeri da 1 a 7 racchiusi nelle tre frecce che si inseguono. Servono agli impianti per distinguere i polimeri; il pubblico li legge come una promessa di riciclabilità stampata sulla confezione." },
-  { anno: "Anni '90", tit: 'La campagna',
-    txt: "L'industria petrolchimica finanzia pubblicità e impianti dimostrativi che raccontano la plastica come materiale riciclabile all'infinito. Larry Thomas, allora presidente della Society of the Plastics Industry, spiegherà poi a NPR quale fosse l'obiettivo.",
-    cit: "«If the public thinks that recycling is working, then they are not going to be as concerned about the environment» — «Se il pubblico pensa che il riciclo funzioni, non sarà altrettanto preoccupato per l'ambiente»" },
-  { anno: '2016', tit: 'Il conto di Davos',
-    txt: "Al World Economic Forum la Ellen MacArthur Foundation presenta <em>The New Plastics Economy</em> e mette in fila le quote degli imballaggi in plastica: 14% raccolto, 8% declassato a usi inferiori, 4% perso nel processo, 2% davvero rientrato a ciclo chiuso." },
-  { anno: '2018', tit: 'La Cina chiude la porta',
-    txt: "Dal 1° gennaio la Cina vieta l'importazione di 24 categorie di rifiuti solidi, plastica compresa: è l'operazione National Sword. Il flusso mondiale dei rifiuti plastici si riversa in poche settimane su Turchia, Malesia, Vietnam e Indonesia." },
-  { anno: '2020', tit: 'Plastic Wars',
-    txt: "Il 31 marzo PBS Frontline e NPR pubblicano l'inchiesta con i documenti d'archivio dell'industria; l'11 settembre Laura Sullivan firma per NPR il resoconto che rende pubblica la frase del 1974. Non è più un sospetto degli ambientalisti: sono le carte dei produttori." },
-  { anno: '2022', tit: 'I numeri ufficiali',
-    txt: "A febbraio l'OCSE pubblica il <em>Global Plastics Outlook</em>: nel mondo si ricicla il 9% dei rifiuti plastici. A maggio The Last Beach Cleanup e Beyond Plastics calcolano per gli Stati Uniti il 5-6%, in calo dall'8,7% del 2018: il tasso americano non sta salendo, sta scendendo." },
-  { anno: '2024', tit: 'Il caso italiano',
-    txt: "A novembre Greenpeace Italia analizza i documenti di COREPLA e CONAI e ricalcola: 48% di riciclo effettivo nel 2023 contro il 55,1% di avvio a riciclo del 2022. Sullo stesso punto la Corte dei conti europea, dopo un'indagine in Italia, Romania e Paesi Bassi, segnala un alto rischio che parte dei rifiuti non venga riciclata come dichiarato." },
-  { anno: 'Oggi', tit: 'Dove siamo',
-    txt: "Eurostat certifica per il 2023 un 42,1% di riciclo degli imballaggi in plastica nell'UE, con distanze enormi tra Paesi: 59,5% in Belgio, 23,0% in Ungheria, 25,7% in Francia. Gli obiettivi europei restano il 50% al 2025 e il 55% al 2030, e nel frattempo l'UE nel 2024 ha esportato 1,5 milioni di tonnellate di rifiuti plastici, il 13% in più dell'anno precedente." }
-];
-
-function costruisciTimeline() {
-  var track = document.getElementById('tlTrack');
-  for (var i = 0; i < tappe.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'tl-nodo' + (i === 0 ? ' attivo' : '');
-    b.innerHTML = '<div class="tl-punto"></div><span class="tl-anno">' + tappe[i].anno + '</span>';
-    b.onclick = (function (k) { return function () { mostraTappa(k); }; })(i);
-    track.appendChild(b);
-  }
-  mostraTappa(0);
-}
-
-function mostraTappa(i) {
-  var nodi = document.querySelectorAll('.tl-nodo');
-  for (var k = 0; k < nodi.length; k++) nodi[k].classList.toggle('attivo', k === i);
-  var t = tappe[i];
-  var html = '<h4>' + t.tit + '</h4><p>' + t.txt + '</p>';
-  if (t.cit) html += '<em class="cit">' + t.cit + '</em>';
-  document.getElementById('tlDettaglio').innerHTML = html;
-}
-
-/* ── APPLET 05 · CALCOLATORE ── */
-var regioni = [
-  { nome: 'Sardegna', kg: 36.4 },
-  { nome: 'Veneto', kg: 30.9 },
-  { nome: 'Liguria', kg: 29.6 },
-  { nome: 'Media Italia', kg: 26.0 }
-];
-var QUOTE = { ric: 0.621, cem: 0.328, ter: 0.049, dis: 0.0002 };
-
-function costruisciRegioni() {
-  var c = document.getElementById('calRegioni');
-  for (var i = 0; i < regioni.length; i++) {
-    var b = document.createElement('button');
-    b.className = 'cal-reg' + (i === 3 ? ' attivo' : '');
-    b.innerHTML = regioni[i].nome + '<br><span style="font-weight:400;font-size:11px">' + fmt(regioni[i].kg) + ' kg</span>';
-    b.onclick = (function (k) { return function () { aggiornaCalc(regioni[k].kg, k); }; })(i);
-    c.appendChild(b);
-  }
-  aggiornaCalc(26.0, 3);
-}
-
-function fmt(x) { return x.toFixed(1).replace('.', ','); }
-
-function aggiornaCalc(kg, regIdx) {
-  kg = parseFloat(kg);
-  document.getElementById('calRange').value = kg;
-  document.getElementById('calKg').textContent = fmt(kg) + ' kg';
-  var btns = document.querySelectorAll('.cal-reg');
-  for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('attivo', regIdx !== null && k === regIdx);
-  document.getElementById('segRic').style.width = (QUOTE.ric * 100) + '%';
-  document.getElementById('segCem').style.width = (QUOTE.cem * 100) + '%';
-  document.getElementById('segTer').style.width = (QUOTE.ter * 100) + '%';
-  document.getElementById('segRic').textContent = '62%';
-  document.getElementById('segCem').textContent = '33%';
-  document.getElementById('segTer').textContent = '5%';
-  var grammi = Math.round(kg * QUOTE.dis * 1000);
-  document.getElementById('calLegenda').innerHTML =
-    voce('#4f8a3a', fmt(kg * QUOTE.ric) + ' kg', 'tornano materia: nuovi flaconi, fibre tessili, reggette, tubi') +
-    voce('#b0553a', fmt(kg * QUOTE.cem) + ' kg', 'bruciati nei forni dei cementifici al posto del carbone — poco più della metà in impianti fuori dall\'Italia') +
-    voce('#d3a04a', fmt(kg * QUOTE.ter) + ' kg', 'bruciati nei termovalorizzatori, con recupero di energia elettrica e calore') +
-    voce('#b9b3a8', grammi + ' g', 'in discarica: lo 0,06% degli scarti, il dato di cui la filiera va giustamente fiera');
-}
-
-function voce(col, val, testo) {
-  return '<div class="cal-voce"><span class="cal-pallino" style="background:' + col + '"></span><b>' + val + '</b><span>' + testo + '</span></div>';
-}
-
-costruisciScelte();
-costruisciTacche();
-mostraPunto(0);
-costruisciCodici();
-costruisciTimeline();
-costruisciRegioni();
 </script>
 </body>
 </html>
