@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché in aereo si abbassano le luci in cabina durante decollo e atterraggio?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #d07a2c;
+    --accent-light: #f8ebdf;
+    --accent-mid: #e3af80;
+    --muted: #575d66;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --max: 640px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* scene disegnate: finestrino e porte */
+  .scena { display: block; width: 100%; height: auto; }
+  .scena text { font-family: 'Outfit', sans-serif; }
+  #riflesso { transition: opacity 0.5s ease; }
+  #parete, #cornice, #striscia, .porta { transition: fill 0.5s ease; }
+  .barre-larghe .barra-riga { grid-template-columns: 170px 1fr 70px; }
+  .tacca { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  @media (max-width: 480px) { .barre-larghe .barra-riga { grid-template-columns: 1fr 66px; gap: 4px 12px; } .barre-larghe .barra-nome { grid-column: 1 / -1; } }
+</style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/societa-aereo-luci-cabina.svg" alt="">Società</div>
+    <h1>Perché in aereo si abbassano le luci in cabina durante decollo e atterraggio?</h1>
+    <div class="risposta-box">
+      <p>Per dare agli occhi un piccolo vantaggio nel caso, molto raro, in cui si debba uscire in fretta al buio. La vista può impiegare mezz'ora ad abituarsi del tutto all'oscurità, mentre un aereo va svuotato in un minuto e mezzo. Con le luci basse, poi, dal finestrino si vede meglio che cosa succede fuori. È una pratica consigliata, ma una norma che la imponga in modo esplicito non l'abbiamo trovata.</p>
+    </div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
+  </header>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="La cabina di un aereo di sera con le luci abbassate: tre passeggeri ai loro posti, uno legge sotto la lucina, dai finestrini si vedono la luna e le luci della pista">
+  <rect width="680" height="320" fill="#34415f"/>
+  <rect y="210" width="680" height="110" fill="#2b3650"/>
+  <!-- cappelliere -->
+  <path d="M0 0h680v52c0 9-6 14-14 14H0z" fill="#56678c"/><rect y="44" width="680" height="22" fill="#47567a"/>
+  <g fill="#34415f"><rect x="168" y="0" width="4" height="66"/><rect x="398" y="0" width="4" height="66"/><rect x="628" y="0" width="4" height="66"/></g>
+  <g fill="#8fa0c2"><rect x="70" y="50" width="30" height="7" rx="3"/><rect x="270" y="50" width="30" height="7" rx="3"/><rect x="500" y="50" width="30" height="7" rx="3"/></g>
+  <!-- striscia di luce abbassata -->
+  <rect y="66" width="680" height="7" fill="#a86f3c"/>
+  <!-- finestrini -->
+  <rect x="57" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M96 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="66" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="177" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M216 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="186" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="297" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M336 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="306" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="417" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M456 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="426" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="537" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M576 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="546" y="100" width="60" height="86" rx="30" fill="#0f1626"/>
+  <circle cx="586" cy="128" r="11" fill="#fbf3e4"/><circle cx="591" cy="124" r="10" fill="#0f1626"/>
+  <g fill="#fbf3e4"><circle cx="92" cy="122" r="1.6"/><circle cx="108" cy="138" r="1.4"/><circle cx="212" cy="118" r="1.6"/><circle cx="338" cy="126" r="1.6"/><circle cx="450" cy="120" r="1.4"/><circle cx="466" cy="136" r="1.6"/></g>
+  <g fill="#f2b33d"><circle cx="82" cy="166" r="3"/><circle cx="96" cy="166" r="3"/><circle cx="110" cy="166" r="3"/><circle cx="202" cy="166" r="3"/><circle cx="216" cy="166" r="3"/><circle cx="230" cy="166" r="3"/><circle cx="322" cy="166" r="3"/><circle cx="336" cy="166" r="3"/><circle cx="350" cy="166" r="3"/><circle cx="442" cy="166" r="3"/><circle cx="456" cy="166" r="3"/><circle cx="470" cy="166" r="3"/><circle cx="562" cy="166" r="3"/><circle cx="576" cy="166" r="3"/><circle cx="590" cy="166" r="3"/></g>
+  <!-- lucina di lettura -->
+  <path d="M352 73h16l62 178h-134z" fill="#f2b33d" opacity="0.28"/><rect x="348" y="66" width="24" height="9" rx="4" fill="#f2b33d"/>
+  <g transform="translate(92 0)">
+    <circle cx="52" cy="176" r="21" fill="#e0a982"/><path d="M52 155a21 21 0 0 1 0 42z" fill="#c98f68"/>
+    <path d="M30 178a22 23 0 0 1 43-9c-9-3-17-3-24 1-3 5-4 12-5 20-8 0-13-5-14-12z" fill="#3b2a20"/>
+    <path d="M28 226c0-18 10-28 26-28s28 10 28 28v52H28z" fill="#1f8a7a"/><path d="M54 198c17 0 28 10 28 28v52H54z" fill="#176a5e"/>
+    
+    <path d="M-4 168c0-9 6-14 14-14s14 5 15 14l9 104H2z" fill="#d07a2c"/><path d="M11 154c8 0 13 5 14 14l9 104H20z" fill="#a95f1f"/>
+    <rect x="0" y="264" width="92" height="22" rx="8" fill="#d07a2c"/><rect x="0" y="275" width="92" height="11" rx="5" fill="#a95f1f"/>
+    <rect x="40" y="240" width="58" height="9" rx="4" fill="#8a5630"/>
+    <rect x="14" y="286" width="8" height="34" fill="#1a2236"/><rect x="74" y="286" width="8" height="34" fill="#1a2236"/></g>
+  <g transform="translate(282 0)">
+    <circle cx="52" cy="176" r="21" fill="#c98f68"/><path d="M52 155a21 21 0 0 1 0 42z" fill="#a86f4c"/>
+    <path d="M30 178a22 23 0 0 1 43-9c-9-3-17-3-24 1-3 5-4 12-5 20-8 0-13-5-14-12z" fill="#1d1a1a"/>
+    <path d="M28 226c0-18 10-28 26-28s28 10 28 28v52H28z" fill="#fbf3e4"/><path d="M54 198c17 0 28 10 28 28v52H54z" fill="#e6d3b3"/>
+    <path d="M84 214l26-9v26l-26 9z" fill="#fbf3e4"/><path d="M84 214l-10-7v26l10 7z" fill="#e6d3b3"/><rect x="58" y="221" width="26" height="10" rx="5" fill="#e0a982"/>
+    <path d="M-4 168c0-9 6-14 14-14s14 5 15 14l9 104H2z" fill="#d07a2c"/><path d="M11 154c8 0 13 5 14 14l9 104H20z" fill="#a95f1f"/>
+    <rect x="0" y="264" width="92" height="22" rx="8" fill="#d07a2c"/><rect x="0" y="275" width="92" height="11" rx="5" fill="#a95f1f"/>
+    <rect x="40" y="240" width="58" height="9" rx="4" fill="#8a5630"/>
+    <rect x="14" y="286" width="8" height="34" fill="#1a2236"/><rect x="74" y="286" width="8" height="34" fill="#1a2236"/></g>
+  <g transform="translate(472 0)">
+    <circle cx="52" cy="176" r="21" fill="#e0a982"/><path d="M52 155a21 21 0 0 1 0 42z" fill="#c98f68"/>
+    <path d="M30 178a22 23 0 0 1 43-9c-9-3-17-3-24 1-3 5-4 12-5 20-8 0-13-5-14-12z" fill="#b5452f"/>
+    <path d="M28 226c0-18 10-28 26-28s28 10 28 28v52H28z" fill="#7458b0"/><path d="M54 198c17 0 28 10 28 28v52H54z" fill="#5f4794"/>
+    
+    <path d="M-4 168c0-9 6-14 14-14s14 5 15 14l9 104H2z" fill="#d07a2c"/><path d="M11 154c8 0 13 5 14 14l9 104H20z" fill="#a95f1f"/>
+    <rect x="0" y="264" width="92" height="22" rx="8" fill="#d07a2c"/><rect x="0" y="275" width="92" height="11" rx="5" fill="#a95f1f"/>
+    <rect x="40" y="240" width="58" height="9" rx="4" fill="#8a5630"/>
+    <rect x="14" y="286" width="8" height="34" fill="#1a2236"/><rect x="74" y="286" width="8" height="34" fill="#1a2236"/></g>
+  <!-- luci a pavimento -->
+  <rect y="312" width="680" height="8" fill="#1a2236"/><g fill="#7fd08a"><rect x="30" y="313" width="34" height="4" rx="2"/><rect x="220" y="313" width="34" height="4" rx="2"/><rect x="410" y="313" width="34" height="4" rx="2"/><rect x="600" y="313" width="34" height="4" rx="2"/></g>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>È sera e l'aereo è in coda per la pista. Hai allacciato la cintura, hai aperto il libro alla pagina giusta, e in quel momento la cabina diventa scura. Il vicino di posto dice che lo fanno per farci dormire. Eppure il volo non è nemmeno cominciato, e quando mancano pochi minuti all'arrivo, con tutti ormai svegli, succede di nuovo.</p>
+    <p>Il primo indizio è proprio il momento scelto. Ogni anno la Boeing conta gli incidenti mortali dei jet commerciali di tutto il mondo e li divide per fase del volo. Tra il 2016 e il 2025 sono stati 31, in dieci anni. Sono pochissimi, ma si addensano vicino a terra: l'atterraggio occupa l'1% del tempo di volo e raccoglie il 35% degli incidenti.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">I minuti che contano di più</div>
+      <div class="applet-istruzione">Scegli un momento del viaggio.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-fase="decollo">Decollo</button>
+      <button class="scelta-btn" data-fase="crociera">Crociera</button>
+      <button class="scelta-btn" data-fase="atterraggio">Atterraggio</button>
+    </div>
+    <div class="barre" id="barre1"></div>
+    <p class="barre-nota" id="nota1"></p>
+    <div class="applet-fonte">Fonte: Boeing, <em>Statistical Summary of Commercial Jet Airplane Accidents</em>, aprile 2026. Quota del tempo in un volo di un'ora e mezza e quota dei 31 incidenti mortali del 2016-2025. Il numero di incidenti per fase è ricavato da noi dalle percentuali.</div>
+  </div>
+
+  <div class="testo">
+    <p>Per questo decollo e atterraggio hanno il loro rito: tavolini chiusi, schienali dritti, borse sotto il sedile. Serve a lasciare libera la strada, se ci fosse da uscire in fretta. E in fretta ha una misura precisa. Negli Stati Uniti un modello di aereo con più di 44 posti deve dimostrare che tutti, equipaggio compreso, possono arrivare a terra in 90 secondi.</p>
+    <p>La prova di solito si fa dal vero, e chi ha scritto le regole l'ha voluta scomoda. Si svolge quasi al buio, si può usare una sola uscita per ogni coppia, almeno il 35% dei passeggeri deve avere più di cinquant'anni, e nessuno può fare le prove prima. Il buio, insomma, è messo in conto fin dal collaudo.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">90 secondi</div>
+    <div class="cifra-testo">Il tempo massimo per svuotare un aereo pieno nella prova di evacuazione, con metà delle uscite</div>
+  </div>
+
+  <div class="testo">
+    <p>Adesso pensa a quando, a casa, spegni la lampada sul comodino. Per un po' vedi solo nero, poi spuntano il bordo del letto, la sedia, magari il gatto che ci dorme sopra. Nell'occhio è avvenuto un cambio di turno. Di giorno lavorano i coni, che vedono i colori. Al buio, dopo 5-8 minuti, il comando passa ai bastoncelli, che i colori non li distinguono ma, una volta abituati, sono circa 10.000 volte più sensibili alla luce.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="La stessa camera da letto vista al buio: appena spenta la luce si vede solo la finestra, dopo 5-8 minuti compaiono le sagome, dopo mezz'ora si riconoscono letto, sedia e gatto, ma quasi senza colori">
+  <rect width="680" height="200" rx="14" fill="#f8ebdf"/>
+  <g transform="translate(16 0)"><rect x="0" y="16" width="204" height="138" rx="8" fill="#10172a"/><path d="M0 128h204v18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#10172a"/>
+    <rect x="24" y="32" width="42" height="46" rx="3" fill="#10172a"/><rect x="29" y="37" width="32" height="36" fill="#16203a"/><circle cx="47" cy="52" r="7" fill="#fbf3e4"/><circle cx="50.500" cy="49.500" r="6.500" fill="#16203a"/>
+    <rect x="16" y="82" width="8" height="54" rx="2" fill="#10172a"/><rect x="18" y="104" width="100" height="22" rx="4" fill="#10172a"/><path d="M52 104h62a4 4 0 0 1 4 4v18H52z" fill="#10172a"/><rect x="26" y="95" width="30" height="13" rx="6" fill="#10172a"/><rect x="110" y="122" width="7" height="14" fill="#10172a"/>
+    <rect x="146" y="70" width="6" height="66" fill="#10172a"/><rect x="146" y="102" width="34" height="7" fill="#10172a"/><rect x="174" y="109" width="6" height="27" fill="#10172a"/><rect x="146" y="76" width="6" height="22" fill="#10172a"/>
+    <path d="M154 102c0-10 5-15 12-15 6 0 10 4 10 9v6z" fill="#10172a"/><circle cx="172" cy="87" r="6.500" fill="#10172a"/><path d="M166.500 84l1-7 4 4zM177.500 84l-1-7-4 4z" fill="#10172a"/>
+    <text x="102" y="182" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#1d2433">Luce appena spenta</text></g>
+  <g transform="translate(238 0)"><rect x="0" y="16" width="204" height="138" rx="8" fill="#1a2338"/><path d="M0 128h204v18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#151c2f"/>
+    <rect x="24" y="32" width="42" height="46" rx="3" fill="#27324d"/><rect x="29" y="37" width="32" height="36" fill="#16203a"/><circle cx="47" cy="52" r="7" fill="#fbf3e4"/><circle cx="50.500" cy="49.500" r="6.500" fill="#16203a"/>
+    <rect x="16" y="82" width="8" height="54" rx="2" fill="#0f1628"/><rect x="18" y="104" width="100" height="22" rx="4" fill="#2a3550"/><path d="M52 104h62a4 4 0 0 1 4 4v18H52z" fill="#253048"/><rect x="26" y="95" width="30" height="13" rx="6" fill="#33405e"/><rect x="110" y="122" width="7" height="14" fill="#0f1628"/>
+    <rect x="146" y="70" width="6" height="66" fill="#0f1628"/><rect x="146" y="102" width="34" height="7" fill="#27324d"/><rect x="174" y="109" width="6" height="27" fill="#0f1628"/><rect x="146" y="76" width="6" height="22" fill="#27324d"/>
+    <path d="M154 102c0-10 5-15 12-15 6 0 10 4 10 9v6z" fill="#0d1322"/><circle cx="172" cy="87" r="6.500" fill="#0d1322"/><path d="M166.500 84l1-7 4 4zM177.500 84l-1-7-4 4z" fill="#0d1322"/>
+    <text x="102" y="182" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#1d2433">Dopo 5-8 minuti</text></g>
+  <g transform="translate(460 0)"><rect x="0" y="16" width="204" height="138" rx="8" fill="#39445c"/><path d="M0 128h204v18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#2d374c"/>
+    <rect x="24" y="32" width="42" height="46" rx="3" fill="#66728a"/><rect x="29" y="37" width="32" height="36" fill="#16203a"/><circle cx="47" cy="52" r="7" fill="#fbf3e4"/><circle cx="50.500" cy="49.500" r="6.500" fill="#16203a"/>
+    <rect x="16" y="82" width="8" height="54" rx="2" fill="#1b2438"/><rect x="18" y="104" width="100" height="22" rx="4" fill="#a3adbf"/><path d="M52 104h62a4 4 0 0 1 4 4v18H52z" fill="#8c97ab"/><rect x="26" y="95" width="30" height="13" rx="6" fill="#c9d0db"/><rect x="110" y="122" width="7" height="14" fill="#1b2438"/>
+    <rect x="146" y="70" width="6" height="66" fill="#1b2438"/><rect x="146" y="102" width="34" height="7" fill="#66728a"/><rect x="174" y="109" width="6" height="27" fill="#1b2438"/><rect x="146" y="76" width="6" height="22" fill="#66728a"/>
+    <path d="M154 102c0-10 5-15 12-15 6 0 10 4 10 9v6z" fill="#141b2c"/><circle cx="172" cy="87" r="6.500" fill="#141b2c"/><path d="M166.500 84l1-7 4 4zM177.500 84l-1-7-4 4z" fill="#141b2c"/>
+    <text x="102" y="182" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#1d2433">Dopo mezz'ora</text></g>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>Il manuale con cui l'ente americano del volo, la FAA, istruisce i piloti dice che per completare il passaggio servono circa 30 minuti. Nell'altra direzione, invece, si fa presto: bastano pochi secondi davanti a una luce forte e il lavoro è da rifare. Prova a mettere questi tempi accanto a quello dell'evacuazione.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">L'occhio è più lento dell'emergenza</div>
+      <div class="applet-istruzione">Quanti minuti servono per ogni cosa.</div>
+    </div>
+    <div class="barre barre-larghe" id="barre2"></div>
+    <p class="barre-nota">Quando l'ultimo passeggero è fuori, l'occhio ha appena cominciato.</p>
+    <div class="applet-fonte">Fonti: 14 CFR § 25.803 (90 secondi, limite della prova); Kalloniatis e Luu, <em>Light and Dark Adaptation</em>, Webvision (5-8 minuti); FAA, <em>Pilot's Handbook of Aeronautical Knowledge</em>, cap. 17 (circa 30 minuti).</div>
+  </div>
+
+  <div class="testo">
+    <p>Ecco il nodo: se gli occhi partono da una cabina illuminata a giorno, novanta secondi non bastano. L'unica soluzione è cominciare prima. Pochi minuti di penombra non preparano la vista del tutto, ma lo stesso manuale dei piloti ricorda che ci si abitua al buio più in fretta partendo da una stanza poco illuminata che da una luminosa. Il pilota Chris Cooke lo spiega con un'immagine: sei in una stanza sconosciuta, piena di luce e di ostacoli, e qualcuno spegne tutto e ti chiede di uscire in fretta.</p>
+    <p>Le luci di emergenza ci sono, ma vanno pensate come una traccia da seguire. La norma americana chiede lungo il corridoio almeno 0,05 foot-candle di media, cioè circa mezzo lux: più o meno metà della luce che arriva da una candela a un metro di distanza. Devono durare almeno dieci minuti, e a occhi già abituati alla penombra si seguono meglio.</p>
+    <p>C'è poi un secondo motivo, e lo conosci già dalla cucina di casa. La sera, con la lampada accesa, il vetro della finestra ti restituisce la tua faccia; se la spegni, ricompare il cortile. In aereo è uguale. Con le luci al massimo, dice il pilota e scrittore Patrick Smith, il riverbero impedirebbe di vedere fuori.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Che cosa vedi dal finestrino</div>
+      <div class="applet-istruzione">Accendi e abbassa le luci della cabina.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-luci="accese">Luci accese</button>
+      <button class="scelta-btn" data-luci="basse">Luci abbassate</button>
+    </div>
+    <svg class="scena" viewBox="0 0 400 250" role="img" aria-label="Il finestrino visto dal posto: con le luci accese riflette la cabina, con le luci abbassate mostra il motore che fuma">
+  <defs><clipPath id="oblo"><rect x="130" y="24" width="140" height="196" rx="66"/></clipPath></defs>
+  <rect id="parete" width="400" height="250" rx="10" fill="#fbf3e4"/>
+  <rect id="striscia" width="400" height="12" fill="#f2b33d"/>
+  <rect id="cornice" x="112" y="8" width="176" height="228" rx="80" fill="#e6d3b3"/>
+  <g clip-path="url(#oblo)">
+    <rect x="130" y="24" width="140" height="196" fill="#131b2e"/>
+    <!-- fuori -->
+    <circle cx="232" cy="66" r="11" fill="#fbf3e4"/><circle cx="237" cy="62" r="10" fill="#131b2e"/>
+    <g fill="#fbf3e4"><circle cx="165" cy="60" r="1.6"/><circle cx="196" cy="48" r="1.6"/><circle cx="182" cy="82" r="1.4"/></g>
+    <rect x="130" y="184" width="140" height="40" fill="#0b1120"/>
+    <g fill="#f2b33d"><circle cx="150" cy="190" r="3"/><circle cx="176" cy="190" r="3"/><circle cx="202" cy="190" r="3"/><circle cx="228" cy="190" r="3"/><circle cx="254" cy="190" r="3"/></g>
+    <g fill="#8d97a8"><circle cx="247" cy="112" r="13"/><circle cx="262" cy="98" r="16"/><circle cx="232" cy="124" r="9"/></g>
+    <path d="M130 158l140-26v10l-140 34z" fill="#cfd6e0"/><path d="M130 168l140-30v4l-140 34z" fill="#9aa5b6"/>
+    <rect x="166" y="150" width="58" height="26" rx="13" fill="#e8ecf2"/><path d="M166 163h58a13 13 0 0 1-13 13h-32a13 13 0 0 1-13-13z" fill="#aab4c2"/>
+    <path d="M222 152c14-2 20-12 19-24 8 8 12 16 8 25-3 8-14 13-27 13z" fill="#e2562f"/><path d="M223 157c8 0 13-5 14-12 5 6 5 11 2 14-3 4-9 5-16 4z" fill="#f2b33d"/>
+    <!-- riflesso -->
+    <g id="riflesso">
+      <rect x="130" y="24" width="140" height="196" fill="#d9c7a8" opacity="0.93"/>
+      <rect x="130" y="40" width="140" height="10" fill="#fff6dc"/>
+      <path d="M130 58h140v18H130z" fill="#c9b48f"/>
+      <rect x="226" y="118" width="40" height="106" rx="10" fill="#d99a5e"/>
+      <circle cx="194" cy="128" r="26" fill="#d9a07a"/><path d="M194 102a26 26 0 0 1 0 52z" fill="#c58c66"/>
+      <path d="M168 126a26 26 0 0 1 52 0c-6-10-16-14-26-14s-20 4-26 14z" fill="#5a4334"/>
+      <circle cx="185" cy="131" r="2.600" fill="#3b2a20"/><circle cx="203" cy="131" r="2.600" fill="#3b2a20"/><path d="M187 142q7 5 14 0" stroke="#3b2a20" stroke-width="2.400" fill="none" stroke-linecap="round"/>
+      <path d="M154 222c0-36 14-58 40-58s40 22 40 58z" fill="#5c9a8f"/><path d="M194 164c26 0 40 22 40 58h-40z" fill="#4c867c"/>
+    </g>
+  </g>
+</svg>
+    <p class="barre-nota" id="nota3"></p>
+    <div class="applet-fonte">Disegno nostro, semplificato: nella realtà il riflesso copre la vista solo in parte. Fonti: AFAR, 2026 (il riverbero); EASA, <em>Comment-Response Document 2015-18 (C)</em>, p. 37 (il motore in fiamme tra le cose da poter notare).</div>
+  </div>
+
+  <div class="testo">
+    <p>Guardare fuori può decidere da che parte si scappa. Il 2 gennaio 2024, all'aeroporto Haneda di Tokyo, un Airbus della Japan Airlines con 379 persone a bordo si scontrò in pista con un aereo della Guardia costiera. Erano le 17:47, il sole era tramontato da più di un'ora. Quando l'aereo si fermò, gli altoparlanti non funzionavano più. Gli assistenti di volo controllarono che cosa c'era oltre le porte: davanti a cinque su otto bruciava il fuoco, e quelle rimasero chiuse.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Otto porte, tre strade buone</div>
+      <div class="applet-istruzione">Le uscite dell'Airbus A350 a Haneda, viste dall'alto.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-porte="prima">Prima di guardare fuori</button>
+      <button class="scelta-btn" data-porte="dopo">Dopo aver guardato fuori</button>
+    </div>
+    <svg class="scena" viewBox="0 0 400 236" role="img" aria-label="Un Airbus A350 visto dall'alto con le otto porte: L1, R1 e L4 furono aperte, le altre cinque avevano il fuoco davanti">
+  <rect width="400" height="236" rx="10" fill="#dfe5ee"/>
+  <path d="M178 96L232 6h22l-6 90zM178 130l54 100h22l-6-100z" fill="#bcc6d4"/><path d="M178 130l54 100h22l-6-100z" fill="#a9b5c6"/>
+  <path d="M340 98l26-38h14l-8 40zM340 128l26 38h14l-8-40z" fill="#a9b5c6"/>
+  <path d="M26 113c0-14 26-24 60-24h240c30 0 54 14 62 24-8 10-32 24-62 24H86c-34 0-60-10-60-24z" fill="#fbf3e4"/>
+  <path d="M26 113h362c-8 10-32 24-62 24H86c-34 0-60-10-60-24z" fill="#e6d3b3"/>
+  <path d="M42 104c6-4 12-6 18-7v32c-6-1-12-3-18-7z" fill="#22324f"/>
+  <rect class="porta" data-porta="R1" x="87" y="87" width="18" height="13" rx="3" fill="#aab4c2"/><text x="96" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">R1</text>
+  <rect class="porta" data-porta="L1" x="87" y="127" width="18" height="13" rx="3" fill="#aab4c2"/><text x="96" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">L1</text>
+  <rect class="porta" data-porta="R2" x="151" y="87" width="18" height="13" rx="3" fill="#aab4c2"/><text x="160" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">R2</text>
+  <rect class="porta" data-porta="L2" x="151" y="127" width="18" height="13" rx="3" fill="#aab4c2"/><text x="160" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">L2</text>
+  <rect class="porta" data-porta="R3" x="223" y="87" width="18" height="13" rx="3" fill="#aab4c2"/><text x="232" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">R3</text>
+  <rect class="porta" data-porta="L3" x="223" y="127" width="18" height="13" rx="3" fill="#aab4c2"/><text x="232" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">L3</text>
+  <rect class="porta" data-porta="R4" x="309" y="87" width="18" height="13" rx="3" fill="#aab4c2"/><text x="318" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">R4</text>
+  <rect class="porta" data-porta="L4" x="309" y="127" width="18" height="13" rx="3" fill="#aab4c2"/><text x="318" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">L4</text>
+</svg>
+    <p class="barre-nota" id="nota4"></p>
+    <div class="applet-fonte">Fonte: Japan Transport Safety Board, rapporto intermedio, 25 dicembre 2024. Schema nostro, non in scala. L sta per lato sinistro, R per lato destro.</div>
+  </div>
+
+  <div class="testo">
+    <p>Tutti i 379 uscirono vivi, passando da tre porte. In quella cabina le luci di emergenza si accesero e all'inizio si vedeva abbastanza bene; poi il fumo, soprattutto in fondo, si mangiò la visibilità. Il rapporto non dice come fossero regolate le luci durante l'atterraggio, quindi non possiamo attribuire a loro il merito. Racconta però quanto valga uno sguardo oltre la porta.</p>
+    <p>Allora sarà obbligatorio? Qui arriva la sorpresa. Nel 2015 qualcuno segnalò alle autorità australiane un volo atterrato di notte a Melbourne con le luci regolate come di giorno. La compagnia rispose che in Australia nessuna norma parlava di luci di cabina e che seguiva le impostazioni del costruttore, e l'autorità si disse soddisfatta. Singapore le luci basse le consiglia, soprattutto di notte. In Europa la KLM ha perfino obiettato che mancano prove scientifiche che tenere le tendine aperte, o regolare le luci in un certo modo, renda il volo più sicuro. L'agenzia europea ha difeso le tendine aperte e sulle luci ha risposto soltanto che la sua proposta non ne parlava.</p>
+    <p>Quello che resta è una precauzione ragionevole, fondata su come funziona l'occhio, che costa solo un po' di pazienza. Vale anche di giorno, se fuori è grigio: l'idea è che dentro ci sia una luce simile a quella che troveresti sullo scivolo.</p>
+  </div>
+
+  <div class="frase-finale">
+    <p>La prossima volta che la cabina si fa scura e il vicino si prepara a dormire, chiudi il libro un momento e guarda dal finestrino: i tuoi occhi stanno già imparando la strada.</p>
+  </div>
+
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li>The Boeing Company, <em>Statistical Summary of Commercial Jet Airplane Accidents. Worldwide Operations 1959-2025</em>, aprile 2026, p. 15 (incidenti mortali e tempo di volo per fase, 2016-2025): <a href="https://www.boeing.com/content/dam/boeing/v2/safety/statsum.pdf">boeing.com</a></li>
+      <li>Codice dei regolamenti federali degli Stati Uniti, titolo 14, § 25.803, <em>Emergency evacuation</em> (evacuazione in 90 secondi per gli aerei con più di 44 posti), consultato a dicembre 2026: <a href="https://www.law.cornell.edu/cfr/text/14/25.803">law.cornell.edu</a></li>
+      <li>Codice dei regolamenti federali degli Stati Uniti, titolo 14, parte 25, <em>Appendix J. Emergency Evacuation</em> (buio, età dei partecipanti, uscite utilizzabili), consultato a dicembre 2026: <a href="https://www.law.cornell.edu/cfr/text/14/appendix-J_to_part_25">law.cornell.edu</a></li>
+      <li>Codice dei regolamenti federali degli Stati Uniti, titolo 14, § 25.812, <em>Emergency lighting</em> (almeno 0,05 foot-candle di media nel corridoio, per almeno 10 minuti), consultato a dicembre 2026: <a href="https://www.law.cornell.edu/cfr/text/14/25.812">law.cornell.edu</a></li>
+      <li>M. Kalloniatis, C. Luu, <em>Light and Dark Adaptation</em>, Webvision, aggiornato nel 2007 (i bastoncelli prendono il comando dopo 5-8 minuti; curva completa in circa 40): <a href="https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/light-and-dark-adaptation/">webvision.pitt.edu</a></li>
+      <li>Federal Aviation Administration, <em>Pilot's Handbook of Aeronautical Knowledge</em>, cap. 17, <em>Aeromedical Factors</em>, copia diffusa nel 2017 (circa 30 minuti, sensibilità dei bastoncelli, passaggio da una stanza illuminata): <a href="https://www.faasafety.gov/files/events/GL/GL09/2017/GL0974893/Pilot's_Handbook_of_Aeronautical_Knowledge_-_Ch_17.pdf">faasafety.gov</a></li>
+      <li>Federal Aviation Administration, <em>Aeronautical Information Manual</em>, § 8-1-6, <em>Vision in Flight</em>, consultato a dicembre 2026 (l'adattamento si perde in pochi secondi davanti a una luce forte): <a href="https://www.faa.gov/air_traffic/publications/aim_html/chap8_section_1.html">faa.gov</a></li>
+      <li>M. Lieberman, <em>Why Do Airplanes Dim the Lights for Takeoff?</em>, Time, 14 dicembre 2016 (il pilota Chris Cooke): <a href="https://time.com/4602400/airplane-lights-dim-takeoff">time.com</a></li>
+      <li>R. Qubein, <em>Why Do Airplanes Dim the Cabin Lights During Takeoff and Landing?</em>, AFAR, 2023, aggiornato il 14 dicembre 2026 (il pilota Patrick Smith; i voli di giorno): <a href="https://www.afar.com/magazine/why-airplanes-dim-cabin-lights-for-takeoff-and-landing">afar.com</a></li>
+      <li>Japan Transport Safety Board, <em>Aircraft Accident Investigation Interim Report</em>, JA722A e JA13XJ, 25 dicembre 2024, pp. 15-20 (evacuazione del volo JAL 516): <a href="https://jtsb.mlit.go.jp/eng-air_report/interim20241225-JA722A_JA13XJ.pdf">jtsb.mlit.go.jp</a></li>
+      <li>Osservatorio astronomico nazionale del Giappone, tavole del Sole per Tokyo, gennaio 2024 (tramonto del 2 gennaio alle 16:39): <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2024/s1301.html.en">eco.mtk.nao.ac.jp</a></li>
+      <li>Civil Aviation Authority of Singapore, <em>AC 121-2-9 (Rev 1). Procedures for Cabin Crew</em>, 20 gennaio 2020, § 1.8.1: <a href="https://www.caas.gov.sg/docs/default-source/pdf/ac-121-2-9(rev-1)-procedures-for-cabin-crew.pdf">caas.gov.sg</a></li>
+      <li>Australian Transport Safety Bureau, <em>Cabin Safety during a recent flight on a Boeing 737</em>, segnalazione REPCON AR201500074, 31 agosto 2015: <a href="https://www.atsb.gov.au/node/2497">atsb.gov.au</a></li>
+      <li>EASA, <em>Comment-Response Document 2015-18 (C). Passenger Seating and Briefing</em>, p. 37 (commento 64 di KLM e risposta): <a href="https://www.easa.europa.eu/sites/default/files/dfu/CRD%202015-18%20(C).pdf">easa.europa.eu</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var ARANCIO = '#d07a2c', BLU = '#2f5f9e', ROSSO = '#b5452f', VERDE = '#4f8a3a';
+
+  function disegna(id, righe, max) {
+    document.getElementById(id).innerHTML = righe.map(function (r) {
+      return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span>' +
+        '<span class="barra-binario"><span class="barra" style="width:' + (r[1] / max * 100) + '%;background:' + r[2] + '"></span></span>' +
+        '<span class="barra-valore">' + r[3] + '</span></div>';
+    }).join('');
+  }
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
+  }
+
+  var FASI = {
+    decollo: [1, 16, 'Un centesimo del viaggio, 5 incidenti mortali su 31.'],
+    crociera: [57, 10, 'Più di metà del viaggio, 3 incidenti mortali su 31.'],
+    atterraggio: [1, 35, 'Un altro centesimo del viaggio, 11 incidenti mortali su 31.']
+  };
+  function fase(f) {
+    var d = FASI[f];
+    disegna('barre1', [['Tempo di volo', d[0], BLU, d[0] + '%'], ['Incidenti mortali', d[1], ARANCIO, d[1] + '%']], 60);
+    document.getElementById('nota1').textContent = d[2];
+  }
+
+  function luci(l) {
+    var accese = l === 'accese';
+    document.getElementById('riflesso').style.opacity = accese ? 1 : 0;
+    document.getElementById('parete').setAttribute('fill', accese ? '#fbf3e4' : '#34415f');
+    document.getElementById('cornice').setAttribute('fill', accese ? '#e6d3b3' : '#4a5a7d');
+    document.getElementById('striscia').setAttribute('fill', accese ? '#f2b33d' : '#a86f3c');
+    document.getElementById('nota3').textContent = accese
+      ? 'Il vetro fa da specchio: vedi la tua faccia e la cabina.'
+      : 'Il riflesso sparisce e ti accorgi che un motore è in fiamme.';
+  }
+
+  var APERTE = ['L1', 'R1', 'L4'];
+  function porte(p) {
+    document.querySelectorAll('.porta').forEach(function (r) {
+      r.setAttribute('fill', p === 'prima' ? '#7d889a' : (APERTE.indexOf(r.getAttribute('data-porta')) >= 0 ? VERDE : ROSSO));
+    });
+    document.getElementById('nota4').innerHTML = p === 'prima'
+      ? 'Dall\'interno le otto porte sembrano tutte uguali.'
+      : '<i class="tacca" style="background:' + VERDE + '"></i>Tre aperte. <i class="tacca" style="background:' + ROSSO + '"></i>Cinque lasciate chiuse: fuori c\'era il fuoco.';
+  }
+
+  scelta('fase', fase); fase('decollo');
+  scelta('luci', luci); luci('accese');
+  scelta('porte', porte); porte('prima');
+  disegna('barre2', [
+    ["Svuotare l'aereo", 1.5, ROSSO, '1,5 min'],
+    ['Passare ai bastoncelli', 8, ARANCIO, '5-8 min'],
+    ['Abituarsi del tutto', 30, BLU, '30 min']
+  ], 32);
+})();
+</script>
+</body>
+</html>

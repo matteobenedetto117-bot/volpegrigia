@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="La stessa camera da letto vista al buio: appena spenta la luce si vede solo la finestra, dopo 5-8 minuti compaiono le sagome, dopo mezz'ora si riconoscono letto, sedia e gatto, ma quasi senza colori">
+  <rect width="680" height="200" rx="14" fill="#f8ebdf"/>
+  <g transform="translate(16 0)"><rect x="0" y="16" width="204" height="138" rx="8" fill="#10172a"/><path d="M0 128h204v18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#10172a"/>
+    <rect x="24" y="32" width="42" height="46" rx="3" fill="#10172a"/><rect x="29" y="37" width="32" height="36" fill="#16203a"/><circle cx="47" cy="52" r="7" fill="#fbf3e4"/><circle cx="50.500" cy="49.500" r="6.500" fill="#16203a"/>
+    <rect x="16" y="82" width="8" height="54" rx="2" fill="#10172a"/><rect x="18" y="104" width="100" height="22" rx="4" fill="#10172a"/><path d="M52 104h62a4 4 0 0 1 4 4v18H52z" fill="#10172a"/><rect x="26" y="95" width="30" height="13" rx="6" fill="#10172a"/><rect x="110" y="122" width="7" height="14" fill="#10172a"/>
+    <rect x="146" y="70" width="6" height="66" fill="#10172a"/><rect x="146" y="102" width="34" height="7" fill="#10172a"/><rect x="174" y="109" width="6" height="27" fill="#10172a"/><rect x="146" y="76" width="6" height="22" fill="#10172a"/>
+    <path d="M154 102c0-10 5-15 12-15 6 0 10 4 10 9v6z" fill="#10172a"/><circle cx="172" cy="87" r="6.500" fill="#10172a"/><path d="M166.500 84l1-7 4 4zM177.500 84l-1-7-4 4z" fill="#10172a"/>
+    <text x="102" y="182" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#1d2433">Luce appena spenta</text></g>
+  <g transform="translate(238 0)"><rect x="0" y="16" width="204" height="138" rx="8" fill="#1a2338"/><path d="M0 128h204v18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#151c2f"/>
+    <rect x="24" y="32" width="42" height="46" rx="3" fill="#27324d"/><rect x="29" y="37" width="32" height="36" fill="#16203a"/><circle cx="47" cy="52" r="7" fill="#fbf3e4"/><circle cx="50.500" cy="49.500" r="6.500" fill="#16203a"/>
+    <rect x="16" y="82" width="8" height="54" rx="2" fill="#0f1628"/><rect x="18" y="104" width="100" height="22" rx="4" fill="#2a3550"/><path d="M52 104h62a4 4 0 0 1 4 4v18H52z" fill="#253048"/><rect x="26" y="95" width="30" height="13" rx="6" fill="#33405e"/><rect x="110" y="122" width="7" height="14" fill="#0f1628"/>
+    <rect x="146" y="70" width="6" height="66" fill="#0f1628"/><rect x="146" y="102" width="34" height="7" fill="#27324d"/><rect x="174" y="109" width="6" height="27" fill="#0f1628"/><rect x="146" y="76" width="6" height="22" fill="#27324d"/>
+    <path d="M154 102c0-10 5-15 12-15 6 0 10 4 10 9v6z" fill="#0d1322"/><circle cx="172" cy="87" r="6.500" fill="#0d1322"/><path d="M166.500 84l1-7 4 4zM177.500 84l-1-7-4 4z" fill="#0d1322"/>
+    <text x="102" y="182" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#1d2433">Dopo 5-8 minuti</text></g>
+  <g transform="translate(460 0)"><rect x="0" y="16" width="204" height="138" rx="8" fill="#39445c"/><path d="M0 128h204v18a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#2d374c"/>
+    <rect x="24" y="32" width="42" height="46" rx="3" fill="#66728a"/><rect x="29" y="37" width="32" height="36" fill="#16203a"/><circle cx="47" cy="52" r="7" fill="#fbf3e4"/><circle cx="50.500" cy="49.500" r="6.500" fill="#16203a"/>
+    <rect x="16" y="82" width="8" height="54" rx="2" fill="#1b2438"/><rect x="18" y="104" width="100" height="22" rx="4" fill="#a3adbf"/><path d="M52 104h62a4 4 0 0 1 4 4v18H52z" fill="#8c97ab"/><rect x="26" y="95" width="30" height="13" rx="6" fill="#c9d0db"/><rect x="110" y="122" width="7" height="14" fill="#1b2438"/>
+    <rect x="146" y="70" width="6" height="66" fill="#1b2438"/><rect x="146" y="102" width="34" height="7" fill="#66728a"/><rect x="174" y="109" width="6" height="27" fill="#1b2438"/><rect x="146" y="76" width="6" height="22" fill="#66728a"/>
+    <path d="M154 102c0-10 5-15 12-15 6 0 10 4 10 9v6z" fill="#141b2c"/><circle cx="172" cy="87" r="6.500" fill="#141b2c"/><path d="M166.500 84l1-7 4 4zM177.500 84l-1-7-4 4z" fill="#141b2c"/>
+    <text x="102" y="182" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="17" fill="#1d2433">Dopo mezz'ora</text></g>
+</svg>

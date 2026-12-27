@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="La cabina di un aereo di sera con le luci abbassate: tre passeggeri ai loro posti, uno legge sotto la lucina, dai finestrini si vedono la luna e le luci della pista">
+  <rect width="680" height="320" fill="#34415f"/>
+  <rect y="210" width="680" height="110" fill="#2b3650"/>
+  <!-- cappelliere -->
+  <path d="M0 0h680v52c0 9-6 14-14 14H0z" fill="#56678c"/><rect y="44" width="680" height="22" fill="#47567a"/>
+  <g fill="#34415f"><rect x="168" y="0" width="4" height="66"/><rect x="398" y="0" width="4" height="66"/><rect x="628" y="0" width="4" height="66"/></g>
+  <g fill="#8fa0c2"><rect x="70" y="50" width="30" height="7" rx="3"/><rect x="270" y="50" width="30" height="7" rx="3"/><rect x="500" y="50" width="30" height="7" rx="3"/></g>
+  <!-- striscia di luce abbassata -->
+  <rect y="66" width="680" height="7" fill="#a86f3c"/>
+  <!-- finestrini -->
+  <rect x="57" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M96 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="66" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="177" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M216 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="186" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="297" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M336 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="306" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="417" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M456 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="426" y="100" width="60" height="86" rx="30" fill="#0f1626"/><rect x="537" y="91" width="78" height="104" rx="38" fill="#4a5a7d"/><path d="M576 91a39 38 0 0 1 39 38v28a39 38 0 0 1-39 38z" fill="#405071"/><rect x="546" y="100" width="60" height="86" rx="30" fill="#0f1626"/>
+  <circle cx="586" cy="128" r="11" fill="#fbf3e4"/><circle cx="591" cy="124" r="10" fill="#0f1626"/>
+  <g fill="#fbf3e4"><circle cx="92" cy="122" r="1.6"/><circle cx="108" cy="138" r="1.4"/><circle cx="212" cy="118" r="1.6"/><circle cx="338" cy="126" r="1.6"/><circle cx="450" cy="120" r="1.4"/><circle cx="466" cy="136" r="1.6"/></g>
+  <g fill="#f2b33d"><circle cx="82" cy="166" r="3"/><circle cx="96" cy="166" r="3"/><circle cx="110" cy="166" r="3"/><circle cx="202" cy="166" r="3"/><circle cx="216" cy="166" r="3"/><circle cx="230" cy="166" r="3"/><circle cx="322" cy="166" r="3"/><circle cx="336" cy="166" r="3"/><circle cx="350" cy="166" r="3"/><circle cx="442" cy="166" r="3"/><circle cx="456" cy="166" r="3"/><circle cx="470" cy="166" r="3"/><circle cx="562" cy="166" r="3"/><circle cx="576" cy="166" r="3"/><circle cx="590" cy="166" r="3"/></g>
+  <!-- lucina di lettura -->
+  <path d="M352 73h16l62 178h-134z" fill="#f2b33d" opacity="0.28"/><rect x="348" y="66" width="24" height="9" rx="4" fill="#f2b33d"/>
+  <g transform="translate(92 0)">
+    <circle cx="52" cy="176" r="21" fill="#e0a982"/><path d="M52 155a21 21 0 0 1 0 42z" fill="#c98f68"/>
+    <path d="M30 178a22 23 0 0 1 43-9c-9-3-17-3-24 1-3 5-4 12-5 20-8 0-13-5-14-12z" fill="#3b2a20"/>
+    <path d="M28 226c0-18 10-28 26-28s28 10 28 28v52H28z" fill="#1f8a7a"/><path d="M54 198c17 0 28 10 28 28v52H54z" fill="#176a5e"/>
+    
+    <path d="M-4 168c0-9 6-14 14-14s14 5 15 14l9 104H2z" fill="#d07a2c"/><path d="M11 154c8 0 13 5 14 14l9 104H20z" fill="#a95f1f"/>
+    <rect x="0" y="264" width="92" height="22" rx="8" fill="#d07a2c"/><rect x="0" y="275" width="92" height="11" rx="5" fill="#a95f1f"/>
+    <rect x="40" y="240" width="58" height="9" rx="4" fill="#8a5630"/>
+    <rect x="14" y="286" width="8" height="34" fill="#1a2236"/><rect x="74" y="286" width="8" height="34" fill="#1a2236"/></g>
+  <g transform="translate(282 0)">
+    <circle cx="52" cy="176" r="21" fill="#c98f68"/><path d="M52 155a21 21 0 0 1 0 42z" fill="#a86f4c"/>
+    <path d="M30 178a22 23 0 0 1 43-9c-9-3-17-3-24 1-3 5-4 12-5 20-8 0-13-5-14-12z" fill="#1d1a1a"/>
+    <path d="M28 226c0-18 10-28 26-28s28 10 28 28v52H28z" fill="#fbf3e4"/><path d="M54 198c17 0 28 10 28 28v52H54z" fill="#e6d3b3"/>
+    <path d="M84 214l26-9v26l-26 9z" fill="#fbf3e4"/><path d="M84 214l-10-7v26l10 7z" fill="#e6d3b3"/><rect x="58" y="221" width="26" height="10" rx="5" fill="#e0a982"/>
+    <path d="M-4 168c0-9 6-14 14-14s14 5 15 14l9 104H2z" fill="#d07a2c"/><path d="M11 154c8 0 13 5 14 14l9 104H20z" fill="#a95f1f"/>
+    <rect x="0" y="264" width="92" height="22" rx="8" fill="#d07a2c"/><rect x="0" y="275" width="92" height="11" rx="5" fill="#a95f1f"/>
+    <rect x="40" y="240" width="58" height="9" rx="4" fill="#8a5630"/>
+    <rect x="14" y="286" width="8" height="34" fill="#1a2236"/><rect x="74" y="286" width="8" height="34" fill="#1a2236"/></g>
+  <g transform="translate(472 0)">
+    <circle cx="52" cy="176" r="21" fill="#e0a982"/><path d="M52 155a21 21 0 0 1 0 42z" fill="#c98f68"/>
+    <path d="M30 178a22 23 0 0 1 43-9c-9-3-17-3-24 1-3 5-4 12-5 20-8 0-13-5-14-12z" fill="#b5452f"/>
+    <path d="M28 226c0-18 10-28 26-28s28 10 28 28v52H28z" fill="#7458b0"/><path d="M54 198c17 0 28 10 28 28v52H54z" fill="#5f4794"/>
+    
+    <path d="M-4 168c0-9 6-14 14-14s14 5 15 14l9 104H2z" fill="#d07a2c"/><path d="M11 154c8 0 13 5 14 14l9 104H20z" fill="#a95f1f"/>
+    <rect x="0" y="264" width="92" height="22" rx="8" fill="#d07a2c"/><rect x="0" y="275" width="92" height="11" rx="5" fill="#a95f1f"/>
+    <rect x="40" y="240" width="58" height="9" rx="4" fill="#8a5630"/>
+    <rect x="14" y="286" width="8" height="34" fill="#1a2236"/><rect x="74" y="286" width="8" height="34" fill="#1a2236"/></g>
+  <!-- luci a pavimento -->
+  <rect y="312" width="680" height="8" fill="#1a2236"/><g fill="#7fd08a"><rect x="30" y="313" width="34" height="4" rx="2"/><rect x="220" y="313" width="34" height="4" rx="2"/><rect x="410" y="313" width="34" height="4" rx="2"/><rect x="600" y="313" width="34" height="4" rx="2"/></g>
+</svg>
