@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché le impronte digitali sono uniche anche nei gemelli identici?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #1f8a7a;
+    --accent-light: #ddedeb;
+    --accent-mid: #62ada2;
+    --muted: #575d66;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --max: 640px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* scene disegnate: onde, dita, settimane */
+  .scena { display: block; width: 100%; height: auto; }
+  .scena text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .scena text { font-size: 20px; } .scena .min { font-size: 17.5px; } }
+  .dita { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dito-svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .dito-nome { margin-top: 8px; font-size: 15px; font-weight: 600; }
+  .barre-larghe .barra-riga { grid-template-columns: 190px 1fr 56px; }
+  @media (max-width: 480px) { .barre-larghe .barra-riga { grid-template-columns: 1fr 56px; gap: 4px 12px; } .barre-larghe .barra-nome { grid-column: 1 / -1; } }
+</style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/scienze-impronte-digitali-gemelli.svg" alt="">Scienze</div>
+    <h1>Perché le impronte digitali sono uniche anche nei gemelli identici?</h1>
+    <div class="risposta-box">
+      <p>Perché il DNA dà le istruzioni generali, ma non disegna le creste una per una. Sulle dita del feto le creste partono da tre punti e si allargano a onde, fra la tredicesima e la diciassettesima settimana di gravidanza. Dove una cresta si interrompe o si divide in due lo decidono minime differenze casuali. Così due gemelli identici hanno spesso lo stesso tipo di disegno, ma con dettagli diversi. Succede anche fra le tue dieci dita, che pure hanno lo stesso DNA.</p>
+    </div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
+  </header>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Due gemelle identiche al tavolo della cucina: una appoggia il dito sul telefono dell'altra e lo schermo mostra il lucchetto chiuso"><rect width="680" height="320" fill="#ddedeb"/><rect y="0" width="680" height="34" fill="#c5dfdb"/><rect x="276" y="50" width="128" height="116" rx="4" fill="#fbf3e4"/><rect x="286" y="60" width="50" height="96" fill="#9fd0e0"/><rect x="344" y="60" width="50" height="96" fill="#9fd0e0"/><path d="M286 156v-22c14-12 30-12 50 0v22zM344 156v-18c16-12 32-10 50 2v16z" fill="#4f8a3a"/><circle cx="374" cy="82" r="11" fill="#f2b33d"/><rect x="30" y="112" width="84" height="8" fill="#8a5630"/><rect x="40" y="80" width="20" height="32" rx="3" fill="#b5452f"/><rect x="50" y="80" width="10" height="32" fill="#963826"/><rect x="68" y="88" width="18" height="24" rx="3" fill="#f2b33d"/><rect x="77" y="88" width="9" height="24" fill="#d4902a"/><rect x="566" y="112" width="84" height="8" fill="#8a5630"/><path d="M590 112l-4-22h32l-4 22z" fill="#d07a2c"/><path d="M602 90c-14-6-18-18-14-28 10 4 14 14 14 28zM602 90c0-14 6-24 18-26 2 12-4 22-18 26z" fill="#4f8a3a"/><g transform="translate(188 0)"><path d="M-33 100c-4 26-5 50 0 76h66c5-26 4-50 0-76z" fill="#5b3a26"/><rect x="-11" y="136" width="22" height="34" fill="#c98f68"/><path d="M-58 250v-42c0-26 18-44 42-44h32c24 0 42 18 42 44v42z" fill="#d07a2c"/><path d="M0 164h16c24 0 42 18 42 44v42H0z" fill="#a95f1f"/><path d="M-13 164a13 11 0 0 0 26 0z" fill="#c98f68"/><ellipse cx="0" cy="112" rx="28" ry="33" fill="#e0a982"/><path d="M0 79a28 33 0 0 1 0 66z" fill="#c98f68"/><path d="M-32 112c-4-32 12-46 32-46s36 14 32 46c-6-8-9-15-10-23-14 3-30 3-42-3-4 9-7 17-12 26z" fill="#5b3a26"/><path d="M0 66c20 0 36 14 32 46-6-8-9-15-10-23-8 2-15 2-22 1z" fill="#432a1b"/><circle cx="-11" cy="113" r="3" fill="#1d2433"/><circle cx="11" cy="113" r="3" fill="#1d2433"/><path d="M-9 129q9 6 18 0" stroke="#8a4a38" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="translate(492 0) scale(-1 1)"><path d="M-33 100c-4 26-5 50 0 76h66c5-26 4-50 0-76z" fill="#5b3a26"/><rect x="-11" y="136" width="22" height="34" fill="#c98f68"/><path d="M-58 250v-42c0-26 18-44 42-44h32c24 0 42 18 42 44v42z" fill="#7458b0"/><path d="M0 164h16c24 0 42 18 42 44v42H0z" fill="#5f4794"/><path d="M-13 164a13 11 0 0 0 26 0z" fill="#c98f68"/><ellipse cx="0" cy="112" rx="28" ry="33" fill="#e0a982"/><path d="M0 79a28 33 0 0 1 0 66z" fill="#c98f68"/><path d="M-32 112c-4-32 12-46 32-46s36 14 32 46c-6-8-9-15-10-23-14 3-30 3-42-3-4 9-7 17-12 26z" fill="#5b3a26"/><path d="M0 66c20 0 36 14 32 46-6-8-9-15-10-23-8 2-15 2-22 1z" fill="#432a1b"/><circle cx="-11" cy="113" r="3" fill="#1d2433"/><circle cx="11" cy="113" r="3" fill="#1d2433"/><path d="M-9 129q9 6 18 0" stroke="#8a4a38" stroke-width="3" fill="none" stroke-linecap="round"/></g><rect y="236" width="680" height="14" fill="#c08550"/><rect y="250" width="680" height="70" fill="#a86f3c"/><rect y="250" width="680" height="8" fill="#8a5630"/><rect x="296" y="244" width="88" height="8" rx="3" fill="#432a1b"/><rect x="302" y="106" width="76" height="140" rx="11" fill="#1d2433"/><path d="M340 106h27a11 11 0 0 1 11 11v118a11 11 0 0 1-11 11h-27z" fill="#141a28"/><rect x="309" y="116" width="62" height="104" rx="4" fill="#fbf3e4"/><rect x="340" y="116" width="31" height="104" fill="#e6d3b3"/><path d="M328 160v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#b5452f" stroke-width="6"/><rect x="321" y="159" width="38" height="31" rx="5" fill="#b5452f"/><path d="M340 159h14a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5h-14z" fill="#963826"/><circle cx="340" cy="172" r="4" fill="#fbf3e4"/><rect x="338.500" y="172" width="3" height="9" fill="#fbf3e4"/><circle cx="340" cy="233" r="8" fill="#4a5263"/><path d="M548 214c0 24-14 32-40 32h-78v-24h66c12 0 14-4 16-14z" fill="#7458b0"/><path d="M430 235h78c18 0 32-5 38-17-2 20-16 28-38 28h-78z" fill="#5f4794"/><path d="M432 223h-26c-8 0-14 4-18 6h-36a5 5 0 0 0 0 10h30c4 6 12 8 22 8h28z" fill="#e0a982"/><path d="M432 236h-50c4 7 12 11 22 11h28z" fill="#c98f68"/><path d="M132 212c0 24 12 34 36 34h50v-22h-44c-10 0-14-6-14-14z" fill="#a95f1f"/><rect x="214" y="225" width="32" height="20" rx="10" fill="#e0a982"/><path d="M214 236h32a10 10 0 0 1-10 9h-22z" fill="#c98f68"/></svg>
+  </figure>
+
+  <div class="testo">
+    <p>Due gemelle identiche fanno colazione allo stesso tavolo. Una prende il telefono dell'altra, per scherzo, e prova a sbloccarlo. Se il telefono riconosce il viso, può anche riuscirci: la stessa Apple avverte che con i gemelli il rischio di uno scambio è più alto. Se invece chiede il dito, quasi certamente resta chiuso.</p>
+    <p>Eppure le due sorelle vengono dallo stesso ovulo fecondato e hanno in pratica lo stesso DNA. Hanno preso da lì il naso, il colore degli occhi, la forma delle mani. Perché le punte delle dita no? Per capirlo non serve nemmeno un gemello: guarda i tuoi due pollici. Il DNA è lo stesso, la persona pure, e i due disegni non coincidono.</p>
+  </div>
+
+  <div class="testo">
+    <p>Bisogna tornare indietro a prima della nascita. Verso la settima settimana di gravidanza sulla punta delle dita del feto si gonfiano dei piccoli cuscinetti, che dalla decima cominciano ad appiattirsi. Proprio lì sopra, intorno alla tredicesima settimana, la pelle comincia a piegarsi verso l'interno e nascono le prime creste. Alla diciassettesima hanno ricoperto le dita e il palmo.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Quattro settimane che restano per sempre</div>
+      <div class="applet-istruzione">La gravidanza, dall'inizio alla nascita.</div>
+    </div>
+    <svg class="scena" viewBox="0 16 400 152" role="img" aria-label="Le quaranta settimane di gravidanza: i cuscinetti compaiono alla settima, le creste si formano fra la tredicesima e la diciassettesima"><rect x="20" y="82" width="360" height="30" rx="6" fill="#dbe1e8"/><rect x="137" y="82" width="36" height="30" fill="#1f8a7a"/><path d="M83 74v38" stroke="#d4902a" stroke-width="4"/><text x="83" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#8f5c10">Settimana 7</text><text x="83" y="66" text-anchor="middle" class="min" font-size="14" fill="#1d2433">polpastrelli gonfi</text><text x="137" y="136" font-size="15" font-weight="700" fill="#176a5e">Settimane 13-17</text><text x="137" y="158" class="min" font-size="14" fill="#1d2433">si formano le creste</text><text x="380" y="66" text-anchor="end" font-size="15" font-weight="700" fill="#1d2433">Settimana 40</text><text x="380" y="136" text-anchor="end" class="min" font-size="14" fill="#1d2433">nascita</text><text x="20" y="136" class="min" font-size="14" fill="#1d2433">inizio</text></svg>
+    <p class="barre-nota">Il disegno è pronto più di cinque mesi prima della nascita.</p>
+    <div class="applet-fonte">Fonti: Glover e altri, <em>Cell</em>, 2023 (creste, settimane 13-17); Kücken e Newell, <em>Journal of Theoretical Biology</em>, 2005 (cuscinetti, settimana 7). La durata di 40 settimane è quella convenzionale.</div>
+  </div>
+
+  <div class="testo">
+    <p>Dopo, il disegno non cambia più. È ancorato in profondità, dove lo strato esterno della pelle si unisce a quello sotto, e per questo un taglietto o una scottatura leggera non lo cancellano: la pelle ricresce e le creste tornano dov'erano.</p>
+    <p>Come si riempie un polpastrello di righe? Per molto tempo non si è saputo. Nel 2023 un gruppo guidato da Denis Headon, dell'Università di Edimburgo, ha osservato il tessuto delle dita durante lo sviluppo e ha visto che le creste partono da tre punti: sotto l'unghia, al centro del polpastrello e vicino alla piega dell'ultima falange. Da ciascuno si allargano come onde in uno stagno, finché si incontrano. Il disegno che hai sul dito dipende da dove e quando sono partite.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Tre onde, tre disegni</div>
+      <div class="applet-istruzione">Scegli un tipo di impronta e guarda l'onda centrale.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-onda="vortice">Vortice</button>
+      <button class="scelta-btn" data-onda="ansa">Ansa</button>
+      <button class="scelta-btn" data-onda="arco">Arco</button>
+    </div>
+    <svg class="scena" id="onde" viewBox="0 0 400 300" role="img" aria-label="Un polpastrello con le creste colorate secondo il punto da cui sono partite: unghia, centro, piega"><path d="M124 8C76 8 26 54 26 128v172h196V128C222 54 172 8 124 8z" fill="#f3d3b8"/><path d="M124 8c48 0 98 46 98 120v172h-34c14-60 16-120 4-176-8-50-32-96-68-116z" fill="#e8bf9d"/><g class="onda" data-stato="vortice" transform="translate(23.500 22) scale(.915)" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 181L9 161L9 119L11.7 103L15.3 90L21.9 74L25.7 67.1L32.7 57.9L42.7 47.7L53.1 39.7L65 32.7L76 28L85 25.4L109 22L132 24.7L144 28L155 32.7L166.9 39.7L176.1 46.7L185.3 55.7L193.3 66.1L199.3 77L204.7 90L208.3 103L210 113L211 127L211 153L209 181M173 34L160.7 24.7L146.6 17.4L133 13.7L111 11L87 13.7L73.4 17.4L59.3 24.7L47 34M187 230L189 219L189 115L187.6 107L182.7 92.4L176.9 81.1L169.3 70.9L162.1 63.7L151.9 56.1L140.6 50.3L135 48.3L125 45.9L110 44L95 45.9L85 48.3L77.3 51.3L65.1 58.1L56.7 64.7L49.7 71.9L42.1 82.1L36.3 93.4L32.6 105L30 124L30 216L33 230M181 223L178 213L178 190L180 173L181 155M39 222L41 215L41 185L39 167L39 155M22 211L19 193L19 124L21.6 104L24.3 94L28.3 84.3L34.1 74.1L39.7 66.7L52.7 53.7L60.1 48.1L70.3 42.3L80 38.3L94 34.9L110 33L126 34.9L140 38.3L149.7 42.3L159.9 48.1L167.3 53.7L179.3 65.7L184.9 73.1L190.7 83.3L196.7 99L200 114L200 197L198 211" stroke="#d4902a"/><path d="M42 171L43.4 177.6L48 189L60 204L70.7 212.7L75 214.9L89 219M178 171L174.3 183L171 190L160.7 203.1L149.3 212.7L145 214.9L131 219M159 186L157.3 189.1L151.1 195.7L142 202.7L136 206.3L128 209.7L122 211.1L116 212L104 212L92 209.7L80 204L67 194L57.7 182.9L50 168L45.7 153L44 141L44 129L45.7 117L50 102L57.7 87.1L68 75L78 67L89.4 61.3L102 57.6L106 57L118 57.6L130.6 61.3L142 67L152 75L161.3 86.1L167.3 97L173.4 114L176 129L176 141L174.4 152L171 164L165.3 177L161.3 183.9L159 186M89 142L88 133L89.9 124L93.9 117.4L100.9 111.4L110 109L118.3 111L123.7 114.9L128.3 121L131.6 130L131.6 140L127.3 150.7L123.7 155L119.1 158.4L114 160L106 160L100.9 158.4L97 155.7L92.7 151.1L89.9 146L89 142M154 128L154 139L152.4 148L150 156L144.3 167.4L134.6 177.9L127 182.7L120 185.4L116 186L100 185.4L93 182.7L88 179.7L82 174.9L74.7 166.4L70 157L67.6 149L66 139L66 131L67.6 121L72.7 107L76.7 100.9L86.4 91.1L95.7 86L104 83.6L112 83L120 84.6L128 87.7L136.1 93.3L142.3 99.9L146.3 106L150.7 116L154 128M62 104L63 101L67.4 93.7L74 86L79.4 81.1L91.7 74L103 70.6L113 70L124.4 72.6L136 78L145 85L151.6 92.7L157.7 103.4L162.4 116L165 130L164.6 143L160.9 159L154.3 173.1L146.7 183.1L140.7 188.6L132 194.3L124.4 197.4L116 199L104 199L95.6 197.4L84 192L74 184L67.4 176.3L62.3 167.7L59 160L56.6 151L55 140L55 130L57.6 115L60.1 107L62 104M112 96L105 96.6L99.4 98.3L94 101L89 105L83.7 111.1L80.3 117.4L78.4 123L77 132L77 138L78.4 147L80.3 152.6L83.7 158.9L89 164.9L94 168.7L99.4 171.7L105 173L118 172.6L126 168.7L131.7 164.1L135.3 159.9L139.9 151L143 138L143 132L141.4 124L139.9 119L135.3 110.1L130 104.1L126 101L120.6 98.3L112 96M119 141L119 142L116.7 144.9L113 146.7L107 146.7L102.3 144L100 140.7L99 136L99.4 131L102.3 125.9L106 123.1L109 122.3L113 122.7L116.7 125L119.9 130L120.9 134L120.2 139L119 141" stroke="#1f8a7a"/><path d="M184 231L182 232.2L178 233L153 232L122 229L98 229L51 233L42 233L38 232.2L36 231M45 242L52 244L89 242L96 241L124 241L165 244L171 243.6L175 242M123 220L150 220L157 221L166 221L175 222.4L179 224M41 224L45 222.4L54 221L63 221L70 220L97 220M57 253L62 254.6L84 254L91 253L129 253L136 254L158 254.6L163 253M71 264L82 265L138 265L149 264" stroke="#b5452f"/></g><g class="onda" data-stato="ansa" transform="translate(23.500 22) scale(.915)" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 181L9 161L9 119L11.7 103L15.3 90L21.9 74L25.7 67.1L32.7 57.9L42.7 47.7L53.1 39.7L65 32.7L76 28L85 25.4L109 22L132 24.7L144 28L155 32.7L166.9 39.7L176.1 46.7L185.3 55.7L193.3 66.1L199.3 77L204.7 90L208.3 103L210 113L211 127L211 153L209 181M192 164L189 139L189 115L187.6 107L182.7 92.4L178.7 84.3L168.3 69.7L162.1 63.7L150 55L140.6 50.3L129 46.6L110 44L91 46.6L79.4 50.3L65.1 58.1L56.7 64.7L49.7 71.9L40.3 85.3L36.3 93.3L32.6 104L30 124L30 216L33 230M173 34L160.7 24.7L146.6 17.4L133 13.7L111 11L87 13.7L73.4 17.4L59.3 24.7L47 34M39 162L41 182L41 215L39 222M181 123L178.4 111L174.3 99L167.9 87L161.3 77.7L156 72L143 62L132 57L120 54M202 201L200 180L200 114L196.7 99L189.7 81.3L179.3 65.7L167.3 53.7L158 47L149.7 42.3L140 38.3L126 34.9L110 33L94 34.9L80 38.3L70.3 42.3L60.1 48.1L52.7 53.7L39.7 66.7L34.1 74.1L28.3 84.3L24.3 94L21.6 104L19 124L19 193L22 211" stroke="#d4902a"/><path d="M191 218L183 203L128 108L122.3 99.7L116.9 94.7L112.7 92.3L108 90.4L100 89L88 90.4L82 93L76.7 96.7L70.7 103.1L66.4 112L65 124L67.3 134.6L136 254L145 264M174 105L168 93L158 78M198 209L196.9 205.1L143 112L134.9 98.1L129.3 90.9L117.7 82.3L107 78.9L95 78L86 79.4L78.3 82.3L66.7 90.7L60.1 99.1L57.3 104.4L55.4 110L54 119L54 125L55.4 134L59 143L114 238L118.4 245L124 250M99 123L100 126L168 243L169 246M188 151L180 132L153.9 87.1L145.3 75.7L135.9 67.7L126.7 62.3L117 58.6L103 56L94 56L83.6 57.6L79 59L70 63L60.9 68.7L52.7 75.7L47.1 82.4L41.7 91L38 99L35.6 107L34 116L34.6 136L39.3 152.7L77 218L85 228M104 239L96 229L52 153L46.3 141.6L43.9 132L43 126L43.9 112L46.3 102.4L50.3 94.3L54.7 87.9L62.7 79.7L69 75L76.7 71L84 68.6L94 67L108 67.9L119.3 71L127 75L133.3 79.7L140.3 86.9L147 97L191 173L199 192M151 259L150 256L142 242L78 131.7L76 124L76.4 117L79.3 110.1L83.9 105.3L90 101.3L96 100L100 100L107.7 102L115.1 108.4L183 225L184 228M177 238L176 235L168 221L107 116L103 112L99 111L94.4 111.4L90.7 113.7L87.4 118.4L87 123L88.3 127.7L153 239L161 254M68 219L59 209L50.3 193.7L43 176" stroke="#1f8a7a"/><path d="M57 253L62 254.6L84 254L91 253L117 253L131 256M71 264L82 265L142 265M73 222L64 221L54 221L45 222.4L41 224M45 242L49 243.6L55 244L97 241L112 244M90 232L83 231L74 231L67 232L42 233L38 232.2L36 231" stroke="#b5452f"/></g><g class="onda" data-stato="arco" transform="translate(23.500 22) scale(.915)" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M101 111L108 108.6L113 108.7L119 111M72 146L74 134L74 126L75.6 115L79.1 106.1L84.7 98.7L94 92L101 89.6L108 88.6L119 89.6L124.6 91.3L134.1 97.7L137.3 101.4L141.7 108.4L144.6 117L145 131L148 146M11 181L9 161L9 119L11.7 103L15.3 90L21.9 74L25.7 67.1L32.7 57.9L42.7 47.7L53.1 39.7L65 32.7L76 28L85 25.4L109 22L132 24.7L144 28L155 32.7L166.9 39.7L176.1 46.7L185.3 55.7L193.3 66.1L199.3 77L204.7 90L208.3 103L210 113L211 127L211 153L209 181M61 165L63 154L63 126L64.6 113L67.7 104L73.7 94.7L84.1 85.1L94 80L99 78.6L108 77.6L121 78.6L130 81.7L139.3 87.7L145.3 93.7L149.9 100.4L153.7 109L156 118L156 151L159 165M181 197L178 186L178 116L175 103L171.9 95L166.3 85.1L162.3 79.7L153.3 70.7L147.9 66.7L138 61.1L130 58.3L111 55.3L96 56.9L90 58.3L82 61.1L72.1 66.7L66.7 70.7L56.7 80.7L48.9 92.6L43.4 107L41 125L41 188L39 197M192 209L189 199L189 115L185.9 101L181.7 90.3L176.9 81.1L169.3 70.9L162.1 63.7L151.9 56.1L140.6 50.3L135 48.3L125 45.9L110 44L91 46.6L79.4 50.3L70 55L57.9 63.7L50.7 70.7L40.3 85.3L36.3 93.4L32.6 105L30 124L30 201L28 208M173 34L160.7 24.7L146.6 17.4L133 13.7L111 11L87 13.7L73.4 17.4L59.3 24.7L47 34M137 128L132.9 116L128.3 107.7L121.7 102.3L117 100.4L113 99.9L103 100.4L98.3 102.3L94.7 104.7L88.3 112.3L84.3 122.4L83 128M170 184L167 170L167 117L164.7 107L159.7 95.3L151.3 83.7L139 74L126 68.6L111 66.3L94 68.6L81 74L71.9 80.7L67.7 84.7L59.3 96.3L54.6 108L52 125L52 173L50 184M22 211L19 193L19 124L21.6 104L24.3 94L28.3 84.3L34.1 74.1L39.7 66.7L52.7 53.7L60.1 48.1L70.3 42.3L80 38.3L94 34.9L110 33L126 34.9L140 38.3L149.7 42.3L159.9 48.1L167.3 53.7L179.3 65.7L184.9 73.1L190.7 83.3L196.7 99L200 114L200 197L198 211" stroke="#d4902a"/><path d="M44 241L51 243L65 241.3L79 237.7L94 232.6L105 230L118 230.4L141 237.7L155 241.3L169 243L176 241M150 151L142.1 142.3L131.4 133.7L121.6 128.3L112 126L104 126.6L93 131L79.4 140.9L70 151M124 114L114 111L105.1 111.1L96 114M27 213L34 210.6L49 208.4L57 206L65 202.3L70.9 198.9L78.9 192.3L97.9 173.1L102.4 170.3L108 168.9L115 169.4L122.1 173.1L133.3 183.7L139.9 191.3L149.1 198.9L155 202.3L163 206L171 208.4L186 210.6L193 213M36 231L38 232.2L48 232L66 228.4L81.1 222.3L100.4 211.1L110 209L119.6 211.1L138.9 222.3L154 228.4L172 232L182 232.2L184 231M58 172L65.9 163.7L89.4 142.7L96.4 138.1L104 135L109 134L116 135L127.9 140.7L143.3 153.7L162 172M151 262L144 263.4L117 261L103 261L80 263.4L76 263.4L69 262M93 272L127 272M140 133L134.1 126.9L127.1 122.4L122 120.3L112 118L104 118.6L93.7 122L85.9 126.7L80 133M53 252L63 253.4L94 248L107 246.9L126 248L157 253.4L167 252M48 187L67.1 174.9L87.7 154.7L94.1 149.7L101 145.7L107 144L115 144.3L124.4 148.7L132.3 154.7L152.9 174.9L172 187M191 221L186 221.9L176 221L158 216.9L150 213.3L141 207.7L119.7 189.7L113 187L108 186.9L104 187.9L98.6 190.9L81.6 205.9L68 214.3L53 219.4L44 221L31 222M182 201L176 198L166 194.9L156 190L146 182L131.1 166.4L123.3 159.6L117 156.1L111 155L103 156.1L96.7 159.6L88.9 166.4L74 182L64 190L54 194.9L43.3 198.1L38 201" stroke="#b5452f"/></g><g font-size="16" font-weight="700"><path d="M200 78h44" stroke="#d4902a" stroke-width="3"/><text x="252" y="83" fill="#8f5c10">Dall'unghia</text><g id="legCentro"><path id="lineaCentro" d="M176 140h68" stroke="#1f8a7a" stroke-width="3"/><text x="252" y="145" fill="#176a5e">Dal centro</text><text id="legCentro2" class="min" x="252" y="166" font-size="14.5" font-weight="500" fill="#1d2433">parte presto</text></g><path d="M184 242h60" stroke="#b5452f" stroke-width="3"/><text x="252" y="247" fill="#b5452f">Dalla piega</text><text class="min" x="252" y="268" font-size="14.5" font-weight="500" fill="#1d2433">del dito</text></g></svg>
+    <p class="barre-nota" id="notaOnda"></p>
+    <div class="applet-fonte">Fonti: Glover e altri, <em>Cell</em>, 2023; <em>Science News Explores</em>, 2023 (arco); Kücken e Newell, 2005 (cuscinetto asimmetrico e ansa). Disegno nostro, semplificato: la partenza anticipata del vortice è ricavata per contrasto con l'arco.</div>
+  </div>
+
+  <div class="testo">
+    <p>Su questa parte della storia il DNA ha molto da dire. Nel 2022 uno studio su più di 23.000 persone ha trovato 43 punti del genoma legati al tipo di impronta. Molti stanno vicino a geni che servono a costruire braccia, gambe e dita. I geni danno la forma alla mano e ai cuscinetti, e la forma guida le onde. Due gemelli identici partono quindi da dita quasi uguali, e si vede.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Stesso dito, stesso tipo di disegno?</div>
+      <div class="applet-istruzione">Quante volte due dita hanno lo stesso tipo di impronta.</div>
+    </div>
+    <div class="barre barre-larghe" id="barre1"></div>
+    <p class="barre-nota">I gemelli si somigliano più del doppio, ma una volta su quattro cambia perfino il tipo.</p>
+    <div class="applet-fonte">Fonte: Tao e altri, <em>PLoS ONE</em>, 2012: 332 coppie di dita corrispondenti di 83 coppie di gemelli identici. Il valore per due dita prese a caso è una probabilità calcolata dagli autori.</div>
+  </div>
+
+  <div class="testo">
+    <p>Il tipo di disegno, però, è solo la sagoma. L'identità sta nei dettagli: il punto in cui una cresta finisce, quello in cui si divide in due. Chi studia le impronte li chiama minuzie. E qui il DNA smette di comandare.</p>
+    <p>Le creste seguono un meccanismo immaginato nel 1952 dal matematico Alan Turing, lo stesso dei primi computer. Alcune sostanze dicono alle cellule «qui cresta», un'altra dice «qui no», e mentre si diffondono e si contrastano la pelle si organizza da sola in righe. Nessuno ha deciso prima dove passa ogni riga. Basta una differenza minuscola all'inizio, una cellula che parte un attimo prima, e la cresta accanto si sposta, si spezza, si biforca.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" role="img" aria-label="Due pagnotte fatte con la stessa ricetta: stessa forma, ma le crepe della crosta passano in punti diversi"><rect width="680" height="200" rx="14" fill="#ddedeb"/><g transform="translate(180 0)"><rect x="-112" y="118" width="224" height="12" rx="3" fill="#8a5630"/><rect x="-112" y="125" width="224" height="5" rx="2" fill="#6e4425"/><path d="M-92 118c-10-50 34-86 92-86s102 36 92 86z" fill="#d4902a"/><path d="M0 32c58 0 102 36 92 86H34C48 88 34 52 0 32z" fill="#a86f3c"/><g fill="none" stroke="#fbf3e4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-62 84l24-14 22 10 26-20 26 8"/><path d="M-16 80l8 20"/><path d="M36 68l12 20 18 4"/></g></g><g transform="translate(500 0)"><rect x="-112" y="118" width="224" height="12" rx="3" fill="#8a5630"/><rect x="-112" y="125" width="224" height="5" rx="2" fill="#6e4425"/><path d="M-92 118c-10-50 34-86 92-86s102 36 92 86z" fill="#d4902a"/><path d="M0 32c58 0 102 36 92 86H34C48 88 34 52 0 32z" fill="#a86f3c"/><g fill="none" stroke="#fbf3e4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-50 66l18 18 30-8 16 14 34-6"/><path d="M-2 76l6-22 20-6"/><path d="M-32 84l-14 18"/><path d="M48 84l16-14"/></g></g><text x="340" y="172" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="22" fill="#1d2433">Stessa ricetta, stesso forno, crepe diverse</text></svg>
+  </figure>
+
+  <div class="testo">
+    <p>È come fare due volte lo stesso pane. La ricetta è uguale, il forno pure, e ne escono due pagnotte che si somigliano. Le crepe sulla crosta, però, passano ogni volta da un'altra parte. Qui sotto abbiamo fatto la stessa prova con un computer: stesse regole, stessa forma del dito, e un pizzico di caso diverso alla partenza.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Due gemelle, da lontano e da vicino</div>
+      <div class="applet-istruzione">Avvicinati e guarda i punti gialli.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-zoom="lontano">Tutto il dito</button>
+      <button class="scelta-btn" data-zoom="vicino">Da vicino</button>
+    </div>
+    <div class="dita"><div class="dito"><svg class="dito-svg" viewBox="0 0 220 280" role="img" aria-label="Impronta simulata della Prima gemella"><rect width="220" height="280" fill="#fff"/><path d="M161 184L161 178L158.6 166L155.6 156L150 142M161 184L161 185M161 184L162.8 184.8L164.1 186.9L166 195L164.4 204L162.7 210L157.3 221.4L156 226L156 228M85 265L85.6 262.1L87.6 259.6L94 255L111.4 244.3L118.6 239.3L125.9 233.1L129 231L130 231M85 265L77 267M85 265L94 264.6L107.7 258.7L119.9 251.9L137.1 240.1L147.4 234.3L156 228M11 181L12 181L39.6 169.7L62 159.3L68.4 155.3L72.3 152.1L73.9 149L75 145M161 185L160.7 186L159 187M161 185L160 185L159 186L159 187M169 160L167.3 155L159.7 140.7L140.3 113.9L135.1 108.3L130.9 104.7L120 98L112.6 94.3L104 91.6L76 88L59 88L13 93M169 160L169.4 169L178 193L183.1 200.6L187 205L197 213M169 160L172.9 161.6L176 164L185.1 176.6L205 194M39 122L38.6 124L37.1 126.1L32 129L17.3 133.3L7 135M39 122L46 121.4L67 115.9L81 114.4L92 111.9L108 110.3L111.7 109.7L112 109M39 122L35 120.7L30 120.6L7 126M9 170L43.7 156.7L68 146L75 145M17 82L21 82L49 79L57 79L64 78L92 78L102.3 79.7L114 83.1L130.1 90.7L146.9 101.3L156 106L162 110.1L172.9 119.3L185.3 128.7L190.3 133.7L200 145L208.4 152.3L213 155M108 141L103.9 147.1L99 153L61.4 191.1L46.7 199.7L22 210M21 71L30 71L50 69L67 69L74 68L81 68L86 67.3L90 66M144 162L144 155L143 148L142.7 140L141.3 136L137.3 128.6L130.3 118.9L124.3 113.4L118.6 110.4L112 109M144 162L142 166L140.4 171L139.3 179L137.4 187L132.7 201.7L124.9 215.9L119.3 223.1L114.3 228.3L105.6 235.3L86.4 248.3L75 255.3L64 260M144 162L146 162.8L148.6 166.4L150 177L149.4 182L144.4 200.4L139.3 212.1L131.4 225L130 229L130 231M132 139L133.9 152L132.3 163L126.4 188L124 196L122.3 200L118.3 206.4L113.3 213.1L107.1 219.7L102.1 224.3L91.3 232.6L84.4 237.3L71.7 244.7L61.1 249.7L54 252M156 228L159 227.6L163 226.1L167.7 223.6L171 221M8 116L9 115.3L20 112.7L33 111L39 111L45 110.1L72.1 105.1L83 102.6L94 101L103 101.6L107.7 103L110.6 105.3L112 108L112 109M118 188L118 189L116.9 190.9L107.6 203.7L101 211L92.1 218.9L74.1 231.3L65 236.3L47 244L46 245M26 61L33 60L42 60L49 59L77 59L85.3 60.9L88.3 63.1L90 66M177 38L173 36.3L150 29.6L129 24.7L91 19L87 19L80 18L67 18M183 219L182.6 217L180.7 214L177 210.8L175 210M183 219L182.7 219.7L180 220.3L171 221M183 219L193 220M210 104L199.3 98.3L191.3 92.6L184.4 86.7L172 79.7L159 74.4L151 74M196 85L199 87L206 90M196 66L162.4 54.6L144 49.4L132 46.7L74 39L42 39M98 273L110.6 268.7L135 257M117 63L134 68.3L146 73L151 74M7 146L15 144.4L31.4 139.4L60.6 127.6L73 124M14 191L15 191L39.3 181L62.3 171L67.9 167.9L78.1 159.7L89.7 147.7L95 143L103 134L111 123M111 120L111 123M111 120L109 119.4L104 119.9L88.9 123.3L85.1 125.1L77 131L69.3 135L31.4 150.4L16 155.7L7 158M111 120L112 119.3L115 119L117 119.4L119.4 120.9L122.1 125L124.7 132L124 139L124 148L122.3 159L119.7 169L116.3 176.7L112.1 182.6L99 198L90.1 206.7L81.6 213.9L72.1 220.3L62.7 225.7L52.6 230.7L40.6 235.6L38 236M111 123L112.8 123.6L114.7 127L115 138L113.3 150L110 165L107.3 171L104 176.1L96.7 185.1L87.3 195.3L71 208.7L62.1 214.3L53.3 219L32 228M202 78L194.6 77.4L163.4 65.6L130 56.6L119 55L109 55L101 54L85 50.7L72 49L46 49L39 50L33 50M213 131L194.6 121.3L166.4 100.7L139 82.7L127.7 77.3L106.6 68.3L101 66.6L97 66L90 66M213 142L210 140.6L201 134M176 132L178.4 135.7L192.7 152.3L203.7 163.3L210 168.7L211 169M10 105L11 104.3L19 102.9L75 95.7L76 95M174 202L175 210M157 21L127 13.6L93 8M104 159L99.1 166.4L87.3 180.3L77.3 190.3L69 197.4L54 207.3L44.3 212L27 219L26 219M135 257L138.1 252.7L143 249L168.3 235.3L178 231.4L186 231M135 257L137 258.4L142 258.4L157 253.3L168 250.7L169 250M175 210L172.3 214.4L171 219L171 221M159 187L158.3 187.3L153.4 205.4L150.7 212.6L147.7 218.3L143.4 224.3L139.1 228.3L136 230L130 231M61 181L43 190.3L33.1 194.7L18.3 200.3L18 201M52 29L60 28L65 28L72 29L82 29L125 34.9L139 37.6L151 40.6L168.4 45.6L188 52M208 183L206.1 180.7L200.7 176.3L192.7 168.3L180.9 154.6L173.1 144L167 132L163.9 127.1L149 110M201 204L191.9 195.6L185 187M212 119L209.9 117.1L193.6 107.3L173.4 92.7L155.4 81.9L152.3 78L151 74M75 145L97 129" fill="none" stroke="#1f8a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect class="cornice" x="58" y="88" width="104" height="132" rx="4" fill="none" stroke="#1d2433" stroke-width="2.5"/><g class="punti" style="display:none"><circle cx="108" cy="141" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="132" cy="139" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="118" cy="188" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="150" cy="142" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="104" cy="159" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="149" cy="110" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="97" cy="129" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="76" cy="95" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="73" cy="124" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="144" cy="162" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="112" cy="109" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="111" cy="120" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="75" cy="145" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/></g></svg><div class="dito-nome">Prima gemella</div></div><div class="dito"><svg class="dito-svg" viewBox="0 0 220 280" role="img" aria-label="Impronta simulata della Seconda gemella"><rect width="220" height="280" fill="#fff"/><path d="M186 226L179 225.7L168 228.9L139.7 243.7L122 250.7L111.6 255.7L84.4 267.3L82.3 268.3L82 269M213 152L202.9 143.7L199.9 140.6L197.9 137.7L196 132M178 214L178 213L177 213M178 214L177 215L176 215M178 214L187.6 217.3L193 220M37 235L47.6 230.7L55 227L74 214.4L82 208.3L94.3 197.3L103.3 188.3L108 182L112.7 173.6L116.4 164.4L119.3 153L121 140L121.3 131L120 126L118.7 123.6L117 122L114.2 121.2L113.3 121.3L113 122M106 115L104 114.2L86 115.7L68 121M130 137L130 149L127.4 165L126 170L121.9 180L114 195L114 196M184 234L177 236.1L171.3 238.7L168.6 241.1L167 244M40 155L26 160.7L8 166M108 7L111.4 7.6L157 21M104 133L102.3 136.1L100.1 138.6L87.4 151.3L79 161L70 168.4L53 180L42 186.3L32.6 190.7L16 197M20 207L40.7 198.7L53.3 191.7L64 184.7L87.7 166.6L95.3 159.3L103 150L106 147.6L108 147M167 244L155 248.1L102 271.9L98 273M167 244L168 244.7L174 245M82 12L91 12.9L99 14.6L114 19.9L151 30.3L178 39M82 94L81.2 92.2L79.7 91L76 89.7L67 90L55 91.7L11 101M82 94L81.2 95.2L78 97L73 98.4L42 104.6L9 113M82 94L85 93.4L95 94L106 95.6L112 97.3L123.9 103.1L134.3 111.7L142.9 122.1L149.7 133.3L160.7 159L165.3 166.3L177 191L186 202L192.1 207.3L198 211M129 271L130 271L157 259M213 127L197.1 117.9L177.9 103.7L167.9 97.1L157.7 91.3L149.1 87.3L123 78.3L109 74.6L85 71L56 69M212 162L201.3 155.3L195.3 150.7L184.3 137.7L175.3 128.7L161 116M211 112L203.3 108.7L199.1 106.3L192 101.6L181.3 92.4L165.7 83.3L152.6 77.3L136 71L117 65.6L95 62L83 61L51 56L29 56M136 96L136.3 95.3L140 95L143.9 95.7L148.1 97.7L172 112.6L196 132M136 96L136.2 98L138.3 101.4L147.3 109.7L151.9 115L156.6 124L164 135L164 136M136 96L132.7 95L123 90L113 86.6L101 83.9L73 80L68 80L54 81.9L21 88.3L14 89M210 172L202.9 166.3L200 163M200 74L187.4 69.7L165.6 59.3L153 54L133 47.6L116 43.7L102 42L76 42L54 46L36 46M7 146L43.4 135.4L59 129.9L65.6 126.6L67 124.7L68 121M141 146L140.7 142L138 134.7L135.3 130.1L126.3 118.7L118.9 112.7L112.4 108.9L106.1 106.1L101 105L90 105L84 105.9L69 109.3L55 111.7L32 117.6L7 125M141 146L139.6 150L139 154L139 163L137 178M141 146L143 146.8L146 150L148.4 158L149 162L149 183L145.4 200.4L142 209.3L138.3 216.4L132.4 225L124.6 234.7L122.1 237.3L116.7 241.3L73.4 260.3L69.3 262.3L69 263M196 132L202.7 133L206.1 134.9L213 140M7 136L23.6 130.6L58 120.6L65 119.7L67.7 120L68 121M164 136L164.4 141L166.7 147L184 178M164 136L169.7 137.9L173.3 140.7L182.3 152.4L194.3 170.1L198.9 174.7L208 182M64 20L69 21L78 22L84 22L95 23.6L102 26.1L103.7 28.1L105 31M75 152L74.7 153L72.9 154.7L69.9 156.9L50 170L41 175.3L31.7 179.7L13 187M18 78L47.3 73.3L54.1 71.1L56 70L56 69M194 61L184.7 57L167 47.7L153 42.3L134 36.6L122 33.6L105 31M181 43L184 46M174 202L174.7 203L177 213M105 31L104.7 31.7L102 32L70 32L53 35.1L45 36M85 181L84 181.3L73 190.4L54.1 203.3L39.7 210.7L25 217M137 178L134.3 179.7L132.4 182L121.3 205.7L116.9 213L112.1 219L98 234L93.9 237.7L87.7 241.7L58 256M137 178L138.4 180L139 183L138.4 190L135.7 198.6L130.3 210L124.4 219L118 227L109.1 235.3L105 238M176 215L176 214L177 213M176 215L175 215L173 217L172 217M73 51L82 51L89 52L97 52L112 53.9L125 56.6L144 62.3L154.1 66.3L190 83L199.3 84.7L204.7 86.3L205 87M132 238L138.3 233.4L143.9 227.7L145.6 225L153.7 207.1L156.3 198.3L159 183L158 170M194 92L199 94.9L208 99L209 99M56 69L52.7 66L49 65L40 65L23 67M90 124L84 126.7L66 137.3L51 143.9L43 146.6L36 147.6L7 156M205 192L190.4 179.7L186 178L184 178M108 147L111.3 136L113 122M108 147L109 147.3L110 151L109.1 156L96.3 180.1L91 187L79 198L62.4 210.3L51.7 216.7L41.6 221.7L31 226M184 178L184 180L185.3 184.6L188.1 189.1L192.3 194L202 202M152 226L153 226L154.9 224.7L158.3 220.9L162.6 212.6L166.1 200L166 191M114 196L111.9 203.6L109.6 207.3L103 215L94.1 223.7L86.6 229.9L79 234.9L51 250M114 196L110 196.4L105.7 198.7L90 214.1L84 219.3L71 228.7L59 236.3L44 243M10 176L16 174.7L27.1 170.7L39 165.3L43 163L52 156L57 153L80.7 141.3L101 126L107 122.9L113 122" fill="none" stroke="#1f8a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect class="cornice" x="58" y="88" width="104" height="132" rx="4" fill="none" stroke="#1d2433" stroke-width="2.5"/><g class="punti" style="display:none"><circle cx="106" cy="115" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="130" cy="137" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="104" cy="133" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="75" cy="152" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="85" cy="181" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="90" cy="124" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="82" cy="94" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="136" cy="96" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="141" cy="146" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="68" cy="121" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="137" cy="178" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="108" cy="147" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="114" cy="196" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/><circle cx="113" cy="122" r="5" fill="#f2b33d" stroke="#1d2433" stroke-width="1.2"/></g></svg><div class="dito-nome">Seconda gemella</div></div></div>
+    <p class="barre-nota" id="notaZoom"></p>
+    <div class="applet-fonte">Impronte inventate, ottenute con una nostra simulazione: le due dita hanno la stessa direzione delle creste e un punto di partenza casuale diverso. I punti gialli segnano dove una cresta finisce o si divide.</div>
+  </div>
+
+  <div class="testo">
+    <p>E il liquido amniotico? Si legge spesso che sarebbe la sua pressione sulle dita a rendere diverse le impronte dei gemelli. Che l'ambiente nell'utero abbia un peso lo scrive anche la Biblioteca nazionale di medicina degli Stati Uniti. Ma nelle fonti che abbiamo letto nessuno ha misurato l'effetto di quella pressione, e nello studio del 2023 il caso è già dentro il meccanismo che disegna le creste.</p>
+    <p>Questa differenza, in certi casi, pesa parecchio. Nel gennaio del 2009 tre ladri mascherati rubarono gioielli e orologi per milioni di euro nei grandi magazzini KaDeWe, a Berlino, e si lasciarono dietro un guanto di gomma. Dal sudore la polizia ricavò il DNA, che portava a due fratelli di 27 anni. Erano gemelli identici. Il tribunale scrisse che almeno uno dei due aveva partecipato, ma non si poteva dire quale, e dopo circa cinque settimane furono rilasciati tutti e due.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="Un guanto di gomma con una goccia di sudore, il DNA che ne esce e due gemelli identici che corrispondono entrambi"><rect width="680" height="210" rx="14" fill="#ddedeb"/><g transform="translate(112 26) rotate(6)"><path d="M-30 128V70l-22-26a8.500 8.500 0 0 1 13-11l15 16V14a8 8 0 0 1 16 0v28h3V6a8 8 0 0 1 16 0v36h3V12a8 8 0 0 1 16 0v34h3V24a7.500 7.500 0 0 1 15 0v62c0 12-6 20-6 42z" fill="#f2b33d"/><path d="M14 42V12a8 8 0 0 1 16 0v34h3V24a7.500 7.500 0 0 1 15 0v62c0 12-6 20-6 42H14c10-26 10-56 0-86z" fill="#d4902a"/><rect x="-34" y="118" width="80" height="14" rx="6" fill="#d4902a"/></g><path d="M112 92c9 12 14 19 14 27a14 14 0 0 1-28 0c0-8 5-15 14-27z" fill="#2f9db5"/><path d="M112 92c9 12 14 19 14 27a14 14 0 0 1-14 14z" fill="#247f93"/><text x="112" y="190" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="22" fill="#1d2433">Un guanto sudato</text><g stroke="#e6d3b3" stroke-width="5"><path d="M269.6 107.8V72.2"/><path d="M282.8 111.9V68.1"/><path d="M296.0 105.6V74.4"/><path d="M322.4 77.1V102.9"/><path d="M335.6 68.6V111.4"/><path d="M348.8 70.4V109.6"/><path d="M362.0 81.6V98.4"/><path d="M375.2 96.8V83.2"/><path d="M388.4 108.8V71.2"/><path d="M401.6 111.7V68.3"/><path d="M414.8 104.3V75.7"/></g><path d="M252.0 90.0L256.4 84.9L260.8 80.0L265.2 75.7L269.6 72.2L274.0 69.7L278.4 68.3L282.8 68.1L287.2 69.1L291.6 71.2L296.0 74.4L300.4 78.5L304.8 83.2L309.2 88.3L313.6 93.4L318.0 98.4L322.4 102.9L326.8 106.7L331.2 109.6L335.6 111.4L340.0 112.0L344.4 111.4L348.8 109.6L353.2 106.7L357.6 102.9L362.0 98.4L366.4 93.4L370.8 88.3L375.2 83.2L379.6 78.5L384.0 74.4L388.4 71.2L392.8 69.1L397.2 68.1L401.6 68.3L406.0 69.7L410.4 72.2L414.8 75.7L419.2 80.0L423.6 84.9L428.0 90.0" fill="none" stroke="#b5452f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M252.0 90.0L256.4 95.1L260.8 100.0L265.2 104.3L269.6 107.8L274.0 110.3L278.4 111.7L282.8 111.9L287.2 110.9L291.6 108.8L296.0 105.6L300.4 101.5L304.8 96.8L309.2 91.7L313.6 86.6L318.0 81.6L322.4 77.1L326.8 73.3L331.2 70.4L335.6 68.6L340.0 68.0L344.4 68.6L348.8 70.4L353.2 73.3L357.6 77.1L362.0 81.6L366.4 86.6L370.8 91.7L375.2 96.8L379.6 101.5L384.0 105.6L388.4 108.8L392.8 110.9L397.2 111.9L401.6 111.7L406.0 110.3L410.4 107.8L414.8 104.3L419.2 100.0L423.6 95.1L428.0 90.0" fill="none" stroke="#1f8a7a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="340" y="190" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="22" fill="#1d2433">Un solo DNA</text><g transform="translate(520 0)"><path d="M-36 158v-22c0-20 14-32 30-32h12c16 0 30 12 30 32v22z" fill="#4a5263"/><path d="M0 104h6c16 0 30 12 30 32v22H0z" fill="#363d4c"/><circle cy="72" r="25" fill="#e0a982"/><path d="M0 47a25 25 0 0 1 0 50z" fill="#c98f68"/><path d="M-26 70c-1-18 10-28 26-28s27 10 26 28c-7-5-10-9-12-14-10 3-20 3-28 0-2 5-5 9-12 14z" fill="#2a2320"/><circle cx="-9" cy="74" r="2.500" fill="#1d2433"/><circle cx="9" cy="74" r="2.500" fill="#1d2433"/></g><g transform="translate(606 0)"><path d="M-36 158v-22c0-20 14-32 30-32h12c16 0 30 12 30 32v22z" fill="#4a5263"/><path d="M0 104h6c16 0 30 12 30 32v22H0z" fill="#363d4c"/><circle cy="72" r="25" fill="#e0a982"/><path d="M0 47a25 25 0 0 1 0 50z" fill="#c98f68"/><path d="M-26 70c-1-18 10-28 26-28s27 10 26 28c-7-5-10-9-12-14-10 3-20 3-28 0-2 5-5 9-12 14z" fill="#2a2320"/><circle cx="-9" cy="74" r="2.500" fill="#1d2433"/><circle cx="9" cy="74" r="2.500" fill="#1d2433"/></g><text x="563" y="190" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="22" fill="#1d2433">Due sospettati uguali</text></svg>
+  </figure>
+
+  <div class="testo">
+    <p>Un'impronta avrebbe potuto distinguerli. Nella prova del 2012 il migliore dei due programmi di confronto sbagliava con i gemelli quasi quanto con gli estranei: 5,8% di errori contro 5,4%. La somiglianza c'è, e la macchina un po' la sente, ma nella maggior parte dei casi non si lascia ingannare.</p>
+    <p>Resta una domanda: siamo sicuri che al mondo non esistano due impronte uguali? Dimostrarlo è impossibile, perché bisognerebbe confrontarle tutte. Nel 2017 un rapporto dell'associazione degli scienziati americani, l'AAAS, ha invitato i periti a non dichiararsi mai infallibili. Il caso più famoso è del 2004: dopo le bombe sui treni di Madrid, l'FBI attribuì un'impronta a un avvocato dell'Oregon, che passò due settimane in cella. Era di un altro uomo.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">10 dettagli</div>
+    <div class="cifra-testo">I punti che le dita dell'avvocato e quelle del vero proprietario avevano in comune. Gli ispettori lo definirono un evento estremamente insolito</div>
+  </div>
+
+  <div class="testo">
+    <p>Attenzione a che cosa era andato storto. L'impronta di Madrid era una traccia lasciata su un sacchetto di plastica, e i periti l'avevano confrontata con un archivio enorme, dove trovare un sosia parziale è più facile. Avevano contato 15 dettagli in comune, ma secondo gli ispettori cinque non esistevano affatto. Le dita dei due uomini erano diverse. A sbagliare era stato l'occhio di chi le guardava.</p>
+  </div>
+
+  <div class="frase-finale">
+    <p>Al tavolo della colazione il telefono resta chiuso. Le due sorelle hanno avuto la stessa ricetta, ma le creste delle loro dita se le è disegnate il caso, in quattro settimane, prima ancora che nascessero.</p>
+  </div>
+
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li>J. D. Glover e altri, <em>The developmental basis of fingerprint pattern formation and variation</em>, Cell, vol. 186, 2023, pp. 940-956 (i tre punti di partenza, le settimane, il meccanismo di Turing, il ruolo del caso): <a href="https://durham-repository.worktribe.com/OutputFile/1178952">durham-repository.worktribe.com</a></li>
+      <li>University of Edinburgh, Institute of Genetics and Cancer, <em>New study reveals how unique human fingerprint patterns develop</em>, 1 marzo 2023 (il gruppo di Denis Headon): <a href="https://institute-genetics-cancer.ed.ac.uk/news-and-events/news-archive/news-2023/fingerprint-patterning">ed.ac.uk</a></li>
+      <li>M. Prillaman, <em>How fingerprints form is no longer a mystery</em>, Science News Explores, 10 maggio 2023 (come nasce l'arco): <a href="https://www.snexplores.org/article/how-fingerprints-form">snexplores.org</a></li>
+      <li>M. Kücken, A. C. Newell, <em>Fingerprint formation</em>, Journal of Theoretical Biology, vol. 235, 2005, pp. 71-83 (cuscinetti, forma del polpastrello, stabilità del disegno): <a href="https://math.arizona.edu/~anewell/publications/Fingerprint_Formation.pdf">math.arizona.edu</a></li>
+      <li>J. Li, J. D. Glover e altri, <em>Limb development genes underlie variation in human fingerprint patterns</em>, Cell, 2022 (43 punti del genoma, oltre 23.000 persone): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8740935">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>X. Tao, X. Chen, X. Yang, J. Tian, <em>Fingerprint Recognition with Identical Twin Fingerprints</em>, PLoS ONE, 27 aprile 2012 (tipo di impronta ed errori dei programmi con i gemelli): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3338710/">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>P. Ball, <em>Forging patterns and making waves from biology to geology: a commentary on Turing (1952)</em>, Philosophical Transactions of the Royal Society B, 2015: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4360114">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>MedlinePlus, National Library of Medicine, <em>Are fingerprints determined by genetics?</em>, aggiornato il 7 luglio 2022 (geni, ambiente nell'utero, gemelli): <a href="https://medlineplus.gov/genetics/understanding/traits/fingerprints">medlineplus.gov</a></li>
+      <li>Apple, <em>Optic ID, Face ID, Touch ID, passcodes, and passwords</em>, Apple Platform Security, 19 dicembre 2024 (riconoscimento del viso e gemelli): <a href="https://support.apple.com/guide/security/sec9479035f1/web">support.apple.com</a></li>
+      <li>ABC News, <em>Did These Twins Commit the Perfect Crime?</em>, 24 marzo 2009 (il furto al KaDeWe, il guanto, la decisione del tribunale): <a href="https://abcnews.com/International/story?id=7159726">abcnews.com</a></li>
+      <li>The Local, <em>KaDeWe heist suspects released because of twin DNA</em>, 19 marzo 2009 (il rilascio dopo cinque settimane): <a href="https://www.thelocal.com/20090319/18121">thelocal.com</a></li>
+      <li>Time, scheda sul furto con i gemelli di Berlino, 2009 (i tre ladri mascherati, il DNA dal guanto): <a href="https://content.time.com/time/specials/packages/article/0,28804,2090549_2090540_2090531,00.html">content.time.com</a></li>
+      <li>American Association for the Advancement of Science, <em>Fingerprint Source Identity Lacks Scientific Basis for Legal Certainty</em>, 15 settembre 2017: <a href="https://www.aaas.org/news/fingerprint-source-identity-lacks-scientific-basis-legal-certainty">aaas.org</a></li>
+      <li>U.S. Department of Justice, Office of the Inspector General, <em>A Review of the FBI's Handling of the Brandon Mayfield Case</em>, marzo 2006, cap. 1 (arresto e rilascio): <a href="https://oig.justice.gov/sites/default/files/legacy/special/s0601/Chapter1.pdf">oig.justice.gov</a></li>
+      <li>Stesso rapporto, cap. 4 (i dieci dettagli in comune, l'archivio, le cause dell'errore): <a href="https://oig.justice.gov/sites/default/files/legacy/special/s0601/Chapter4.pdf">oig.justice.gov</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
+  }
+
+  document.getElementById('barre1').innerHTML = [['Gemelli identici', 74, '#1f8a7a'], ['Due dita prese a caso', 32, '#9aa3b2']].map(function (r) {
+    return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span><span class="barra-binario"><span class="barra" style="width:' + r[1] + '%;background:' + r[2] + '"></span></span><span class="barra-valore">' + r[1] + '%</span></div>';
+  }).join('');
+
+  var ONDE = {
+    vortice: ['parte presto', 'Il centro parte presto e ha spazio intorno: le creste si chiudono in cerchi.'],
+    ansa: ['parte di traverso', 'Il cuscinetto è asimmetrico: le creste girano intorno al centro ed escono da un lato.'],
+    arco: ['parte tardi', 'Il centro parte tardi: le altre due onde hanno già occupato il posto.']
+  };
+  function onda(k) {
+    document.querySelectorAll('.onda').forEach(function (g) { g.style.display = g.getAttribute('data-stato') === k ? '' : 'none'; });
+    document.getElementById('lineaCentro').style.display = k === 'arco' ? 'none' : '';
+    document.getElementById('legCentro2').textContent = ONDE[k][0];
+    document.getElementById('notaOnda').textContent = ONDE[k][1];
+  }
+  scelta('onda', onda); onda('vortice');
+
+  function zoom(k) {
+    var v = k === 'vicino';
+    document.querySelectorAll('.dito-svg').forEach(function (s) {
+      s.setAttribute('viewBox', v ? '58 88 104 132' : '0 0 220 280');
+      s.querySelector('.cornice').style.display = v ? 'none' : '';
+      s.querySelector('.punti').style.display = v ? '' : 'none';
+    });
+    document.getElementById('notaZoom').textContent = v
+      ? 'Da vicino le creste finiscono e si dividono in punti diversi.'
+      : 'Da lontano sembrano la stessa impronta.';
+  }
+  scelta('zoom', zoom); zoom('lontano');
+})();
+</script>
+</body>
+</html>
