@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché alcune aziende regalano il «rasoio» e guadagnano sulle «lamette»?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #2f5f9e;
+    --accent-light: #e0e7f0;
+    --accent-mid: #6d8fbb;
+    --muted: #575d66;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --max: 640px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* barre con nomi lunghi */
+  .barre-larghe .barra-riga { grid-template-columns: 190px 1fr 84px; }
+  @media (max-width: 480px) { .barre-larghe .barra-riga { grid-template-columns: 1fr 84px; gap: 4px 12px; } .barre-larghe .barra-nome { grid-column: 1 / -1; } }
+</style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/economia-rasoio-lamette.svg" alt="">Economia</div>
+    <h1>Perché alcune aziende regalano il «rasoio» e guadagnano sulle «lamette»?</h1>
+    <div class="risposta-box">
+      <p>Perché il primo acquisto è quello su cui stiamo più attenti, mentre le ricariche si comprano per anni quasi senza pensarci. L'azienda rinuncia a guadagnare sull'oggetto, a volte ci perde, e si rifà un po' alla volta. Funziona solo se le ricariche altrui non vanno bene o danno poca fiducia. E proprio Gillette, a cui si attribuisce l'idea, per diciassette anni fece il contrario: vendeva il rasoio a caro prezzo.</p>
+    </div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: dicembre 2026</div>
+  </header>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Lo scaffale di un negozio: una stampante a 39 euro, due cartucce a 32 euro e un cliente che le guarda"><rect width="680" height="320" fill="#dfe8f3"/><rect x="28" y="30" width="84" height="44" rx="4" fill="#2f5f9e"/><rect x="70.0" y="30" width="42.0" height="44" fill="#26507f"/><rect x="122" y="18" width="64" height="56" rx="4" fill="#4f8a3a"/><rect x="154.0" y="18" width="32.0" height="56" fill="#3f6e2e"/><rect x="200" y="36" width="92" height="38" rx="4" fill="#b5452f"/><rect x="246.0" y="36" width="46.0" height="38" fill="#963826"/><rect x="306" y="22" width="60" height="52" rx="4" fill="#7458b0"/><rect x="336.0" y="22" width="30.0" height="52" fill="#5f4794"/><rect x="380" y="30" width="88" height="44" rx="4" fill="#f2b33d"/><rect x="424.0" y="30" width="44.0" height="44" fill="#d4902a"/><rect x="482" y="16" width="70" height="58" rx="4" fill="#2f5f9e"/><rect x="517.0" y="16" width="35.0" height="58" fill="#26507f"/><rect x="566" y="34" width="86" height="40" rx="4" fill="#4f8a3a"/><rect x="609.0" y="34" width="43.0" height="40" fill="#3f6e2e"/><rect y="74" width="680" height="12" fill="#c08550"/><rect y="82" width="680" height="4" fill="#8a5630"/><g transform="translate(56 118) scale(1)"><path d="M44 0h112v44H44z" fill="#fbf3e4"/><path d="M100 0h56v44h-56z" fill="#e6d3b3"/><rect y="38" width="200" height="74" rx="10" fill="#5b6475"/><path d="M100 38h90a10 10 0 0 1 10 10v54a10 10 0 0 1-10 10h-90z" fill="#4a5263"/><rect x="14" y="50" width="42" height="18" rx="3" fill="#9fd3c7"/><circle cx="172" cy="59" r="7" fill="#f2b33d"/><rect x="30" y="78" width="140" height="12" rx="3" fill="#1d2433"/><path d="M42 86h116l10 46H32z" fill="#fbf3e4"/><path d="M100 86h58l10 46h-68z" fill="#e6d3b3"/><path d="M58 98h50M56 108h72" stroke="#2f5f9e" stroke-width="4"/></g><g transform="translate(312 184) scale(1)"><rect width="54" height="58" rx="5" fill="#33415c"/><path d="M27 0h22a5 5 0 0 1 5 5v48a5 5 0 0 1-5 5H27z" fill="#1d2433"/><rect x="8" y="10" width="38" height="28" rx="3" fill="#1d2433"/><rect x="27" y="10" width="19" height="28" fill="#0f1522"/><rect x="16" y="58" width="22" height="8" fill="#d4902a"/></g><rect x="320" y="194" width="38" height="28" rx="3" fill="#aab4c2"/><rect x="339" y="194" width="19" height="28" fill="#8f9aab"/><g transform="translate(380 184) scale(1)"><rect width="54" height="58" rx="5" fill="#33415c"/><path d="M27 0h22a5 5 0 0 1 5 5v48a5 5 0 0 1-5 5H27z" fill="#1d2433"/><rect x="8" y="10" width="38" height="28" rx="3" fill="#2f9db5"/><rect x="27" y="10" width="19" height="28" fill="#2f9db5"/><rect x="16" y="58" width="22" height="8" fill="#d4902a"/></g><rect x="388" y="194" width="13" height="28" fill="#2f9db5"/><rect x="401" y="194" width="12" height="28" fill="#b2456e"/><rect x="413" y="194" width="13" height="28" fill="#f2b33d"/><rect y="250" width="680" height="12" fill="#c08550"/><rect y="258" width="680" height="4" fill="#8a5630"/><rect y="262" width="680" height="58" fill="#a86f3c"/><rect x="106" y="268" width="100" height="40" rx="5" fill="#f2b33d"/><text x="156.0" y="296" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="#1d2433">39 €</text><rect x="320" y="268" width="106" height="40" rx="5" fill="#b5452f"/><text x="373.0" y="296" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="#fbf3e4">32 €</text><rect x="530" y="176" width="92" height="170" rx="44" fill="#4f8a3a"/><path d="M576 176a46 46 0 0 1 46 46v98h-46z" fill="#3f6e2e"/><path d="M546 224q-34 8-44-18" stroke="#4f8a3a" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="500" cy="200" r="11" fill="#e0a982"/><circle cx="576" cy="140" r="32" fill="#e0a982"/><path d="M576 108a32 32 0 0 1 0 64z" fill="#c98f68"/><path d="M544 140c0-20 14-36 34-36s34 16 34 36v14c-10-4-14-14-14-26-18 4-38 2-54 12z" fill="#3b2a20"/><path d="M556 146v6" stroke="#3b2a20" stroke-width="4" stroke-linecap="round"/></svg>
+  </figure>
+
+  <div class="testo">
+    <p>La stampante di casa si è rotta e domani serve un modulo firmato. In negozio ce n'è una in offerta a 39 euro: stampa, copia, fa le scansioni. Sembra un regalo. Poi guardi lo scaffale accanto, dove ci sono le cartucce per quel modello. Una nera e una a colori costano 15,99 euro l'una, quindi 32 euro la coppia. Per ricomprare l'inchiostro si spende quasi quanto per ricomprare la macchina.</p>
+    <p>I prezzi sono veri: la stampante è una HP DeskJet 2820e, vista a 39 euro durante una promozione online, e le cartucce sono le HP 305 al prezzo del negozio ufficiale. Ognuna contiene 2 millilitri di inchiostro e basta per un centinaio di pagine. Possibile che una macchina con motori, scanner e antenna Wi-Fi valga poco più di due scatoline?</p>
+  </div>
+  <div class="cifra">
+    <div class="cifra-num">6.000 €</div>
+    <div class="cifra-testo">Quanto costerebbe, a quel prezzo, riempire di inchiostro una bottiglia da vino. Il conto è nostro: 750 millilitri a 8 euro l'uno</div>
+  </div>
+  <div class="testo">
+    <p>Il conto è un po' cattivo, perché insieme all'inchiostro si pagano anche il chip o la testina che stanno nella cartuccia. Ma l'idea è quella giusta. La stampante serve a farti entrare, e il guadagno arriva dopo. Nel gennaio del 2024 lo disse in televisione Enrique Lores, allora capo di HP: ogni cliente che compra una stampante per l'azienda è un investimento, e se poi stampa poco o usa inchiostro di altri è un cattivo investimento.</p>
+    <p>Nei conti di HP la proporzione si vede bene. Dividiamo in cento parti gli incassi del settore stampa nel 2025, e guardiamo da dove arrivano.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Cento dollari incassati da HP con la stampa</div>
+      <div class="applet-istruzione">Da dove arrivano, nell'anno fiscale 2025.</div>
+    </div>
+    <div class="barre barre-larghe" id="barre1"></div>
+    <p class="barre-nota" id="nota1">Le stampanti per la casa portano 7 dollari, i consumabili 65.</p>
+    <div class="applet-fonte">Fonte: HP Inc., risultati del quarto trimestre e dell'anno fiscale 2025 (chiuso il 31 ottobre 2025). Sono incassi, non guadagni: 10.916, 4.633 e 1.153 milioni di dollari su 16.702. Le percentuali le abbiamo calcolate noi.</div>
+  </div>
+  <div class="testo">
+    <p>Questo modo di vendere ha un nome, «rasoio e lamette», e una leggenda. King Camp Gillette, l'inventore del rasoio con la lama usa e getta, avrebbe avuto il colpo di genio: regalare il manico e guadagnare per sempre sulle lame. Nel 2010 un giurista dell'Università di Chicago, Randal Picker, è andato a controllare listini, cataloghi e bilanci dell'epoca. La storia vera era un'altra.</p>
+    <p>Il primo rasoio Gillette, all'inizio del Novecento, costava 5 dollari. Era circa un terzo della paga settimanale media di un operaio americano: altro che regalo. Una confezione da dodici lamette costava 1 dollaro. I concorrenti, intanto, vendevano rasoi con sette lame a 1 dollaro in tutto. Gillette aveva i brevetti, nessuno poteva copiare le sue lamette, e quindi era nella posizione perfetta per regalare il manico. Non lo fece.</p>
+  </div>
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" role="img" aria-label="A sinistra il rasoio Gillette a 5 dollari del 1904, a destra il vecchio modello a 1 dollaro del 1921; le lamette costano 1 dollaro in entrambi i casi"><rect width="680" height="230" rx="14" fill="#dfe8f3"/><path d="M340 0h326a14 14 0 0 1 14 14v202a14 14 0 0 1-14 14H340z" fill="#cfdcea"/><text x="24" y="38" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#2f5f9e">1904</text><g transform="translate(110 48) scale(1)"><rect x="-8" y="26" width="16" height="96" rx="6" fill="#f2b33d"/><path d="M0 26h8v90a6 6 0 0 1-6 6h-2z" fill="#d4902a"/><rect x="-8" y="56" width="16" height="3" fill="#d4902a"/><rect x="-8" y="65" width="16" height="3" fill="#d4902a"/><rect x="-8" y="74" width="16" height="3" fill="#d4902a"/><rect x="-8" y="83" width="16" height="3" fill="#d4902a"/><rect x="-8" y="92" width="16" height="3" fill="#d4902a"/><rect x="-8" y="101" width="16" height="3" fill="#d4902a"/><rect x="-8" y="110" width="16" height="3" fill="#d4902a"/><rect x="-13" y="36" width="26" height="8" rx="3" fill="#d4902a"/><rect x="-42" y="17" width="84" height="5" fill="#1d2433"/><path d="M-38 17c2-8 16-12 38-12s36 4 38 12z" fill="#cfd6e0"/><path d="M0 5c22 0 36 4 38 12H0z" fill="#aab4c2"/><path d="M-36 22h72l-6 8h-60z" fill="#aab4c2"/></g><g transform="translate(206 154)"><rect width="62" height="13" rx="2" fill="#b5452f"/><rect x="31" width="31" height="13" fill="#963826"/><rect x="20" y="3" width="22" height="7" rx="1" fill="#fbf3e4"/></g><rect x="70" y="180" width="80" height="40" rx="5" fill="#f2b33d"/><text x="110.0" y="208" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#1d2433">5 $</text><rect x="197" y="180" width="80" height="40" rx="5" fill="#fbf3e4"/><text x="237.0" y="208" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#1d2433">1 $</text><text x="237" y="136" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" fill="#1d2433" font-size="24">12 lamette</text><text x="364" y="38" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#2f5f9e">1921</text><g transform="translate(450 48) scale(1)"><rect x="-8" y="26" width="16" height="96" rx="6" fill="#f2b33d"/><path d="M0 26h8v90a6 6 0 0 1-6 6h-2z" fill="#d4902a"/><rect x="-8" y="56" width="16" height="3" fill="#d4902a"/><rect x="-8" y="65" width="16" height="3" fill="#d4902a"/><rect x="-8" y="74" width="16" height="3" fill="#d4902a"/><rect x="-8" y="83" width="16" height="3" fill="#d4902a"/><rect x="-8" y="92" width="16" height="3" fill="#d4902a"/><rect x="-8" y="101" width="16" height="3" fill="#d4902a"/><rect x="-8" y="110" width="16" height="3" fill="#d4902a"/><rect x="-13" y="36" width="26" height="8" rx="3" fill="#d4902a"/><rect x="-42" y="17" width="84" height="5" fill="#1d2433"/><path d="M-38 17c2-8 16-12 38-12s36 4 38 12z" fill="#cfd6e0"/><path d="M0 5c22 0 36 4 38 12H0z" fill="#aab4c2"/><path d="M-36 22h72l-6 8h-60z" fill="#aab4c2"/></g><g transform="translate(546 154)"><rect width="62" height="13" rx="2" fill="#b5452f"/><rect x="31" width="31" height="13" fill="#963826"/><rect x="20" y="3" width="22" height="7" rx="1" fill="#fbf3e4"/></g><rect x="410" y="180" width="80" height="40" rx="5" fill="#fbf3e4"/><text x="450.0" y="208" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#1d2433">1 $</text><rect x="537" y="180" width="80" height="40" rx="5" fill="#fbf3e4"/><text x="577.0" y="208" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#1d2433">1 $</text><text x="577" y="136" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" fill="#1d2433" font-size="24">12 lamette</text></svg>
+  </figure>
+  <div class="testo">
+    <p>Le cose cambiarono nel 1921, quando i brevetti stavano per scadere. Gillette mise in vendita un modello nuovo, sempre a partire da 5 dollari, e abbassò quello vecchio a 1 dollaro. Il manico, adesso sì, costava poco.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Gillette, prima e dopo il ribasso</div>
+      <div class="applet-istruzione">Scegli che cosa contare.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-conta="rasoi">Rasoi venduti</button>
+      <button class="scelta-btn" data-conta="lame">Confezioni di lamette</button>
+    </div>
+    <div class="barre barre-larghe" id="barre2"></div>
+    <p class="barre-nota" id="nota2"></p>
+    <div class="applet-fonte">Fonte: R. C. Picker, <em>The Razors-and-Blades Myth(s)</em>, 2011, dai bilanci Gillette: 2.090.616 e 4.248.069 rasoi, 19.051.268 e 19.531.861 confezioni di lamette vendute a parte.</div>
+  </div>
+  <div class="testo">
+    <p>In un anno i rasoi venduti raddoppiarono, mentre le lamette rimasero quasi ferme. Negli anni successivi, però, salirono anche i guadagni. Picker nota la cosa più strana: Gillette si avvicinò al suo famoso modello proprio quando aveva perso la protezione dei brevetti, cioè nel momento meno adatto. Perché i clienti continuassero a comprare le sue lamette non è chiaro. Forse erano semplicemente migliori.</p>
+    <p>Il punto debole del trucco è tutto qui. Se vendi il manico sotto costo e poi le lame le fa anche il vicino, a prezzo più basso, il cliente prende il tuo manico e le lame dell'altro. A te resta la perdita.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Il manico in perdita conviene?</div>
+      <div class="applet-istruzione">Decidi chi può vendere le ricariche.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-chi="solo">Solo chi vende il manico</button>
+      <button class="scelta-btn" data-chi="tutti">Chiunque</button>
+    </div>
+    <div class="barre barre-larghe" id="barre3"></div>
+    <p class="barre-nota" id="nota3"></p>
+    <div class="applet-fonte">Esempio inventato da noi per mostrare il meccanismo: 10 euro persi su ogni manico, 1 euro guadagnato su ogni ricarica. Il cliente ne usa 20, e nel secondo caso ne compra 15 da altri.</div>
+  </div>
+  <div class="testo">
+    <p>Ecco perché le aziende difendono le ricariche con tanta cura. Le stampanti HP possono rifiutarsi di funzionare con certe cartucce non originali, e nel dicembre del 2020 l'Antitrust italiana ha sanzionato l'azienda perché non lo diceva chiaramente a chi comprava. In Francia i produttori di capsule compatibili accusarono Nespresso di modificare le macchine in modo da escluderle. Nel 2014 l'azienda si impegnò con l'autorità garante ad avvisare i concorrenti almeno quattro mesi prima di vendere una macchina modificata.</p>
+    <p>Con le console il lucchetto è ancora più comodo. Nel 2021, in un tribunale della California, una dirigente di Microsoft spiegò sotto giuramento che le Xbox si vendono in perdita. I soldi rientrano dai giochi: sui titoli venduti dagli altri produttori Microsoft tratteneva il 30%. Non tutti, però, fanno così. Secondo un'analisi della stessa Microsoft del 2019, uscita durante quel processo, Nintendo sulla console guadagnava.</p>
+  </div>
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 210" role="img" aria-label="Tre rasoi moderni con le loro lamette: stampante e cartuccia, macchina da caffè e capsula, console e giochi"><rect width="680" height="210" rx="14" fill="#dfe8f3"/><g transform="translate(30 42) scale(0.62)"><path d="M44 0h112v44H44z" fill="#fbf3e4"/><path d="M100 0h56v44h-56z" fill="#e6d3b3"/><rect y="38" width="200" height="74" rx="10" fill="#5b6475"/><path d="M100 38h90a10 10 0 0 1 10 10v54a10 10 0 0 1-10 10h-90z" fill="#4a5263"/><rect x="14" y="50" width="42" height="18" rx="3" fill="#9fd3c7"/><circle cx="172" cy="59" r="7" fill="#f2b33d"/><rect x="30" y="78" width="140" height="12" rx="3" fill="#1d2433"/><path d="M42 86h116l10 46H32z" fill="#fbf3e4"/><path d="M100 86h58l10 46h-68z" fill="#e6d3b3"/><path d="M58 98h50M56 108h72" stroke="#2f5f9e" stroke-width="4"/></g><g transform="translate(166 74) scale(0.8)"><rect width="54" height="58" rx="5" fill="#33415c"/><path d="M27 0h22a5 5 0 0 1 5 5v48a5 5 0 0 1-5 5H27z" fill="#1d2433"/><rect x="8" y="10" width="38" height="28" rx="3" fill="#f2b33d"/><rect x="27" y="10" width="19" height="28" fill="#d4902a"/><rect x="16" y="58" width="22" height="8" fill="#d4902a"/></g><rect x="272" y="42" width="78" height="92" rx="8" fill="#b5452f"/><path d="M311 42h31a8 8 0 0 1 8 8v76a8 8 0 0 1-8 8h-31z" fill="#963826"/><rect x="282" y="72" width="58" height="50" rx="3" fill="#1d2433"/><rect x="305" y="72" width="12" height="10" fill="#aab4c2"/><path d="M297 98h28v10c0 8-6 12-14 12s-14-4-14-12z" fill="#fbf3e4"/><path d="M311 98h14v10c0 8-6 12-14 12z" fill="#e6d3b3"/><rect x="266" y="130" width="90" height="8" rx="3" fill="#1d2433"/><g transform="translate(386 108)"><path d="M-17 0h34l-6 26h-22z" fill="#f2b33d"/><path d="M0 0h17l-6 26H0z" fill="#d4902a"/><rect x="-21" y="-5" width="42" height="6" rx="3" fill="#d4902a"/></g><rect x="478" y="60" width="50" height="78" rx="5" fill="#33415c"/><path d="M503 60h20a5 5 0 0 1 5 5v68a5 5 0 0 1-5 5h-20z" fill="#1d2433"/><circle cx="515" cy="74" r="4" fill="#9fd3c7"/><path d="M548 106c8-8 20-6 28-6s20-2 28 6c8 9 12 32 4 34s-14-14-20-14h-24c-6 0-12 16-20 14s-4-25 4-34z" fill="#7458b0"/><circle cx="560" cy="114" r="5" fill="#fbf3e4"/><circle cx="592" cy="114" r="5" fill="#f2b33d"/><rect x="622" y="72" width="38" height="50" rx="3" fill="#4f8a3a"/><path d="M641 72h16a3 3 0 0 1 3 3v44a3 3 0 0 1-3 3h-16z" fill="#3f6e2e"/><circle cx="641" cy="98" r="10" fill="#fbf3e4"/><text x="118" y="184" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" fill="#1d2433" font-size="28">Cartucce</text><text x="340" y="184" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" fill="#1d2433" font-size="28">Capsule</text><text x="568" y="184" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" fill="#1d2433" font-size="28">Giochi</text></svg>
+  </figure>
+  <div class="testo">
+    <p>Resta da capire perché ci caschiamo. Il prezzo della stampante sta sul cartellino, quello di una pagina stampata non sta da nessuna parte. Nel 2006 due economisti, Xavier Gabaix e David Laibson, citavano un dato di qualche anno prima: solo 3 proprietari di stampante su 100 dicevano di sapere, al momento dell'acquisto, quanto sarebbe costato stampare.</p>
+    <p>E un concorrente onesto non potrebbe smascherare il gioco? Ci provò Kodak nel 2007, con stampanti da 149 a 299 dollari e cartucce a metà del prezzo abituale. Nel 2012, in piena bancarotta, smise di venderle. Pesarono anche i prodotti deboli e i rivali più grandi, ma Gabaix e Laibson avevano previsto la difficoltà: chi impara a fare i conti può sempre comprare la macchina scontata dell'altro e usarla poco.</p>
+    <p>Oggi l'alternativa esiste, ed è la stampante con il serbatoio da riempire: costa di più all'inizio e pochissimo dopo. HP stessa scrive agli azionisti che su questi modelli guadagna di più subito, ma rischia di guadagnare meno in tutta la vita della macchina, perché non vende più cartucce. Per chi compra, dipende da quanto stampa.</p>
+  </div>
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Quanto hai speso in tutto</div>
+      <div class="applet-istruzione">Stampante più inchiostro: scegli quante pagine di testo fai.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-pagine="100">100 pagine</button>
+      <button class="scelta-btn" data-pagine="1000">1.000 pagine</button>
+    </div>
+    <div class="barre barre-larghe" id="barre4"></div>
+    <p class="barre-nota" id="nota4"></p>
+    <div class="applet-fonte">Fonte: Altroconsumo. Prezzi medi nelle schede di HP DeskJet 2820e (99 €, 0,16 € a pagina) ed Epson EcoTank L3270 (168,80 €). Per il serbatoio abbiamo usato 0,01 € a pagina, il costo medio indicato da Altroconsumo. Calcolo nostro, senza carta.</div>
+  </div>
+  <div class="testo">
+    <p>Con questi prezzi le due stampanti vanno in pari intorno alle 470 pagine. Sotto, la macchina economica è davvero un affare, e a pagarla sono in parte i clienti che stampano molto. Sopra, il regalo lo stai facendo tu. Se la trovi a 39 euro invece che a 99, il pareggio si sposta più in là, verso le 870 pagine.</p>
+  </div>
+
+  <div class="frase-finale">
+    <p>Davanti allo scaffale, allora, prima della stampante guarda le cartucce. Il cartellino da 39 euro dice quanto costa entrare. Quanto costa restare è scritto su quello accanto.</p>
+  </div>
+
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li>R. C. Picker, <em>The Razors-and-Blades Myth(s)</em>, University of Chicago Law Review, vol. 78, 2011, pp. 225-255, già uscito come studio nel 2010 (prezzi, brevetti e vendite di Gillette, concorrenti, la leggenda): <a href="https://lawreview.uchicago.edu/sites/default/files/78-1-Razors-and-Blades%20Myth%28s%29-Picker.pdf">lawreview.uchicago.edu</a></li>
+      <li>HP Inc., <em>HP Inc. Reports Fiscal 2025 Full Year and Fourth Quarter Results</em>, novembre 2025 (incassi del settore stampa): <a href="https://www.sec.gov/Archives/edgar/data/47217/000004721725000068/hp103125exhibit991q425.htm">sec.gov</a></li>
+      <li>HP Inc., <em>2025 Form 10-K</em>, relazione annuale agli azionisti (che cosa sono i consumabili, stampanti a serbatoio e margini): <a href="https://s203.q4cdn.com/918857832/files/doc_financials/2025/ar/2025-Form-10-K.pdf">investor.hp.com, PDF</a></li>
+      <li>Punto Informatico, <em>Stampante HP a 39 euro: l'affare nella Festa delle Offerte Prime</em> (HP DeskJet 2820e): <a href="https://www.punto-informatico.it/stampante-hp-39-euro-affare-festa-offerte-prime/">punto-informatico.it</a></li>
+      <li>HP Store Italia, <em>Cartuccia di inchiostro nero originale HP 305</em>, prezzo di dicembre 2026 (15,99 €, 2 ml, circa 120 pagine): <a href="https://www.hp.com/it-it/shop/products/supplies/cartuccia-di-inchiostro-nero-originale-hp-305-3ym61ae-abe">hp.com</a></li>
+      <li>HP Store Italia, <em>Cartuccia di inchiostro tricromia originale HP 305</em>, prezzo di novembre 2026 (15,99 €, 2 ml, circa 100 pagine): <a href="https://www.hp.com/it-it/shop/products/supplies/cartuccia-di-inchiostro-tricromia-originale-hp-305-3ym60ae-abe">hp.com</a></li>
+      <li>Altroconsumo, <em>Cartucce e toner per stampanti</em> (chip e testine nelle cartucce): <a href="https://www.altroconsumo.it/hi-tech/stampanti/consigli/cartucce-e-toner-per-stampanti">altroconsumo.it</a></li>
+      <li>PetaPixel, <em>HP's CEO Says if You Don't Use Their Printer Ink, You're a 'Bad Investment'</em>, 24 gennaio 2024 (Enrique Lores alla CNBC): <a href="https://petapixel.com/2024/01/24/hps-ceo-says-if-you-dont-use-their-printer-ink-youre-a-bad-investment/">petapixel.com</a></li>
+      <li>Autorità garante della concorrenza e del mercato, comunicato PS11144, 9 dicembre 2020 (HP e le cartucce non originali): <a href="https://en.agcm.it/en/media/press-releases/2020/12/PS11144">agcm.it</a></li>
+      <li>Autorité de la concurrence, <em>17 April 2014: Espresso coffee machines</em> (le modifiche alle macchine contestate a Nespresso): <a href="https://www.autoritedelaconcurrence.fr/en/communiques-de-presse/17-april-2014-espresso-coffee-machines">autoritedelaconcurrence.fr</a></li>
+      <li>Autorité de la concurrence, <em>4 September 2014: Single-portion espresso coffee machines</em>, decisione 14-D-09 (gli impegni di Nespresso): <a href="https://www.autoritedelaconcurrence.fr/en/communiques-de-presse/4-september-2014-single-portion-espresso-coffee-machines">autoritedelaconcurrence.fr</a></li>
+      <li>GeekWire, <em>Epic v. Apple trial reveals Microsoft never made money off Xbox hardware</em>, maggio 2021 (testimonianza di Lori Wright, quota del 30%): <a href="https://www.geekwire.com/2021/epic-v-apple-trial-reveals-microsoft-never-made-money-off-xbox-hardware/">geekwire.com</a></li>
+      <li>Axios, <em>Gaming console losses are a hot topic at Epic v. Apple trial</em>, 11 maggio 2021 (l'analisi di Microsoft su Nintendo): <a href="https://www.axios.com/2021/05/11/gaming-console-losses-apple-epic-games">axios.com</a></li>
+      <li>X. Gabaix, D. Laibson, <em>Shrouded Attributes, Consumer Myopia, and Information Suppression in Competitive Markets</em>, NBER Working Paper 11755, 2005, poi Quarterly Journal of Economics, 2006 (il 3% è tratto da uno studio di Hall del 2003): <a href="https://www.nber.org/papers/w11755.pdf">nber.org</a></li>
+      <li>S. Hamm, <em>Kodak Launches a Printer Offensive</em>, BusinessWeek, 6 febbraio 2007, copia dell'Università di Berkeley (prezzi di stampanti e cartucce): <a href="https://people.ischool.berkeley.edu/~hal/Courses/StratTech09/Lectures/Lock-in/Articles/kodak-launches-printer-offensive.html">ischool.berkeley.edu</a></li>
+      <li>M. Riofrio, <em>Kodak printers are gone, but the ink sells on</em>, PCWorld, 3 ottobre 2012: <a href="https://www.pcworld.com/article/2011054/kodak-printers-are-gone-but-the-ink-sells-on.html">pcworld.com</a></li>
+      <li>Altroconsumo, scheda della stampante HP DeskJet 2820e (prezzo medio e costo per pagina), consultata nel dicembre 2026: <a href="https://www.altroconsumo.it/hi-tech/stampanti/comparatore/hp-deskjet-2820e/16/105092">altroconsumo.it</a></li>
+      <li>Altroconsumo, scheda della stampante Epson EcoTank L3270 (prezzo medio), consultata nel dicembre 2026: <a href="https://www.altroconsumo.it/hi-tech/stampanti/comparatore/epson-ecotank-l3270/16/122171">altroconsumo.it</a></li>
+      <li>F. Rossi, <em>Stampanti HP contro Epson: quale conviene davvero?</em>, Altroconsumo, 13 marzo 2026 (costo per pagina con cartucce e serbatoio): <a href="https://www.altroconsumo.it/hi-tech/stampanti/news/stampanti-hp-contro-epson">altroconsumo.it</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var ORO = '#c4951c', BLU = '#2f5f9e', ROSSO = '#b5452f', GRIGIO = '#7d8899';
+  function disegna(id, righe, max, fmt) {
+    document.getElementById('barre' + id).innerHTML = righe.map(function (r) {
+      return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span>' +
+        '<span class="barra-binario"><span class="barra" style="width:' + (r[1] / max * 100) + '%;background:' + r[2] + '"></span></span>' +
+        '<span class="barra-valore">' + fmt(r[1]) + '</span></div>';
+    }).join('');
+  }
+  function nota(id, t) { document.getElementById('nota' + id).textContent = t; }
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
+    fn(btn[0].getAttribute('data-' + attr));
+  }
+  function euro(v) { return Math.round(v) + ' €'; }
+  function milioni(v) { return v.toFixed(1).replace('.', ',') + ' mln'; }
+
+  disegna(1, [['Cartucce, toner e altri consumabili', 65, BLU], ['Stampanti e servizi per le aziende', 28, GRIGIO], ['Stampanti per la casa', 7, ORO]], 100, function (v) { return v + ' $'; });
+
+  scelta('conta', function (c) {
+    if (c === 'rasoi') {
+      disegna(2, [['1920', 2.090616, GRIGIO], ['1921', 4.248069, BLU]], 5, milioni);
+      nota(2, 'Con il vecchio modello a 1 dollaro, i rasoi raddoppiano.');
+    } else {
+      disegna(2, [['1920', 19.051268, GRIGIO], ['1921', 19.531861, BLU]], 23, milioni);
+      nota(2, 'Le lamette, quell\'anno, quasi non si muovono.');
+    }
+  });
+
+  scelta('chi', function (c) {
+    var solo = c === 'solo';
+    disegna(3, [['Perso sul manico', 10, ROSSO], ['Guadagnato sulle ricariche', solo ? 20 : 5, BLU]], 20, euro);
+    nota(3, solo ? 'Alla fine restano 10 euro di guadagno.' : 'Alla fine restano 5 euro di perdita.');
+  });
+
+  scelta('pagine', function (p) {
+    p = +p;
+    disegna(4, [['Stampante a cartucce', 99 + 0.16 * p, ORO], ['Stampante a serbatoio', 168.8 + 0.01 * p, BLU]], 280, euro);
+    nota(4, p === 100 ? 'Se stampi poco, conviene la macchina economica.' : 'Se stampi tanto, conviene pagare di più all\'inizio.');
+  });
+})();
+</script>
+</body>
+</html>
