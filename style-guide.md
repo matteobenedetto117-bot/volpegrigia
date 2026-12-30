@@ -92,6 +92,7 @@ Questo processo gira senza supervisione umana (attività notturna schedulata), q
 
 File da mantenere nel repo:
 - `index.html` — home page con tutte le pillole
+- `giochi.html` — sezione Giochi, con una card per ogni gioco
 - `articoli.json` — metadati di ogni pillola (domanda, risposta breve, sommario per la home, categoria, nome file, data)
 - `coda-argomenti.txt` — coda degli argomenti ancora da pubblicare, uno per riga, in ordine
 - `style-guide.md` — questo documento, non va online
@@ -103,6 +104,8 @@ File da mantenere nel repo:
 **Home page (`index.html`):** lista di tutte le pillole in ordine cronologico inverso (la più recente in cima), un unico flusso senza sezioni per categoria. Ogni voce mostra: domanda, sommario di una riga (campo `sommario` di `articoli.json`, 15-20 parole, non la risposta breve intera), categoria (tag colorato), data, tempo di lettura, link al file.
 
 **Ricerca e filtri in home:** la home ha una barra di ricerca e filtri per tematica e per autore, generati in automatico dalle card. Ogni card deve quindi avere gli attributi `data-categoria` (uguale al testo del tag, senza `#`) e `data-autore` (nome dell'autore che firma, vuoto se non firmata). Il filtro per autore compare da solo quando almeno una card ha `data-autore` compilato. Non ci sono sezioni per tematica: un'eventuale divisione futura sarà per tipo di contenuto (articoli, applet, libri).
+
+**Sezione Giochi:** la home e `giochi.html` hanno sotto la testata la stessa barra `.sezioni` (Articoli, Giochi), da non toccare quando si pubblica una pillola. Ogni gioco è una pagina autonoma `gioco-<nome>.html`, con grafica propria e un link a `giochi.html` in alto, un'icona in `icone/gioco-<nome>.svg` e una card in cima alla griglia di `giochi.html` (colore `#5f6b1e`). I giochi non sono pillole: non vanno in `articoli.json`, nel conteggio degli articoli né tra le card della home, e le regole sulle fonti e sulle applet non si applicano.
 
 **Firma:** ogni nuova voce di `articoli.json` ha anche il campo `"autore"`. La pagina `redazione.html` elenca gli autori (fittizi, dichiarati tali): quando nasce un autore, aggiungi la sua scheda `.autore` lì.
 

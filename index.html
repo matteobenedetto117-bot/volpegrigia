@@ -38,6 +38,12 @@
     .testata-info a { color: var(--text); font-weight: 600; text-decoration: none; }
     .testata-info a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+    /* ── SEZIONI ── */
+    .sezioni { display: flex; gap: 26px; border-bottom: 1px solid var(--border); }
+    .sezioni a { font-family: var(--titoli); font-size: 20px; font-weight: 700; color: var(--muted); text-decoration: none; padding: 12px 0 9px; border-bottom: 4px solid transparent; }
+    .sezioni a:hover { color: var(--text); }
+    .sezioni a[aria-current] { color: var(--text); border-bottom-color: #f2b33d; }
+
     /* ── RICERCA E FILTRI ── */
     .cerca { display: grid; gap: 14px; padding: 22px 0 20px; }
     .cerca-input {
@@ -111,6 +117,12 @@
     <a href="redazione.html">La redazione</a>
   </div>
 </header>
+
+<!-- ── SEZIONI ── -->
+<nav class="sezioni" aria-label="Sezioni del sito">
+  <a href="index.html" aria-current="page">Articoli</a>
+  <a href="giochi.html">Giochi</a>
+</nav>
 
 <!-- ── PILLOLE ── -->
 <main class="pillole">

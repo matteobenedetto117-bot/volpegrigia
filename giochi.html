@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giochi — La Clessidra</title>
+  <link rel="icon" href="simbolo.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #ffffff;
+      --text:   #1d2433;
+      --muted:  #4a5263;
+      --border: #dde1e7;
+      --fondo:  #f1f4f7;
+      --max:    1080px;
+      --titoli: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+      --testo:  'Outfit', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+
+    body { background: var(--bg); color: var(--text); font-family: var(--testo); font-size: 17px; line-height: 1.55; }
+
+    .pagina { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+    /* ── TESTATA ── */
+    .testata {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+      padding: 26px 0 18px; border-bottom: 4px solid var(--text);
+    }
+    .testata h1 { line-height: 0; }
+    .logo { display: block; width: min(380px, 78vw); height: auto; }
+    .testata-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 15px; color: var(--muted); }
+    .testata-info a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .testata-info a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── SEZIONI ── */
+    .sezioni { display: flex; gap: 26px; border-bottom: 1px solid var(--border); }
+    .sezioni a { font-family: var(--titoli); font-size: 20px; font-weight: 700; color: var(--muted); text-decoration: none; padding: 12px 0 9px; border-bottom: 4px solid transparent; }
+    .sezioni a:hover { color: var(--text); }
+    .sezioni a[aria-current] { color: var(--text); border-bottom-color: #f2b33d; }
+
+    .pillole-header { display: flex; justify-content: flex-end; padding: 0 0 8px; font-size: 14px; color: var(--muted); }
+    .pillole-header-label { display: none; }
+
+    /* ── ARTICOLI ── */
+    .pillole { padding: 28px 0 4rem; }
+    .griglia { display: grid; grid-template-columns: 1fr; gap: 0 40px; }
+    .pillola {
+      display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto auto 1fr; gap: 0 18px; align-items: start;
+      text-decoration: none; color: inherit;
+      padding: 18px 0 24px; border-top: 4px solid var(--c, var(--border));
+    }
+    .icona { width: 64px; height: 64px; display: block; grid-row: 1 / span 3; }
+    .pillola-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
+    .pillola-tag { font-size: 15px; font-weight: 700; }
+    .pillola-date, .pillola-readtime { font-size: 14px; color: var(--muted); }
+    .pillola-readtime { margin-left: auto; }
+    .pillola-domanda {
+      font-family: var(--titoli); font-size: 23px; font-weight: 700; line-height: 1.15;
+      letter-spacing: -0.015em; margin-bottom: 8px;
+    }
+    .pillola:hover .pillola-domanda { color: var(--c); }
+    .pillola-risposta { font-size: 16px; line-height: 1.5; color: var(--muted); }
+    .pillola-arrow { display: none; }
+
+    @media (min-width: 880px) {
+      .griglia { grid-template-columns: 1fr 1fr; }
+      .pillola.apertura { grid-column: 1 / -1; grid-template-columns: 120px 1fr; gap: 0 28px; padding: 24px 0 34px; }
+      .pillola.apertura .icona { width: 120px; height: 120px; }
+      .pillola.apertura .pillola-domanda { font-size: 38px; font-weight: 800; max-width: 820px; }
+      .pillola.apertura .pillola-risposta { font-size: 18.5px; color: var(--text); max-width: 780px; }
+    }
+    @media (max-width: 520px) {
+      .pillola { grid-template-columns: 48px 1fr; gap: 0 14px; }
+      .icona { width: 48px; height: 48px; }
+      .testata-info { align-items: flex-start; }
+    }
+
+    .empty { padding: 2.5rem 0; color: var(--muted); font-size: 17px; }
+
+    /* ── PIEDE ── */
+    footer { display: flex; align-items: center; gap: 10px; padding: 20px 0 40px; border-top: 4px solid var(--text); font-size: 14px; color: var(--muted); }
+    footer img { width: 14px; height: auto; }
+  </style>
+</head>
+<body>
+
+<div class="pagina">
+
+<header class="testata">
+  <h1><a href="index.html"><img class="logo" src="logo.svg" alt="La Clessidra"/></a></h1>
+  <div class="testata-info">
+    <span id="data-oggi"></span>
+    <a href="redazione.html">La redazione</a>
+  </div>
+</header>
+
+<nav class="sezioni" aria-label="Sezioni del sito">
+  <a href="index.html">Articoli</a>
+  <a href="giochi.html" aria-current="page">Giochi</a>
+</nav>
+
+<main class="pillole">
+  <div class="griglia">
+
+  <!-- GIOCO 1 — Palio dei Barberi -->
+  <a class="pillola apertura" style="--c:#5f6b1e" href="gioco-palio-dei-barberi.html">
+    <img class="icona" src="icone/gioco-palio-dei-barberi.svg" alt=""/>
+    <div class="pillola-meta">
+      <span class="pillola-tag" style="color:#5f6b1e">Da giocare insieme</span>
+      <span class="pillola-date">Dicembre 2026</span>
+    </div>
+    <div class="pillola-domanda">Palio dei Barberi</div>
+    <div class="pillola-risposta">Dieci biglie con i colori delle contrade di Siena scendono lungo una serpentina di legno. Ognuno tifa la sua, scommette fiorini finti e spera che la nemica arrivi ultima.</div>
+  </a>
+
+  </div>
+</main>
+
+<footer><img src="simbolo.svg" alt=""/> La Clessidra — storia, scienza e cultura</footer>
+
+</div>
+
+<script>
+(function () {
+  var d = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('data-oggi').textContent = d.charAt(0).toUpperCase() + d.slice(1);
+})();
+</script>
+</body>
+</html>
