@@ -90,10 +90,17 @@ function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Ma
 function mescola(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const mese=n=>n%2?'A':'L',anno=n=>2027+(n>>1);
 const diritto=g=>TUTTE.filter(c=>!g.ultimi[mese(g.n)].includes(c));
+// Offerte segrete delle contrade senza giocatore: spesso niente, di solito poco, ogni tanto una cifra alta
+function offerteComputer(g,rinc){const r=rng(g.seed^0x5bd1e995),o={};for(const c of g.corrono)if(c!==rinc&&!g.giocatori.some(p=>p.con===c)&&r()>.3)o[c]=Math.max(1,Math.round(g.opz.capitale*(.03+.37*r()**2)));return o}
+const migliore=o=>Object.entries(o).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+function accorda(g,rinc,con){ // la somma passa subito di mano
+  const da=g.giocatori.find(p=>p.con===con),a=g.giocatori.find(p=>p.con===rinc),imp=g.offerte[con];
+  if(da)da.soldi-=imp;if(a)a.soldi+=imp;g.accordo={rinc,con,imp,da:da?da.id:null,a:a?a.id:null}}
 function salda(g,ordine){ // regola i conti di una gara; ritorna le voci per giocatore
   const o=g.opz;
   return g.giocatori.map(p=>{
-    const voci=[],prima=p.soldi-p.debito+p.scommesse.reduce((s,b)=>s+b.imp,0);
+    const voci=[],ac=g.accordo,q=!ac?0:p.id===ac.da?-ac.imp:p.id===ac.a?ac.imp:0,prima=p.soldi-p.debito-q+p.scommesse.reduce((s,b)=>s+b.imp,0);
+    if(q)voci.push({t:q<0?`Accordo con la rincorsa (${NOMI[ac.rinc]})`:`Accordo di rincorsa con ${NOMI[ac.con]}`,v:q});
     for(const b of p.scommesse){const vinta=TIPI[b.tipo].f(ordine.indexOf(b.con)),inc=vinta?b.imp*TIPI[b.tipo].q:0;p.soldi+=inc;voci.push({t:`${TIPI[b.tipo].t}: ${NOMI[b.con]}`,v:inc-b.imp})}
     if(ordine[0]===p.con){p.soldi+=o.premio;voci.push({t:`Ha vinto la tua contrada (${NOMI[p.con]})`,v:o.premio})}
     if(ordine[9]===p.nem){p.soldi+=o.nemUltima;voci.push({t:`La nemica è ultima (${NOMI[p.nem]})`,v:o.nemUltima})}
@@ -106,39 +113,42 @@ function salda(g,ordine){ // regola i conti di una gara; ritorna le voci per gio
   });
 }
 const R=13,DS=10,HB=55;
-// VAR: quanto varia la traiettoria presa in ogni curva; SCIA: spinta a chi segue da vicino (uguale per tutti)
-const VAR=.38,CRESCE=1.4,TRATTO=600,SCIA=.21,LUNGA=320;
-// Solo curve: ogni rettilineo ha serpentine di passo e ampiezza diversi
-const CURVE=[[34,3],[52,5],[44,3],[56,6],[40,4],[58,5],[50,7],[46,3],[56,6],[54,5],[42,4],[56,7],[50,5]];
+// VAR: quanto varia la traiettoria di ogni barbero (cala verso la fine); SCIA: spinta a chi segue da vicino
+const VAR=.65,CALA=.75,CASO=130,MOTORE=258,TRATTO=500,SCIA=.07,LUNGA=200,AVVIO=.3,SPINTA=.16,RINC=130;
+// Tre giri: San Martino a destra, Casato a sinistra. Per ogni rettilineo: ampiezza e numero di onde
+const CURVE=[[0,0],[24,1],[28,2],[24,1],[28,2],[24,1],[18,1]],IN0=1300,CANAPE=16;
 const PISTA=(()=>{
-  const W=1500,RR=122,N=CURVE.length,raw=[],lane=[];let y=0;
+  const W=1900,N=CURVE.length,raw=[];let y=0;
   const dolce=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
-  for(let i=0;i<N;i++){const d=i%2?-1:1,x0=d>0?0:W,[amp,onde]=CURVE[i],a0=i?.02:.24,a1=i<N-1?.98:.7;
-    const at=f=>[x0+d*W*f,y+64*f+Math.sin(f*Math.PI*onde)*amp*dolce((f-a0)/.14)*dolce((a1-f)/.14)*(i%4>1?-1:1)];lane.push(Array.from({length:101},(_,k)=>at(k/100)));
-    raw.push(...lane[i]);const xe=x0+d*W;y+=64;
-    if(i<N-1)for(let k=1;k<16;k++){const a=k/16*Math.PI;raw.push([xe+d*Math.sin(a)*RR,y+RR-Math.cos(a)*RR])}
+  const giri=[];
+  for(let i=0;i<N;i++){const d=i%2?-1:1,x0=i?(d>0?0:W):IN0,L=i?W:W-IN0,[amp,onde]=CURVE[i],cala=64*L/W,RR=i?122:86,y0=y;
+    // all'inizio lo steccato basso va dritto in curva, quello alto si stringe: chi sta in basso ha la strada libera
+    const at=f=>[x0+d*L*f,y0+cala*f+Math.sin(f*Math.PI*onde)*amp-(i?0:95*dolce((.85-f)/.5))];
+    raw.push(...Array.from({length:101},(_,k)=>at(k/100)));const xe=x0+d*L;y+=cala;
+    if(i<N-1){giri.push({x:xe+d*(RR+235),y:y+RR,nome:i%2?'Casato':'San Martino',giro:(i>>1)+1});for(let k=1;k<16;k++){const a=k/16*Math.PI;raw.push([xe+d*Math.sin(a)*RR,y+RR-Math.cos(a)*RR])}}
     y+=2*RR}
   let p=raw;for(let k=0;k<5;k++)p=p.map((q,i)=>i&&i<p.length-1?[(p[i-1][0]+2*q[0]+p[i+1][0])/4,(p[i-1][1]+2*q[1]+p[i+1][1])/4]:q);
   const C=[p[0]];let acc=0;
   for(let i=1;i<p.length;i++){let [ax,ay]=p[i-1];const [bx,by]=p[i];let L=Math.hypot(bx-ax,by-ay);
     while(acc+L>=DS){const f=(DS-acc)/L;ax+=(bx-ax)*f;ay+=(by-ay)*f;C.push([ax,ay]);L=Math.hypot(bx-ax,by-ay);acc=0}acc+=L}
   const n=C.length,T=C.map((_,i)=>{const a=C[Math.max(0,i-1)],b=C[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]});
-  const H=C.map((_,i)=>HB+95*dolce((48-i)/36));
-  return{C,T,H,n,fine:n-44,len:n*DS,W,alt:y}
+  const H=C.map((_,i)=>HB+95*dolce((51-i)/30));
+  return{giri,C,T,H,n,fine:n-44,len:n*DS,W,alt:y}
 })();
+const postiDi=(ids,seed)=>mescola(ids,rng(seed)); // il primo è in basso allo steccato, l'ultimo è di rincorsa
 class Gara{
-  constructor(ids,seed){const r=this.r=rng(seed);this.t=0;this.arrivi=[];this.urti=[];
-    const posti=mescola(ids,r),i=8,c=PISTA.C[i],t=PISTA.T[i];
-    
-    this.b=posti.map((id,k)=>{const o=(k-4.5)*28.5;return{id,x:c[0]-t[1]*o,y:c[1]+t[0]*o,vx:0,vy:0,i,s:i*DS,fx:0,fy:0,tf:0,q:1,seg:-1,ps:0,pt:0,fin:-1}})}
-  passo(dt){const{C,T,H,n,fine}=PISTA,r=this.r;this.t+=dt;
+  constructor(ids,seed,fav){this.fav=fav;const r=this.r=rng(seed);this.t=0;this.arrivi=[];this.urti=[];
+    const posti=mescola(ids,r);
+    this.b=posti.map((id,k)=>{const rinc=k===9,i=rinc?4:CANAPE-2,c=PISTA.C[i],t=PISTA.T[i],o=(4.5-k)*28.5,v=rinc?RINC:id===fav?70:0;
+      return{id,k,x:c[0]-t[1]*o,y:c[1]+t[0]*o,vx:0,vy:0,v0:v,i,s:i*DS,fx:0,fy:0,tf:0,q:1,seg:-1,ps:0,pt:0,fin:-1}})}
+  passo(dt){const{C,T,H,n,fine}=PISTA,r=this.r;if(!this.t)for(const b of this.b){b.vx=b.v0*T[b.i][0];b.vy=b.v0*T[b.i][1]}this.t+=dt;
     for(const b of this.b){
       if(b.fin>=0){const j=n-6-Math.round(b.fin*3.7),k=Math.min(1,dt*3);b.x+=(C[j][0]-b.x)*k;b.y+=(C[j][1]-b.y)*k;continue}
-      const t=T[b.i],sg=Math.floor(b.s/TRATTO);
-      if(sg!==b.seg){b.seg=sg;b.q=1+(r()+r()-1)*VAR*(1-CRESCE/2+CRESCE*b.s/(fine*DS))}
+      const t=T[b.i],vivo=1-CALA*Math.min(1,Math.max(0,b.s/(fine*DS*.75)))**2,sg=Math.floor(b.s/TRATTO);
+      if(sg!==b.seg){b.seg=sg;b.q=1+(r()+r()-1)*(sg?VAR*vivo:AVVIO)}
       let av=1e9;for(const a of this.b){const d=a.s-b.s;if(d>R&&d<av&&a.fin<0)av=d}
-      const m=300*b.q*(1+(av<LUNGA?SCIA*(1-av/LUNGA):0));
-      if((b.tf-=dt)<0){b.tf=.2+r()*.5;const a=r()*6.283,m=r()*130;b.fx=Math.cos(a)*m;b.fy=Math.sin(a)*m}
+      const m=MOTORE*b.q*(1+(av<LUNGA?SCIA*vivo*(1-av/LUNGA):0)+(b.id===this.fav&&this.t<2.5?SPINTA:0));
+      if((b.tf-=dt)<0){b.tf=.2+r()*.5;const a=r()*6.283,m=r()*CASO*vivo;b.fx=Math.cos(a)*m;b.fy=Math.sin(a)*m}
       b.vx+=(t[0]*m+b.fx-b.vx*1.08)*dt;b.vy+=(t[1]*m+b.fy-b.vy*1.08)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}
     const v=this.b.filter(b=>b.fin<0);
     for(let a=0;a<v.length;a++)for(let c=a+1;c<v.length;c++){const p=v[a],q=v[c],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
@@ -191,12 +201,11 @@ const DIS=(()=>{const{C,T,H,n}=PISTA,bordo=(e,g)=>C.map((c,i)=>[c[0]-T[i][1]*(H[
   const linea=(e,g)=>{const p=new Path2D();bordo(e,g).forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));return p};
   const vena=[-.6,-.2,.25,.65].map(f=>{const p=new Path2D();C.forEach((c,i)=>{const o=HB*f+Math.sin(i*.07+f*9)*3;p[i?'lineTo':'moveTo'](c[0]-T[i][1]*o,c[1]+T[i][0]*o)});return p});
   return{fuori:poli(15),dentro:poli(0),luce:[linea(9,1),linea(9,-1)],vena}})();
-const LUOGHI=['Fonte Gaia','San Martino','Casato','Cappella di Piazza','Costarella','Porrione','Palazzo Pubblico','Torre del Mangia'];
 class Vista{
-  constructor(cv,ids,seed,opt={}){this.cv=cv;this.ctx=cv.getContext('2d');this.g=new Gara(ids,seed);this.opt=opt;this.via=false;this.acc=0;this.posati=opt.chiamata?0:10;this.cade={};this.g.b.forEach(b=>{b.m=inizio();b.ox=b.x;b.oy=b.y});const f=this.foc();this.cx=f[0];this.cy=f[1];
+  constructor(cv,ids,seed,opt={}){this.via=false;this.acc=0;this.cv=cv;this.ctx=cv.getContext('2d');this.g=new Gara(ids,seed,opt.fav);this.opt=opt;this.posati=opt.chiamata?0:10;this.cade={};this.g.b.forEach(b=>{b.m=inizio();b.ox=b.x;b.oy=b.y});const f=this.foc();this.cx=f[0];this.cy=f[1];
     this.last=performance.now();this.loop=t=>{if(!cv.isConnected){this.stop();return}this.raf=requestAnimationFrame(this.loop);this.frame(t)};this.raf=requestAnimationFrame(this.loop)}
   stop(){cancelAnimationFrame(this.raf);rumore(0)}
-  foc(){const o=this.g.ordine().slice(0,3);if(this.g.arrivi.length){const c=PISTA.C[PISTA.fine+10];return[c[0],c[1]-40]}return[0,1].map(k=>o.reduce((s,b,i)=>s+(k?b.y:b.x)*[.5,.3,.2][i],0))}
+  foc(){if(!this.via){const c=PISTA.C[CANAPE];return[c[0]+70,c[1]-20]}const o=this.g.ordine().slice(0,3);if(this.g.arrivi.length){const c=PISTA.C[PISTA.fine+10];return[c[0],c[1]-40]}return[0,1].map(k=>o.reduce((s,b,i)=>s+(k?b.y:b.x)*[.5,.3,.2][i],0))}
   frame(now){const dt=Math.min(.05,(now-this.last)/1000);this.last=now;const g=this.g;
     if(this.via&&!g.finita){this.acc+=dt;while(this.acc>=1/120){g.passo(1/120);this.acc-=1/120}}
     else if(this.via)g.passo(dt||.001);
@@ -214,11 +223,11 @@ class Vista{
     c.save();c.translate(9,13);c.fillStyle='#2b1406';c.globalAlpha=.55;c.fill(DIS.fuori);c.restore();
     c.fillStyle='#9a5a28';c.fill(DIS.fuori);c.strokeStyle='#d08f4e';c.lineWidth=3;DIS.luce.forEach(p=>c.stroke(p));
     c.fillStyle='#e6b778';c.fill(DIS.dentro);c.save();c.clip(DIS.dentro);c.strokeStyle='#cf9853';c.lineWidth=2;DIS.vena.forEach(p=>c.stroke(p));c.strokeStyle='#b97c3c';c.lineWidth=9;c.stroke(DIS.dentro);c.restore();
-    c.textAlign='center';c.textBaseline='middle';c.font="700 34px 'Grenze Gotisch',serif";c.fillStyle='#d9a566';
-    for(let i=0;i<CURVE.length-1;i++){const y=i*(64+244)+64+122,x=i%2?PISTA.W-200:200;if(y>y0-40&&y<y1+40)c.fillText(LUOGHI[i%8],x,y)}
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle='#d9a566';
+    for(const q of PISTA.giri)if(q.y>y0-60&&q.y<y1+60){c.font="700 44px 'Grenze Gotisch',serif";c.fillText(q.nome,q.x,q.y-14);c.font="500 24px 'Alegreya Sans',sans-serif";c.fillText(['Primo','Secondo','Terzo'][q.giro-1]+' giro',q.x,q.y+22)}
     const riga=(i,a,b,n)=>{const[p,q]=C[i],[u,v]=T[i];for(let k=0;k<n;k++)for(let j=0;j<2;j++){c.fillStyle=(k+j)%2?a:b;const o=-H[i]+k*2*H[i]/n,l=2*H[i]/n;c.save();c.transform(u,v,-v,u,p,q);c.fillRect(j*9,o,9,l+.5);c.restore()}};
     riga(fine,'#fff','#1a1a1a',10);
-    if(!this.via){const[p,q]=C[11],[u,v]=T[11];c.save();c.transform(u,v,-v,u,p,q);c.fillStyle='#f3ead9';c.fillRect(0,-H[11],7,H[11]*2);c.fillStyle='#a88d63';for(let o=-H[11];o<H[11];o+=14)c.fillRect(0,o,7,4);c.restore()}
+    if(!this.via){const[p,q]=C[CANAPE],[u,v]=T[CANAPE];c.save();c.transform(u,v,-v,u,p,q);c.fillStyle='#f3ead9';c.fillRect(0,-H[CANAPE],7,H[CANAPE]*2);c.fillStyle='#a88d63';for(let o=-H[CANAPE];o<H[CANAPE];o+=14)c.fillRect(0,o,7,4);c.restore()}
     const visti=g.b.slice(0,this.posati),alto=b=>{const t=this.cade[b.id];return t?Math.max(0,1-(performance.now()-t)/320)**2:0};
     for(const b of visti){const e=alto(b);c.fillStyle='rgba(50,20,4,.45)';c.beginPath();c.ellipse(b.x+4+e*40,b.y+6+e*55,R,R*.92,0,0,7);c.fill()}
     c.setTransform(1,0,0,1,0,0);
@@ -278,17 +287,18 @@ function home(){G=null;const l=Object.values(partite).sort((a,b)=>b.agg-a.agg);
   V=new Vista(app.querySelector('canvas'),mescola(TUTTE,Math.random).slice(0,10),caso(),{muto:true,dx:-60});if(!calmo)V.via=true;else for(let i=0;i<900;i++)V.g.passo(1/120)}
 
 function nuova(){const o=bozza,num=(k,t)=>`<div><label for="o-${k}">${t}</label><input id="o-${k}" data-o="${k}" type="number" inputmode="numeric" min="${k==='gare'||k==='capitale'||k==='prestito'?1:0}" max="100000" value="${esc(o[k])}"></div>`;
-  mostra(`<div class="w"><h2>Nuova partita</h2><p style="margin-top:8px">La contrada si sceglie adesso e resta la stessa fino alla fine.</p>
-  <div class="carta"><h3>Giocatori</h3>${o.gio.map((p,i)=>`<div class="gioc"><div><label for="n${i}">Nome</label><input id="n${i}" data-g="${i}" data-k="nome" maxlength="24" autocomplete="off" placeholder="Giocatore ${i+1}" value="${esc(p.nome)}"></div><div><label for="c${i}">Contrada</label><select id="c${i}" data-g="${i}" data-k="con">${TUTTE.map(c=>`<option value="${c}"${c===p.con?' selected':''}>${NOMI[c]}</option>`).join('')}</select></div><div>${NEMICHE[p.con]?`<label>Nemica</label><div class="fisso">${NOMI[NEMICHE[p.con]]}</div>`:`<label for="e${i}">Nemica a scelta</label><select id="e${i}" data-g="${i}" data-k="nem"><option value="">Scegli…</option>${TUTTE.filter(c=>c!==p.con).map(c=>`<option value="${c}"${c===p.nem?' selected':''}>${NOMI[c]}</option>`).join('')}</select>`}</div><button data-a="togli" data-v="${i}" ${o.gio.length<2?'disabled':''} aria-label="Togli il giocatore ${i+1}">Togli</button></div>`).join('')}
-  <button data-a="aggiungi" ${o.gio.length>29?'disabled':''}>Aggiungi un giocatore</button></div>
+  mostra(`<div class="w"><h2>Nuova partita</h2><p style="margin-top:8px">Ogni contrada può avere un solo giocatore. Si sceglie adesso e resta la stessa fino alla fine.</p>
+  <div class="carta"><h3>Giocatori</h3>${o.gio.map((p,i)=>`<div class="gioc"><div><label for="n${i}">Nome</label><input id="n${i}" data-g="${i}" data-k="nome" maxlength="24" autocomplete="off" placeholder="Giocatore ${i+1}" value="${esc(p.nome)}"></div><div><label for="c${i}">Contrada</label><select id="c${i}" data-g="${i}" data-k="con">${TUTTE.map(c=>`<option value="${c}"${c===p.con?' selected':o.gio.some(q=>q.con===c)?' disabled':''}>${NOMI[c]}</option>`).join('')}</select></div><div>${NEMICHE[p.con]?`<label>Nemica</label><div class="fisso">${NOMI[NEMICHE[p.con]]}</div>`:`<label for="e${i}">Nemica a scelta</label><select id="e${i}" data-g="${i}" data-k="nem"><option value="">Scegli…</option>${TUTTE.filter(c=>c!==p.con).map(c=>`<option value="${c}"${c===p.nem?' selected':''}>${NOMI[c]}</option>`).join('')}</select>`}</div><button data-a="togli" data-v="${i}" ${o.gio.length<2?'disabled':''} aria-label="Togli il giocatore ${i+1}">Togli</button></div>`).join('')}
+  <button data-a="aggiungi" ${o.gio.length>=TUTTE.length?'disabled':''}>Aggiungi un giocatore</button></div>
   <div class="carta" style="margin-top:18px"><h3>Regole</h3><div class="opz"><div><label for="o-nome">Nome della partita</label><input id="o-nome" data-o="nome" maxlength="40" autocomplete="off" placeholder="Partita del ${new Date().toLocaleDateString('it-IT')}" value="${esc(o.nome)}"></div><div><label for="o-fine">Fine della partita</label><select id="o-fine" data-o="fine"><option value="n"${o.fine==='n'?' selected':''}>Dopo un numero di gare</option><option value="o"${o.fine==='o'?' selected':''}>A oltranza</option></select></div>${o.fine==='n'?num('gare','Numero di gare'):''}${num('capitale','Fiorini iniziali')}${num('premio','Se vince la tua contrada, +')}${num('nemUltima','Se la nemica è ultima, +')}${num('nemVince','Se vince la nemica, −')}${num('prestito','Prestito a chi resta a zero')}</div></div>
   <p role="alert" style="margin:16px 0 0;font-weight:700">${esc(errore)}</p><div class="riga" style="margin-top:12px"><button class="p" data-a="crea">Comincia dal 2 luglio 2027</button><button data-a="home">Annulla</button></div></div>`,'nuova')}
 
 function crea(){const o=bozza,i=(k,m)=>Math.max(m,Math.min(100000,Math.floor(+o[k])||0));
+  if(new Set(o.gio.map(p=>p.con)).size<o.gio.length){errore='Due giocatori non possono tifare la stessa contrada.';return nuova()}
   if(o.gio.some(p=>!NEMICHE[p.con]&&!p.nem)){errore='Bruco, Drago, Giraffa e Selva non hanno una nemica: sceglila per ogni giocatore che le tifa.';return nuova()}errore='';
   G={id:'p'+Date.now().toString(36)+caso().toString(36),nome:o.nome.trim()||'Partita del '+new Date().toLocaleDateString('it-IT'),agg:0,opz:{gare:o.fine==='n'?i('gare',1):0,capitale:i('capitale',1),premio:i('premio',0),nemUltima:i('nemUltima',0),nemVince:i('nemVince',0),prestito:i('prestito',1)},giocatori:o.gio.map((p,k)=>({id:k,nome:p.nome.trim()||'Giocatore '+(k+1),con:p.con,nem:NEMICHE[p.con]||p.nem,soldi:i('capitale',1),debito:0,scommesse:[]})),n:0,ultimi:structuredClone(CORSE_2026),estratte:[],corrono:[],fase:'estrazione',seed:0,ordine:[],conti:[],vittorie:{}};
   salva();vai()}
-function vai(){scrollTo(0,0);({estrazione,scommesse,gara,risultati,fine})[G.fase]()}
+function vai(){scrollTo(0,0);({estrazione,scommesse,posti,offerte,gara,risultati,fine})[G.fase]()}
 const testa=t=>`<h2>${t}</h2><p style="margin:6px 0 18px">${titolo(G.n)}, ${data(G.n)}. ${quante(G)}</p>`;
 
 function estrazione(){const d=diritto(G),e=G.estratte.slice(0,rivela);
@@ -305,32 +315,56 @@ function scommesse(){attivo=Math.min(attivo,G.giocatori.length-1);const p=G.gioc
   <h3>Su quale contrada?</h3><div class="con">${G.corrono.map(c=>`<button data-a="con" data-v="${c}" aria-pressed="${c===scelta}">${B(c)}${NOMI[c]}</button>`).join('')}</div>
   <h3 style="margin-top:18px"><label for="imp">Quanti fiorini?</label></h3><div class="riga"><input id="imp" type="number" inputmode="numeric" min="1" max="${p.soldi}" value="${esc(imp)}" style="width:110px">${[10,25,50].map(v=>`<button data-a="imp" data-v="${v}" ${v>p.soldi?'disabled':''}>${v}</button>`).join('')}<button data-a="imp" data-v="${p.soldi}" ${p.soldi?'':'disabled'}>Tutto</button><button class="p" data-a="punta" ${p.soldi?'':'disabled'}>Punta</button></div><p role="alert" class="no" style="margin:10px 0 0;font-weight:700">${esc(errore)}</p></div>
   <div class="carta"><h3>Puntate di ${esc(p.nome)}</h3><p>Tifa ${NOMI[p.con]} (${corre(p.con)}). La nemica è ${NOMI[p.nem]} (${corre(p.nem)}).<br>In cassa: <b>${fior(p.soldi)}</b>${p.debito?`, con ${fmt(p.debito)} di debito`:''}</p>${p.scommesse.length?`<ul class="lista">${p.scommesse.map((b,i)=>`<li>${B(b.con)}<span><b>${NOMI[b.con]}</b><small>${TIPI[b.tipo].t}: punta ${fmt(b.imp)}, può incassare ${fmt(b.imp*TIPI[b.tipo].q)}</small></span><button data-a="ritira" data-v="${i}">Ritira</button></li>`).join('')}</ul>`:'<p>Ancora nessuna puntata.</p>'}
-  <div class="riga" style="margin-top:18px">${G.giocatori.length>1?'<button data-a="prossimo">Prossimo giocatore</button>':''}<button data-a="mossa" style="background:var(--no);border-color:var(--no);color:#fff">Chiudi le scommesse e via!</button></div><p style="margin:10px 0 0">${senza?`${senza===1?'Un giocatore non ha':senza+' giocatori non hanno'} ancora puntato. `:''}Il mossiere sorteggia i posti dopo la chiusura.</p></div></div></div>`,'scommesse');errore='';const tb=app.querySelector('.tab');tb.scrollLeft=sx}
+  <div class="riga" style="margin-top:18px">${G.giocatori.length>1?'<button data-a="prossimo">Prossimo giocatore</button>':''}<button class="p" data-a="rivedi">Rivedi e chiudi le scommesse</button></div><p style="margin:10px 0 0">${senza?`${senza===1?'Un giocatore non ha':senza+' giocatori non hanno'} ancora puntato. `:''}Prima del sorteggio potrai ancora cambiare idea. Tieni da parte qualche fiorino per le offerte alla rincorsa.</p></div></div></div>`,'scommesse');errore='';const tb=app.querySelector('.tab');tb.scrollLeft=sx}
 function punta(){const p=G.giocatori[attivo];imp=$('imp').value;const v=Math.floor(+imp);
   if(!scelta)errore='Scegli prima una contrada.';else if(!(v>=1))errore='Scrivi un importo di almeno 1 fiorino.';else if(v>p.soldi)errore=`In cassa ci sono solo ${fior(p.soldi)}.`;
   else{const u=p.scommesse.find(b=>b.tipo===tipo&&b.con===scelta);p.soldi-=v;if(u)u.imp+=v;else p.scommesse.push({tipo,con:scelta,imp:v});imp=v;scelta=null;salva()}scommesse()}
 
-function gara(){sveglia();const tifo={};G.giocatori.forEach(p=>(tifo[p.con]??=[]).push(p.nome));const tue=new Set(G.corrono.filter(c=>tifo[c]));
-  mostra(`<div id="gara"><div id="pista"><canvas role="img" aria-label="Dieci barberi scendono lungo la serpentina di legno"></canvas><div class="sopra" id="sopra" hidden>${titolo(G.n)} ${anno(G.n)} <span id="orol" class="num">0:00</span></div><div id="moss" role="status"></div><div id="conto"></div></div><aside id="live"><h3 style="margin:0" id="tit">Posti al canape</h3><ol id="ord"></ol><button data-a="salta" id="salta">Salta la chiamata</button></aside></div>`,'gara');
-  const riga=(c,i,arr)=>`<li class="${tue.has(c)?'tua':''}"><span class="n">${i+1}</span>${B(c)}<span><b>${NOMI[c]}</b>${arr?' ⚑':''}${tifo[c]?`<small>${tifo[c].map(esc).join(', ')}</small>`:''}</span></li>`;
+function riepilogo(){mostra(`<div class="w">${testa('Scommesse chiuse?')}<p>Controllate le puntate. Dopo il sorteggio dei posti non si potranno più cambiare.</p><div class="due">${G.giocatori.map(p=>`<div class="carta"><h3>${B(p.con)} ${esc(p.nome)}</h3>${p.scommesse.length?`<ul class="lista">${p.scommesse.map(b=>`<li>${B(b.con)}<span><b>${NOMI[b.con]}</b><small>${TIPI[b.tipo].t} ×${TIPI[b.tipo].q}</small></span><span class="num">${fmt(b.imp)}</span></li>`).join('')}</ul>`:'<p>Nessuna puntata.</p>'}<p style="margin:12px 0 0">Restano in cassa <b>${fior(p.soldi)}</b>${G.corrono.includes(p.con)?', utili per le offerte alla rincorsa':''}.</p></div>`).join('')}</div>
+  <div class="riga" style="margin-top:20px"><button data-a="torna">Torna alle scommesse</button><button class="p" data-a="sorteggia">Sorteggia i posti</button></div></div>`,'riepilogo')}
+
+const postiG=()=>postiDi(G.corrono,G.seed),rincorsa=()=>postiG()[9],tifoso=c=>G.giocatori.find(p=>p.con===c);
+const tifosi=()=>Object.fromEntries(G.giocatori.map(p=>[p.con,p.nome]));
+const campo=(lato)=>`<div id="gara"><div id="pista"><canvas role="img" aria-label="La serpentina di legno con i barberi"></canvas>${lato}</aside></div>`;
+const rigaDi=(tifo,extra={})=>(c,i,arr)=>`<li class="${tifo[c]?'tua':''}"><span class="n">${i+1}</span>${B(c)}<span><b>${NOMI[c]}</b>${arr?' ⚑':''}${tifo[c]||extra[c]?`<small>${[tifo[c]&&esc(tifo[c]),extra[c]].filter(Boolean).join(', ')}</small>`:''}</span></li>`;
+
+/* Il mossiere (il computer) sorteggia un posto alla volta: il primo in basso, il decimo di rincorsa */
+function posti(){sveglia();const tifo=tifosi(),riga=rigaDi(tifo);
+  mostra(campo('<div id="moss" role="status"></div></div><aside id="live"><h3 style="margin:0">Posti al canape</h3><ol id="ord" style="display:flex;flex-direction:column-reverse;columns:auto"></ol><button data-a="salta" id="salta">Salta la chiamata</button>'),'posti');
+  const v=V=new Vista(app.querySelector('canvas'),G.corrono,G.seed,{nomi:new Set(Object.keys(tifo)),chiamata:true,muto:true}),L=postiG(),viva=()=>V===v&&$('moss')&&!v.partita;
+  const elenco=()=>{$('ord').innerHTML=L.map((c,i)=>i<v.posati?riga(c,i):`<li class="attesa"><span class="n">${i+1}</span><span>${i===9?'Rincorsa':i?'':'Allo steccato'}</span></li>`).join('')};
+  const cartello=(s,c,t)=>{const m=$('moss');m.dataset.s=s;m.innerHTML=`${B(c)}<span>${t}<strong>${NOMI[c]}</strong></span>`};
+  const chiudi=()=>{if(!viva())return;v.partita=true;v.posati=10;elenco();cartello('fermo',L[9],'È di rincorsa');const b=$('salta');b.textContent='Raccogli le offerte segrete';b.dataset.a='offerte';b.className='p';b.focus()};
+  v.saltaChiamata=chiudi;
+  const chiama=k=>{if(!viva())return;if(k===10)return chiudi();const resto=L.slice(k),t=k===9?'Resta di rincorsa':`Il mossiere sorteggia il posto ${k+1}`;let g=0;const giri=calmo||resto.length<2?0:8;
+    const gira=()=>{if(!viva())return;
+      if(g<giri){cartello('gira',resto[Math.floor(Math.random()*resto.length)],t);if(g%2===0)tac(60);g++;setTimeout(gira,45+g*9);return}
+      cartello('fermo',L[k],k===9?t:`Al posto ${k+1} va`);v.cade[L[k]]=performance.now();v.posati=k+1;elenco();if(ac)tamburo(ac.currentTime+.25,.6);setTimeout(()=>chiama(k+1),k===9?1300:720)};gira()};
+  elenco();$('moss').innerHTML='<span><strong>Il mossiere chiama</strong>Si parte dal posto 1, in basso</span>';setTimeout(()=>chiama(0),1300)}
+
+/* Offerte segrete alla rincorsa: un giocatore alla volta davanti allo schermo */
+let passo=0,aperto=false;
+const offerenti=()=>{const r=rincorsa();return G.giocatori.filter(p=>p.con!==r&&G.corrono.includes(p.con)&&p.soldi>0&&!(G.fatte||[]).includes(p.id))},offerente=()=>offerenti()[0];
+function registra(v){const p=offerente();if(!p)return;if(v)G.offerte[p.con]=v;G.fatte.push(p.id);aperto=false;salva();scrollTo(0,0);offerte()}
+function offerte(){const r=rincorsa(),capo=tifoso(r),p=offerente(),L=migliore(G.offerte);let h;
+  const passa=(q,t)=>`<div class="vince">${B(q.con)}<div><h2>Tocca a ${esc(q.nome)}</h2><p style="margin:6px 0 0">${t} Gli altri si girino dall’altra parte.</p></div></div><button class="p" data-a="apriOff" data-fuoco>Sono ${esc(q.nome)}, sono solo davanti allo schermo</button>`;
+  if(p&&!aperto)h=passa(p,`Di rincorsa c’è ${NOMI[r]}: puoi farle un’offerta segreta.`);
+  else if(p)h=`<h2>L’offerta di ${NOMI[p.con]}</h2><p style="margin:6px 0 18px">Se ${NOMI[r]} accetta, il tuo barbero parte con una piccola spinta e la somma la paghi subito, comunque vada la gara. Se sceglie un’altra contrada non paghi nulla.</p><div class="carta"><h3><label for="off">Quanti fiorini offri?</label></h3><p>In cassa hai <b>${fior(p.soldi)}</b>.</p><div class="riga"><input id="off" data-fuoco type="number" inputmode="numeric" min="1" max="${p.soldi}" autocomplete="off" style="width:130px"><button class="p" data-a="offro">Consegna l’offerta</button><button data-a="nonOffro">Non offro nulla</button></div><p role="alert" class="no" style="margin:10px 0 0;font-weight:700">${esc(errore)}</p></div>`;
+  else if(capo&&!G.scelto&&!aperto)h=passa(capo,'Sei di rincorsa: decidi tu chi favorire.');
+  else if(capo&&!G.scelto)h=`<h2>Le offerte per ${NOMI[r]}</h2><p style="margin:6px 0 18px">Scegli chi favorire: incassi subito la somma e quel barbero parte con una piccola spinta.</p><div class="carta">${L.length?`<ul class="lista">${L.map(([c,v])=>`<li>${B(c)}<span><b>${NOMI[c]}</b><small>offre ${fior(v)}${c===capo.nem?', è la tua nemica':''}</small></span><button data-a="favorisci" data-v="${c}">Favorisci</button></li>`).join('')}</ul>`:'<p>Nessuna contrada ha fatto offerte.</p>'}<div style="margin-top:16px"><button data-a="nessuno">Non favorisco nessuno</button></div></div>`;
+  else{if(!G.scelto){if(L.length){const top=L.filter(x=>x[1]===L[0][1]);accorda(G,r,top[Math.floor(rng(G.seed^77)()*top.length)][0])}G.scelto=true;salva()}
+    const f=G.accordo?.con;h=`<div class="vince">${B(f||r)}<div><h2>${f?'La rincorsa favorisce '+NOMI[f]:'La rincorsa non favorisce nessuno'}</h2><p style="margin:6px 0 0">${f?`${NOMI[r]} ha scelto. Le offerte delle altre contrade restano segrete.`:`${NOMI[r]} non ha preso accordi.`}</p></div></div><button class="p" data-a="mossa" data-fuoco>Tutti al canape</button>`}
+  mostra(`<div class="w">${h}</div>`,'offerte');errore=''}
+
+function gara(){sveglia();const tifo=tifosi(),L=postiG(),f=G.accordo?.con,riga=rigaDi(tifo,{[L[9]]:'di rincorsa',...(f?{[f]:'favorita'}:{})});
+  mostra(campo(`<div class="sopra">${titolo(G.n)} ${anno(G.n)} <span id="orol" class="num">0:00</span></div><div id="conto">Alla mossa…</div></div><aside id="live"><h3 style="margin:0" id="tit">Posti al canape</h3><ol id="ord">${L.map((c,i)=>riga(c,i)).join('')}</ol><button data-a="salta" id="salta" disabled>Salta all’arrivo</button>`),'gara');
   const id=G.id;let ult=0,boa=false,chiusa=false;
-  const v=V=new Vista(app.querySelector('canvas'),G.corrono,G.seed,{nomi:tue,chiamata:true,ogni:g=>{
+  const v=V=new Vista(app.querySelector('canvas'),G.corrono,G.seed,{nomi:new Set(Object.keys(tifo)),fav:f,ogni:g=>{
     if(v.via&&performance.now()-ult>220){ult=performance.now();const s=Math.floor(g.arrivi.length?g.b.find(b=>b.fin===0).tempo:g.t);$('orol').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
       $('ord').innerHTML=g.ordine().map((b,i)=>riga(b.id,i,b.fin>=0)).join('')}
     if(g.arrivi.length&&!boa){boa=true;boato();$('conto').textContent='Vince '+NOMI[g.arrivi[0]]+'!';setTimeout(()=>{if(V===v&&$('conto'))$('conto').textContent=''},4500)}
     if(g.finita&&!chiusa&&G&&G.id===id&&G.fase==='gara'){chiusa=true;$('salta').disabled=true;const o=[...g.arrivi];G.ordine=o;G.conti=salda(G,o);G.vittorie[o[0]]=(G.vittorie[o[0]]||0)+1;G.fase='risultati';salva();setTimeout(()=>{if(V===v&&G)vai()},3200)}}});
-  // Il mossiere (il computer) sorteggia un posto alla volta e chiama la contrada al canape
-  const posti=v.g.b.map(b=>b.id),viva=()=>V===v&&$('moss');
-  const elenco=()=>{$('ord').innerHTML=posti.map((c,i)=>i<v.posati?riga(c,i):`<li class="attesa"><span class="n">${i+1}</span></li>`).join('')};
-  const cartello=(s,c,t)=>{const m=$('moss');m.dataset.s=s;m.innerHTML=`${B(c)}<span>${t}<strong>${NOMI[c]}</strong></span>`};
-  const via=()=>{if(!viva()||v.partita)return;v.partita=true;v.posati=10;elenco();$('moss').remove();$('sopra').hidden=false;$('salta').disabled=true;$('conto').textContent='Alla mossa…';tamburi();
-    setTimeout(()=>{if(V!==v)return;v.via=true;$('tit').textContent='Classifica';$('conto').textContent='Via!';$('salta').textContent='Salta all’arrivo';$('salta').disabled=false;mortaretto();setTimeout(()=>{if(V===v&&$('conto')&&!boa)$('conto').textContent=''},1200)},3000)};
-  v.saltaChiamata=via;
-  const chiama=k=>{if(!viva()||v.partita)return;if(k===10)return via();const resto=posti.slice(k),t=`Il mossiere sorteggia il posto ${k+1}`;let g=0;const giri=calmo||resto.length<2?0:8;
-    const gira=()=>{if(!viva()||v.partita)return;
-      if(g<giri){cartello('gira',resto[Math.floor(Math.random()*resto.length)],t);if(g%2===0)tac(60);g++;setTimeout(gira,45+g*9);return}
-      cartello('fermo',posti[k],`Al posto ${k+1} va`);v.cade[posti[k]]=performance.now();v.posati=k+1;elenco();if(ac)tamburo(ac.currentTime+.25,.6);setTimeout(()=>chiama(k+1),k===9?1100:720)};gira()};
-  elenco();$('moss').innerHTML='<span><strong>Il mossiere chiama</strong>Sorteggio dei posti al canape</span>';setTimeout(()=>chiama(0),1300)}
+  tamburi();setTimeout(()=>{if(V!==v)return;v.via=true;$('tit').textContent='Classifica';$('conto').textContent='Mossa valida!';$('salta').disabled=false;mortaretto();setTimeout(()=>{if(V===v&&$('conto')&&!boa)$('conto').textContent=''},2600)},3000)}
 function salta(){const g=V?.g;if(!g)return;if(!V.via){V.saltaChiamata?.();return}let k=0;while(!g.finita&&k++<72000)g.passo(1/120);g.urti.length=0;const f=V.foc();V.cx=f[0];V.cy=f[1]}
 
 function risultati(){const o=G.ordine,ultima=G.opz.gare&&G.n+1>=G.opz.gare;
@@ -339,21 +373,25 @@ function risultati(){const o=G.ordine,ultima=G.opz.gare&&G.n+1>=G.opz.gare;
   <div class="carta"><h3>I conti dei giocatori</h3><ul class="lista">${G.conti.map(k=>{const p=G.giocatori[k.id];return`<li style="align-items:start">${B(p.con)}<span><b>${esc(p.nome)}</b><small>${k.voci.map(v=>`${v.t} <b class="${cls(v.v)}">${seg(v.v)}</b>`).join('<br>')||'Nessuna puntata e nessun premio'}${k.prestito?`<br><b>È rimasto a secco: prestito di ${fior(k.prestito)}</b>`:''}</small></span><span class="num ${cls(k.delta)}">${seg(k.delta)}</span></li>`}).join('')}</ul></div>
   <div class="carta"><h3>Classifica dei giocatori</h3><p>Fiorini in cassa meno i debiti.</p>${classifica(G)}</div></div>
   <div class="riga" style="margin-top:20px"><button class="p" data-a="${ultima?'concludi':'avanti'}">${ultima?'Vai alla classifica finale':'Vai al Palio di '+(G.n%2?'luglio '+(anno(G.n)+1):'agosto '+anno(G.n))}</button>${ultima?'':'<button data-a="concludi">Concludi qui la partita</button>'}</div></div>`,'risultati')}
-function avanti(){G.ultimi[mese(G.n)]=[...G.corrono];G.n++;G.estratte=[];G.corrono=[];G.ordine=[];G.conti=[];G.fase='estrazione';attivo=0;scelta=null;salva();vai()}
+function avanti(){G.ultimi[mese(G.n)]=[...G.corrono];G.n++;G.estratte=[];G.offerte={};G.fatte=[];G.accordo=null;G.scelto=false;G.corrono=[];G.ordine=[];G.conti=[];G.fase='estrazione';attivo=0;scelta=null;salva();vai()}
 function fine(){const c=graduatoria(G),pr=c.filter(p=>netto(p)===netto(c[0])),v=Object.entries(G.vittorie).sort((a,b)=>b[1]-a[1]);
   mostra(`<div class="w"><div class="vince">${B(pr[0].con)}<div><h2>${pr.length>1?'Pari merito: ':'Vince '}${pr.map(p=>esc(p.nome)).join(', ')}</h2><p style="margin:6px 0 0">${esc(G.nome)}: ${G.n+1} ${G.n?'gare':'gara'}, dal luglio 2027 al ${G.n%2?'agosto':'luglio'} ${anno(G.n)}, con ${fior(netto(c[0]))}.</p></div></div><div class="due"><div class="carta"><h3>Classifica finale</h3>${classifica(G)}</div><div class="carta"><h3>Palii vinti dalle contrade</h3><ul class="lista">${v.map(([k,n])=>`<li>${B(k)}<b>${NOMI[k]}</b><span class="num">${n}</span></li>`).join('')}</ul></div></div><div class="riga" style="margin-top:20px"><button class="p" data-a="nuova">Nuova partita</button><button data-a="home">Le mie partite</button></div></div>`,'fine')}
 
 const AZ={home,nuova,crea,estrai,punta,salta,avanti,
   audio(){suoni=!suoni;try{localStorage.setItem('barberi-suoni',suoni?'si':'no')}catch{}sveglia();if(mast)mast.gain.value=suoni?.8:0;audioUI()},
   apri(v){G=partite[v];rivela=3;attivo=0;vai()},chiedi(v){daElim=v;home()},annulla(){daElim=null;home()},elimina(v){daElim=null;elimina(v);home()},
-  aggiungi(){const l=TUTTE.filter(c=>NEMICHE[c]&&!bozza.gio.some(p=>p.con===c));bozza.gio.push({nome:'',con:l[0]||'aquila',nem:''});nuova();$('n'+(bozza.gio.length-1)).focus()},togli(v){bozza.gio.splice(+v,1);nuova()},
+  aggiungi(){const l=TUTTE.filter(c=>!bozza.gio.some(p=>p.con===c)),c=l.find(x=>NEMICHE[x])||l[0];if(!c)return;bozza.gio.push({nome:'',con:c,nem:''});nuova();$('n'+(bozza.gio.length-1)).focus()},togli(v){bozza.gio.splice(+v,1);nuova()},
   scommesse(){G.fase='scommesse';attivo=0;salva();vai()},gioc(v){attivo=+v;scelta=null;scommesse()},prossimo(){attivo=(attivo+1)%G.giocatori.length;scelta=null;scommesse()},
   tipo(v){imp=$('imp').value;tipo=v;scommesse()},con(v){imp=$('imp').value;scelta=v;scommesse()},imp(v){imp=+v;scommesse()},
   ritira(v){const p=G.giocatori[attivo],[b]=p.scommesse.splice(+v,1);p.soldi+=b.imp;salva();scommesse()},
-  mossa(){G.seed=caso();G.fase='gara';salva();vai()},concludi(){G.fase='fine';salva();vai()}};
+  rivedi(){scrollTo(0,0);riepilogo()},torna(){scrollTo(0,0);scommesse()},sorteggia(){G.seed=caso();G.offerte={};G.accordo=null;G.fase='posti';salva();vai()},
+  offerte(){G.fase='offerte';G.fatte=[];G.offerte=offerteComputer(G,rincorsa());salva();passo=0;aperto=false;vai()},apriOff(){aperto=true;offerte()},
+  offro(){const el=$('off'),v=Math.floor(+el.value);if(!(v>=1))errore='Scrivi un importo, oppure scegli di non offrire.';else if(v>offerente().soldi)errore=`In cassa hai solo ${fior(offerente().soldi)}.`;else return registra(v);offerte()},nonOffro(){registra(0)},
+  favorisci(c){accorda(G,rincorsa(),c);G.scelto=true;aperto=false;salva();offerte()},nessuno(){G.scelto=true;aperto=false;salva();offerte()},mossa(){G.fase='gara';salva();vai()},concludi(){G.fase='fine';salva();vai()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const y=scrollY,a=b.dataset.a,v=b.dataset.v;AZ[a](v);
+  if(!['tipo','con','imp','punta','ritira','gioc','prossimo','home'].includes(a))app.querySelector('[data-fuoco]')?.focus();
   if(['tipo','con','imp','punta','ritira'].includes(a)){scrollTo(0,y);(app.querySelector(`[data-a="${a}"]${v!=null&&a!=='ritira'?`[data-v="${CSS.escape(v)}"]`:''}`))?.focus({preventScroll:true})}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='imp')punta()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='imp')punta();if(e.target.id==='off')AZ.offro()});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.g!=null)bozza.gio[+d.g][d.k]=e.target.value;else if(d.o)bozza[d.o]=e.target.value});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.k==='con'||d.o==='fine'){if(d.k)bozza.gio[+d.g].nem='';const i=e.target.id,y=scrollY;nuova();scrollTo(0,y);$(i).focus({preventScroll:true})}});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vista,bozza,id:G?.id}));
