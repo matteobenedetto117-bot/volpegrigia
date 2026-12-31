@@ -24,3 +24,4 @@ Demografia|Quanto è cambiata la mortalità infantile dal 1870 a oggi?|
 Scienze|Quali sono i problemi di matematica e fisica risolti dall'AI?|
 Società|Quanto viene pagato un insegnante nei vari paesi europei e quante ore curricolari ha?|
 Società|Esiste davvero il gender pay gap?|
+Storia|Come è passata la Corsica alla Francia?|
