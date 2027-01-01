@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" role="img" aria-label="Tramonto su Marte: il sole piccolo con un alone azzurro, il resto del cielo giallo e arancione, e un rover in primo piano">
+  <defs><clipPath id="cieloM"><rect width="680" height="190"/></clipPath></defs>
+  <rect width="680" height="280" fill="#d9975a"/>
+  <g clip-path="url(#cieloM)"><circle cx="210" cy="140" r="300" fill="#e2ab70"/><circle cx="210" cy="140" r="210" fill="#e6c79c"/><circle cx="210" cy="140" r="140" fill="#b9cfd6"/><circle cx="210" cy="140" r="88" fill="#8fbfd8"/><circle cx="210" cy="140" r="46" fill="#bfe0ec"/><circle cx="210" cy="140" r="17" fill="#fbf3e4"/></g>
+  <!-- colline e suolo -->
+  <path d="M0 176l70-18 80 14 90-10 110 16 120-26 90 20 120-14v60H0z" fill="#8f4a30"/>
+  <path d="M0 204c120-16 240-10 360-4s220 2 320-8v88H0z" fill="#a8562f"/><path d="M0 244c160-14 340 6 680-10v46H0z" fill="#8f4424"/>
+  <g fill="#6f331b"><path d="M60 236l14-14h20l12 14z"/><path d="M150 262l10-10h16l8 10z"/><path d="M300 230l8-8h12l8 8z"/><path d="M628 250l10-12h18l10 12z"/></g>
+  <!-- rover -->
+  <g transform="translate(20 -4)">
+    <path d="M392 196h180v14H392z" fill="#aab4c2"/><path d="M396 166h168c6 0 10 4 10 10v22H386v-22c0-6 4-10 10-10z" fill="#fbf3e4"/><path d="M480 166h84c6 0 10 4 10 10v22h-94z" fill="#e6d3b3"/>
+    <rect x="420" y="96" width="9" height="70" fill="#aab4c2"/><rect x="398" y="70" width="54" height="28" rx="5" fill="#fbf3e4"/><path d="M425 70h22a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5h-22z" fill="#e6d3b3"/><circle cx="410" cy="84" r="8" fill="#1d2433"/><circle cx="408" cy="82" r="3" fill="#8fbfd8"/>
+    <path d="M560 168l34-30 14 12-30 30z" fill="#5b6475"/><rect x="500" y="146" width="40" height="20" rx="3" fill="#f2b33d"/><rect x="520" y="146" width="20" height="20" rx="3" fill="#d4902a"/>
+    <path d="M404 210l26 20h50l28-18 50 18" stroke="#5b6475" stroke-width="8" fill="none" stroke-linejoin="round"/>
+    <g fill="#1d2433"><circle cx="410" cy="236" r="21"/><circle cx="482" cy="236" r="21"/><circle cx="556" cy="236" r="21"/></g><g fill="#aab4c2"><circle cx="410" cy="236" r="10"/><circle cx="482" cy="236" r="10"/><circle cx="556" cy="236" r="10"/></g>
+  </g>
+</svg>

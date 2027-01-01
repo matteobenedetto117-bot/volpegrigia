@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché il cielo è blu di giorno e rosso-arancio al tramonto?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #2f9db5;
+    --accent-light: #e0f0f4;
+    --accent-mid: #6dbacb;
+    --muted: #575d66;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --contante: #b7950b;
+    --max: 640px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .carta-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .carta-svg text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; fill: #1d2433; }
+  @media (max-width: 480px) { .carta-svg text { font-size: 34px; } }
+</style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/fisica-cielo-blu-tramonto-rosso.svg" alt="">Fisica</div>
+    <h1>Perché il cielo è blu di giorno e rosso-arancio al tramonto?</h1>
+    <div class="risposta-box">
+      <p>È l'aria a separare i colori della luce del sole. Le sue molecole deviano il blu molto più del rosso, e di giorno quel blu sparso ci arriva da ogni parte del cielo. Al tramonto i raggi attraversano circa 38 volte più aria: il blu si perde per strada e restano soprattutto il giallo, l'arancio e il rosso. C'è anche un aiutante poco conosciuto, l'ozono: al tramonto è soprattutto lui a tenere blu il cielo sopra la nostra testa.</p>
+    </div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: gennaio 2027</div>
+  </header>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Un'automobile sulla litoranea al tramonto: dal finestrino dietro un bambino indica il sole arancione che scende sul mare, in alto il cielo è ancora blu">
+  <defs><clipPath id="cieloA"><rect width="680" height="196"/></clipPath></defs>
+  <rect width="680" height="196" fill="#2f5f9e"/>
+  <g clip-path="url(#cieloA)">
+    <circle cx="130" cy="196" r="400" fill="#4f86bd"/><circle cx="130" cy="196" r="310" fill="#8fbcd2"/><circle cx="130" cy="196" r="228" fill="#f5cf86"/><circle cx="130" cy="196" r="156" fill="#f2a13d"/><circle cx="130" cy="196" r="96" fill="#e0752c"/>
+    <circle cx="130" cy="186" r="44" fill="#fbf3e4"/><path d="M130 142a44 44 0 0 1 0 88z" fill="#f9e3a6"/>
+  </g>
+  <!-- nuvole alte -->
+  <g fill="#f6b98f"><rect x="330" y="92" width="120" height="10" rx="5"/><rect x="364" y="78" width="96" height="10" rx="5"/></g>
+  <g fill="#b9d2e4"><rect x="520" y="52" width="110" height="10" rx="5"/><rect x="496" y="66" width="84" height="10" rx="5"/></g>
+  <!-- mare -->
+  <rect y="196" width="680" height="52" fill="#26507f"/>
+  <g fill="#f2a13d"><rect x="82" y="200" width="96" height="6" rx="3"/><rect x="98" y="212" width="70" height="6" rx="3"/><rect x="88" y="224" width="84" height="6" rx="3"/><rect x="108" y="236" width="48" height="6" rx="3"/></g>
+  <g fill="#3a6a9e"><rect x="270" y="210" width="60" height="5" rx="2"/><rect x="600" y="206" width="54" height="5" rx="2"/><rect x="220" y="230" width="44" height="5" rx="2"/></g>
+  <!-- strada e parapetto -->
+  <rect y="246" width="680" height="74" fill="#4a5263"/><rect y="246" width="680" height="8" fill="#e6d3b3"/>
+  <g fill="#fbf3e4"><rect x="20" y="300" width="60" height="6"/><rect x="140" y="300" width="60" height="6"/><rect x="260" y="300" width="60" height="6"/><rect x="380" y="300" width="60" height="6"/><rect x="500" y="300" width="60" height="6"/><rect x="620" y="300" width="60" height="6"/></g>
+  <!-- automobile, va verso destra -->
+  <rect x="404" y="120" width="130" height="12" rx="4" fill="#8a5630"/><rect x="414" y="98" width="62" height="22" rx="4" fill="#4f8a3a"/><rect x="445" y="98" width="31" height="22" rx="4" fill="#3f6e2e"/><circle cx="502" cy="106" r="15" fill="#f2b33d"/><path d="M502 91a15 15 0 0 1 0 30z" fill="#d4902a"/>
+  <path d="M348 212l34-68c4-8 10-12 19-12h146c9 0 15 4 20 11l44 69z" fill="#b5452f"/>
+  <path d="M318 226c0-9 6-16 16-16h276c26 2 42 12 42 32v24c0 6-4 10-10 10H328c-6 0-10-4-10-10z" fill="#b5452f"/>
+  <path d="M318 246h334v20c0 6-4 10-10 10H328c-6 0-10-4-10-10z" fill="#963826"/>
+  <path d="M372 206l26-52c2-4 5-6 9-6h62v58z" fill="#cfe3ec"/><path d="M482 148h62c5 0 8 2 11 6l33 52H482z" fill="#cfe3ec"/>
+  <!-- bambino che indica -->
+  <circle cx="430" cy="180" r="17" fill="#e0a982"/><path d="M430 163a17 17 0 0 1 0 34z" fill="#c98f68"/>
+  <path d="M412 178a18 18 0 0 1 36-1c-10-5-24-6-36 1z" fill="#3b2a20"/><circle cx="420" cy="183" r="2" fill="#1d2433"/>
+  <path d="M413 206c0-8 7-12 17-12s18 4 18 12z" fill="#f2b33d"/>
+  <rect x="352" y="192" width="66" height="10" rx="5" fill="#f2b33d"/><circle cx="351" cy="197" r="8" fill="#e0a982"/><rect x="330" y="194" width="20" height="5" rx="2.5" fill="#e0a982"/>
+  <!-- chi guida -->
+  <circle cx="524" cy="178" r="18" fill="#c98f68"/><path d="M524 160a18 18 0 0 1 0 36z" fill="#a86f4c"/>
+  <path d="M505 190c-4-22 6-34 20-34 10 0 16 5 18 13-12-3-20-1-24 4-2 8-4 14-14 17z" fill="#1d1a1a"/>
+  <path d="M502 206c0-8 9-13 22-13s22 5 22 13z" fill="#7458b0"/>
+  <path d="M566 206l-10-20" stroke="#1d2433" stroke-width="5" stroke-linecap="round"/>
+  <!-- dettagli -->
+  <rect x="473" y="212" width="4" height="58" fill="#7d2e1f"/><rect x="384" y="222" width="24" height="6" rx="3" fill="#7d2e1f"/><rect x="488" y="222" width="24" height="6" rx="3" fill="#7d2e1f"/>
+  <rect x="318" y="224" width="12" height="18" rx="3" fill="#f2b33d"/><rect x="638" y="226" width="14" height="16" rx="4" fill="#f9e3a6"/>
+  <g><circle cx="388" cy="276" r="26" fill="#1d2433"/><circle cx="388" cy="276" r="12" fill="#cfd6e0"/><circle cx="578" cy="276" r="26" fill="#1d2433"/><circle cx="578" cy="276" r="12" fill="#cfd6e0"/></g>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>È domenica sera e state tornando dal mare, in coda sulla litoranea. Dal sedile dietro arriva la domanda: «Perché il cielo è blu?». Rispondi la prima cosa che ti viene in mente, cioè che riflette il mare. Segue un po' di silenzio. Poi un dito indica il finestrino, dove il sole sta scendendo e mezzo cielo è diventato arancione. «E allora adesso perché è arancione? Il mare è sempre lì.»</p>
+    <p>Ha ragione chi sta dietro. Quella del riflesso è un'idea sbagliata tanto diffusa che l'Osservatorio di Greenwich la smentisce nella sua pagina sul colore del cielo. Una risposta buona deve spiegare tutti e due i colori insieme: il sole è lo stesso, l'aria pure, e in mezzo è passata solo qualche ora.</p>
+  </div>
+
+  <div class="testo">
+    <p>Per trovarla bastano le cose che hai in cucina: un bicchiere alto pieno d'acqua, un cucchiaino di latte e una torcia. La luce della torcia è bianca, cioè un miscuglio di tutti i colori, come quella del sole. Versa il latte, mescola, spegni la lampada e punta la torcia dall'alto dentro il bicchiere.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Il cielo in un bicchiere</div>
+      <div class="applet-istruzione">Scegli da dove guardare l'acqua con il latte.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-vista="lato">Di lato</button>
+      <button class="scelta-btn" data-vista="fondo">Dal fondo</button>
+    </div>
+    <svg class="carta-svg" viewBox="0 0 680 330" role="img" aria-label="Una torcia illumina dall'alto un bicchiere di acqua e latte: di lato si vede azzurro, dal fondo arancione">
+      <rect width="680" height="330" fill="#1d2b45"/>
+      <rect y="292" width="680" height="38" fill="#16213a"/>
+      <!-- torcia -->
+      <rect x="322" y="8" width="36" height="34" rx="4" fill="#6f7a8d"/><path d="M340 8h14a4 4 0 0 1 4 4v30h-18z" fill="#5b6475"/><path d="M314 42h52l6 16h-64z" fill="#f2b33d"/><path d="M340 42h26l6 16h-32z" fill="#d4902a"/>
+      <path d="M312 58h56l20 82h-96z" fill="#fbf3e4" opacity="0.32"/>
+      <!-- bicchiere -->
+      <path d="M266 104h10l14 180h100l14-180h10l-15 190H281z" fill="#c3d3e4"/>
+      <g id="liquido"></g>
+      <g data-occhio="lato"><path d="M470 190c24-30 66-30 90 0-24 30-66 30-90 0z" fill="#fbf3e4"/><circle cx="510" cy="190" r="17" fill="#2f9db5"/><circle cx="508" cy="190" r="8" fill="#1d2433"/><path d="M456 190h-42" stroke="#f2b33d" stroke-width="5" stroke-dasharray="9 7"/></g>
+      <g data-occhio="fondo"><path d="M470 300c24-30 66-30 90 0-24 30-66 30-90 0z" fill="#fbf3e4"/><circle cx="510" cy="298" r="17" fill="#2f9db5"/><circle cx="506" cy="295" r="8" fill="#1d2433"/><path d="M462 292l-66-16" stroke="#f2b33d" stroke-width="5" stroke-dasharray="9 7"/></g>
+      <text x="150" y="196" text-anchor="middle" id="scrittaVista" style="fill:#fbf3e4"></text>
+    </svg>
+    <p class="barre-nota" id="notaVista"></p>
+    <div class="applet-fonte">Fonte: S. Lohner, <em>Sunset Colors in a Glass</em>, Science Buddies. Nel disegno i colori sono più carichi che dal vero: in cucina le sfumature sono leggere.</div>
+  </div>
+
+  <div class="testo">
+    <p>Il latte ha riempito l'acqua di particelle minuscole, e la luce che le incontra rimbalza da tutte le parti. Il blu rimbalza molto più del rosso. Così il blu esce dai fianchi del bicchiere, mentre in fondo arriva quello che resta, cioè giallo e arancione. Il cielo di mezzogiorno è il bicchiere visto di lato, il tramonto è il bicchiere visto dal fondo.</p>
+    <p>Nel 1869 il fisico John Tyndall fece la stessa prova nel laboratorio sotterraneo della Royal Institution, a Londra. Al posto del bicchiere aveva un tubo di vetro che riempiva di fumo un po' alla volta, con una luce bianca a fare da sole. Di lato il raggio era blu, dall'estremità opposta era rosso. Quel tubo è ancora lì, esposto nel museo dell'istituto.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-label="Il tubo di Tyndall: una lampada a sinistra, il fumo che appare blu di lato e rosso in fondo, e lo scienziato con la barba che guarda dall'estremità">
+  <rect width="680" height="270" rx="14" fill="#1d2b45"/>
+  <rect y="206" width="680" height="12" fill="#a86f3c"/><path d="M0 218h680v38a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#8a5630"/>
+  <!-- lampada -->
+  <rect x="48" y="78" width="84" height="76" rx="6" fill="#5b6475"/><path d="M90 78h36a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H90z" fill="#4a5263"/>
+  <path d="M72 78l6-26h24l6 26z" fill="#4a5263"/><rect x="74" y="44" width="32" height="10" rx="3" fill="#6f7a8d"/>
+  <circle cx="90" cy="116" r="20" fill="#fbf3e4"/><path d="M90 96a20 20 0 0 1 0 40z" fill="#f9e3a6"/>
+  <rect x="132" y="104" width="16" height="24" fill="#d4902a"/><rect x="148" y="108" width="48" height="16" fill="#fbf3e4"/>
+  <rect x="62" y="154" width="56" height="52" fill="#a86f3c"/><rect x="90" y="154" width="28" height="52" fill="#8a5630"/>
+  <!-- tubo -->
+  <rect x="196" y="92" width="38.5" height="25" fill="#9ccbe6"/><rect x="196" y="116" width="38.5" height="24" fill="#82b6d6"/><rect x="234" y="92" width="38.5" height="25" fill="#8cc1e2"/><rect x="234" y="116" width="38.5" height="24" fill="#73abd0"/><rect x="272" y="92" width="38.5" height="25" fill="#a9cbd6"/><rect x="272" y="116" width="38.5" height="24" fill="#8fb5c2"/><rect x="310" y="92" width="38.5" height="25" fill="#d3d2b4"/><rect x="310" y="116" width="38.5" height="24" fill="#bcbb9c"/><rect x="348" y="92" width="38.5" height="25" fill="#f0cf8c"/><rect x="348" y="116" width="38.5" height="24" fill="#dab874"/><rect x="386" y="92" width="38.5" height="25" fill="#f2b35a"/><rect x="386" y="116" width="38.5" height="24" fill="#dc9a44"/><rect x="424" y="92" width="38.5" height="25" fill="#ea8f3c"/><rect x="424" y="116" width="38.5" height="24" fill="#d1772b"/><rect x="462" y="92" width="38.5" height="25" fill="#d9692c"/><rect x="462" y="116" width="38.5" height="24" fill="#bb5420"/>
+  <rect x="186" y="86" width="14" height="60" rx="4" fill="#f2b33d"/><rect x="186" y="116" width="14" height="30" rx="4" fill="#d4902a"/><rect x="496" y="86" width="14" height="60" rx="4" fill="#f2b33d"/><rect x="496" y="116" width="14" height="30" rx="4" fill="#d4902a"/>
+  <rect x="206" y="98" width="284" height="5" rx="2.5" fill="#fbf3e4" opacity="0.6"/>
+  <g fill="#a86f3c"><rect x="238" y="146" width="12" height="60"/><rect x="446" y="146" width="12" height="60"/></g><g fill="#c08550"><rect x="226" y="140" width="36" height="10" rx="3"/><rect x="434" y="140" width="36" height="10" rx="3"/></g>
+  <!-- Tyndall -->
+  <path d="M552 206c0-34 16-48 42-48s46 14 46 48z" fill="#2f5f9e"/><path d="M596 158c26 0 44 14 44 48h-44z" fill="#26507f"/><path d="M576 160l16 20 12-22z" fill="#fbf3e4"/>
+  <circle cx="588" cy="114" r="32" fill="#e0a982"/><path d="M588 82a32 32 0 0 1 0 64z" fill="#c98f68"/>
+  <path d="M552 112h10v8h-12z" fill="#e0a982"/>
+  <path d="M566 94c6-16 22-20 36-14 16 6 22 22 18 38l-4 14-10-4 2-18c-10-4-16-10-18-18-8 4-16 4-24 2z" fill="#8f9aab"/>
+  <path d="M564 126c6 6 16 4 26 0l20-6 6 10c-2 26-14 42-30 42-14 0-22-18-22-46z" fill="#aab4c2"/><path d="M590 126l20-6 6 10c-2 26-14 42-26 42z" fill="#8f9aab"/>
+  <circle cx="572" cy="108" r="3" fill="#1d2433"/>
+  <text x="264" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="21" fill="#9ccbe6">di lato: blu</text>
+  <text x="456" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="21" fill="#f2a13d">in fondo: rosso</text>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>In cielo, però, chi fa la parte del latte? Tyndall pensava a particelle sospese, e Lord Rayleigh, che nel 1871 mise tutto in formule, propose il sale. Nel 1899 lo stesso Rayleigh si corresse: bastano le molecole dell'aria. «Anche senza particelle estranee», scrisse, «avremmo comunque un cielo blu».</p>
+    <p>La sua regola dice quanto conta il colore. Ogni colore è un'onda, corta per il blu e più lunga per il rosso. Se l'onda si allunga del doppio, la luce deviata diventa sedici volte meno. Fra il blu e il rosso del prossimo grafico la differenza è di circa quattro volte, e basta per tingere il cielo.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Quanti raggi manda fuori strada l'aria</div>
+      <div class="applet-istruzione">Su 100 raggi di ogni colore, con il sole a picco.</div>
+    </div>
+    <div class="barre" id="barreDeviati"></div>
+    <p class="barre-nota">I raggi deviati arrivano da ogni lato: è la luce del cielo, e il blu è in testa.</p>
+    <div class="applet-fonte">Calcolo nostro dai valori di B. A. Bodhaine e altri, <em>On Rayleigh Optical Depth Calculations</em>, 1999, per aria pulita al livello del mare e onde di 450, 550 e 650 miliardesimi di metro.</div>
+  </div>
+
+  <div class="testo">
+    <p>Dal sedile dietro potrebbe arrivare un'altra obiezione: il violetto ha l'onda ancora più corta, quindi il cielo dovrebbe essere viola. In effetti il violetto viene deviato più di tutti. Il sole però ne manda meno, e i nostri occhi lo vedono poco. Nel 2005 lo studioso Glenn Smith ha fatto i conti sui recettori dell'occhio umano: il miscuglio di colori che scende dal cielo ci dà la stessa identica sensazione di un blu puro mescolato con del bianco.</p>
+    <p>Ora torniamo in coda sulla litoranea. A mezzogiorno d'estate i raggi scendono quasi dritti, e di aria ne attraversano poca. Quando il sole tocca l'orizzonte arrivano di striscio, e prima di raggiungere il tuo parabrezza devono farsi strada in uno strato molto più lungo. È come guardare dal fondo di un bicchiere altissimo.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">38 volte</div>
+    <div class="cifra-testo">L'aria che la luce attraversa con il sole all'orizzonte, rispetto a quando è esattamente sopra la testa</div>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">La strada di un raggio di sole</div>
+      <div class="applet-istruzione">Sposta il sole e guarda quanta aria c'è in mezzo.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-sole="alto">Sole a picco</button>
+      <button class="scelta-btn" data-sole="basso">Tramonto</button>
+    </div>
+    <svg class="carta-svg" viewBox="0 0 680 300" role="img" aria-label="La Terra, lo strato d'aria e un raggio di sole: corto nell'aria con il sole a picco, lunghissimo al tramonto">
+      <rect width="680" height="300" fill="#22324f"/>
+      <circle cx="340" cy="1180" r="1002" fill="#7cc3d6"/>
+      <circle cx="340" cy="1180" r="960" fill="#4f8a3a"/>
+      <circle cx="340" cy="1205" r="960" fill="#3f6e2e"/>
+      <g data-raggio="alto">
+        <circle cx="340" cy="44" r="28" fill="#f2b33d"/><path d="M340 16a28 28 0 0 1 0 56z" fill="#d4902a"/>
+        <rect x="336" y="80" width="8" height="98" fill="#fbf3e4"/><rect x="335" y="178" width="10" height="20" fill="#f9e3a6"/>
+      </g>
+      <g data-raggio="basso">
+        <circle cx="26" cy="206" r="28" fill="#f2b33d"/><path d="M26 178a28 28 0 0 1 0 56z" fill="#d4902a"/>
+        <rect x="54" y="202" width="14" height="8" fill="#fbf3e4"/>
+        <rect x="68" y="201" width="66" height="10" fill="#f9e3a6"/><rect x="134" y="201" width="66" height="10" fill="#f2b33d"/><rect x="200" y="201" width="66" height="10" fill="#e0752c"/><rect x="266" y="201" width="62" height="10" fill="#b5452f"/>
+      </g>
+      <!-- chi guarda -->
+      <circle cx="340" cy="203" r="7" fill="#e0a982"/><rect x="333" y="210" width="14" height="16" rx="5" fill="#b5452f"/>
+      <text x="340" y="264" text-anchor="middle" style="fill:#fbf3e4">tu</text>
+      <text x="524" y="160" text-anchor="middle" style="fill:#9fd6e4">lo strato d'aria</text>
+    </svg>
+    <p class="barre-nota" id="notaSole"></p>
+    <div class="applet-fonte">Lo strato d'aria non è in scala. Fonti: A. T. Young, <em>Airmass</em>, San Diego State University; F. Kasten e A. T. Young, 1989. Raggi arrivati: calcolo nostro dai valori di Bodhaine e altri, 1999, per aria pulita.</div>
+  </div>
+
+  <div class="testo">
+    <p>In tutta quell'aria il blu continua a rimbalzare via, e alla fine non ne resta quasi niente. Abbiamo fatto il conto per un'aria perfettamente pulita: su 10.000 raggi blu che puntano verso di te ne arrivano dritti 2, su 10.000 rossi più di 1.500. Il blu che manca è finito più a ovest, da dove viene la luce. Lì il sole non è ancora tramontato, e quel blu sta colorando il cielo di qualcun altro.</p>
+    <p>Si sente dire spesso che i tramonti più belli li regala lo smog. Secondo Stephen Corfidi, meteorologo che ha dedicato all'argomento una guida ospitata dalla NOAA, succede il contrario: la foschia vicino al suolo spegne i colori, e per un tramonto acceso serve aria pulita in basso, meglio se con qualche nuvola alta da illuminare. Fanno eccezione le polveri dei vulcani, quando salgono a quote altissime. Dopo l'eruzione del Pinatubo, nel giugno 1991, i bagliori dopo il tramonto andarono avanti per un anno e mezzo.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">18 mesi</div>
+    <div class="cifra-testo">Per quanto tempo si videro i bagliori dopo il tramonto dovuti al Pinatubo</div>
+  </div>
+
+  <div class="testo">
+    <p>Fin qui la spiegazione dei libri di scuola. Ma prova a guardare dritto sopra l'automobile mentre il sole scende. Il cielo lassù è ancora blu, anche se pure quella luce ha attraversato un mare d'aria e di blu dovrebbe averne perso parecchio. Nel 1953 il fisico americano Edward Hulburt calcolò che, con la sola regola di Rayleigh, al tramonto vedremmo un verde-azzurro grigiastro, e poco dopo un giallino.</p>
+    <p>A salvare il blu è l'ozono, il gas che ci protegge dai raggi ultravioletti. Assorbe anche un po' di luce arancione, e togliendo l'arancione fa risaltare il blu. Di giorno il suo aiuto è minimo. Al tramonto, quando la luce lo attraversa di striscio, diventa il protagonista. Nel 2023 tre ricercatori hanno rifatto i conti con i metodi di oggi e hanno dato ragione a Hulburt.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Chi fa il blu sopra la tua testa</div>
+      <div class="applet-istruzione">Cambia l'ora e guarda chi lavora di più.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-ora="giorno">Di giorno</button>
+      <button class="scelta-btn" data-ora="tramonto">Al tramonto</button>
+    </div>
+    <div class="barre" id="barreOzono"></div>
+    <p class="barre-nota" id="notaOzono"></p>
+    <div class="applet-fonte">Fonte: A. Lange, A. Rozanov e C. von Savigny, <em>Revisiting the question “Why is the sky blue?”</em>, 2023. Parte del blu dovuta all'ozono guardando in verticale, con il sole quasi a picco e con il sole all'orizzonte; il resto è attribuito alle molecole d'aria.</div>
+  </div>
+
+  <div class="testo">
+    <p>La prova che tutto dipende da cosa c'è nell'aria sta su un altro pianeta. Il 15 aprile 2015 il rover Curiosity ha fotografato un tramonto su Marte, e i colori erano scambiati: blu intorno al sole, giallo e arancione nel resto del cielo. Nell'aria marziana galleggia una polvere finissima, e i suoi granelli hanno la misura giusta per far passare il blu un po' meglio degli altri colori.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" role="img" aria-label="Tramonto su Marte: il sole piccolo con un alone azzurro, il resto del cielo giallo e arancione, e un rover in primo piano">
+  <defs><clipPath id="cieloM"><rect width="680" height="190"/></clipPath></defs>
+  <rect width="680" height="280" fill="#d9975a"/>
+  <g clip-path="url(#cieloM)"><circle cx="210" cy="140" r="300" fill="#e2ab70"/><circle cx="210" cy="140" r="210" fill="#e6c79c"/><circle cx="210" cy="140" r="140" fill="#b9cfd6"/><circle cx="210" cy="140" r="88" fill="#8fbfd8"/><circle cx="210" cy="140" r="46" fill="#bfe0ec"/><circle cx="210" cy="140" r="17" fill="#fbf3e4"/></g>
+  <!-- colline e suolo -->
+  <path d="M0 176l70-18 80 14 90-10 110 16 120-26 90 20 120-14v60H0z" fill="#8f4a30"/>
+  <path d="M0 204c120-16 240-10 360-4s220 2 320-8v88H0z" fill="#a8562f"/><path d="M0 244c160-14 340 6 680-10v46H0z" fill="#8f4424"/>
+  <g fill="#6f331b"><path d="M60 236l14-14h20l12 14z"/><path d="M150 262l10-10h16l8 10z"/><path d="M300 230l8-8h12l8 8z"/><path d="M628 250l10-12h18l10 12z"/></g>
+  <!-- rover -->
+  <g transform="translate(20 -4)">
+    <path d="M392 196h180v14H392z" fill="#aab4c2"/><path d="M396 166h168c6 0 10 4 10 10v22H386v-22c0-6 4-10 10-10z" fill="#fbf3e4"/><path d="M480 166h84c6 0 10 4 10 10v22h-94z" fill="#e6d3b3"/>
+    <rect x="420" y="96" width="9" height="70" fill="#aab4c2"/><rect x="398" y="70" width="54" height="28" rx="5" fill="#fbf3e4"/><path d="M425 70h22a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5h-22z" fill="#e6d3b3"/><circle cx="410" cy="84" r="8" fill="#1d2433"/><circle cx="408" cy="82" r="3" fill="#8fbfd8"/>
+    <path d="M560 168l34-30 14 12-30 30z" fill="#5b6475"/><rect x="500" y="146" width="40" height="20" rx="3" fill="#f2b33d"/><rect x="520" y="146" width="20" height="20" rx="3" fill="#d4902a"/>
+    <path d="M404 210l26 20h50l28-18 50 18" stroke="#5b6475" stroke-width="8" fill="none" stroke-linejoin="round"/>
+    <g fill="#1d2433"><circle cx="410" cy="236" r="21"/><circle cx="482" cy="236" r="21"/><circle cx="556" cy="236" r="21"/></g><g fill="#aab4c2"><circle cx="410" cy="236" r="10"/><circle cx="482" cy="236" r="10"/><circle cx="556" cy="236" r="10"/></g>
+  </g>
+</svg>
+  </figure>
+
+  <div class="frase-finale">
+    <p>Quando la domanda torna dal sedile dietro, indica il sole che scende: il blu che gli manca è quello che a mezzogiorno vedevate sparso per tutto il cielo.</p>
+  </div>
+
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li><em>Why is the sky blue?</em>, Royal Museums Greenwich, Royal Observatory: l'idea sbagliata del riflesso del mare: <a href="https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue">rmg.co.uk</a></li>
+      <li>S. Lohner, <em>Sunset Colors in a Glass</em>, Science Buddies: l'esperimento con acqua, latte e torcia: <a href="https://www.sciencebuddies.org/stem-activities/sunset-colors-in-a-glass">sciencebuddies.org</a></li>
+      <li><em>John Tyndall's blue sky apparatus</em>, Royal Institution: il tubo di vetro del 1869, oggi al Faraday Museum: <a href="https://www.rigb.org/node/3139">rigb.org</a></li>
+      <li>A. T. Young, <em>Rayleigh scattering</em>, «Physics Today», gennaio 1982: le ipotesi di Tyndall, il lavoro di Rayleigh del 1871 e quello del 1899, da cui viene la frase citata (traduzione nostra): <a href="https://aip.brightspotcdn.com/PTO.v35.i1.42_1.online.pdf">aip.brightspotcdn.com</a></li>
+      <li>P. Gibbs, <em>Why is the sky Blue?</em>, Physics FAQ, University of California, Riverside: la regola della quarta potenza e il violetto: <a href="https://math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html">math.ucr.edu</a></li>
+      <li>G. S. Smith, <em>Human color vision and the unsaturated blue color of the daytime sky</em>, «American Journal of Physics», 2005: <a href="https://faculty.wallin.wwu.edu/envr442/pdf_files/Smith_G_2005_human_color_vision_unsaturated_blue_color_daytime_sky_Amer_J_Physics.pdf">faculty.wallin.wwu.edu</a></li>
+      <li>B. A. Bodhaine, N. B. Wood, E. G. Dutton e J. R. Slusser, <em>On Rayleigh Optical Depth Calculations</em>, «Journal of Atmospheric and Oceanic Technology», 1999, tabella 3: quanta luce devia l'aria per ogni lunghezza d'onda: <a href="https://reef.atmos.colostate.edu/~odell/at721/resources/rayleighOpticalDepth.pdf">reef.atmos.colostate.edu</a></li>
+      <li>A. T. Young, <em>Airmass</em>, San Diego State University, 2007-2020: circa 38 volte più aria all'orizzonte, al livello del mare: <a href="https://aty.sdsu.edu/explain/extinction/airmass/intro.html">aty.sdsu.edu</a></li>
+      <li>F. Kasten e A. T. Young, <em>Revised optical air mass tables and approximation formula</em>, «Applied Optics», 1989: <a href="https://doi.org/10.1364/AO.28.004735">doi.org</a></li>
+      <li>S. F. Corfidi, <em>The Science of Sunsets</em>, NOAA Storm Prediction Center, dicembre 2020: aria pulita, foschia, nubi alte e Pinatubo: <a href="https://spc.noaa.gov/publications/corfidi/sunset.html">spc.noaa.gov</a></li>
+      <li>E. O. Hulburt, <em>Explanation of the Brightness and Color of the Sky, Particularly the Twilight Sky</em>, «Journal of the Optical Society of America», 1953: <a href="https://opg.optica.org/abstract.cfm?URI=josa-43-2-113">opg.optica.org</a></li>
+      <li>A. Lange, A. Rozanov e C. von Savigny, <em>Revisiting the question “Why is the sky blue?”</em>, «Atmospheric Chemistry and Physics», 2023: <a href="https://acp.copernicus.org/articles/23/14829/2023/">acp.copernicus.org</a></li>
+      <li><em>NASA's Curiosity Sees Blue Sunset On Mars</em>, NASA Scientific Visualization Studio, 21 maggio 2015: la data delle immagini: <a href="https://svs.gsfc.nasa.gov/11875">svs.gsfc.nasa.gov</a></li>
+      <li><em>What Does a Sunrise/Sunset Look Like on Mars?</em>, NASA Science, 1° maggio 2019: i colori e la misura dei granelli di polvere: <a href="https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/">science.nasa.gov</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
+  }
+  function disegna(id, righe, max) {
+    document.getElementById(id).innerHTML = righe.map(function (r) {
+      return '<div class="barra-riga"><span class="barra-nome">' + r[0] + '</span>' +
+        '<span class="barra-binario"><span class="barra" style="width:' + (r[1] / max * 100) + '%;background:' + r[2] + '"></span></span>' +
+        '<span class="barra-valore">' + r[3] + '</span></div>';
+    }).join('');
+  }
+  function mostra(attr, k) {
+    document.querySelectorAll('[data-' + attr + ']').forEach(function (g) { g.style.display = g.getAttribute('data-' + attr) === k ? '' : 'none'; });
+  }
+  function testo(id, t) { document.getElementById(id).textContent = t; }
+
+  function vista(k) {
+    var lato = k === 'lato';
+    var chiaro = lato ? '#8fcbe6' : '#f2a13d', scuro = lato ? '#6fb3d6' : '#dd7f2a';
+    document.getElementById('liquido').innerHTML =
+      '<path d="M279 140h122l-11 144H290z" fill="' + chiaro + '"/><path d="M340 140h61l-11 144h-50z" fill="' + scuro + '"/>';
+    mostra('occhio', k);
+    testo('scrittaVista', lato ? 'azzurro' : 'arancione');
+    testo('notaVista', lato ? 'Di lato vedi la luce che il latte ha fatto rimbalzare: soprattutto blu.'
+      : 'Dal fondo vedi la luce che ha passato tutto il latte: il blu si è perso per strada.');
+  }
+  function sole(k) {
+    mostra('raggio', k);
+    testo('notaSole', k === 'alto' ? 'Poca aria da attraversare: su 100 raggi blu, 80 arrivano dritti.'
+      : 'Tantissima aria: su 100 raggi rossi ne arrivano dritti 15, di blu quasi nessuno.');
+  }
+  function ora(k) {
+    var oz = k === 'giorno' ? 3 : 66;
+    disegna('barreOzono', [["Molecole d'aria", 100 - oz, '#2f9db5', (100 - oz) + '%'], ['Ozono', oz, '#7458b0', oz + '%']], 100);
+    testo('notaOzono', k === 'giorno' ? "A mezzogiorno il blu è quasi tutto merito delle molecole d'aria."
+      : "Al tramonto due terzi del blu li fa l'ozono.");
+  }
+  scelta('vista', vista); vista('lato');
+  scelta('sole', sole); sole('alto');
+  scelta('ora', ora); ora('giorno');
+  disegna('barreDeviati', [['Blu', 20, '#2f5f9e', '20'], ['Verde', 9, '#4f8a3a', '9'], ['Rosso', 5, '#b5452f', '5']], 25);
+})();
+</script>
+</body>
+</html>

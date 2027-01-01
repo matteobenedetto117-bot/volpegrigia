@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-label="Il tubo di Tyndall: una lampada a sinistra, il fumo che appare blu di lato e rosso in fondo, e lo scienziato con la barba che guarda dall'estremità">
+  <rect width="680" height="270" rx="14" fill="#1d2b45"/>
+  <rect y="206" width="680" height="12" fill="#a86f3c"/><path d="M0 218h680v38a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#8a5630"/>
+  <!-- lampada -->
+  <rect x="48" y="78" width="84" height="76" rx="6" fill="#5b6475"/><path d="M90 78h36a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H90z" fill="#4a5263"/>
+  <path d="M72 78l6-26h24l6 26z" fill="#4a5263"/><rect x="74" y="44" width="32" height="10" rx="3" fill="#6f7a8d"/>
+  <circle cx="90" cy="116" r="20" fill="#fbf3e4"/><path d="M90 96a20 20 0 0 1 0 40z" fill="#f9e3a6"/>
+  <rect x="132" y="104" width="16" height="24" fill="#d4902a"/><rect x="148" y="108" width="48" height="16" fill="#fbf3e4"/>
+  <rect x="62" y="154" width="56" height="52" fill="#a86f3c"/><rect x="90" y="154" width="28" height="52" fill="#8a5630"/>
+  <!-- tubo -->
+  <rect x="196" y="92" width="38.5" height="25" fill="#9ccbe6"/><rect x="196" y="116" width="38.5" height="24" fill="#82b6d6"/><rect x="234" y="92" width="38.5" height="25" fill="#8cc1e2"/><rect x="234" y="116" width="38.5" height="24" fill="#73abd0"/><rect x="272" y="92" width="38.5" height="25" fill="#a9cbd6"/><rect x="272" y="116" width="38.5" height="24" fill="#8fb5c2"/><rect x="310" y="92" width="38.5" height="25" fill="#d3d2b4"/><rect x="310" y="116" width="38.5" height="24" fill="#bcbb9c"/><rect x="348" y="92" width="38.5" height="25" fill="#f0cf8c"/><rect x="348" y="116" width="38.5" height="24" fill="#dab874"/><rect x="386" y="92" width="38.5" height="25" fill="#f2b35a"/><rect x="386" y="116" width="38.5" height="24" fill="#dc9a44"/><rect x="424" y="92" width="38.5" height="25" fill="#ea8f3c"/><rect x="424" y="116" width="38.5" height="24" fill="#d1772b"/><rect x="462" y="92" width="38.5" height="25" fill="#d9692c"/><rect x="462" y="116" width="38.5" height="24" fill="#bb5420"/>
+  <rect x="186" y="86" width="14" height="60" rx="4" fill="#f2b33d"/><rect x="186" y="116" width="14" height="30" rx="4" fill="#d4902a"/><rect x="496" y="86" width="14" height="60" rx="4" fill="#f2b33d"/><rect x="496" y="116" width="14" height="30" rx="4" fill="#d4902a"/>
+  <rect x="206" y="98" width="284" height="5" rx="2.5" fill="#fbf3e4" opacity="0.6"/>
+  <g fill="#a86f3c"><rect x="238" y="146" width="12" height="60"/><rect x="446" y="146" width="12" height="60"/></g><g fill="#c08550"><rect x="226" y="140" width="36" height="10" rx="3"/><rect x="434" y="140" width="36" height="10" rx="3"/></g>
+  <!-- Tyndall -->
+  <path d="M552 206c0-34 16-48 42-48s46 14 46 48z" fill="#2f5f9e"/><path d="M596 158c26 0 44 14 44 48h-44z" fill="#26507f"/><path d="M576 160l16 20 12-22z" fill="#fbf3e4"/>
+  <circle cx="588" cy="114" r="32" fill="#e0a982"/><path d="M588 82a32 32 0 0 1 0 64z" fill="#c98f68"/>
+  <path d="M552 112h10v8h-12z" fill="#e0a982"/>
+  <path d="M566 94c6-16 22-20 36-14 16 6 22 22 18 38l-4 14-10-4 2-18c-10-4-16-10-18-18-8 4-16 4-24 2z" fill="#8f9aab"/>
+  <path d="M564 126c6 6 16 4 26 0l20-6 6 10c-2 26-14 42-30 42-14 0-22-18-22-46z" fill="#aab4c2"/><path d="M590 126l20-6 6 10c-2 26-14 42-26 42z" fill="#8f9aab"/>
+  <circle cx="572" cy="108" r="3" fill="#1d2433"/>
+  <text x="264" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="21" fill="#9ccbe6">di lato: blu</text>
+  <text x="456" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="21" fill="#f2a13d">in fondo: rosso</text>
+</svg>
