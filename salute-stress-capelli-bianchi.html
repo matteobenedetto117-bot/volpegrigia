@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché lo stress fa venire i capelli bianchi?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdfcf9;
+    --text: #1c1c2e;
+    --accent: #b2456e;
+    --accent-light: #f3e3e9;
+    --accent-mid: #cd86a0;
+    --muted: #575d66;
+    --border: #e8e4de;
+    --card-bg: #ffffff;
+    --contante: #b7950b;
+    --max: 640px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0 20px;
+  }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  header {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', serif;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .risposta-box {
+    background: var(--accent);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .risposta-box::before {
+    content: "La risposta";
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  .risposta-box p { font-size: 17px; line-height: 1.55; font-weight: 400; }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 16px 0 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .testo { margin: 32px 0; }
+  .testo p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 0; }
+
+  .applet {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px 20px;
+    margin: 40px 0;
+  }
+
+  .applet-header { margin-bottom: 6px; }
+  .applet-numero { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .applet-titolo { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .applet-istruzione { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-style: italic; }
+  .applet-fonte { font-size: 12px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .applet-fonte a { color: var(--accent); text-decoration: none; }
+  .applet-fonte a:hover { text-decoration: underline; }
+
+  .box-testo { font-size: 14.5px; line-height: 1.6; color: var(--text); background: var(--accent-light); border-left: 3px solid var(--accent); padding: 14px 16px; border-radius: 0 4px 4px 0; }
+
+  /* pulsanti comuni alle applet di questa pillola */
+  .scelta-riga { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .scelta-btn {
+    flex: 1; min-width: 130px;
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--muted); background: #f3f1ec; border: 1.5px solid var(--border);
+    border-radius: 4px; padding: 9px 10px; cursor: pointer; transition: all 0.15s;
+  }
+  .scelta-btn.attivo { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .frase-finale { margin: 48px 0 40px; padding: 24px 28px; border-top: 3px solid var(--accent); border-bottom: 1px solid var(--border); }
+  .frase-finale p { font-family: 'Bricolage Grotesque', serif; font-size: 20px; font-style: italic; line-height: 1.55; color: var(--text); }
+
+  .fonti { padding: 28px 0 48px; border-top: 1px solid var(--border); }
+  .fonti h3 { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .fonti ul { list-style: none; display: grid; gap: 6px; }
+  .fonti li { font-size: 13px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+  .fonti li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+  .fonti a { color: var(--muted); text-decoration: underline; }
+  .fonti a:hover { color: var(--accent); }
+
+  .home-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .home-link:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 0 16px; }
+    .applet { padding: 20px 16px 16px; }
+    .scelta-btn { min-width: 100%; }
+  }
+
+  /* applet semplici a barre */
+  .scelta-riga { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scelta-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+  .scelta-btn.attivo { background: var(--accent); color: #fff; }
+  .barre { display: grid; gap: 12px; }
+  .barra-riga { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 12px; }
+  .barra-nome { font-size: 15px; font-weight: 600; }
+  .barra-binario { background: #e2e7ee; border-radius: 6px; height: 30px; overflow: hidden; }
+  .barra { display: block; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+  .barra-valore { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre-nota { margin-top: 14px; font-size: 16px; font-weight: 500; min-height: 1.5em; }
+  .curve-svg { width: 100%; height: auto; display: block; }
+  .curve-svg text { font-family: 'Outfit', sans-serif; }
+  @media (max-width: 480px) { .barra-riga { grid-template-columns: 90px 1fr 56px; } }
+
+  /* illustrazioni e cifre */
+  .illustrazione { margin: 32px 0; border-radius: 14px; overflow: hidden; line-height: 0; }
+  .illustrazione svg { width: 100%; height: auto; display: block; }
+  .cifra { display: flex; align-items: center; gap: 18px; margin: 30px 0; padding: 18px 22px; border-radius: 14px; background: var(--accent-light); }
+  .cifra-num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: var(--accent); white-space: nowrap; letter-spacing: -0.02em; }
+  .cifra-testo { font-size: 16px; line-height: 1.4; font-weight: 500; }
+  @media (max-width: 480px) { .cifra { flex-direction: column; align-items: flex-start; gap: 8px; } .cifra-num { font-size: 34px; } }
+
+  /* cartina */
+  .carta-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .carta-svg text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; fill: #1d2433; }
+  @media (max-width: 480px) { .carta-svg text { font-size: 34px; } }
+  .radice text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 24px; fill: #1d2433; }
+  @media (max-width: 480px) { .radice text { font-size: 34px; } }
+</style>
+<link rel="stylesheet" href="clessidra.css">
+<link rel="icon" href="simbolo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a href="index.html" class="home-link"><img class="mini-logo" src="logo.svg" alt="La Clessidra"></a>
+    <div class="tag"><img class="icona-tema" src="icone/salute-stress-capelli-bianchi.svg" alt="">Salute</div>
+    <h1>Perché lo stress fa venire i capelli bianchi?</h1>
+    <div class="risposta-box">
+      <p>Perché i nervi che ci mettono in allarme arrivano fino alla radice dei capelli. Nei topi uno stress forte li spinge a svuotare la scorta di cellule che rinnova il colore, e i peli nuovi nascono bianchi per sempre. Nelle persone le prove sono ancora poche, ma in qualche capello il colore è sparito nei mesi difficili ed è tornato dopo. La storia dei capelli imbiancati in una sola notte non regge quasi mai, e a contare di più restano l'età e la famiglia.</p>
+    </div>
+    <div class="meta">Lettura: 6 minuti &nbsp;·&nbsp; Aggiornato: gennaio 2027</div>
+  </header>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="Davanti allo specchio del bagno una persona scopre una ciocca bianca sulla tempia; sullo specchio ci sono foglietti con le cose da fare">
+  <rect width="680" height="320" fill="#f0d9e1"/>
+  <g fill="#e6c8d3"><rect y="78" width="680" height="3"/><rect y="158" width="680" height="3"/><rect y="238" width="680" height="3"/><rect x="84" width="3" height="320"/><rect x="592" width="3" height="320"/></g>
+  <!-- specchio -->
+  <rect x="180" y="18" width="320" height="248" rx="18" fill="#8a5630"/>
+  <rect x="192" y="30" width="296" height="224" rx="10" fill="#cfe3ea"/>
+  <path d="M192 180L342 30h60L192 240z" fill="#dcecf1"/>
+  <!-- persona riflessa -->
+  <path d="M252 254c0-44 30-62 88-62s88 18 88 62z" fill="#2f5f9e"/>
+  <path d="M340 192c58 0 88 18 88 62h-88z" fill="#26507f"/>
+  <rect x="322" y="166" width="36" height="42" rx="16" fill="#c98f68"/>
+  <path d="M278 130c-4-62 26-84 62-84s66 22 62 84l-6 20H284z" fill="#3b2a20"/>
+  <ellipse cx="340" cy="128" rx="46" ry="54" fill="#e0a982"/>
+  <path d="M340 74a46 54 0 0 1 0 108z" fill="#c98f68"/>
+  <path d="M286 124c2-36 24-54 54-54s52 18 54 54c-14-10-20-22-24-32-20 12-56 14-66 10-4 8-10 16-18 22z" fill="#3b2a20"/>
+  <path d="M389 128c2-24-6-46-24-62l12-6c20 14 28 40 25 70z" fill="#fbf3e4"/>
+  <circle cx="322" cy="128" r="4.5" fill="#1d2433"/><circle cx="360" cy="128" r="4.5" fill="#1d2433"/>
+  <path d="M311 116l18-3M351 110l19 3" stroke="#3b2a20" stroke-width="4" stroke-linecap="round"/>
+  <path d="M329 160c6-5 16-5 22 0" stroke="#8a4a35" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- foglietti -->
+  <g transform="rotate(-5 232 72)"><rect x="200" y="42" width="62" height="58" fill="#f2b33d"/><path d="M262 42v58H231z" fill="#d4902a"/><g fill="#8a5630"><rect x="208" y="54" width="44" height="5"/><rect x="208" y="67" width="36" height="5"/><rect x="208" y="80" width="42" height="5"/></g></g>
+  <g transform="rotate(4 450 72)"><rect x="420" y="44" width="58" height="54" fill="#fbf3e4"/><path d="M478 44v54h-29z" fill="#e6d3b3"/><g fill="#b2456e"><rect x="428" y="55" width="40" height="5"/><rect x="428" y="68" width="30" height="5"/><rect x="428" y="81" width="36" height="5"/></g></g>
+  <!-- mensola -->
+  <rect y="278" width="680" height="42" fill="#fbf3e4"/><rect y="296" width="680" height="24" fill="#e6d3b3"/>
+  <!-- bicchiere e spazzolino -->
+  <g transform="rotate(14 90 230)"><rect x="86" y="176" width="9" height="90" rx="4" fill="#1f8a7a"/><rect x="80" y="176" width="9" height="24" rx="2" fill="#fbf3e4"/></g>
+  <path d="M60 222h54l-5 62H65z" fill="#9fd3c7"/><path d="M87 222h27l-5 62H87z" fill="#7fbcae"/>
+  <!-- sveglia -->
+  <rect x="546" y="274" width="10" height="12" rx="3" fill="#1d2433"/><rect x="594" y="274" width="10" height="12" rx="3" fill="#1d2433"/>
+  <circle cx="552" cy="204" r="13" fill="#d4902a"/><circle cx="598" cy="204" r="13" fill="#d4902a"/>
+  <circle cx="575" cy="240" r="40" fill="#b2456e"/><path d="M575 200a40 40 0 0 1 0 80z" fill="#933758"/>
+  <circle cx="575" cy="240" r="29" fill="#fbf3e4"/>
+  <path d="M575 240V220M575 240l14 8" stroke="#1d2433" stroke-width="5" stroke-linecap="round"/>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>Sono le sette, ti stai lavando i denti e lo vedi: un capello bianco, proprio sulla tempia. Il mese scorso non c'era, o almeno così ti sembra. In mezzo ci sono state otto settimane tremende, con il lavoro in ritardo, il trasloco e notti corte. A colazione la diagnosi è già pronta: «È lo stress». È la stessa idea che c'è dietro a una frase detta in tante famiglie, di solito a voce alta: «Mi farai venire i capelli bianchi!».</p>
+    <p>La prova più citata ha più di due secoli. Nel giugno del 1791 Maria Antonietta e Luigi XVI tentarono di scappare dalla Francia in rivoluzione, e furono riconosciuti e fermati a Varennes. Quando la cameriera Madame Campan rivide la regina, lei si tolse la cuffia e le mostrò i capelli: in una sola notte, racconta Campan nelle memorie, erano diventati bianchi come quelli di una donna di settant'anni. Una ciocca finì in un anello per la principessa di Lamballe, con la scritta «Imbiancati dalla sventura».</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" role="img" aria-label="Maria Antonietta con i capelli bianchi e la cuffia in mano, accanto all'anello con la ciocca">
+  <rect width="680" height="260" fill="#dfc4cf"/>
+  <rect x="0" width="120" height="260" fill="#933758"/><path d="M60 0h60v260H60z" fill="#7c2c49"/><path d="M120 0h40c-4 60-20 100-40 130z" fill="#b2456e"/>
+  <!-- regina -->
+  <path d="M166 260c0-52 30-76 94-76s94 24 94 76z" fill="#2f9db5"/><path d="M260 184c64 0 94 24 94 76h-94z" fill="#24809a"/>
+  <path d="M222 190c10 26 66 26 76 0l-14-8h-48z" fill="#f0c3a2"/>
+  <rect x="244" y="146" width="32" height="50" rx="14" fill="#dba782"/>
+  <path d="M208 118c-6-66 18-98 52-98s58 32 52 98c8 22 4 44-8 58l-16-20h-56l-16 20c-12-14-16-36-8-58z" fill="#fbf3e4"/>
+  <path d="M260 20c34 0 58 32 52 98 8 22 4 44-8 58l-16-20h-28z" fill="#e6d3b3"/>
+  <ellipse cx="260" cy="116" rx="36" ry="44" fill="#f0c3a2"/><path d="M260 72a36 44 0 0 1 0 88z" fill="#dba782"/>
+  <path d="M222 108c4-26 18-40 38-40s34 14 38 40c-20-4-28-12-38-22-10 10-18 18-38 22z" fill="#fbf3e4"/>
+  <circle cx="246" cy="118" r="4" fill="#1d2433"/><circle cx="275" cy="118" r="4" fill="#1d2433"/>
+  <path d="M252 143h17" stroke="#b5452f" stroke-width="4" stroke-linecap="round"/>
+  <!-- cuffia in mano -->
+  <rect x="338" y="186" width="44" height="22" rx="11" fill="#f0c3a2" transform="rotate(-28 360 197)"/>
+  <path d="M352 168c-2-34 16-52 42-52s44 18 42 52z" fill="#ffffff"/><path d="M394 116c26 0 44 18 42 52h-42z" fill="#e3e8ee"/>
+  <g fill="#ffffff"><circle cx="356" cy="172" r="10"/><circle cx="375" cy="174" r="10"/><circle cx="394" cy="174" r="10"/></g><g fill="#e3e8ee"><circle cx="413" cy="174" r="10"/><circle cx="432" cy="172" r="10"/></g>
+  <rect x="352" y="156" width="84" height="8" fill="#b2456e"/>
+  <!-- anello -->
+  <circle cx="560" cy="178" r="48" fill="none" stroke="#f2b33d" stroke-width="15"/><path d="M560 130a48 48 0 0 1 0 96" fill="none" stroke="#d4902a" stroke-width="15"/>
+  <ellipse cx="560" cy="88" rx="56" ry="42" fill="#d4902a"/><ellipse cx="560" cy="88" rx="45" ry="32" fill="#5d2a40"/>
+  <path d="M526 96c12-26 24-26 34-10s22 14 34-8" fill="none" stroke="#fbf3e4" stroke-width="9" stroke-linecap="round"/><path d="M530 106c12-22 22-20 32-6s20 10 28-4" fill="none" stroke="#e6d3b3" stroke-width="6" stroke-linecap="round"/>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>La storia è bellissima e ha un problema: un capello, fuori dalla pelle, è un filo senza cellule vive. Ha preso il colore quando si è formato dentro la radice, e da lì in poi nessuna paura può raggiungerlo. Se la radice smette di colorare, il bianco spunta dal basso, al ritmo con cui il capello cresce: più o meno un centimetro al mese.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Quanto bianco può spuntare</div>
+      <div class="applet-istruzione">La radice smette di colorare: scegli quanto tempo passa.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-tempo="notte">Una notte</button>
+      <button class="scelta-btn" data-tempo="mese">Un mese</button>
+      <button class="scelta-btn" data-tempo="anno">Un anno</button>
+    </div>
+    <svg class="carta-svg" viewBox="0 0 680 170" role="img" aria-label="Un capello che esce dalla pelle: la parte bianca parte dalla radice e si allunga con il tempo">
+      <rect width="680" height="170" fill="#d593ab"/>
+      <rect width="62" height="170" fill="#f0c3a2"/><rect x="48" width="14" height="170" fill="#dba782"/>
+      <path d="M62 84H664" stroke="#3b2a20" stroke-width="18"/>
+      <rect id="bianco" x="62" y="75" width="2" height="18" fill="#fffaf0"/>
+      <text x="76" y="52">radice</text><text x="660" y="52" text-anchor="end">punta</text>
+      <text id="misuraBianco" x="76" y="140"></text>
+    </svg>
+    <p class="barre-nota" id="notaTempo"></p>
+    <div class="applet-fonte">Calcolo nostro, con una crescita di 1 cm al mese come in A. M. Rosenberg e altri, <em>Quantitative mapping of human hair greying and reversal in relation to life stress</em>, 2021. Capello lungo 13 cm, spessore ingrandito.</div>
+  </div>
+
+  <div class="testo">
+    <p>Eppure di imbiancamenti improvvisi i medici parlano da secoli. Nel 2013 tre ricercatori hanno raccolto 196 casi pubblicati: solo in 44 un dottore aveva visto il paziente prima e dopo. La spiegazione più accreditata è una malattia, l'alopecia areata, che in certi casi fa cadere soprattutto i capelli colorati. I bianchi c'erano già, e all'improvviso restano quasi da soli. Qualche caso però non torna nemmeno così, e gli autori ammettono che il fenomeno è ancora da chiarire.</p>
+    <p>Quanto alla regina, la biografa Antonia Fraser racconta che un conte della corte aveva notato tracce di grigio già nel 1786, cinque anni prima di Varennes. Pomata, cipria e forse un po' di tinta le nascondevano. Lei stessa collegava i capelli bianchi sulle tempie a un altro spavento, l'assalto a Versailles dell'ottobre 1789.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">44 su 196</div>
+    <div class="cifra-testo">I casi di imbiancamento improvviso in cui un medico aveva visto il paziente prima e dopo</div>
+  </div>
+
+  <div class="testo">
+    <p>Tolta la notte, resta la domanda del bagno: otto settimane storte possono davvero lasciare il segno? Per rispondere bisogna scendere sotto la pelle. In fondo alla radice lavorano le cellule che fabbricano il pigmento e tingono il capello mentre si allunga. Poco più in alto c'è una scorta di cellule staminali, che a ogni nuovo capello manda giù coloristi freschi. Se la scorta finisce, i capelli successivi nascono bianchi.</p>
+  </div>
+
+  <figure class="illustrazione">
+<svg class="radice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-label="La radice di un capello sotto la pelle: in alto la scorta di cellule staminali raggiunta da un nervo, in basso le cellule che fanno il colore">
+  <rect width="680" height="340" fill="#dfe8f3"/>
+  <rect y="70" width="680" height="270" fill="#f0c3a2"/><rect y="70" width="680" height="16" fill="#dba782"/>
+  <!-- guaina e capello -->
+  <path d="M308 70h64v190c22 14 22 60-32 60s-54-46-32-60z" fill="#e39f86"/><path d="M340 70h32v190c22 14 22 60-32 60z" fill="#d08a71"/>
+  <path d="M324 286V0h32v286z" fill="#3b2a20"/><path d="M340 0h16v286h-16z" fill="#2a1d15"/>
+  <!-- scorta -->
+  <path d="M308 128c-34 0-38 54 0 56z" fill="#e39f86"/>
+  <g fill="#7458b0"><circle cx="298" cy="144" r="9"/><circle cx="296" cy="166" r="9"/><circle cx="313" cy="155" r="8"/></g>
+  <!-- coloristi -->
+  <g fill="#1d2433"><circle cx="318" cy="286" r="9"/><circle cx="333" cy="296" r="9"/><circle cx="350" cy="296" r="9"/><circle cx="363" cy="286" r="9"/></g>
+  <!-- nervo -->
+  <path d="M0 262c90 0 110-88 268-104" fill="none" stroke="#f2b33d" stroke-width="10" stroke-linecap="round"/>
+  <path d="M176 192c30-34 56-46 94-50M186 186c30-8 50-10 82-10" fill="none" stroke="#f2b33d" stroke-width="6" stroke-linecap="round"/>
+  <text x="404" y="162" style="fill:#5f4794">La scorta</text><path d="M396 154H326" stroke="#5f4794" stroke-width="3"/>
+  <text x="404" y="300">I coloristi</text><path d="M396 292H376" stroke="#1d2433" stroke-width="3"/>
+  <text x="28" y="316" style="fill:#8a4a10">Il nervo</text>
+</svg>
+  </figure>
+
+  <div class="testo">
+    <p>Nel 2020, a Harvard, il gruppo della biologa Ya-Chieh Hsu ha messo sotto stress alcuni topi dal pelo nero e li ha visti imbiancare. Poi ha cercato il colpevole come in un giallo, togliendo di mezzo un sospettato alla volta. Il primo erano le difese immunitarie, che magari attaccavano le cellule del colore. Il secondo il cortisolo, l'ormone dello stress più famoso. Il terzo i nervi che fanno scattare il corpo davanti a un pericolo.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Tre sospettati e un topo nero</div>
+      <div class="applet-istruzione">Togli un sospettato, poi guarda il pelo dopo lo stress.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-via="difese">Via le difese</button>
+      <button class="scelta-btn" data-via="cortisolo">Via il cortisolo</button>
+      <button class="scelta-btn" data-via="nervi">Via i nervi</button>
+    </div>
+    <svg class="carta-svg" viewBox="0 0 680 240" role="img" aria-label="Un topo nero visto di lato, con o senza chiazze bianche">
+      <rect width="680" height="240" fill="#d593ab"/><rect y="200" width="680" height="40" fill="#b2456e"/>
+      <path d="M180 178c-50 10-60-38-106-22" fill="none" stroke="#f0c3a2" stroke-width="10" stroke-linecap="round"/>
+      <path d="M170 200c-24-96 50-142 134-142 70 0 104 30 136 60l72 52c10 10 2 24-14 26l-60 4z" fill="#2b2f3a"/>
+      <path d="M172 200c-4-14-5-26-4-38 60 24 200 26 344 8 10 10 2 24-14 26l-60 4z" fill="#1d2029"/>
+      <g id="chiazze" fill="#fbf3e4"><path d="M214 106c20-28 58-38 76-26 10 18-14 42-40 46-20 4-42-4-36-20z"/><path d="M312 78c26-10 54-2 60 12 2 16-24 22-42 18-18-2-30-20-18-30z"/><path d="M196 146c16-10 34-2 32 10-4 12-30 12-36 4-2-6 0-10 4-14z"/><path d="M288 138c20-10 44-4 44 8-2 14-34 16-46 8-4-6-2-12 2-16z"/></g>
+      <circle cx="424" cy="98" r="28" fill="#2b2f3a"/><circle cx="426" cy="100" r="17" fill="#e39f86"/>
+      <circle cx="466" cy="146" r="6" fill="#fbf3e4"/><circle cx="467" cy="146" r="3" fill="#000"/>
+      <circle cx="514" cy="176" r="8" fill="#e39f86"/>
+      <path d="M500 182l44-12M500 186l46 2" stroke="#fbf3e4" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="222" y="194" width="52" height="13" rx="6" fill="#e39f86"/><rect x="404" y="194" width="46" height="13" rx="6" fill="#e39f86"/>
+    </svg>
+    <p class="barre-nota" id="notaTopo"></p>
+    <div class="applet-fonte">Fonte: B. Zhang e altri, <em>Hyperactivation of sympathetic nerves drives depletion of melanocyte stem cells</em>, 2020. Per il cortisolo i ricercatori hanno tolto le ghiandole che lo producono (nel topo è il corticosterone). Chiazze disegnate a titolo indicativo.</div>
+  </div>
+
+  <div class="testo">
+    <p>Sono i nervi. Le loro terminazioni arrivano accanto alla scorta e sotto stress rilasciano noradrenalina, la sostanza che ci prepara a scattare o a scappare. Le staminali la prendono per un ordine di mettersi al lavoro tutte insieme. Entro 24 ore circa metà si stava dividendo, mentre all'inizio normale di un nuovo pelo lo fa il 6%. Poi maturano, se ne vanno, e la scorta si svuota.</p>
+    <p>Dopo cinque giorni il mantello era ancora nero, perché i coloristi in servizio continuavano a lavorare. Il bianco si è visto solo al giro di peli successivo. «Il danno è permanente», ha commentato Hsu.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">5 giorni</div>
+    <div class="cifra-testo">Il tempo in cui molte radici dei topi hanno perso tutta la scorta di cellule del colore</div>
+  </div>
+
+  <div class="testo">
+    <p>I topi, però, non hanno scadenze in ufficio. Quell'effetto così rapido veniva da una sostanza che provoca dolore, parente del piccante del peperoncino. Con stress meno brutali, come restare a lungo immobilizzati, servivano da tre a cinque ricambi del pelo. Sulle persone c'è un indizio: in laboratorio anche le cellule umane del colore rispondono alla noradrenalina in modo simile.</p>
+    <p>Un indizio in più è arrivato nel 2021 dalla Columbia University, a New York. Il gruppo di Martin Picard ha pensato di leggere i capelli come un diario. Se crescono un centimetro al mese, ogni punto corrisponde a una data. Ne ha misurato il colore a fettine di un ventesimo di millimetro, circa un'ora di crescita l'una. Poi ha chiesto a due volontari di segnare su un calendario i momenti più pesanti dell'ultimo anno.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">Un anno scritto in un capello</div>
+      <div class="applet-istruzione">Scegli di chi è il capello. A sinistra c'è oggi, a destra il passato.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-chi="lei">Lei, 30 anni</button>
+      <button class="scelta-btn" data-chi="lui">Lui, 35 anni</button>
+    </div>
+    <svg class="carta-svg" viewBox="0 0 680 190" role="img" aria-label="Un capello con un tratto bianco che corrisponde a un periodo della vita">
+      <rect width="680" height="190" fill="#d593ab"/>
+      <rect width="62" height="190" fill="#f0c3a2"/><rect x="48" width="14" height="190" fill="#dba782"/>
+      <path d="M62 100H664" stroke="#3b2a20" stroke-width="18"/>
+      <g data-capello="lei"><rect x="300" y="91" width="130" height="18" fill="#fffaf0"/><path d="M300 78v-12h130v12" fill="none" stroke="#1d2433" stroke-width="3"/><text x="365" y="50" text-anchor="middle">separazione e trasloco</text><text x="365" y="156" text-anchor="middle">2 cm, 2 mesi</text></g>
+      <g data-capello="lui"><rect x="250" y="91" width="414" height="18" fill="#fffaf0"/><path d="M250 124V72" stroke="#1d2433" stroke-width="3"/><text x="250" y="54" text-anchor="middle">la vacanza</text><text x="76" y="156">torna scuro</text><text x="660" y="156" text-anchor="end">prima: bianco</text></g>
+    </svg>
+    <p class="barre-nota" id="notaCapello"></p>
+    <div class="applet-fonte">Fonte: A. M. Rosenberg e altri, 2021. Disegno schematico: la posizione dei tratti lungo il capello e, per lui, la loro lunghezza sono indicative.</div>
+  </div>
+
+  <div class="testo">
+    <p>La sorpresa è il ritorno del colore. In dieci dei quattordici partecipanti, tra i 9 e i 39 anni, qualche capello diventato bianco era tornato scuro. Sembra smentire i topi, ma può succedere finché nella radice è rimasto qualcuno capace di tingere. Conviene anche andarci piano: sono capelli isolati, per trovare quei quattordici volontari ci sono voluti due anni e mezzo, e quelli confrontati con lo stress erano di due persone sole.</p>
+    <p>Picard e colleghi immaginano una soglia. Con gli anni ogni radice le si avvicina un po', e quando la supera il capello esce bianco. Un periodo duro dà una spinta in su. Che cosa succede dopo dipende da quanto eri già vicino.</p>
+  </div>
+
+  <div class="applet">
+    <div class="applet-header">
+      <div class="applet-titolo">La spinta è uguale, il punto di partenza no</div>
+      <div class="applet-istruzione">Scegli l'età e segui la linea durante un periodo di stress.</div>
+    </div>
+    <div class="scelta-riga">
+      <button class="scelta-btn attivo" data-eta="giovane">A 20 anni</button>
+      <button class="scelta-btn" data-eta="mezzo">Vicino alla soglia</button>
+      <button class="scelta-btn" data-eta="anziano">A 70 anni</button>
+    </div>
+    <svg class="carta-svg" viewBox="0 0 680 300" role="img" aria-label="Una linea che sale durante lo stress e poi scende, confrontata con la soglia oltre la quale il capello diventa bianco">
+      <defs><clipPath id="sopra"><rect width="680" height="130"/></clipPath><clipPath id="sotto"><rect y="130" width="680" height="170"/></clipPath></defs>
+      <rect width="680" height="300" fill="#d593ab"/><rect y="130" width="680" height="170" fill="#ecd3dc"/>
+      <rect x="230" width="200" height="300" fill="#933758" opacity="0.18"/>
+      <path d="M0 130H680" stroke="#1d2433" stroke-width="3" stroke-dasharray="10 8"/>
+      <path id="lineaSotto" clip-path="url(#sotto)" fill="none" stroke="#3b2a20" stroke-width="10"/>
+      <path id="lineaSopra" clip-path="url(#sopra)" fill="none" stroke="#fffaf0" stroke-width="10"/>
+      <text x="16" y="36">bianco</text><text x="16" y="284">colorato</text>
+      <text x="330" y="284" text-anchor="middle">stress</text><text x="664" y="284" text-anchor="end">dopo</text>
+    </svg>
+    <p class="barre-nota" id="notaEta"></p>
+    <div class="applet-fonte">Schema nostro, senza unità di misura, dal modello di Rosenberg e altri, 2021, e dalle spiegazioni di M. Picard, Columbia University, 22 giugno 2021.</div>
+  </div>
+
+  <div class="testo">
+    <p>La strada verso quella soglia la fanno soprattutto gli anni e la famiglia. In uno studio polacco su 998 persone, l'età da sola spiegava quasi metà delle differenze tra chi aveva capelli grigi e chi no. Tra 6.390 uomini sotto i trent'anni, uno su quattro ne aveva già: il legame più forte era con i parenti imbiancati presto, molto più che con il fumo o il peso.</p>
+    <p>E se allo specchio ti senti in anticipo, c'è un dato che consola. Si dice che a cinquant'anni metà delle persone abbia metà dei capelli bianchi. Nel 2012 i ricercatori di L'Oréal hanno controllato le teste di 4.192 volontari di varie parti del mondo, e la regola è saltata.</p>
+  </div>
+
+  <div class="cifra">
+    <div class="cifra-num">6-23%</div>
+    <div class="cifra-testo">Le persone che a 50 anni hanno almeno metà dei capelli bianchi, secondo l'origine e il colore naturale</div>
+  </div>
+
+  <div class="frase-finale">
+    <p>Domattina, davanti allo specchio, prova a misurare quel capello bianco: se è lungo cinque centimetri, ha cominciato a uscire cinque mesi fa, molto prima delle tue otto settimane tremende.</p>
+  </div>
+
+  <div class="fonti">
+    <h3>Fonti dei dati</h3>
+    <ul>
+      <li>J.-L.-H. Campan, <em>Memoirs of the Court of Marie Antoinette, Queen of France</em>, volume 6, cap. V, Project Gutenberg: i capelli bianchi «in una sola notte» e l'anello: <a href="https://www.gutenberg.org/cache/epub/3889/pg3889.html">gutenberg.org</a></li>
+      <li>A. Fraser, <em>Marie Antoinette: The Journey</em>, 2001, cap. 22: le tracce di grigio del 1786, pomata e cipria, l'ottobre 1789, la scritta sull'anello («Blanchis par malheur», traduzione nostra): <a href="https://erenow.org/biographies/marieantoinettethejourneyantoniafraser/23.php">erenow.org</a></li>
+      <li>M. Nahm, A. A. Navarini, E. W. Kelly, <em>Canities Subita: A Reappraisal of Evidence Based on 196 Case Reports Published in the Medical Literature</em>, «International Journal of Trichology», 2013: i casi verificati, l'alopecia areata, il capello senza cellule vive: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3877474">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>B. Zhang e altri, <em>Hyperactivation of sympathetic nerves drives depletion of melanocyte stem cells</em>, «Nature», 2020: gli esperimenti sui topi e sulle cellule umane in laboratorio: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7184936">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>J. Lau, <em>New findings suggest how stress may trigger gray hair</em>, «The Harvard Gazette», 22 gennaio 2020: la frase di Ya-Chieh Hsu (traduzione nostra): <a href="https://news.harvard.edu/gazette/story/2020/01/new-findings-suggest-how-stress-may-trigger-gray-hair/">news.harvard.edu</a></li>
+      <li>A. M. Rosenberg e altri, <em>Quantitative mapping of human hair greying and reversal in relation to life stress</em>, «eLife», 2021: i 14 partecipanti, la crescita di 1 cm al mese, i due casi confrontati con lo stress, il modello della soglia: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8219384">pmc.ncbi.nlm.nih.gov</a></li>
+      <li><em>It's True: Stress Does Turn Hair Gray (And It's Reversible)</em>, Columbia University Irving Medical Center, 22 giugno 2021: le fettine da un ventesimo di millimetro, la vacanza, la soglia e l'età: <a href="https://www.cuimc.columbia.edu/news/its-true-stress-does-turn-hair-gray-and-its-reversible">cuimc.columbia.edu</a></li>
+      <li>D. Kwon, <em>Gray Hair Can Return to Its Original Color, and Stress Is Involved, of Course</em>, «Scientific American», 2021: i dieci casi di ritorno del colore e i limiti dello studio: <a href="https://www.scientificamerican.com/article/gray-hair-can-return-to-its-original-color-mdash-and-stress-is-involved-of-course/">scientificamerican.com</a></li>
+      <li>E. Pośpiech e altri, <em>Exploring the possibility of predicting human head hair greying from DNA using whole-exome and targeted NGS data</em>, «BMC Genomics», 2020: 998 persone, l'età spiega circa il 47,5% delle differenze: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7430834">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>H. Shin e altri, <em>Association of premature hair graying with family history, smoking, and obesity: a cross-sectional study</em>, «Journal of the American Academy of Dermatology», 2015: 6.390 uomini sotto i 30 anni, il 25,3% con capelli grigi precoci: <a href="https://pubmed.ncbi.nlm.nih.gov/25484268/">pubmed.ncbi.nlm.nih.gov</a></li>
+      <li>S. Panhard, I. Lozano, G. Loussouarn, <em>Greying of the human hair: a worldwide survey, revisiting the '50' rule of thumb</em>, «British Journal of Dermatology», 2012 (<a href="https://doi.org/10.1111/j.1365-2133.2012.11095.x">doi.org</a>); dati ripresi da <em>50 shades of grey? Not quite</em>, CosmeticsDesign-Europe, 2 ottobre 2012: <a href="https://www.cosmeticsdesign-europe.com/Article/2012/10/02/50-shades-of-grey-Not-quite-as-L-Oreal-study-finds-grey-hair-less-common-than-previously-thought">cosmeticsdesign-europe.com</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  function scelta(attr, fn) {
+    var btn = document.querySelectorAll('[data-' + attr + ']');
+    btn.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btn.forEach(function (x) { x.classList.toggle('attivo', x === b); });
+        fn(b.getAttribute('data-' + attr));
+      });
+    });
+    fn(btn[0].getAttribute('data-' + attr));
+  }
+  function testo(id, t) { document.getElementById(id).textContent = t; }
+
+  scelta('tempo', function (k) {
+    // 13 cm di capello = 602 unità del disegno
+    var cm = { notte: 1 / 30, mese: 1, anno: 12 }[k];
+    document.getElementById('bianco').setAttribute('width', cm * 602 / 13);
+    testo('misuraBianco', { notte: '0,3 millimetri', mese: '1 centimetro', anno: '12 centimetri' }[k]);
+    testo('notaTempo', {
+      notte: 'Anche contando un giorno intero, non se ne accorgerebbe nessuno.',
+      mese: 'Dopo un mese la ricrescita comincia a vedersi.',
+      anno: 'Per imbiancare un capello corto fino in punta serve circa un anno.'
+    }[k]);
+  });
+
+  scelta('via', function (k) {
+    document.getElementById('chiazze').style.display = k === 'nervi' ? 'none' : '';
+    testo('notaTopo', {
+      difese: 'Senza difese immunitarie il topo imbianca lo stesso: innocenti.',
+      cortisolo: 'Senza le ghiandole del cortisolo imbianca lo stesso: innocente anche lui.',
+      nervi: 'Senza quei nervi il pelo resta nero: il colpevole è qui.'
+    }[k]);
+  });
+
+  scelta('chi', function (k) {
+    document.querySelectorAll('[data-capello]').forEach(function (g) { g.style.display = g.getAttribute('data-capello') === k ? '' : 'none'; });
+    testo('notaCapello', k === 'lei'
+      ? 'Il tratto bianco corrisponde ai due mesi più duri del suo anno. Poi il nero è tornato.'
+      : 'Due settimane di vacanza, lo stress a zero, e cinque capelli bianchi riprendono colore.');
+  });
+
+  scelta('eta', function (k) {
+    var base = { giovane: 232, mezzo: 158, anziano: 84 }[k], su = base - 62, fine = base - 8;
+    var d = 'M0 ' + (base + 6) + 'L230 ' + base + 'C280 ' + base + ' 280 ' + su + ' 330 ' + su + 'S390 ' + fine + ' 440 ' + fine + 'L680 ' + (fine - 6);
+    document.getElementById('lineaSotto').setAttribute('d', d);
+    document.getElementById('lineaSopra').setAttribute('d', d);
+    testo('notaEta', {
+      giovane: 'La spinta non basta: il capello resta colorato.',
+      mezzo: 'Lo stress fa superare la soglia, e quando passa il colore può tornare.',
+      anziano: 'La soglia è superata da anni: rilassarsi non riporta il colore.'
+    }[k]);
+  });
+})();
+</script>
+</body>
+</html>
